@@ -6,6 +6,9 @@ import { TeamSlide } from "./TeamSlide";
 import { IntroSlide } from "./IntroSlide";
 import { ProblemSlide } from "./ProblemSlide";
 import { TrafficStage } from "./TrafficStage";
+import { PipelineJourney } from "./PipelineJourney";
+import { ObjectivesSlide } from "./ObjectivesSlide";
+import { ArchitectureSlide } from "./ArchitectureSlide";
 import { usePlayback } from "./usePlayback";
 import { usePresentation } from "./usePresentation";
 import { plannedSlideCount, slides } from "./deck";
@@ -57,14 +60,15 @@ function SlideCanvas({
   );
 }
 
-// Shared footer for every content slide (02–20). It reads its own slide's
-// position, so it never flashes the wrong label while a slide fades out.
+// Shared footer for every content slide (02–20). `position` is this canvas's
+// own fixed slide number, so an outgoing slide never flashes the incoming
+// slide's title or number while the deck index has already advanced.
 function DeckBar({
-  index,
+  position,
   navigate,
   fullscreen,
 }: {
-  index: number;
+  position: number;
   navigate: (target: number) => void;
   fullscreen: () => void;
 }) {
@@ -73,17 +77,17 @@ function DeckBar({
       <button
         className="nav"
         aria-label="Previous slide"
-        onClick={() => navigate(index - 1)}
+        onClick={() => navigate(position - 1)}
       >
         <ControlIcon name="back" />
       </button>
-      <div className="seq">{slides[index].title.toUpperCase()}</div>
+      <div className="seq">{slides[position].title.toUpperCase()}</div>
       <ol className="deck-progress" aria-hidden="true">
         {Array.from({ length: plannedSlideCount }, (_, i) => (
           <li
             key={i}
             data-state={
-              i === index
+              i === position
                 ? "current"
                 : i < slides.length
                   ? "built"
@@ -93,14 +97,14 @@ function DeckBar({
         ))}
       </ol>
       <time aria-live="polite">
-        <strong>{pad(index + 1)}</strong>{" "}
+        <strong>{pad(position + 1)}</strong>{" "}
         <span>/ {plannedSlideCount}</span>
       </time>
       <button
         className="nav"
         aria-label="Next slide"
-        disabled={index === slides.length - 1}
-        onClick={() => navigate(index + 1)}
+        disabled={position === slides.length - 1}
+        onClick={() => navigate(position + 1)}
       >
         <ControlIcon name="skip" />
       </button>
@@ -168,6 +172,9 @@ function Scene() {
           <div className="traffic-layer">
             <TrafficStage />
           </div>
+          <div className="journey-layer">
+            <PipelineJourney />
+          </div>
         </div>
         <header>
           <div className="brand">
@@ -201,6 +208,13 @@ function Scene() {
               <br />
               and Cyber Attack Detection
             </p>
+            <div className="opening-credit">
+              <span>Supervisor: Dr. Lamiaa Elmenshawy</span>
+              <span>
+                Higher Institute for Engineering and Technology at Manzala
+                &nbsp;·&nbsp; Academic Year: 2025–2026
+              </span>
+            </div>
           </main>
           <aside>
             <span className="dot" />
@@ -241,7 +255,7 @@ function Scene() {
         <SlideCanvas active={deck.slide.id === "team"} className="team-canvas">
           <TeamSlide active={deck.slide.id === "team"} />
           <DeckBar
-            index={deck.index}
+            position={1}
             navigate={deck.navigate}
             fullscreen={fullscreen}
           />
@@ -250,7 +264,7 @@ function Scene() {
         <SlideCanvas active={deck.slide.id === "intro"} className="intro-canvas">
           <IntroSlide />
           <DeckBar
-            index={deck.index}
+            position={2}
             navigate={deck.navigate}
             fullscreen={fullscreen}
           />
@@ -262,7 +276,31 @@ function Scene() {
         >
           <ProblemSlide active={deck.slide.id === "problem"} />
           <DeckBar
-            index={deck.index}
+            position={3}
+            navigate={deck.navigate}
+            fullscreen={fullscreen}
+          />
+        </SlideCanvas>
+
+        <SlideCanvas
+          active={deck.slide.id === "objectives"}
+          className="objectives-canvas"
+        >
+          <ObjectivesSlide />
+          <DeckBar
+            position={4}
+            navigate={deck.navigate}
+            fullscreen={fullscreen}
+          />
+        </SlideCanvas>
+
+        <SlideCanvas
+          active={deck.slide.id === "architecture"}
+          className="architecture-canvas"
+        >
+          <ArchitectureSlide />
+          <DeckBar
+            position={5}
             navigate={deck.navigate}
             fullscreen={fullscreen}
           />

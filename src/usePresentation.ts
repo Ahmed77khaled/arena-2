@@ -11,7 +11,9 @@ export function usePresentation(leaveOpening:()=>void, fullscreen:()=>void){
    setIndex(next);
    const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
    setTransitioning(motion);
-   if(motion)timeout.current=window.setTimeout(()=>setTransitioning(false),920);
+   // The 05→06 morph (shared-element expansion) runs longer than a normal cut.
+   const wait=slides[next].transition==='morph'?1100:920;
+   if(motion)timeout.current=window.setTimeout(()=>setTransitioning(false),wait);
  }
  useEffect(()=>()=>window.clearTimeout(timeout.current),[]);
  useEffect(()=>{

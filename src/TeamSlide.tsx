@@ -22,7 +22,7 @@ export function TeamSlide({ active }: { active: boolean }) {
             </div>
             <div className="member-body">
               <h3>{name}</h3>
-              <span>{role ?? "Role to be confirmed"}</span>
+              <span>{role}</span>
             </div>
           </li>
         ))}
