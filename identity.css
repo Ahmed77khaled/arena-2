@@ -1,0 +1,247 @@
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  background: #030914;
+  color: #edf8ff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.screen {
+  width: 100%;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: #030914;
+}
+.frame {
+  width: 100%;
+  max-width: 177.778vh;
+  aspect-ratio: 16/9;
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 76% 50%,
+    #08243a 0%,
+    #081523 42%,
+    #08111f 75%,
+    #060e1b 100%
+  );
+  isolation: isolate;
+}
+.art {
+  position: absolute;
+  inset: 0;
+}
+.world {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+header,
+footer {
+  position: absolute;
+  left: 4.1%;
+  right: 4.1%;
+  display: flex;
+  align-items: center;
+}
+header {
+  top: 5.6%;
+  justify-content: space-between;
+  font-family: monospace;
+  letter-spacing: 0.14em;
+  font-size: 0.73cqw;
+}
+.brand,
+.edition {
+  display: flex;
+  align-items: center;
+  gap: 1.05cqw;
+}
+.brand svg {
+  width: 2.25cqw;
+}
+.brand b {
+  font: 700 1.6cqw Arial;
+  letter-spacing: -0.07em;
+}
+.brand span,
+.edition {
+  color: #9baebb;
+}
+.brand i,
+.edition i {
+  width: 1px;
+  height: 1cqw;
+  background: #405064;
+}
+.edition b {
+  color: #82c6da;
+  font-weight: 400;
+}
+.edition i {
+  width: 2cqw;
+  height: 1px;
+  background: #447089;
+}
+main {
+  position: absolute;
+  left: 6.45%;
+  top: 28%;
+  width: 47%;
+}
+.eyebrow,
+.caption,
+aside,
+.seq,
+time {
+  font-family: "Courier New", monospace;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75cqw;
+  font-size: 0.84cqw;
+  font-weight: bold;
+  letter-spacing: 0.19em;
+  color: #70deef;
+}
+.eyebrow em {
+  width: 2.3cqw;
+  height: 2px;
+  background: #53dcee;
+}
+h1 {
+  font-size: 11.45cqw;
+  line-height: 0.99;
+  letter-spacing: -0.075em;
+  margin: 1.25cqw 0 1.1cqw -0.6cqw;
+  font-weight: 700;
+  background: linear-gradient(155deg, #fff 12%, #deeff8 50%, #9bbacc 95%);
+  color: transparent;
+  background-clip: text;
+}
+h2 {
+  font-weight: 500;
+  font-size: 2.26cqw;
+  line-height: 1.23;
+  letter-spacing: -0.042em;
+  margin: 0;
+  color: #ebf5fb;
+}
+p {
+  margin: 1.55cqw 0 0;
+  border-left: 2px solid #267e92;
+  padding-left: 1cqw;
+  font-size: 1.15cqw;
+  line-height: 1.55;
+  letter-spacing: 0.006em;
+  color: #a6bbc9;
+}
+aside,
+.caption {
+  position: absolute;
+  bottom: 16.2%;
+  font-size: 0.75cqw;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #96b3c5;
+}
+aside {
+  left: 6.45%;
+  display: flex;
+  align-items: center;
+  gap: 0.7cqw;
+}
+.dot {
+  width: 0.42cqw;
+  height: 0.42cqw;
+  background: #60eddd;
+  border-radius: 50%;
+  box-shadow: 0 0 9px #37cfcf;
+}
+.caption {
+  right: 23%;
+  transform: translateX(50%);
+  color: #7e9dac;
+}
+.caption span {
+  color: #64cee2;
+}
+footer {
+  bottom: 4.7%;
+  border-top: 1px solid #293b4d;
+  padding-top: 1.55cqw;
+  gap: 1.3cqw;
+}
+button {
+  background: transparent;
+  color: #dce8f3;
+  cursor: pointer;
+  border: 0;
+  font: inherit;
+}
+button:focus-visible {
+  outline: 2px solid #78e3ff;
+  outline-offset: 3px;
+}
+button:hover {
+  color: #80ebff;
+  background: #102838;
+}
+.play {
+  border: 1px solid #354955;
+  width: 2.5cqw;
+  height: 2.5cqw;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1.45cqw;
+}
+.seq {
+  font-size: 0.69cqw;
+  letter-spacing: 0.16em;
+  color: #b0bfcc;
+}
+.track {
+  height: 2px;
+  background: #233a49;
+  flex: 1;
+  margin: 0 0.6cqw;
+}
+.track div {
+  height: 100%;
+  background: #43c4d8;
+  box-shadow: 0 0 6px #29a6c64d;
+}
+time {
+  font-size: 0.8cqw;
+  color: #c7dde8;
+}
+time span {
+  color: #8196a7;
+}
+.skip {
+  font-size: 0.87cqw;
+  border: 1px solid #334857;
+  border-radius: 5px;
+  padding: 0.58cqw 1.05cqw;
+}
+.skip span {
+  margin-left: 0.7cqw;
+}
+.full {
+  padding: 0.48cqw;
+  display: flex;
+}
+.full svg {
+  width: 1.18cqw;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+}

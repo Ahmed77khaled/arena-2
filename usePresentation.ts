@@ -1,0 +1,32 @@
+import {useEffect,useRef,useState} from 'react';
+import {slides} from './deck';
+export function usePresentation(leaveOpening:()=>void, fullscreen:()=>void){
+ const [index,setIndex]=useState(0),[transitioning,setTransitioning]=useState(false);
+ const timeout=useRef<number|undefined>(undefined);
+ function navigate(target:number){
+   const next=Math.max(0,Math.min(slides.length-1,target));
+   if(next===index)return;
+   if(index===0)leaveOpening();
+   window.clearTimeout(timeout.current);
+   setIndex(next);
+   const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+   setTransitioning(motion);
+   if(motion)timeout.current=window.setTimeout(()=>setTransitioning(false),920);
+ }
+ useEffect(()=>()=>window.clearTimeout(timeout.current),[]);
+ useEffect(()=>{
+   const key=(event:KeyboardEvent)=>{
+    if(event.altKey||event.metaKey||event.ctrlKey||event.isComposing||event.repeat|| (event.target instanceof HTMLElement && (event.target.isContentEditable || event.target.matches('input,textarea,select'))))return;
+    switch(event.key.toLowerCase()){
+     case 'arrowright': case ' ':navigate(index+1);break;
+     case 'arrowleft':navigate(index-1);break;
+     case 'home':navigate(0);break;
+     case 'end':navigate(slides.length-1);break;
+     case 'f':fullscreen();break;
+     case 'escape':if(document.fullscreenElement)fullscreen();break;
+     default:return;
+    }event.preventDefault();
+   };window.addEventListener('keydown',key);return ()=>window.removeEventListener('keydown',key);
+ });
+ return {index,navigate,slide:slides[index],motion:transitioning?'transition':index===0?'ambient':'focus'};
+}
