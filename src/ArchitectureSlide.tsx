@@ -96,7 +96,7 @@ export function ArchitectureSlide() {
         <i /> MACHINE LEARNING PIPELINE · NOTEBOOK
       </div>
       <div className="zone-chip app reveal" style={at(1.3)}>
-        <i /> DEPLOYED SYSTEM · PRODUCTION
+        <i /> DEPLOYED SYSTEM · FASTAPI + REACT
       </div>
 
       <ol className="arch-nodes">
