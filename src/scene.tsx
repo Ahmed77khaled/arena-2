@@ -12,6 +12,9 @@ import { ArchitectureSlide } from "./ArchitectureSlide";
 import { DataFlow } from "./DataFlow";
 import { DatasetSlide } from "./DatasetSlide";
 import { PreprocessingSlide } from "./PreprocessingSlide";
+import { FeaturesSlide } from "./FeaturesSlide";
+import { ImbalanceSlide } from "./ImbalanceSlide";
+import { FeatureFlow } from "./FeatureFlow";
 import { usePlayback } from "./usePlayback";
 import { usePresentation } from "./usePresentation";
 import { plannedSlideCount, slides } from "./deck";
@@ -335,6 +338,34 @@ function Scene() {
             fullscreen={fullscreen}
           />
         </SlideCanvas>
+
+        <SlideCanvas
+          active={deck.slide.id === "features"}
+          className="features-canvas"
+        >
+          <FeaturesSlide active={deck.slide.id === "features"} />
+          <DeckBar
+            position={8}
+            navigate={deck.navigate}
+            fullscreen={fullscreen}
+          />
+        </SlideCanvas>
+
+        <SlideCanvas
+          active={deck.slide.id === "imbalance"}
+          className="imbalance-canvas"
+        >
+          <ImbalanceSlide active={deck.slide.id === "imbalance"} />
+          <DeckBar
+            position={9}
+            navigate={deck.navigate}
+            fullscreen={fullscreen}
+          />
+        </SlideCanvas>
+
+        {/* Shared09→10 classification pathway — sits above the slide
+            canvases so the travelling node can overlap the donut ring. */}
+        <FeatureFlow />
 
         {notice && (
           <div className="notice" role="status">
