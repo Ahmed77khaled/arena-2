@@ -1,27 +1,35 @@
 import { useEffect, useRef } from "react";
 
-/** Animates a number by writing to the DOM directly, so counting never re-renders React. */
-export function useCountUp(active: boolean, target: number, decimals: number, delayMs: number, durationMs: number) {
+/** Animates a number by writing to the DOM directly, so counting never re-renders React.
+ *  `format` overrides the default toFixed rendering (e.g. thousands separators). */
+export function useCountUp(
+  active: boolean,
+  target: number,
+  decimals: number,
+  delayMs: number,
+  durationMs: number,
+  format?: (n: number) => string,
+) {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
-    const format = (n: number) => n.toFixed(decimals);
+    const render = format ?? ((n: number) => n.toFixed(decimals));
     if (!active) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      node.textContent = format(target);
+      node.textContent = render(target);
       return;
     }
-    node.textContent = format(0);
+    node.textContent = render(0);
     let frame = 0;
     const start = performance.now() + delayMs;
     const tick = (now: number) => {
       const t = Math.min(1, Math.max(0, (now - start) / durationMs));
-      node.textContent = format(target * (1 - Math.pow(1 - t, 3)));
+      node.textContent = render(target * (1 - Math.pow(1 - t, 3)));
       if (t < 1) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [active, target, decimals, delayMs, durationMs]);
+  }, [active, target, decimals, delayMs, durationMs, format]);
   return ref;
 }

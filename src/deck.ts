@@ -6,6 +6,8 @@ export const slides = [
   { id: 'problem', title: 'Problem Statement', transition: 'split' },
   { id: 'objectives', title: 'Project Objectives', transition: 'expand' },
   { id: 'architecture', title: 'System Architecture', transition: 'morph' },
+  { id: 'dataset', title: 'Dataset Overview', transition: 'accumulate' },
+  { id: 'preprocessing', title: 'Data Preprocessing', transition: 'morph' },
 ] as const;
 
 export type Member = {

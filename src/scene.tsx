@@ -9,6 +9,9 @@ import { TrafficStage } from "./TrafficStage";
 import { PipelineJourney } from "./PipelineJourney";
 import { ObjectivesSlide } from "./ObjectivesSlide";
 import { ArchitectureSlide } from "./ArchitectureSlide";
+import { DataFlow } from "./DataFlow";
+import { DatasetSlide } from "./DatasetSlide";
+import { PreprocessingSlide } from "./PreprocessingSlide";
 import { usePlayback } from "./usePlayback";
 import { usePresentation } from "./usePresentation";
 import { plannedSlideCount, slides } from "./deck";
@@ -175,6 +178,9 @@ function Scene() {
           <div className="journey-layer">
             <PipelineJourney />
           </div>
+          <div className="data-layer">
+            <DataFlow />
+          </div>
         </div>
         <header>
           <div className="brand">
@@ -301,6 +307,30 @@ function Scene() {
           <ArchitectureSlide />
           <DeckBar
             position={5}
+            navigate={deck.navigate}
+            fullscreen={fullscreen}
+          />
+        </SlideCanvas>
+
+        <SlideCanvas
+          active={deck.slide.id === "dataset"}
+          className="dataset-canvas"
+        >
+          <DatasetSlide active={deck.slide.id === "dataset"} />
+          <DeckBar
+            position={6}
+            navigate={deck.navigate}
+            fullscreen={fullscreen}
+          />
+        </SlideCanvas>
+
+        <SlideCanvas
+          active={deck.slide.id === "preprocessing"}
+          className="preprocessing-canvas"
+        >
+          <PreprocessingSlide active={deck.slide.id === "preprocessing"} />
+          <DeckBar
+            position={7}
             navigate={deck.navigate}
             fullscreen={fullscreen}
           />
