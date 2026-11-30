@@ -50,7 +50,8 @@
 .frame[data-slide="dataset"] .network-mesh,
 .frame[data-slide="preprocessing"] .network-mesh,
 .frame[data-slide="features"] .network-mesh,
-.frame[data-slide="imbalance"] .network-mesh {
+.frame[data-slide="imbalance"] .network-mesh,
+.frame[data-slide="ml"] .network-mesh {
   opacity: 0.3;
 }
 @keyframes surge {
@@ -2169,6 +2170,326 @@
   color: #66808f;
 }
 
+/* ══════════════════════════════════════════════════════════════════════
+   SLIDE 11 — MACHINE LEARNING APPROACH
+   ═════════════════════════════════════════════════════════════════════ */
+
+/* FeatureFlow carries the travelling "27 CLASSES" node + convergence
+   particles across the 10 → 11 boundary (see FeatureFlow.tsx). */
+.frame[data-slide="ml"] .feature-layer {
+  opacity: 1;
+}
+.frame[data-slide="ml"] .ffnode {
+  opacity: 1;
+}
+.frame[data-slide="ml"] .ffnode-pos {
+  transform: translate(-527px, -68px);
+}
+.ffnub {
+  fill: none;
+  stroke: #b48cff;
+  stroke-width: 1.6;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.frame[data-slide="ml"] .ffnub {
+  opacity: 0.45;
+  animation: ff-draw 0.5s 0.6s backwards;
+}
+.ff-particle {
+  opacity: 0;
+  transform-box: view-box;
+  offset-rotate: 0deg;
+}
+.frame[data-slide="ml"] .ff-particle {
+  animation: ff-particle 0.7s ease var(--pd, 0s) both;
+}
+@keyframes ff-particle {
+  from {
+    transform: translate(0, 0);
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+
+/* ── Figure + pipeline geometry ── */
+.ml-flow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ml-core-rect {
+  fill: #0b1b2e;
+  fill-opacity: 0.85;
+  stroke: #4bdcf5;
+  stroke-width: 1.5;
+}
+.ml-label {
+  fill: #cfe8f5;
+  font: 700 13px "Courier New", monospace;
+  letter-spacing: 0.05em;
+}
+.ml-label-strong {
+  fill: #eef8fd;
+}
+.ml-label-train {
+  fill: #8ef0ff;
+}
+.ml-label-test {
+  fill: #b48cff;
+}
+.ml-mono {
+  font: 600 13px "Courier New", monospace;
+  fill: #cfe8f5;
+}
+.ml-param {
+  fill: #9fb6c8;
+}
+.ml-fork {
+  fill: #b48cff;
+}
+.ml-bus,
+.ml-bus-link {
+  stroke: #6b8af0;
+  stroke-width: 2;
+  opacity: 0.5;
+}
+.ml-eval {
+  fill: #0c1c30;
+  fill-opacity: 0.6;
+  stroke: #b48cff;
+  stroke-width: 2;
+}
+.ml-eval-label {
+  fill: #eef8fd;
+  font: 700 14px "Courier New", monospace;
+  letter-spacing: 0.06em;
+}
+.ml-eval-sub {
+  fill: #cdb8ff;
+  font: 600 11px "Courier New", monospace;
+}
+
+/* Streams: proportional 80/20 (train ≈4× test width). */
+.ml-stream {
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.ml-stream-train {
+  stroke: #6b8af0;
+  stroke-width: 26;
+  stroke-linecap: round;
+  opacity: 0.3;
+}
+.ml-stream-test {
+  stroke: #b48cff;
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+.ml-stream-out {
+  stroke: #6b8af0;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+.slide[data-active="true"] .ml-stream {
+  animation: ml-draw 1.2s ease var(--at, 0s) both;
+}
+@keyframes ml-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Data packets (ambient flow once training begins). */
+.ml-packet {
+  opacity: 0;
+}
+.slide[data-active="true"] .ml-packet {
+  animation: ml-fly 1.4s linear var(--fd, 0s) infinite;
+}
+@keyframes ml-fly {
+  from {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  88% {
+    opacity: 0.9;
+  }
+  to {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+/* ── Model cards (HTML overlays aligned to the SVG bus) ── */
+.ml-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.7cqw;
+  padding: 0.7cqw 0.9cqw;
+  border: 1px solid #6b8af0;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #0c1c30ee, #0a1626ee);
+  box-shadow: 0 0 18px #00000055;
+}
+.ml-card-sym {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+.ml-card-txt {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.ml-card-txt strong {
+  font: 700 0.9cqw "Courier New", monospace;
+  letter-spacing: 0.04em;
+}
+.ml-card-txt em {
+  font: 600 0.58cqw "Courier New", monospace;
+  color: #9fb6c8;
+  font-style: normal;
+}
+.ml-card-glow {
+  position: absolute;
+  border: 1.5px solid #4bdcf5;
+  border-radius: 14px;
+  box-shadow: 0 0 16px #4bdcf5aa, inset 0 0 12px #4bdcf533;
+  pointer-events: none;
+}
+
+/* Reusable model symbols (shared future transition element). */
+.ml-sym {
+  width: 3.8cqw;
+  height: 3cqw;
+  display: block;
+}
+.ml-sym path,
+.ml-sym circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.slide[data-active="true"] .ml-sym path,
+.slide[data-active="true"] .ml-sym circle {
+  animation: ml-draw 0.8s ease var(--md, 0s) both;
+}
+
+/* ── Deck subtitle + HTML overlays ── */
+.deck-subtitle {
+  margin: 0.6cqw 0 0;
+  font: 600 1.5cqw/1.2 "Courier New", monospace;
+  letter-spacing: 0.02em;
+  color: #7e9dac;
+}
+.ml-core-count {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #eef8fd;
+  pointer-events: none;
+}
+.ml-count-main {
+  display: block;
+  font: 700 2.4cqw "Courier New", monospace;
+  letter-spacing: -0.02em;
+  color: #8ef0ff;
+  text-shadow: 0 0 12px #4bdcf588;
+}
+.ml-count-cap {
+  display: block;
+  font: 700 0.7cqw "Courier New", monospace;
+  letter-spacing: 0.3em;
+  color: #7e9dac;
+}
+.ml-chip,
+.ml-classlabel,
+.ml-classsub {
+  position: absolute;
+  font: 700 0.8cqw "Courier New", monospace;
+  color: #cfe8f5;
+  letter-spacing: 0.05em;
+}
+.ml-chip strong,
+.ml-classlabel strong {
+  color: #8ef0ff;
+  font-size: 1.2cqw;
+}
+.ml-classsub {
+  color: #9fb6c8;
+  font: 600 0.7cqw "Courier New", monospace;
+  letter-spacing: 0.04em;
+}
+.ml-split-count {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font: 700 1.5cqw "Courier New", monospace;
+  letter-spacing: -0.01em;
+}
+.ml-split-count.ml-train {
+  color: #8ef0ff;
+}
+.ml-split-count.ml-test {
+  color: #cdb8ff;
+}
+.ml-baseline {
+  position: absolute;
+  left: 6.8%;
+  top: 79.5%;
+  width: 42%;
+  margin: 0;
+  font: 600 0.92cqw/1.45 "Courier New", monospace;
+  color: #bcd2e0;
+}
+.ml-take {
+  position: absolute;
+  right: 6.8%;
+  top: 73%;
+  width: 28%;
+  margin: 0;
+  padding: 0.8cqw 1cqw;
+  border-left: 0.22cqw solid #b48cff;
+  background: linear-gradient(90deg, #1a1030aa, #0a162600);
+  font: 700 1cqw/1.4 "Courier New", monospace;
+  color: #eef8fd;
+}
+.ml-question {
+  position: absolute;
+  width: 22.2%;
+  padding: 0.9cqw 1.1cqw;
+  border: 1px solid #4bdcf5;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #0c2233ee, #0a1626ee);
+  color: #eef8fd;
+  font: 700 1.05cqw/1.3 "Courier New", monospace;
+  text-align: center;
+  box-shadow: 0 0 20px #4bdcf577;
+}
+.ml-question::after {
+  content: "";
+  position: absolute;
+  left: 38%;
+  bottom: -0.85cqw;
+  border: 0.8cqw solid transparent;
+  border-top-color: #0c2233ee;
+}
+
 /* ═══ Reduced motion: everything resolves instantly, nothing moves ══════ */
 @media (prefers-reduced-motion: reduce) {
   .reveal {
@@ -2234,6 +2555,28 @@
   .frame[data-slide="intro"] .ml-scan {
     animation: none !important;
     transform: translateX(950px);
+  }
+  /* Slide 11 — resolve the pipeline instantly in its final state. */
+  .ml-stream,
+  .ml-packet,
+  .ml-sym path,
+  .ml-sym circle,
+  .ff-particle,
+  .ffnub {
+    animation: none !important;
+  }
+  .ml-stream,
+  .ml-sym path,
+  .ml-sym circle {
+    stroke-dashoffset: 0 !important;
+  }
+  .ml-packet,
+  .ff-particle {
+    opacity: 0 !important;
+  }
+  .ffnub {
+    opacity: 0.45 !important;
+    stroke-dashoffset: 0 !important;
   }
 }
 

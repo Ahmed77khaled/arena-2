@@ -1,4 +1,4 @@
-export const plannedSlideCount = 20;
+export const plannedSlideCount = 24;
 export const slides = [
   { id: 'opening', title: 'Opening', transition: 'gather' },
   { id: 'team', title: 'Our Team', transition: 'distribute' },
@@ -10,6 +10,7 @@ export const slides = [
   { id: 'preprocessing', title: 'Data Preprocessing', transition: 'morph' },
   { id: 'features', title: 'Features (X) and Target (y)', transition: 'split' },
   { id: 'imbalance', title: 'Target Classes and Imbalance', transition: 'distribute' },
+  { id: 'ml', title: 'Machine Learning Approach', transition: 'gather' },
 ] as const;
 
 export type Member = {

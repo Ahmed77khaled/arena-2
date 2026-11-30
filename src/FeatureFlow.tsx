@@ -20,8 +20,15 @@ export const IM_ROWS = Array.from(
 
 /* Node anchors — must match the .ffnode-pos rules in slides.css:
    features  → translate(0, 0)          (circle drawn at NODE_F)
-   imbalance → translate(-131px, -331px) */
+   imbalance → translate(-131px, -331px)
+   ml        → translate(-527px, -68px)  (parks beside the unified dataset) */
 const NODE_F = { x: 897, y: 573 }; // Slide 09: on the donut ring (C=980,430)
+
+/* Slide 11 convergence: class-bar particles fly from the Slide 10 log rows
+   into the unified dataset at (255, 395), then fade. Colours cycle the three
+   class tiers (benign / attack / rare). */
+const PARTICLE_COLORS = ["#4bdcf5", "#6b8af0", "#b48cff"];
+const CONVERGE = { x: 255, y: 395 };
 
 export function FeatureFlow() {
   return (
@@ -62,6 +69,30 @@ export function FeatureFlow() {
             CLASSES
           </text>
         </g>
+      </g>
+
+      {/* Connector nub: keeps the parked node visually tied to the dataset. */}
+      <path className="ffnub" pathLength={1} d="M370 492 L300 452" />
+
+      {/* Convergence particles (slide 11 entrance). */}
+      <g className="ff-particles">
+        {IM_ROWS.map((y, i) => (
+          <circle
+            key={y}
+            r={3.2}
+            fill={PARTICLE_COLORS[i % PARTICLE_COLORS.length]}
+            className="ff-particle"
+            cx={766}
+            cy={y}
+            style={
+              {
+                "--dx": `${CONVERGE.x - 766}px`,
+                "--dy": `${CONVERGE.y - y}px`,
+                "--pd": `${i * 0.03}s`,
+              } as CSSProperties
+            }
+          />
+        ))}
       </g>
     </svg>
   );

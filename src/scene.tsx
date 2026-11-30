@@ -14,6 +14,7 @@ import { DatasetSlide } from "./DatasetSlide";
 import { PreprocessingSlide } from "./PreprocessingSlide";
 import { FeaturesSlide } from "./FeaturesSlide";
 import { ImbalanceSlide } from "./ImbalanceSlide";
+import { MLApproachSlide } from "./MLApproachSlide";
 import { FeatureFlow } from "./FeatureFlow";
 import { usePlayback } from "./usePlayback";
 import { usePresentation } from "./usePresentation";
@@ -358,6 +359,18 @@ function Scene() {
           <ImbalanceSlide active={deck.slide.id === "imbalance"} />
           <DeckBar
             position={9}
+            navigate={deck.navigate}
+            fullscreen={fullscreen}
+          />
+        </SlideCanvas>
+
+        <SlideCanvas
+          active={deck.slide.id === "ml"}
+          className="ml-canvas"
+        >
+          <MLApproachSlide active={deck.slide.id === "ml"} />
+          <DeckBar
+            position={10}
             navigate={deck.navigate}
             fullscreen={fullscreen}
           />
