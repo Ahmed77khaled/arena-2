@@ -60,7 +60,7 @@ export function DatasetSlide({ active }: { active: boolean }) {
             <strong className="ds-stat-value sm">
               <Count active={active} target={91} delay={950} duration={900} />
             </strong>
-            <span className="ds-stat-sub">flow features per record</span>
+            <span className="ds-stat-sub">columns in original dataset</span>
           </div>
           <div className="ds-stat reveal" style={at(0.8)}>
             <span className="ds-stat-label">DATASET FILES</span>

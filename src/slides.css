@@ -1285,7 +1285,7 @@
 .frame[data-slide="preprocessing"] .dsrc {
   transform: translate(var(--tx), var(--ty)) scale(var(--sx), var(--sy));
 }
-.drised {
+.drise {
   transform-box: view-box;
   transform-origin: 0 648px;
   transform: scaleY(0);
