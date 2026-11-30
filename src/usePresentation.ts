@@ -18,7 +18,12 @@ export function usePresentation(leaveOpening:()=>void, fullscreen:()=>void){
    const key=(event:KeyboardEvent)=>{
     if(event.altKey||event.metaKey||event.ctrlKey||event.isComposing||event.repeat|| (event.target instanceof HTMLElement && (event.target.isContentEditable || event.target.matches('input,textarea,select'))))return;
     switch(event.key.toLowerCase()){
-     case 'arrowright': case ' ':navigate(index+1);break;
+     case ' ':
+      // Space on a focused control activates that control (opening playback,
+      // deck navigation) instead of also advancing the deck.
+      if(event.target instanceof HTMLElement&&event.target.closest('button,a'))return;
+      navigate(index+1);break;
+     case 'arrowright':navigate(index+1);break;
      case 'arrowleft':navigate(index-1);break;
      case 'home':navigate(0);break;
      case 'end':navigate(slides.length-1);break;

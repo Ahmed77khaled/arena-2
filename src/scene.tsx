@@ -1,14 +1,18 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { Mark } from "./Mark";
 import { OpeningShieldSequence, PersistentNetworkBackground } from "./World";
 import { TeamSlide } from "./TeamSlide";
+import { IntroSlide } from "./IntroSlide";
+import { ProblemSlide } from "./ProblemSlide";
+import { TrafficStage } from "./TrafficStage";
 import { usePlayback } from "./usePlayback";
 import { usePresentation } from "./usePresentation";
 import { plannedSlideCount, slides } from "./deck";
 import "./identity.css";
 import "./presentation.css";
 import "./slides.css";
+
 function ControlIcon({
   name,
 }: {
@@ -34,7 +38,9 @@ function ControlIcon({
     </svg>
   );
 }
+
 const pad = (n: number) => String(n).padStart(2, "0");
+
 function SlideCanvas({
   active,
   className,
@@ -50,10 +56,70 @@ function SlideCanvas({
     </div>
   );
 }
+
+// Shared footer for every content slide (02–20). It reads its own slide's
+// position, so it never flashes the wrong label while a slide fades out.
+function DeckBar({
+  index,
+  navigate,
+  fullscreen,
+}: {
+  index: number;
+  navigate: (target: number) => void;
+  fullscreen: () => void;
+}) {
+  return (
+    <footer className="deck-bar">
+      <button
+        className="nav"
+        aria-label="Previous slide"
+        onClick={() => navigate(index - 1)}
+      >
+        <ControlIcon name="back" />
+      </button>
+      <div className="seq">{slides[index].title.toUpperCase()}</div>
+      <ol className="deck-progress" aria-hidden="true">
+        {Array.from({ length: plannedSlideCount }, (_, i) => (
+          <li
+            key={i}
+            data-state={
+              i === index
+                ? "current"
+                : i < slides.length
+                  ? "built"
+                  : "planned"
+            }
+          />
+        ))}
+      </ol>
+      <time aria-live="polite">
+        <strong>{pad(index + 1)}</strong>{" "}
+        <span>/ {plannedSlideCount}</span>
+      </time>
+      <button
+        className="nav"
+        aria-label="Next slide"
+        disabled={index === slides.length - 1}
+        onClick={() => navigate(index + 1)}
+      >
+        <ControlIcon name="skip" />
+      </button>
+      <button
+        className="full"
+        aria-label="Toggle fullscreen"
+        onClick={fullscreen}
+      >
+        <ControlIcon name="full" />
+      </button>
+    </footer>
+  );
+}
+
 function Scene() {
   const p = usePlayback(),
     screen = useRef<HTMLDivElement>(null),
     [notice, setNotice] = useState("");
+
   async function fullscreen() {
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
@@ -65,14 +131,26 @@ function Scene() {
       );
     }
   }
+
   const deck = usePresentation(() => {
     if (p.mode !== "complete") p.finish();
   }, fullscreen);
+
   const done = p.mode === "complete",
     paused = p.mode === "paused",
     onOpening = deck.index === 0;
+
+  // A pointer click on a control should not leave it focused: otherwise the
+  // next Space would re-trigger the control instead of advancing the deck.
+  // Keyboard activation (detail 0) keeps its focus for assistive tech.
+  function releaseControlFocus(event: MouseEvent<HTMLDivElement>) {
+    if (event.detail === 0) return;
+    const button = (event.target as HTMLElement | null)?.closest?.("button");
+    if (button instanceof HTMLButtonElement) button.blur();
+  }
+
   return (
-    <div ref={screen} className="screen">
+    <div ref={screen} className="screen" onClick={releaseControlFocus}>
       <div
         className="frame"
         data-slide={deck.slide.id}
@@ -87,6 +165,9 @@ function Scene() {
             <OpeningShieldSequence svgRef={p.svg} />
           </div>
           <div className="focus-veil" />
+          <div className="traffic-layer">
+            <TrafficStage />
+          </div>
         </div>
         <header>
           <div className="brand">
@@ -103,6 +184,7 @@ function Scene() {
             </b>
           </div>
         </header>
+
         <SlideCanvas active={onOpening} className="opening-slide">
           <main ref={p.title}>
             <div className="eyebrow">
@@ -155,52 +237,37 @@ function Scene() {
             </button>
           </footer>
         </SlideCanvas>
+
         <SlideCanvas active={deck.slide.id === "team"} className="team-canvas">
           <TeamSlide active={deck.slide.id === "team"} />
-          <footer className="deck-bar">
-            <button
-              className="nav"
-              aria-label="Previous slide"
-              onClick={() => deck.navigate(deck.index - 1)}
-            >
-              <ControlIcon name="back" />
-            </button>
-            <div className="seq">{deck.slide.title.toUpperCase()}</div>
-            <ol className="deck-progress" aria-hidden="true">
-              {Array.from({ length: plannedSlideCount }, (_, i) => (
-                <li
-                  key={i}
-                  data-state={
-                    i === deck.index
-                      ? "current"
-                      : i < slides.length
-                        ? "built"
-                        : "planned"
-                  }
-                />
-              ))}
-            </ol>
-            <time aria-live="polite">
-              <strong>{pad(deck.index + 1)}</strong>{" "}
-              <span>/ {plannedSlideCount}</span>
-            </time>
-            <button
-              className="nav"
-              aria-label="Next slide"
-              disabled={deck.index === slides.length - 1}
-              onClick={() => deck.navigate(deck.index + 1)}
-            >
-              <ControlIcon name="skip" />
-            </button>
-            <button
-              className="full"
-              aria-label="Toggle fullscreen"
-              onClick={fullscreen}
-            >
-              <ControlIcon name="full" />
-            </button>
-          </footer>
+          <DeckBar
+            index={deck.index}
+            navigate={deck.navigate}
+            fullscreen={fullscreen}
+          />
         </SlideCanvas>
+
+        <SlideCanvas active={deck.slide.id === "intro"} className="intro-canvas">
+          <IntroSlide />
+          <DeckBar
+            index={deck.index}
+            navigate={deck.navigate}
+            fullscreen={fullscreen}
+          />
+        </SlideCanvas>
+
+        <SlideCanvas
+          active={deck.slide.id === "problem"}
+          className="problem-canvas"
+        >
+          <ProblemSlide active={deck.slide.id === "problem"} />
+          <DeckBar
+            index={deck.index}
+            navigate={deck.navigate}
+            fullscreen={fullscreen}
+          />
+        </SlideCanvas>
+
         {notice && (
           <div className="notice" role="status">
             {notice}
@@ -219,4 +286,5 @@ function Scene() {
     </div>
   );
 }
+
 createRoot(document.getElementById("root")!).render(<Scene />);
