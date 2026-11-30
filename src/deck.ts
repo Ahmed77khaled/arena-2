@@ -8,6 +8,8 @@ export const slides = [
   { id: 'architecture', title: 'System Architecture', transition: 'morph' },
   { id: 'dataset', title: 'Dataset Overview', transition: 'accumulate' },
   { id: 'preprocessing', title: 'Data Preprocessing', transition: 'morph' },
+  { id: 'features', title: 'Features (X) and Target (y)', transition: 'split' },
+  { id: 'imbalance', title: 'Target Classes and Imbalance', transition: 'distribute' },
 ] as const;
 
 export type Member = {
