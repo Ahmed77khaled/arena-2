@@ -25,6 +25,22 @@ main > * {
 time strong {
   font-weight: 400;
 }
+/* Academic credit revealed with the opening title choreography. */
+.opening-credit {
+  margin-top: 1.4cqw;
+  padding-top: 0.8cqw;
+  border-top: 1px solid #23465c;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3cqw;
+  font: 0.64cqw/1.5 "Courier New", monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7e9dac;
+}
+.opening-credit span:first-child {
+  color: #a9d3e3;
+}
 .portrait {
   display: none;
 }
@@ -58,6 +74,9 @@ time strong {
   aside,
   .eyebrow {
     font-size: max(8px, 0.8cqw);
+  }
+  .opening-credit {
+    font-size: max(8px, 0.64cqw);
   }
   .skip,
   time {

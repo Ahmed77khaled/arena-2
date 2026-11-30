@@ -111,6 +111,8 @@ export const TrafficStage = memo(function TrafficStage() {
                 "--from": translate(h.from),
                 "--intro": translate(h.intro),
                 "--problem": translate(h.problem),
+                "--obj": translate(h.obj),
+                "--arch": translate(h.arch),
                 "--i": i,
               } as CSSProperties
             }

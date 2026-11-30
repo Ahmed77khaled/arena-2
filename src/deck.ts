@@ -4,22 +4,24 @@ export const slides = [
   { id: 'team', title: 'Our Team', transition: 'distribute' },
   { id: 'intro', title: 'Introduction', transition: 'reorganize' },
   { id: 'problem', title: 'Problem Statement', transition: 'split' },
+  { id: 'objectives', title: 'Project Objectives', transition: 'expand' },
+  { id: 'architecture', title: 'System Architecture', transition: 'morph' },
 ] as const;
 
 export type Member = {
   id: string;
   name: string;
-  /** Original project role and responsibilities; null until provided. */
-  role: string | null;
+  /** Original project role and responsibilities. */
+  role: string;
   isPresenter: boolean;
 };
 
 export const members: Member[] = [
-  { id: '01', name: 'Abdul Rahman Nasr Aboelhamayel', role: null, isPresenter: true },
-  { id: '02', name: 'Ahmed Khaled Elfalah', role: null, isPresenter: true },
-  { id: '03', name: 'Amr Yasser Elrefaiy', role: null, isPresenter: true },
-  { id: '04', name: 'Amr Hossam Elmowafy', role: null, isPresenter: true },
-  { id: '05', name: 'Aya Ahmed Mosleh', role: null, isPresenter: false },
+  { id: '01', name: 'Abdul Rahman Nasr Aboelhamayel', role: 'Team Lead: Introduction, Problem & Architecture', isPresenter: true },
+  { id: '02', name: 'Ahmed Khaled Elfalah', role: 'Data Engineering & ML Strategy Lead', isPresenter: true },
+  { id: '03', name: 'Amr Yasser Elrefaiy', role: 'ML Models & Evaluation Specialist', isPresenter: true },
+  { id: '04', name: 'Amr Hossam Elmowafy', role: 'FastAPI Backend & Future Work / IPS', isPresenter: true },
+  { id: '05', name: 'Aya Ahmed Mosleh', role: 'React Frontend & Dashboard Demo', isPresenter: false },
 ];
 
 /* 3 + 2 layout in the 1440×810 frame, shared by the CSS grid and the SVG clusters. */
