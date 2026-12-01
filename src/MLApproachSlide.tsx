@@ -11,7 +11,9 @@ import { ModelSymbol, ModelKind } from "./ModelSymbol";
 const pctX = (x: number) => `${((x / 1440) * 100).toFixed(4)}%`;
 const pctY = (y: number) => `${((y / 810) * 100).toFixed(4)}%`;
 const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
-const comma = (n: number) => n.toLocaleString("en-US");
+/* Round before formatting so the counter animates through whole numbers only
+   (no fractional flicker), while landing exactly on the target value. */
+const comma = (n: number) => Math.round(n).toLocaleString("en-US");
 
 type ModelDef = {
   kind: ModelKind;
@@ -21,10 +23,12 @@ type ModelDef = {
   y: number;
 };
 
+/* Cards sit below the deck-title band (top >= ~220) so the Decision Tree
+   card never collides with the "Machine Learning Approach" heading. */
 const MODELS: ModelDef[] = [
-  { kind: "dt", title: "DECISION TREE", sub: "class_weight = 'balanced'", color: "#4bdcf5", y: 140 },
-  { kind: "rf", title: "RANDOM FOREST", sub: "ensemble of trees", color: "#6b8af0", y: 262 },
-  { kind: "xgb", title: "XGBOOST", sub: "boosted sequence", color: "#b48cff", y: 384 },
+  { kind: "dt", title: "DECISION TREE", sub: "class_weight = 'balanced'", color: "#4bdcf5", y: 220 },
+  { kind: "rf", title: "RANDOM FOREST", sub: "ensemble of trees", color: "#6b8af0", y: 332 },
+  { kind: "xgb", title: "XGBOOST", sub: "boosted sequence", color: "#b48cff", y: 444 },
 ];
 
 const CARD_X = 680;
@@ -85,7 +89,7 @@ export function MLApproachSlide({ active }: { active: boolean }) {
         style={{
           ...at(5.2),
           left: pctX(CARD_X - 6),
-          top: pctY(140 - 6),
+          top: pctY(220 - 6),
           width: `${((CARD_W + 12) / 1440) * 100}%`,
           height: `${((CARD_H + 12) / 810) * 100}%`,
         }}
