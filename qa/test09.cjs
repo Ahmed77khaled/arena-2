@@ -34,6 +34,13 @@ test('Random Forest shows five independent trees feeding example majority voting
   assert.match(slide, /not actual X-IDS predictions/);
 });
 
+test('broadcast bus uses a gradient with an explicit user-space axis', () => {
+  const viz = read('src/RandomForestViz.tsx');
+  // A horizontal path has a zero-height bounding box: the default
+  // objectBoundingBox gradient can silently lose its stroke in SVG.
+  assert.match(viz, /<linearGradient[^>]*gradientUnits="userSpaceOnUse"/);
+});
+
 test('Random Forest explanation is accurate, accessible and ends with the boosting question', () => {
   const slide = read('src/RandomForestSlide.tsx');
   for (const term of [

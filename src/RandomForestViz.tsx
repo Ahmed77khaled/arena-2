@@ -40,7 +40,7 @@ export function RandomForestViz() {
   return (
     <svg className="rf-viz" viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="rf-route-glow" x1="0" x2="1">
+        <linearGradient id="rf-route-glow" gradientUnits="userSpaceOnUse" x1={88} y1={292} x2={964} y2={292}>
           <stop offset="0" stopColor="#4bdcf5" />
           <stop offset="1" stopColor="#8299ff" />
         </linearGradient>
