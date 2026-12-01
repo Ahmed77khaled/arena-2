@@ -12,6 +12,7 @@ export const slides = [
   { id: 'imbalance', title: 'Target Classes and Imbalance', transition: 'distribute' },
   { id: 'ml', title: 'Machine Learning Approach', transition: 'gather' },
   { id: 'dt', title: 'Decision Tree', transition: 'gather' },
+  { id: 'rf', title: 'Random Forest', transition: 'distribute' },
 ] as const;
 
 export type Member = {

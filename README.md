@@ -19,6 +19,14 @@ A cinematic 16:9 presentation of **Network Intrusion Detection Using Machine Lea
 
 The preview is separate from the main site. Reviewing it does **not** require merging the experimental branch into `main`.
 
+## Review-branch slide progress
+
+- **Slide 12 — Decision Tree:** single-tree explanation with animated decision path.
+- **Slide 13 — Random Forest (Phase 09):** five animated trees, illustrative majority voting and the transition question leading toward XGBoost. This teaching example is **not** an actual X-IDS model prediction.
+- **Slide 14 — XGBoost:** planned; not built yet.
+
+Slides are presenter-controlled and never auto-advance. The deck still reserves 24 total positions, while only implemented slides are navigable.
+
 ## Presentation controls
 
 - Navigate between slides using the keyboard.

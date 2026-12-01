@@ -16,6 +16,7 @@ import { FeaturesSlide } from "./FeaturesSlide";
 import { ImbalanceSlide } from "./ImbalanceSlide";
 import { MLApproachSlide } from "./MLApproachSlide";
 import { DecisionTreeSlide } from "./DecisionTreeSlide";
+import { RandomForestSlide } from "./RandomForestSlide";
 import { FeatureFlow } from "./FeatureFlow";
 import { usePlayback } from "./usePlayback";
 import { usePresentation } from "./usePresentation";
@@ -412,6 +413,18 @@ function Scene() {
           <DecisionTreeSlide active={deck.slide.id === "dt"} />
           <DeckBar
             position={11}
+            navigate={deck.navigate}
+            fullscreen={fullscreen}
+          />
+        </SlideCanvas>
+
+        <SlideCanvas
+          active={deck.slide.id === "rf"}
+          className="rf-canvas"
+        >
+          <RandomForestSlide active={deck.slide.id === "rf"} />
+          <DeckBar
+            position={12}
             navigate={deck.navigate}
             fullscreen={fullscreen}
           />
