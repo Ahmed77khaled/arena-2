@@ -1,0 +1,236 @@
+/* ═══ Slide 08 HTML: CSV chips, hub, stage chain, row counter ════════ */
+.pre-srcs,
+.pre-steps {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pre-src {
+  position: absolute;
+  top: 28.8889%;
+  width: 13.8889%;
+  height: 4.9383%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15cqw;
+  padding-left: 1.7cqw;
+  border: 1px solid #2a5a74;
+  background: transparent;
+}
+.pre-src-name {
+  font: 700 0.72cqw "Courier New", monospace;
+  letter-spacing: 0.12em;
+  color: #a9e8f8;
+}
+.pre-src-n {
+  font-size: 0.8cqw;
+  letter-spacing: 0.04em;
+  color: #a6bbc9;
+}
+.pre-hub {
+  position: absolute;
+  left: 38.1944%;
+  top: 39.0123%;
+  width: 23.6111%;
+  height: 6.9136%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25cqw;
+}
+.pre-hub-label {
+  font: 0.68cqw "Courier New", monospace;
+  letter-spacing: 0.2em;
+  color: #70deef;
+}
+.pre-hub strong {
+  font-size: 1.5cqw;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #eef8fd;
+}
+.pre-hub strong small {
+  margin-left: 0.55cqw;
+  font-size: 0.75cqw;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: #a6bbc9;
+}
+.pre-step {
+  position: absolute;
+  top: 53.0864%;
+  width: 10.4167%;
+  height: 11.1111%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3cqw;
+  padding: 0.75cqw 0.7cqw;
+  border: 1px solid #2a5a74;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #0a1d2e66, #07131fcc);
+  overflow: hidden;
+}
+.pre-step em {
+  font: 0.62cqw "Courier New", monospace;
+  font-style: normal;
+  letter-spacing: 0.14em;
+  color: #64cee2;
+}
+.pre-step strong {
+  font-size: 1.05cqw;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #eef8fd;
+}
+.pre-step span {
+  margin-top: auto;
+  font: 0.7cqw "Courier New", monospace;
+  letter-spacing: 0.02em;
+  color: #a6bbc9;
+}
+.pre-arrow {
+  position: absolute;
+  right: -1.53cqw;
+  top: 50%;
+  width: 0.72cqw;
+  height: 0.72cqw;
+  border-top: 1.5px solid #4bdcf5;
+  border-right: 1.5px solid #4bdcf5;
+  transform: translateY(-50%) rotate(45deg);
+}
+/* Processing sweep as each stage lands. */
+.pre-step::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 25%,
+    #7de9ff2e 50%,
+    transparent 75%
+  );
+  transform: translateX(-110%);
+  opacity: 0;
+}
+.frame[data-slide="preprocessing"] .pre-step::before {
+  animation: pre-sweep 0.7s ease var(--sd, 0s) both;
+}
+@keyframes pre-sweep {
+  0% {
+    transform: translateX(-110%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(110%);
+    opacity: 0;
+  }
+}
+/* Removal steps flash exactly when the row count drops. */
+.pre-step[data-cut]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1.5px #ff9e7d;
+  background: #ff9e7d14;
+  opacity: 0;
+}
+.frame[data-slide="preprocessing"] .pre-step[data-cut]::after {
+  animation: pre-cut 1s ease var(--fd, 0s) both;
+}
+@keyframes pre-cut {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.pre-rows {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 66.6667%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45cqw;
+}
+.pre-rows::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: 52cqw;
+  height: 16cqw;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, #64cee22b, transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+}
+.frame[data-slide="preprocessing"] .pre-rows::before {
+  animation: pre-glow 1.2s ease 4.6s both;
+}
+@keyframes pre-glow {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.pre-rows > * {
+  position: relative;
+  z-index: 1;
+}
+.pre-rows-label {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  font: 0.75cqw "Courier New", monospace;
+  letter-spacing: 0.22em;
+  color: #7e9dac;
+}
+.pre-tag {
+  font: 700 0.66cqw "Courier New", monospace;
+  letter-spacing: 0.16em;
+  color: #05131f;
+  background: #64cee2;
+  padding: 0.35cqw 0.75cqw;
+  border-radius: 999px;
+}
+.pre-rows-value {
+  font-size: 4.9cqw;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #eef8fd;
+}
+.pre-math {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 80.4938%;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  text-align: center;
+  font: 700 1.15cqw "Courier New", monospace;
+  letter-spacing: 0.06em;
+  color: #eef8fd;
+}
+.pre-math i {
+  font-style: normal;
+  color: #64cee2;
+  padding: 0 0.3em;
+}
+.pre-math b {
+  color: #70deef;
+}

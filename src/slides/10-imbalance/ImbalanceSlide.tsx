@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
-import { useCountUp } from "./useCountUp";
-import { IM_PX_DEC, IM_ROW_TOP, IM_ROW_H, IM_ROWS, IM_X0, IM_X1 } from "./FeatureFlow";
+import { useCountUp } from "../../shared/hooks/useCountUp";
+import { IM_PX_DEC, IM_ROW_TOP, IM_ROW_H, IM_ROWS, IM_X0, IM_X1 } from "../../shared/visuals/FeatureFlow";
 
 const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
 const pctX = (x: number) => `${((x / 1440) * 100).toFixed(4)}%`;

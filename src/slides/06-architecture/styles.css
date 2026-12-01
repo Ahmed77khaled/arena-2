@@ -1,0 +1,77 @@
+/* ── Slide 06 HTML: zone chips + nine labelled nodes ───────────────── */
+.zone-chip {
+  position: absolute;
+  left: 6.1%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5cqw;
+  font: 0.68cqw "Courier New", monospace;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  color: #6cb8ff;
+  border: 1px solid rgba(108, 184, 255, 0.45);
+  background: rgba(7, 19, 31, 0.72);
+  padding: 0.2cqw 0.6cqw;
+  white-space: nowrap;
+}
+.zone-chip i {
+  width: 0.5cqw;
+  height: 0.5cqw;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+.zone-chip.ml {
+  top: 29.75%;
+}
+.zone-chip.app {
+  top: 68.8%;
+  left: auto;
+  right: 6.1%;
+  color: #b48cff;
+  border-color: rgba(180, 140, 255, 0.45);
+}
+.arch-node {
+  position: absolute;
+  width: 4.1667cqw;
+  height: 4.1667cqw;
+  --zc: #66e6ff;
+}
+.arch-node[data-zone="ml"] {
+  --zc: #6cb8ff;
+}
+.arch-node[data-zone="app"] {
+  --zc: #b48cff;
+}
+.arch-icon {
+  position: absolute;
+  inset: 0;
+  color: var(--zc);
+}
+.arch-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.arch-label {
+  position: absolute;
+  left: calc(100% + 1.3889cqw);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10.9722cqw;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45cqw;
+}
+.arch-label em {
+  font: 0.68cqw "Courier New", monospace;
+  letter-spacing: 0.08em;
+  color: var(--zc);
+}
+.arch-label strong {
+  font-size: 1.08cqw;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: #e8f4fb;
+}

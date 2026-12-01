@@ -6,7 +6,7 @@
 
 import { CSSProperties } from "react";
 import { DecisionTreeViz } from "./DecisionTreeViz";
-import { ModelSymbol } from "./ModelSymbol";
+import { ModelSymbol } from "../../shared/visuals/ModelSymbol";
 
 const pctX = (x: number) => `${((x / 1440) * 100).toFixed(4)}%`;
 const pctY = (y: number) => `${((y / 810) * 100).toFixed(4)}%`;

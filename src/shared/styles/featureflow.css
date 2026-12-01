@@ -1,0 +1,116 @@
+/* ═══ Phase 06 — feature radial chart + log-scale class imbalance ═════ */
+
+/* Shared classification pathway layer — sits above the slide canvases so
+   the travelling node can overlap the Slide 09 donut ring. */
+.feature-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.5s ease,
+    transform 1.1s cubic-bezier(0.6, 0, 0.2, 1);
+  will-change: transform, opacity;
+}
+.frame[data-motion="transition"] .feature-layer {
+  transform: scale(1.035) translateX(-1.2%);
+}
+.frame[data-slide="features"] .feature-layer,
+.frame[data-slide="imbalance"] .feature-layer {
+  opacity: 1;
+}
+
+/* Label → node pathway (09); retracts when the node departs for 10. */
+.ffpath {
+  fill: none;
+  stroke: #b48cff;
+  stroke-width: 1.6;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  opacity: 0;
+  transition:
+    opacity 0.4s ease,
+    stroke-dashoffset 0.3s ease;
+}
+.frame[data-slide="features"] .ffpath {
+  opacity: 0.9;
+  animation: ff-draw 0.8s 1.15s backwards;
+}
+
+/* Distribution spine + row stubs (10). */
+.ffspine,
+.ffstub {
+  fill: none;
+  stroke: #b48cff;
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  opacity: 0;
+  transition:
+    opacity 0.4s ease,
+    stroke-dashoffset 0.3s ease;
+}
+.frame[data-slide="imbalance"] .ffspine {
+  opacity: 0.85;
+  animation: ff-draw 0.7s 0.75s backwards;
+}
+.frame[data-slide="imbalance"] .ffstub {
+  opacity: 0.8;
+  animation: ff-draw 0.45s var(--sd) backwards;
+}
+
+/* Travelling "27 CLASSES" node. */
+.ffnode {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.ffnode-pos {
+  transform-box: view-box;
+  transform: translate(0, 0);
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.25, 1);
+}
+.frame[data-slide="imbalance"] .ffnode-pos {
+  transform: translate(-131px, -331px);
+}
+.frame[data-slide="features"] .ffnode {
+  opacity: 1;
+  transform-box: view-box;
+  transform-origin: 897px 573px;
+  animation: ff-pop 0.5s 3.4s both;
+}
+.frame[data-slide="imbalance"] .ffnode {
+  opacity: 1;
+}
+.ffnode-ring {
+  fill: none;
+  stroke: #b48cff;
+  stroke-width: 1.5;
+}
+.ffnode-core {
+  fill: #170f2ecc;
+  stroke: #7d5df0;
+  stroke-width: 1;
+}
+.ffnode-n {
+  fill: #eef8fd;
+  font: 700 15px "Courier New", monospace;
+  text-anchor: middle;
+}
+.ffnode-t {
+  fill: #cdb8ff;
+  font: 700 6.5px "Courier New", monospace;
+  letter-spacing: 0.14em;
+  text-anchor: middle;
+}
+@keyframes ff-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes ff-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+}

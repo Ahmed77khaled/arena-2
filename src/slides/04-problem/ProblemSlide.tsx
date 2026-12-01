@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
-import { attackCategories } from "./traffic";
-import { useCountUp } from "./useCountUp";
+import { attackCategories } from "../../shared/data/traffic";
+import { useCountUp } from "../../shared/hooks/useCountUp";
 
 const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
 

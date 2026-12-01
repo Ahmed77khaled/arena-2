@@ -4,9 +4,9 @@
    question. Choreography is fully automatic; the slide stays readable after. */
 
 import { CSSProperties } from "react";
-import { useCountUp } from "./useCountUp";
+import { useCountUp } from "../../shared/hooks/useCountUp";
 import { MLTrainingFlow } from "./MLTrainingFlow";
-import { ModelSymbol, ModelKind } from "./ModelSymbol";
+import { ModelSymbol, ModelKind } from "../../shared/visuals/ModelSymbol";
 
 const pctX = (x: number) => `${((x / 1440) * 100).toFixed(4)}%`;
 const pctY = (y: number) => `${((y / 810) * 100).toFixed(4)}%`;

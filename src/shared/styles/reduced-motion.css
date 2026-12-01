@@ -1,0 +1,140 @@
+/* ═══ Reduced motion: everything resolves instantly, nothing moves ══════ */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation-duration: 0.01s !important;
+    animation-delay: 0s !important;
+  }
+  .traffic-layer,
+  .traffic-stage .host,
+  .ml-layer,
+  .problem-core,
+  .tlink,
+  .pk,
+  .journey-layer,
+  .jnode,
+  .jseg,
+  .jline,
+  .jarrow,
+  .jzone,
+  .jglow,
+  .jp,
+  .data-layer,
+  .dfurn,
+  .dsrc,
+  .drise,
+  .dconv,
+  .dhub,
+  .dlink,
+  .feature-layer,
+  .ffpath,
+  .ffspine,
+  .ffstub,
+  .ffnode,
+  .ffnode-pos {
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+  .tlink,
+  .ml-ring {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .pk,
+  .clf-ring,
+  .traffic-stage .host .halo,
+  .jglow,
+  .jp,
+  .dpk,
+  .dcp,
+  .pre-step::before,
+  .pre-step[data-cut]::after,
+  .pre-rows::before,
+  .fx-tick,
+  .fx-fly,
+  .fx-seg,
+  .im-bar,
+  .im-hl,
+  .ffpath,
+  .ffspine,
+  .ffstub,
+  .ffnode {
+    animation: none !important;
+  }
+  .frame[data-slide="intro"] .ml-scan {
+    animation: none !important;
+    transform: translateX(950px);
+  }
+  /* Slide 11 — resolve the pipeline instantly in its final state. */
+  .ml-stream,
+  .ml-packet,
+  .ml-sym path,
+  .ml-sym circle,
+  .ff-particle,
+  .ffnub {
+    animation: none !important;
+  }
+  .ml-stream,
+  .ml-sym path,
+  .ml-sym circle {
+    stroke-dashoffset: 0 !important;
+  }
+  .ml-packet,
+  .ff-particle {
+    opacity: 0 !important;
+  }
+  /* Slide 12 — resolve the tree instantly in its final state. */
+  .frame[data-slide="dt"] .dt-node {
+    opacity: 1 !important;
+  }
+  .dt-branch,
+  .dt-route-path {
+    stroke-dashoffset: 0 !important;
+  }
+  .dt-branch,
+  .dt-route-path,
+  .dt-node,
+  .dt-glow,
+  .dt-packet,
+  .dt-seed {
+    animation: none !important;
+  }
+  .dt-packet,
+  .dt-seed {
+    opacity: 0 !important;
+  }
+  /* Slide 13: hold the complete forest and the five-vote result. */
+  .rf-tree,
+  .rf-vote {
+    opacity: 1 !important;
+  }
+  .rf-tree,
+  .rf-tree-visual,
+  .rf-tree-branch,
+  .rf-bus,
+  .rf-stem,
+  .rf-vote-link,
+  .rf-vote,
+  .rf-voting-meter span,
+  .rf-voting-result strong,
+  .rf-input-packet {
+    animation: none !important;
+  }
+  .rf-tree-visual,
+  .rf-vote,
+  .rf-voting-meter span {
+    transform: none !important;
+  }
+  .rf-tree-branch,
+  .rf-bus,
+  .rf-stem,
+  .rf-vote-link {
+    stroke-dashoffset: 0 !important;
+  }
+  .rf-input-packet {
+    opacity: 0 !important;
+  }
+  .ffnub {
+    opacity: 0.45 !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

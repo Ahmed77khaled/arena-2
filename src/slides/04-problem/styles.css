@@ -1,0 +1,137 @@
+/* ═══ Slide 04 — Problem Statement ═════════════════════════════════════ */
+.stream-tag {
+  left: 11%;
+  top: 28.5%;
+  font-size: 0.74cqw;
+  letter-spacing: 0.16em;
+  color: #66f0ff;
+}
+.attack-chips {
+  position: absolute;
+  right: 6.8%;
+  top: 26.5%;
+  width: 37%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5cqw;
+}
+.attack-chips li {
+  font: 0.7cqw "Courier New", monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffb3a6;
+  border: 1px solid #8a4a3f;
+  background: #2a1418e0;
+  border-radius: 999px;
+  padding: 0.36cqw 0.75cqw;
+}
+.traffic-panel {
+  position: absolute;
+  top: 52%;
+  width: 36.4%;
+  display: flex;
+  gap: 1.4cqw;
+  align-items: flex-start;
+  padding: 1.3cqw 1.5cqw 1.4cqw;
+  border: 1px solid #23465c;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #0a1d2e40 0%, #0a1d2e30 55%, #07131fe0 100%);
+}
+.traffic-panel.benign {
+  left: 6.8%;
+  border-top-color: #3d8aa8;
+  border-left-color: #2f7f97;
+}
+.traffic-panel.hostile {
+  right: 6.8%;
+  border-top-color: #a8635a;
+  border-left-color: #8a4a3f;
+}
+.panel-stat {
+  flex: none;
+  min-width: 10.5cqw;
+  display: flex;
+  flex-direction: column;
+}
+.stat-value {
+  display: flex;
+  align-items: baseline;
+  gap: 0.15cqw;
+  font-size: 4.6cqw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.stat-value small {
+  font-size: 0.5em;
+  font-weight: 600;
+}
+.traffic-panel.benign .stat-value {
+  color: #63e6ff;
+}
+.traffic-panel.hostile .stat-value {
+  color: #ff9d8f;
+}
+.stat-label {
+  margin-top: 0.5cqw;
+  font: 0.68cqw "Courier New", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7d97a8;
+}
+.panel-text {
+  min-width: 0;
+}
+.panel-text h3 {
+  margin: 0 0 0.55cqw;
+  font-size: 1.22cqw;
+  letter-spacing: -0.01em;
+}
+.panel-text ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.panel-text li {
+  position: relative;
+  font-size: 0.95cqw;
+  line-height: 1.45;
+  color: #a6bbc9;
+  padding: 0.28cqw 0 0.28cqw 1.05cqw;
+}
+.panel-text li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.85em;
+  width: 0.55cqw;
+  height: 1px;
+  opacity: 0.75;
+}
+.traffic-panel.benign .panel-text li::before {
+  background: #3fd2ff;
+}
+.traffic-panel.hostile .panel-text li::before {
+  background: #ff7b6b;
+}
+.challenge {
+  position: absolute;
+  left: 6.8%;
+  right: 6.8%;
+  top: 79.5%;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  text-align: center;
+  font-size: 1.15cqw;
+  color: #cfe0ea;
+}
+.challenge-label {
+  color: #ffb3a6;
+  font-weight: 700;
+}

@@ -1,0 +1,306 @@
+/* ══════════════════════════════════════════════════════════════════════
+   SLIDE 13 — RANDOM FOREST
+   One central Decision Tree blossoms into an ensemble. Five illustrative
+   votes converge into one final class; the ending remains on screen.
+   ═══════════════════════════════════════════════════════════════════ */
+.rf-slide {
+  position: absolute;
+  inset: 0;
+}
+.frame[data-slide="rf"] .network-mesh {
+  opacity: 0.28;
+}
+.rf-viz {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.rf-aura {
+  fill: #6b8af0;
+  opacity: 0.065;
+}
+.rf-input-label {
+  fill: #a6cadb;
+  font: 700 12px "Courier New", monospace;
+  letter-spacing: 0.12em;
+}
+.rf-bus,
+.rf-stem,
+.rf-tree-branch,
+.rf-vote-link {
+  fill: none;
+  stroke: #6b8af0;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.rf-bus {
+  stroke: url(#rf-route-glow);
+  stroke-width: 2.1;
+}
+.slide[data-active="true"] .rf-bus {
+  animation: rf-link-draw 1s ease 2.85s both;
+}
+.rf-stem {
+  stroke-width: 1.7;
+}
+.slide[data-active="true"] .rf-stem {
+  animation: rf-link-draw 0.65s ease var(--rf-stem-at) both;
+}
+@keyframes rf-link-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.rf-input-packet {
+  fill: #b8eeff;
+  opacity: 0;
+  filter: drop-shadow(0 0 8px #6b8af0);
+}
+.slide[data-active="true"] .rf-input-packet {
+  animation: rf-flow 1.8s ease 3.15s both;
+}
+@keyframes rf-flow {
+  0% { opacity: 0; offset-distance: 0%; }
+  12% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; offset-distance: 100%; }
+}
+.rf-tree {
+  opacity: 0;
+}
+.slide[data-active="true"] .rf-tree {
+  animation: rf-bloom 0.7s ease var(--rf-at) both;
+}
+@keyframes rf-bloom {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.rf-tree-visual {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.slide[data-active="true"] .rf-tree-visual {
+  animation: rf-tree-open 0.9s cubic-bezier(0.12, 0.7, 0.25, 1) var(--rf-at) both;
+}
+@keyframes rf-tree-open {
+  from { transform: scale(0.3); }
+  to { transform: scale(1); }
+}
+.rf-tree-label {
+  fill: #b8c9ff;
+  font: 700 12px "Courier New", monospace;
+  letter-spacing: 0.1em;
+}
+.rf-tree-branch {
+  stroke-width: 2.15;
+  opacity: 0.9;
+}
+.slide[data-active="true"] .rf-tree-branch {
+  animation: rf-link-draw 0.9s ease calc(var(--rf-at) + 0.3s) both;
+}
+.rf-root {
+  fill: #15253b;
+  stroke: #a5b8ff;
+  stroke-width: 2.4;
+}
+.rf-decision {
+  fill: #0a1a33;
+  stroke: #8299ff;
+  stroke-width: 2;
+}
+.rf-leaf {
+  fill: #102238;
+  stroke: #9aaefb;
+  stroke-width: 1.8;
+}
+.rf-leaf[data-vote="BENIGN"] {
+  stroke: #77e8cf;
+}
+.rf-leaf[data-vote="ATTACK"] {
+  stroke: #d6a5ff;
+}
+.rf-vote-link {
+  stroke: #496f9c;
+  stroke-width: 1.5;
+}
+.slide[data-active="true"] .rf-vote-link {
+  animation: rf-link-draw 0.6s ease 4.05s both;
+}
+.rf-baseline {
+  fill: none;
+  stroke: #223f5c;
+  stroke-width: 1;
+  stroke-dasharray: 4 8;
+  opacity: 0.45;
+}
+.rf-explainer {
+  position: absolute;
+  left: 77.5%;
+  top: 26.3%;
+  width: 19%;
+  padding: 0.65cqw 0.85cqw;
+  border-left: 0.22cqw solid #8299ff;
+  background: linear-gradient(90deg, #0c1c39c9, #0b162800);
+  color: #bdd2e5;
+  font: 600 0.82cqw/1.36 "Courier New", monospace;
+}
+.rf-explainer p {
+  margin: 0 0 0.55cqw;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+.rf-explainer .rf-definition {
+  color: #ebf4ff;
+  font-size: 0.9cqw;
+}
+.rf-explainer h3 {
+  margin: 0.65cqw 0 0.2cqw;
+  font: 700 0.94cqw/1.2 "Courier New", monospace;
+  color: #a4b9ff;
+}
+.rf-role {
+  display: block;
+  padding-top: 0.5cqw;
+  border-top: 1px solid #354563;
+  color: #99b4c7;
+  font-style: italic;
+}
+.rf-votes {
+  position: absolute;
+  left: 10.35%;
+  top: 55.2%;
+  width: 62.85%;
+  display: flex;
+  align-items: stretch;
+  pointer-events: none;
+}
+.rf-vote {
+  flex: 1;
+  min-width: 0;
+  margin: 0 0.65cqw;
+  padding: 0.55cqw 0.3cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2cqw;
+  border: 1px solid #3e557b;
+  border-radius: 7px;
+  background: linear-gradient(160deg, #10223bdc, #0a182ad9);
+  opacity: 0;
+  box-shadow: 0 0 14px #3d6ea126;
+}
+.slide[data-active="true"] .rf-vote {
+  animation: rf-vote-pop 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) var(--rf-vote-at) both;
+}
+@keyframes rf-vote-pop {
+  from { opacity: 0; transform: translateY(14px) scale(0.93); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.rf-vote span {
+  font: 700 0.64cqw "Courier New", monospace;
+  letter-spacing: 0.12em;
+  color: #8cabc8;
+}
+.rf-vote strong {
+  font: 700 0.96cqw "Courier New", monospace;
+  letter-spacing: 0.05em;
+}
+.rf-vote[data-label="BENIGN"] strong {
+  color: #77e8cf;
+}
+.rf-vote[data-label="ATTACK"] strong {
+  color: #d6a5ff;
+}
+.rf-voting-panel {
+  position: absolute;
+  left: 12.5%;
+  top: 64.3%;
+  width: 61.5%;
+  display: grid;
+  grid-template-columns: 22% 1fr 25%;
+  align-items: center;
+  gap: 1.3cqw;
+  padding: 0.65cqw 1.1cqw;
+  border-top: 1px solid #385378;
+  border-bottom: 1px solid #385378;
+  background: #0a1526b5;
+}
+.rf-voting-caption {
+  color: #cbd8f9;
+  font: 700 1.01cqw/1.3 "Courier New", monospace;
+  letter-spacing: 0.06em;
+}
+.rf-voting-meter {
+  display: flex;
+  gap: 0.38cqw;
+  height: 1.55cqw;
+}
+.rf-voting-meter span {
+  flex: 1;
+  border-radius: 3px;
+  transform: scaleY(0.15);
+  transform-origin: center bottom;
+}
+.rf-voting-meter span[data-label="BENIGN"] { background: #77e8cf; }
+.rf-voting-meter span[data-label="ATTACK"] { background: #b88df5; }
+.slide[data-active="true"] .rf-voting-meter span {
+  animation: rf-meter-rise 0.35s ease var(--rf-meter-at) both;
+}
+@keyframes rf-meter-rise {
+  to { transform: scaleY(1); }
+}
+.rf-voting-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1cqw;
+  color: #a8c6da;
+  font-family: "Courier New", monospace;
+}
+.rf-voting-result span {
+  font-size: 0.68cqw;
+  letter-spacing: 0.13em;
+}
+.rf-voting-result strong {
+  color: #91fce0;
+  font-size: 1.6cqw;
+}
+.slide[data-active="true"] .rf-voting-result strong {
+  animation: rf-result-glow 1.2s ease 7.05s both;
+}
+@keyframes rf-result-glow {
+  0% { text-shadow: none; }
+  45% { text-shadow: 0 0 16px #5af2c9; }
+  100% { text-shadow: 0 0 5px #5af2c970; }
+}
+.rf-voting-result small {
+  color: #b0d5cd;
+  font-size: 0.75cqw;
+}
+.rf-demo-note {
+  position: absolute;
+  left: 25%;
+  top: 75%;
+  font: 600 0.72cqw/1.2 "Courier New", monospace;
+  letter-spacing: 0.03em;
+  color: #9fb1c4;
+}
+.rf-question {
+  position: absolute;
+  left: 17.5%;
+  top: 79%;
+  width: 57%;
+  padding: 0.7cqw 1cqw;
+  border: 1px solid #8299ff;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #172343eb, #09192bf0);
+  box-shadow: 0 0 25px #536ceb66;
+  text-align: center;
+  color: #eff3ff;
+  font: 700 1.48cqw/1.35 "Courier New", monospace;
+}

@@ -1,56 +1,33 @@
 import { useRef, useState, type MouseEvent, type ReactNode, type TouchEvent } from "react";
 import { createRoot } from "react-dom/client";
-import { Mark } from "./Mark";
-import { OpeningShieldSequence, PersistentNetworkBackground } from "./World";
-import { TeamSlide } from "./TeamSlide";
-import { IntroSlide } from "./IntroSlide";
-import { ProblemSlide } from "./ProblemSlide";
-import { TrafficStage } from "./TrafficStage";
-import { PipelineJourney } from "./PipelineJourney";
-import { ObjectivesSlide } from "./ObjectivesSlide";
-import { ArchitectureSlide } from "./ArchitectureSlide";
-import { DataFlow } from "./DataFlow";
-import { DatasetSlide } from "./DatasetSlide";
-import { PreprocessingSlide } from "./PreprocessingSlide";
-import { FeaturesSlide } from "./FeaturesSlide";
-import { ImbalanceSlide } from "./ImbalanceSlide";
-import { MLApproachSlide } from "./MLApproachSlide";
-import { DecisionTreeSlide } from "./DecisionTreeSlide";
-import { RandomForestSlide } from "./RandomForestSlide";
-import { FeatureFlow } from "./FeatureFlow";
-import { usePlayback } from "./usePlayback";
-import { usePresentation } from "./usePresentation";
-import { swipeDirection } from "./touchNavigation";
+import { Mark } from "./shared/visuals/Mark";
+import { OpeningShieldSequence, PersistentNetworkBackground } from "./shared/visuals/World";
+import { OpeningSlide } from "./slides/01-opening/OpeningSlide";
+import { TeamSlide } from "./slides/02-team/TeamSlide";
+import { IntroSlide } from "./slides/03-introduction/IntroSlide";
+import { ProblemSlide } from "./slides/04-problem/ProblemSlide";
+import { TrafficStage } from "./shared/visuals/TrafficStage";
+import { PipelineJourney } from "./shared/visuals/PipelineJourney";
+import { ObjectivesSlide } from "./slides/05-objectives/ObjectivesSlide";
+import { ArchitectureSlide } from "./slides/06-architecture/ArchitectureSlide";
+import { DataFlow } from "./shared/visuals/DataFlow";
+import { DatasetSlide } from "./slides/07-dataset/DatasetSlide";
+import { PreprocessingSlide } from "./slides/08-preprocessing/PreprocessingSlide";
+import { FeaturesSlide } from "./slides/09-features/FeaturesSlide";
+import { ImbalanceSlide } from "./slides/10-imbalance/ImbalanceSlide";
+import { MLApproachSlide } from "./slides/11-ml-approach/MLApproachSlide";
+import { DecisionTreeSlide } from "./slides/12-decision-tree/DecisionTreeSlide";
+import { RandomForestSlide } from "./slides/13-random-forest/RandomForestSlide";
+import { FeatureFlow } from "./shared/visuals/FeatureFlow";
+import { usePlayback } from "./shared/hooks/usePlayback";
+import { usePresentation } from "./shared/hooks/usePresentation";
+import { swipeDirection } from "./shared/utils/touchNavigation";
+import { ControlIcon } from "./shared/components/ControlIcon";
 import { plannedSlideCount, slides } from "./deck";
-import "./identity.css";
-import "./presentation.css";
+import "./shared/styles/identity.css";
+import "./slides/01-opening/styles.css";
+import "./shared/styles/presentation.css";
 import "./slides.css";
-
-function ControlIcon({
-  name,
-}: {
-  name: "play" | "pause" | "replay" | "full" | "skip" | "back";
-}) {
-  const paths = {
-    play: "M7 4l12 8-12 8z",
-    pause: "M8 5v14m8-14v14",
-    replay: "M4 10a8 8 0 1 1 1.8 7M4 4v6h6",
-    full: "M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6",
-    skip: "M4 12h15m-6-6 6 6-6 6",
-    back: "M20 12H5m6-6-6 6 6 6",
-  };
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d={paths[name]}
-        fill={name === "play" ? "currentColor" : "none"}
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -151,9 +128,7 @@ function Scene() {
     if (p.mode !== "complete") p.finish();
   }, fullscreen);
 
-  const done = p.mode === "complete",
-    paused = p.mode === "paused",
-    onOpening = deck.index === 0;
+  const onOpening = deck.index === 0;
 
   // A pointer click on a control should not leave it focused: otherwise the
   // next Space would re-trigger the control instead of advancing the deck.
@@ -230,66 +205,7 @@ function Scene() {
         </header>
 
         <SlideCanvas active={onOpening} className="opening-slide">
-          <main ref={p.title}>
-            <div className="eyebrow">
-              <em /> CYBERSECURITY RESEARCH
-            </div>
-            <h1>X-IDS</h1>
-            <h2>
-              Network Intrusion Detection
-              <br />
-              System Using Machine Learning
-            </h2>
-            <p>
-              Intelligent Network Traffic Classification
-              <br />
-              and Cyber Attack Detection
-            </p>
-            <div className="opening-credit">
-              <span>Supervisor: Dr. Lamiaa Elmenshawy</span>
-              <span>
-                Higher Institute for Engineering and Technology at Manzala
-                &nbsp;·&nbsp; Academic Year: 2025–2026
-              </span>
-            </div>
-          </main>
-          <aside>
-            <span className="dot" />
-            <span ref={p.status} />
-          </aside>
-          <div className="caption">
-            <span>FIG. 01</span> &nbsp;/&nbsp; NETWORK SHIELD
-          </div>
-          <footer>
-            <button
-              className="play"
-              onClick={done ? p.replay : paused ? p.play : p.pause}
-              aria-label={done ? "Replay intro" : paused ? "Resume" : "Pause"}
-            >
-              <ControlIcon name={done ? "replay" : paused ? "play" : "pause"} />
-            </button>
-            <div className="seq">OPENING SEQUENCE</div>
-            <div className="track">
-              <div ref={p.bar} />
-            </div>
-            <time>
-              <strong ref={p.time} /> <span>/ 00:10</span>
-            </time>
-            <button className="skip" onClick={done ? p.replay : p.finish}>
-              {done ? "Replay intro" : "Skip intro"}
-              <ControlIcon name={done ? "replay" : "skip"} />
-            </button>
-            <button className="touch-next" aria-label="Next slide" onClick={() => deck.navigate(1)}>
-              <ControlIcon name="skip" />
-            </button>
-            <button
-              className="full"
-              aria-label="Toggle fullscreen"
-              onClick={fullscreen}
-            >
-              <ControlIcon name="full" />
-            </button>
-          </footer>
+          <OpeningSlide playback={p} navigate={deck.navigate} fullscreen={fullscreen} />
         </SlideCanvas>
 
         <SlideCanvas active={deck.slide.id === "team"} className="team-canvas">

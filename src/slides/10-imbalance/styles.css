@@ -1,0 +1,168 @@
+/* ── Slide 10: log-scale horizontal bars + statistics ─────────────────── */
+.im-slide {
+  position: absolute;
+  inset: 0;
+}
+.im-viz {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.im-grid {
+  stroke: #2c4a5c;
+  stroke-width: 1;
+}
+.im-axis {
+  stroke: #35697e;
+  stroke-width: 1.2;
+}
+.im-tick {
+  fill: #7e9dac;
+  font: 0.72cqw "Courier New", monospace;
+  letter-spacing: 0.06em;
+}
+.im-rowlb {
+  font: 600 0.8cqw "Courier New", monospace;
+  letter-spacing: 0.04em;
+}
+.im-rowlb-benign {
+  fill: #70deef;
+  font-weight: 700;
+}
+.im-rowlb-attack {
+  fill: #a6bbc9;
+}
+.im-rowlb-rare {
+  fill: #cdb8ff;
+  font-weight: 700;
+}
+/* Bars grow from the spine along the log axis (base = final width). */
+.im-bar {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+.im-bar-benign {
+  fill: #4bdcf5;
+}
+.im-bar-attack {
+  fill: #6b8af0;
+}
+.im-bar-rare {
+  fill: #b48cff;
+}
+.slide[data-active="true"] .im-bar {
+  animation: im-grow 0.7s var(--rd) backwards;
+}
+@keyframes im-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+.im-hl-benign {
+  fill: #4bdcf5;
+  opacity: 0.4;
+}
+.im-hl-rare {
+  fill: #b48cff;
+  opacity: 0.55;
+}
+.slide[data-active="true"] .im-hl {
+  animation: im-bloom 0.9s var(--hd) backwards;
+}
+@keyframes im-bloom {
+  from {
+    opacity: 0;
+  }
+}
+.im-count {
+  position: absolute;
+  font: 700 0.82cqw "Courier New", monospace;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.im-count-benign {
+  color: #70deef;
+}
+.im-count-attack {
+  color: #a6bbc9;
+}
+.im-count-rare {
+  color: #cdb8ff;
+}
+.im-stat {
+  position: absolute;
+  left: 6.8%;
+  width: 26%;
+}
+.im-stat-label {
+  font: 0.72cqw "Courier New", monospace;
+  letter-spacing: 0.16em;
+  color: #7e9dac;
+}
+.im-stat-value {
+  display: block;
+  margin-top: 0.55cqw;
+  font-size: 3.9cqw;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: #eef8fd;
+}
+.im-stat-value i {
+  font-style: normal;
+  font-size: 0.5em;
+  color: #70deef;
+  margin-left: 0.05em;
+}
+.im-stat-value.sm {
+  font-size: 2.6cqw;
+  color: #bfe9f6;
+}
+.im-stat-value.sm i {
+  font-size: 0.72em;
+  color: #b48cff;
+}
+.im-stat-sub {
+  display: block;
+  margin-top: 0.45cqw;
+  font-size: 0.84cqw;
+  line-height: 1.4;
+  color: #a6bbc9;
+}
+.im-take {
+  position: absolute;
+  left: 6.8%;
+  top: 61.73%;
+  width: 26%;
+  margin: 0;
+  padding: 1cqw 1.1cqw;
+  border-left: 0.22cqw solid #4bdcf5;
+  background: linear-gradient(90deg, #0a223066, #0a223000);
+  font-weight: 700;
+  font-size: 1.05cqw;
+  line-height: 1.45;
+  color: #eef8fd;
+}
+.im-note {
+  position: absolute;
+  left: 6.8%;
+  top: 70.37%;
+  width: 26%;
+  margin: 0;
+  font-size: 0.76cqw;
+  line-height: 1.55;
+  color: #7e9dac;
+}
+.im-cnote {
+  position: absolute;
+  left: 34.375%;
+  top: 83.7%;
+  width: 58.8%;
+  margin: 0;
+  font-size: 0.7cqw;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: #66808f;
+}

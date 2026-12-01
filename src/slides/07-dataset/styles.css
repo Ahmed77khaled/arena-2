@@ -1,0 +1,60 @@
+/* ═══ Slide 07 HTML: statistics + weekday chart labels ═══════════════ */
+.ds-slide,
+.pre-slide {
+  position: absolute;
+  inset: 0;
+}
+.ds-stats {
+  position: absolute;
+  left: 6.8%;
+  top: 30.5%;
+  width: 31%;
+  display: flex;
+  flex-direction: column;
+  gap: 2.6cqw;
+}
+.ds-stat-label {
+  font: 0.72cqw "Courier New", monospace;
+  letter-spacing: 0.16em;
+  color: #7e9dac;
+}
+.ds-stat-value {
+  display: block;
+  margin-top: 0.55cqw;
+  font-size: 3.9cqw;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: #eef8fd;
+}
+.ds-stat-value.sm {
+  font-size: 2.6cqw;
+  color: #bfe9f6;
+}
+.ds-stat-sub {
+  display: block;
+  margin-top: 0.45cqw;
+  font-size: 0.84cqw;
+  line-height: 1.4;
+  color: #a6bbc9;
+}
+.ds-stat-row {
+  display: flex;
+  gap: 3.4cqw;
+}
+.ds-count {
+  position: absolute;
+  width: 8.3333%;
+  text-align: center;
+  font: 700 0.95cqw "Courier New", monospace;
+  letter-spacing: 0.05em;
+  color: #eef8fd;
+}
+.ds-day {
+  position: absolute;
+  width: 8.3333%;
+  text-align: center;
+  font: 0.74cqw "Courier New", monospace;
+  letter-spacing: 0.18em;
+  color: #70deef;
+}

@@ -27,6 +27,28 @@ The preview is separate from the main site. Reviewing it does **not** require me
 
 Slides are presenter-controlled and never auto-advance. The deck still reserves 24 total positions, while only implemented slides are navigable.
 
+## Where to edit a slide
+
+Every implemented slide has its own numbered folder under `src/slides/`:
+
+| Slide | Folder | What lives there |
+| --- | --- | --- |
+| 01 Opening | `src/slides/01-opening/` | Intro title and opening-specific styles |
+| 02 Team | `src/slides/02-team/` | Team content and styles |
+| 03–10 | `src/slides/03-introduction/` through `10-imbalance/` | Each slide's component and styles |
+| 11 ML Approach | `src/slides/11-ml-approach/` | Model pipeline component, SVG helper and styles |
+| 12 Decision Tree | `src/slides/12-decision-tree/` | Decision Tree component, SVG visualization and styles |
+| 13 Random Forest | `src/slides/13-random-forest/` | Forest component, SVG visualization, demo voting data and styles |
+
+- Change a slide's wording in its `*Slide.tsx` file and its visuals in that folder's `*Viz.tsx` or helper component.
+- Change its own animation and appearance in the **same folder's `styles.css`**.
+- The original shared canvas/brand styles are in `src/shared/styles/identity.css`; existing cross-slide mobile adjustments remain in `src/shared/styles/mobile.css`. These shared files can also affect the opening and individual slides.
+- Shared background, cross-slide SVG flows, hooks, and utilities are in `src/shared/`; edit those only when the change should affect several slides.
+- `src/slides.css` is an **ordered stylesheet import manifest**. Keep its order intact: changing CSS cascade order may change the presentation.
+- `src/scene.tsx` mounts the slides and provides navigation; `src/deck.ts` defines slide order and metadata.
+
+This is a file-organization refactor. The cinematic animation timings, scientific copy, keyboard/swipe navigation, and shared persistent network remain unchanged.
+
 ## Presentation controls
 
 - Navigate between slides using the keyboard.

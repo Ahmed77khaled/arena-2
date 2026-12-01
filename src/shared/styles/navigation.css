@@ -1,0 +1,120 @@
+/* Presentation-wide controls */
+.deck-bar .nav {
+  border: 1px solid #334857;
+  border-radius: 50%;
+  width: 2.5cqw;
+  height: 2.5cqw;
+  display: grid;
+  place-items: center;
+}
+.deck-bar .nav svg {
+  width: 48%;
+}
+.deck-bar .nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+  background: transparent;
+  color: #dce8f3;
+}
+.deck-progress {
+  list-style: none;
+  margin: 0 0.6cqw;
+  padding: 0;
+  flex: 1;
+  display: flex;
+  gap: 0.3cqw;
+}
+.deck-progress li {
+  flex: 1;
+  height: 2px;
+  background: #1b2d3a;
+  transition: background 0.4s;
+}
+.deck-progress li[data-state="built"] {
+  background: #2e5b70;
+}
+.deck-progress li[data-state="current"] {
+  background: #43c4d8;
+  box-shadow: 0 0 6px #29a6c680;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .network-layer,
+  .shield-wrap,
+  .shared-cluster,
+  .team-links path,
+  .slide,
+  .team-cards li {
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+}
+@media (max-width: 950px) and (orientation: landscape) {
+  .member-index,
+  .member-body span,
+  .team-figure {
+    font-size: max(8px, 0.75cqw);
+  }
+  .team-intro p {
+    font-size: max(12px, 1.1cqw);
+  }
+  .member-body h3 {
+    font-size: max(11px, 1.32cqw);
+  }
+  .presenter-badge {
+    font-size: max(7px, 0.62cqw);
+  }
+  .deck-bar .nav {
+    min-width: 27px;
+    min-height: 27px;
+  }
+}
+
+/* ═══ Content-slide entrances ═══════════════════════════════════════════
+   Every .reveal carries its own --at delay; the animation only runs while
+   its slide is active, so re-entering a slide replays the choreography. */
+.reveal {
+  opacity: 0;
+}
+.slide[data-active="true"] .reveal {
+  animation: reveal-in 0.75s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: var(--at, 0s);
+}
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.slide:not(.opening-slide)[data-active="false"] {
+  transform: translateY(1.6%) scale(0.995);
+}
+
+/* Shared title block for slides 03+ */
+.deck-title {
+  position: absolute;
+  left: 6.8%;
+  top: 13.5%;
+}
+.deck-title h2 {
+  font-size: 4.2cqw;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  margin: 1cqw 0 0;
+}
+.slide-figure {
+  position: absolute;
+  right: 6.8%;
+  top: 17.5%;
+  font: 0.75cqw "Courier New", monospace;
+  letter-spacing: 0.14em;
+  color: #7e9dac;
+}
+.slide-figure span {
+  color: #64cee2;
+}

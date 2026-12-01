@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { useCountUp } from "./useCountUp";
+import { useCountUp } from "../../shared/hooks/useCountUp";
 
 const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
 const comma = (n: number) => Math.round(n).toLocaleString("en-US");

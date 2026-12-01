@@ -1,0 +1,127 @@
+@media (max-width: 950px) and (orientation: landscape) {
+  .deck-title h2 {
+    font-size: max(22px, 4.2cqw);
+  }
+  .intro-points h3 {
+    font-size: max(11px, 1.3cqw);
+  }
+  .intro-points p,
+  .panel-text li {
+    font-size: max(9px, 0.95cqw);
+  }
+  .panel-text h3 {
+    font-size: max(10px, 1.22cqw);
+  }
+  .stat-value {
+    font-size: max(24px, 4.6cqw);
+  }
+  .point-index {
+    font-size: max(9px, 1.05cqw);
+  }
+  .viz-label,
+  .stream-tag,
+  .ml-chip,
+  .slide-figure,
+  .stat-label {
+    font-size: max(8px, 0.74cqw);
+  }
+  .attack-chips li {
+    font-size: max(7px, 0.7cqw);
+  }
+  .challenge {
+    font-size: max(10px, 1.15cqw);
+  }
+  .stage-pill {
+    font-size: max(7px, 0.72cqw);
+  }
+  .obj-stage h3 {
+    font-size: max(11px, 1.4cqw);
+  }
+  .obj-stage p {
+    font-size: max(9px, 0.95cqw);
+  }
+  .obj-meta span,
+  .zone-chip,
+  .arch-label em {
+    font-size: max(7px, 0.68cqw);
+  }
+  .arch-label strong {
+    font-size: max(9px, 1.08cqw);
+  }
+  .ds-stat-value {
+    font-size: max(26px, 3.9cqw);
+  }
+  .ds-stat-value.sm {
+    font-size: max(17px, 2.6cqw);
+  }
+  .ds-stat-label,
+  .ds-day,
+  .pre-src-name,
+  .pre-hub-label,
+  .pre-rows-label,
+  .pre-step em {
+    font-size: max(7px, 0.72cqw);
+  }
+  .ds-count,
+  .pre-src-n,
+  .pre-step span {
+    font-size: max(8px, 0.8cqw);
+  }
+  .ds-stat-sub {
+    font-size: max(8px, 0.84cqw);
+  }
+  .pre-step strong {
+    font-size: max(9px, 1.05cqw);
+  }
+  .pre-hub strong {
+    font-size: max(11px, 1.5cqw);
+  }
+  .pre-rows-value {
+    font-size: max(26px, 4.9cqw);
+  }
+  .pre-math {
+    font-size: max(9px, 1.15cqw);
+  }
+  .pre-tag {
+    font-size: max(7px, 0.66cqw);
+  }
+  .fx-lane,
+  .fx-gpos,
+  .fx-chip,
+  .im-tick,
+  .im-rowlb {
+    font-size: max(7px, 0.72cqw);
+  }
+  .fx-lane b {
+    font-size: max(9px, 1.15cqw);
+  }
+  .fx-note,
+  .fx-constraint,
+  .im-note,
+  .im-cnote {
+    font-size: max(8px, 0.74cqw);
+  }
+  .fx-take,
+  .im-take {
+    font-size: max(9px, 1.05cqw);
+  }
+  .fx-center strong {
+    font-size: max(26px, 4.2cqw);
+  }
+  .fx-ex-head,
+  .im-stat-label {
+    font-size: max(7px, 0.72cqw);
+  }
+  .im-stat-value {
+    font-size: max(26px, 3.9cqw);
+  }
+  .im-stat-value.sm {
+    font-size: max(17px, 2.6cqw);
+  }
+  .im-stat-sub {
+    font-size: max(8px, 0.84cqw);
+  }
+  .im-count {
+    font-size: max(8px, 0.82cqw);
+  }
+}

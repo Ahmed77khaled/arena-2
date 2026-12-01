@@ -1,0 +1,116 @@
+/* ═══ Slide 03 — Introduction ══════════════════════════════════════════ */
+.intro-slide,
+.problem-slide {
+  position: absolute;
+  inset: 0;
+}
+.intro-points {
+  position: absolute;
+  left: 6.8%;
+  top: 30%;
+  width: 33.5%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4cqw;
+}
+.intro-points li {
+  display: flex;
+  gap: 1.1cqw;
+  align-items: flex-start;
+  padding: 1.1cqw 1.3cqw;
+  border: 1px solid #23465c;
+  border-top-color: #3d8aa8;
+  border-left-width: 2px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #0a1d2e33 0%, #0a1d2e26 50%, #07131fd9 78%);
+}
+.intro-points li.traffic {
+  border-left-color: #3fd2ff;
+}
+.intro-points li.intrusion {
+  border-left-color: #ff7b6b;
+}
+.intro-points li.automate {
+  border-left-color: #f0b45c;
+}
+.point-index {
+  font: 700 1.05cqw "Courier New", monospace;
+  letter-spacing: 0.1em;
+  padding-top: 0.25cqw;
+}
+.intro-points li.traffic .point-index {
+  color: #3fd2ff;
+}
+.intro-points li.intrusion .point-index {
+  color: #ff7b6b;
+}
+.intro-points li.automate .point-index {
+  color: #f0b45c;
+}
+.intro-points h3 {
+  margin: 0 0 0.45cqw;
+  font-size: 1.3cqw;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #eef8fd;
+}
+.intro-points p {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  font-size: 0.95cqw;
+  line-height: 1.5;
+  color: #a6bbc9;
+}
+
+/* Positioning chips over the traffic stage (frame % coordinates). */
+.ml-chip,
+.stream-tag,
+.viz-label {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6cqw;
+  font-family: "Courier New", monospace;
+  text-transform: uppercase;
+}
+.ml-chip i,
+.stream-tag i,
+.viz-label i {
+  width: 0.5cqw;
+  height: 0.5cqw;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+  flex: none;
+}
+.ml-chip {
+  left: 42.3%;
+  top: 15.6%;
+  font-size: 0.72cqw;
+  letter-spacing: 0.16em;
+  color: #9be8ff;
+}
+.viz-label {
+  font-size: 0.74cqw;
+  letter-spacing: 0.13em;
+  padding: 0.45cqw 0.8cqw;
+  border: 1px solid;
+  border-radius: 4px;
+  background: #071622e6;
+}
+.viz-label.benign {
+  left: 43.5%;
+  top: 74%;
+  color: #7ef7e8;
+  border-color: #2f7f74;
+}
+.viz-label.hostile {
+  right: 6.8%;
+  top: 12.5%;
+  color: #ff9d8f;
+  border-color: #8a4a3f;
+}
