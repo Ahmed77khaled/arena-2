@@ -9,7 +9,7 @@ A cinematic 16:9 presentation of **Network Intrusion Detection Using Machine Lea
 | **Main — approved presentation** | [Open X-IDS](https://ahmed77khaled.github.io/arena-2/) | [`main`](https://github.com/Ahmed77khaled/arena-2/tree/main) |
 | **Preview — review changes separately** | [Open X-IDS Preview](https://ahmed77khaled.github.io/arena-2-preview/) | [`chatgpt/phase-08-decision-tree-polish`](https://github.com/Ahmed77khaled/arena-2/tree/chatgpt/phase-08-decision-tree-polish) |
 
-> **Preview setup:** The preview URL only works after the separate `arena-2-preview` repository has been created and GitHub Pages has successfully deployed it. Until then, use the [branch comparison](https://github.com/Ahmed77khaled/arena-2/compare/main...chatgpt/phase-08-decision-tree-polish) to review the changes.
+> ✅ **Preview is live:** The separate [`arena-2-preview`](https://github.com/Ahmed77khaled/arena-2-preview) repository builds this review branch and deploys it independently from `main`. [Open the live preview](https://ahmed77khaled.github.io/arena-2-preview/).
 
 ## Which one should I open?
 
