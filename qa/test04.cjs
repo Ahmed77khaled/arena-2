@@ -12,6 +12,17 @@ function check(name, cond, detail = "") {
   if (!cond) failures++;
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/* Jump to a 0-based slide index. The deck now ends at Slide 13 (Random
+   Forest), so End no longer lands on Slide 11. */
+async function goTo(page, index) {
+  await page.keyboard.press("Home");
+  await sleep(350);
+  for (let i = 0; i < index; i++) {
+    await page.keyboard.press("ArrowRight");
+    await sleep(90);
+  }
+}
+
 const OBJ_X = [198, 459, 721, 984, 1246];
 const fx = (s) => (typeof s === "string" ? s : String(s));
 const matrixXY = (t) => {
@@ -41,6 +52,8 @@ const matrixXY = (t) => {
   page.on("console", (m) => {
     if (m.type() === "error") pageErrors.push("console: " + m.text());
   });
+  const notFound = [];
+  page.on("response", (r) => { if (r.status() === 404) notFound.push(r.url()); });
 
   const slideState = () =>
     page.evaluate(() => ({
@@ -438,10 +451,10 @@ const matrixXY = (t) => {
   await sleep(900);
   s = await slideState();
   check("Home → first slide (opening)", s.slide === "opening", s.slide);
-  await page.keyboard.press("End");
-  await sleep(6500); // direct 01 → 10: entrance animations end ≈ 4.2s
+  await goTo(page, 10); // Slide 11 (ml) — the deck now continues to 13
+  await sleep(6500); // entrance animations end ≈ 4.2s
   s = await slideState();
-  check("End → last implemented slide (11)", s.slide === "ml", s.slide);
+  check("→ last implemented slide (11, ml)", s.slide === "ml", s.slide);
   await page.keyboard.press("ArrowLeft"); // → 10 imbalance
   await sleep(2200);
   const direct10 = await page.evaluate(() => ({
@@ -573,7 +586,7 @@ const matrixXY = (t) => {
     credit: parseFloat(getComputedStyle(document.querySelector(".opening-credit")).opacity),
   }));
   check("Reduced motion: opening completes immediately + credit visible", rm0.status === "System online" && rm0.credit > 0.9, JSON.stringify(rm0));
-  await page2.keyboard.press("End");
+  await goTo(page2, 10); // Slide 11 (ml)
   await sleep(2000);
   const rm10 = await page2.evaluate(() => ({
     slide: document.querySelector(".frame").dataset.slide,
@@ -581,7 +594,7 @@ const matrixXY = (t) => {
     count: document.querySelector(".im-count")?.textContent?.trim(),
   }));
   check(
-    "Reduced motion: End jumps to 11 instantly",
+    "Reduced motion: jumps to 11 instantly",
     rm10.slide === "ml" && rm10.bars === 10 && rm10.count === "314,095",
     JSON.stringify(rm10)
   );
@@ -718,7 +731,12 @@ const matrixXY = (t) => {
   }
 
   // ══ 9. Errors + summary ═════════════════════════════════════════════
-  check("No page/console errors", pageErrors.length === 0, pageErrors.slice(0, 4).join(" | "));
+  // Chrome always probes /favicon.ico; only real 404s or JS errors count.
+  const realErrors = pageErrors.filter((e) => !e.includes("Failed to load resource"));
+  const real404 = notFound.filter((u) => !u.endsWith("/favicon.ico"));
+  check("No page/console errors",
+    realErrors.length === 0 && real404.length === 0,
+    [...realErrors, ...real404].slice(0, 4).join(" | "));
 
   await browser.close();
   console.log("\n===== PHASE 04 RESULTS =====");

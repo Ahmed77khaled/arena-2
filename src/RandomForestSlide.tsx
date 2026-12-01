@@ -1,16 +1,105 @@
-/* Slide 13 — Random Forest: visual ensemble intuition without training code. */
+/* ═══ Slide 13 — Random Forest: a cinematic, self-running explanation ═════
+   Shell: deck title + narration strip + SVG forest stage + HTML overlays
+   for the five illustrative votes, the majority tally, the teaching rail
+   and the closing question that hands over to Slide 14 (XGBoost).
+
+   Choreography is fully automatic (see RF_TIMING) and replays on every
+   (re)entry; the deck never auto-advances. Nothing on this slide is a
+   measured X-IDS result — the five votes are a labelled illustration, and
+   training code/hyperparameters intentionally live in the XGBoost section. */
+
 import { CSSProperties } from "react";
 import { RandomForestViz } from "./RandomForestViz";
-import { DEMO_PREDICTIONS, majorityVote } from "./randomForestDemo";
+import {
+  DEMO_PREDICTIONS,
+  RF_TIMING,
+  majorityVote,
+} from "./randomForestDemo";
 
 const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
 const tally = majorityVote(DEMO_PREDICTIONS);
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/* The cinematic narrator: one line at a time, strictly sequenced so the
+   captions never overlap while cross-fading. */
+const CAPTIONS: ReadonlyArray<{
+  n: string;
+  text: string;
+  in: number;
+  out: number | null;
+}> = [
+  {
+    n: "01",
+    text: "Incoming network traffic arrives \u2014 one flow, headed for a single decision tree.",
+    in: RF_TIMING.narration[0],
+    out: RF_TIMING.narrationOut[0],
+  },
+  {
+    n: "02",
+    text:
+      "Bootstrap sampling: each tree learns from its own resample of the data. " +
+      "Random feature selection: each split tests a random subset of features.",
+    in: RF_TIMING.narration[1],
+    out: RF_TIMING.narrationOut[1],
+  },
+  {
+    n: "03",
+    text: "Each tree reads the same flow and votes on its own \u2014 five independent opinions.",
+    in: RF_TIMING.narration[2],
+    out: RF_TIMING.narrationOut[2],
+  },
+  {
+    n: "04",
+    text:
+      "Majority voting: the class with the most tree votes wins \u2014 " +
+      "diverse errors cancel out.",
+    in: RF_TIMING.narration[3],
+    out: null,
+  },
+];
+
+/* The teaching rail — each principle lights up as its idea plays out. */
+const NOTES: ReadonlyArray<{ h: string; p: string; lit: number }> = [
+  {
+    h: "What is a Random Forest?",
+    p: "An ensemble of decision trees whose combined vote makes the final prediction.",
+    lit: 1.7,
+  },
+  {
+    h: "Bootstrap Sampling",
+    p: "Each tree learns from its own sample of the data, drawn with replacement.",
+    lit: 3.2,
+  },
+  {
+    h: "Random Feature Selection",
+    p: "Each split considers only a random subset of the features.",
+    lit: 3.45,
+  },
+  {
+    h: "Majority Voting",
+    p: "For classification, the class with the most tree votes wins.",
+    lit: 5.95,
+  },
+  {
+    h: "Why It's More Stable",
+    p: "Diverse errors cancel out \u2014 the forest is usually steadier than a single tree.",
+    lit: 6.95,
+  },
+  { h: "Advantages", p: "Accurate, robust, resists overfitting.", lit: 7.35 },
+  { h: "Limitations", p: "Less interpretable; heavier to train.", lit: 7.5 },
+  { h: "Role in X-IDS", p: "Ensemble comparison model.", lit: 7.65 },
+];
 
 export function RandomForestSlide({ active }: { active: boolean }) {
   return (
     <section className="rf-slide" aria-labelledby="rf-heading" data-playing={active}>
+      {/* The stage paints first so every HTML overlay sits above it. */}
+      <RandomForestViz />
+
       <div className="deck-title reveal" style={at(0.15)}>
-        <div className="eyebrow"><em /> ENSEMBLE LEARNING</div>
+        <div className="eyebrow">
+          <em /> ENSEMBLE LEARNING
+        </div>
         <h2 id="rf-heading">Random Forest</h2>
         <p className="deck-subtitle">Many Trees. One Decision.</p>
       </div>
@@ -19,57 +108,104 @@ export function RandomForestSlide({ active }: { active: boolean }) {
         <span>FIG. 13</span>&nbsp;/&nbsp; BOOTSTRAP ENSEMBLE
       </div>
 
-      <RandomForestViz />
-
-      <div className="rf-explainer reveal" style={at(2.8)}>
-        <p className="rf-definition">A Random Forest trains many Decision Trees, then combines their predictions.</p>
-        <h3>Bootstrap Sampling</h3>
-        <p>Each tree learns from a sampled training set, drawn with replacement.</p>
-        <h3>Random Feature Selection</h3>
-        <p>Each split considers a random subset of features.</p>
-        <h3>Majority Voting</h3>
-        <p>For classification, the class with the most tree votes wins.</p>
-        <h3>Advantages</h3>
-        <p>Often more stable than a single tree and less prone to overfitting.</p>
-        <h3>Limitations</h3>
-        <p>Less interpretable and more computationally expensive than one tree.</p>
-        <span className="rf-role">Role in X-IDS: ensemble comparison model.</span>
+      {/* ── Stage narrator ── */}
+      <div className="rf-narration" aria-hidden="true">
+        {CAPTIONS.map((cap) => (
+          <span
+            className="rf-cap"
+            key={cap.n}
+            style={
+              {
+                "--rf-cap-in": `${cap.in}s`,
+                ...(cap.out === null ? {} : { "--rf-cap-out": `${cap.out}s` }),
+              } as CSSProperties
+            }
+          >
+            <b>{cap.n}</b>
+            {cap.text}
+          </span>
+        ))}
       </div>
+      <p className="sr-only">
+        Animated explanation: incoming network traffic feeds a single decision
+        tree, which grows into a forest of five trees. Each tree votes
+        independently — three BENIGN and two ATTACK — and majority voting
+        returns BENIGN with three of five votes. This is an illustrative
+        example, not an actual X-IDS prediction.
+      </p>
 
-      <div className="rf-votes" aria-label="Five illustrative tree predictions">
+      {/* ── Stage 3: five independent, illustrative votes ── */}
+      <div className="rf-chips" aria-label="Five illustrative tree predictions">
         {DEMO_PREDICTIONS.map((label, index) => (
           <div
-            className="rf-vote"
+            className="rf-chip"
             data-label={label}
             key={index}
-            style={{ "--rf-vote-at": `${4.25 + index * 0.29}s` } as CSSProperties}
+            style={
+              { "--rf-chip-at": `${RF_TIMING.vote + index * 0.15}s` } as CSSProperties
+            }
           >
-            <span>VOTE {String(index + 1).padStart(2, "0")}</span>
+            <span>TREE {pad(index + 1)}</span>
             <strong>{label}</strong>
           </div>
         ))}
       </div>
 
-      <div className="rf-voting-panel reveal" style={at(6.1)}>
-        <div className="rf-voting-caption">MAJORITY VOTE</div>
-        <div className="rf-voting-meter" aria-hidden="true">
-          {DEMO_PREDICTIONS.map((label, i) => (
-            <span key={i} data-label={label} style={{ "--rf-meter-at": `${6.35 + i * 0.16}s` } as CSSProperties} />
-          ))}
+      {/* ── Stage 4: majority tally ── */}
+      <div className="rf-tally reveal" style={at(RF_TIMING.tally)}>
+        <div className="rf-tally-main">
+          <div className="rf-meter" aria-hidden="true">
+            {DEMO_PREDICTIONS.map((label, i) => (
+              <span
+                key={i}
+                data-label={label}
+                style={
+                  { "--rf-seg-at": `${RF_TIMING.meter + i * 0.13}s` } as CSSProperties
+                }
+              />
+            ))}
+          </div>
+          <div className="rf-result">
+            <span>FINAL CLASS</span>
+            <strong
+              style={
+                { "--rf-result-at": `${RF_TIMING.result}s` } as CSSProperties
+              }
+            >
+              {tally.label}
+            </strong>
+            <small>
+              {tally.count} of {tally.total} votes
+            </small>
+          </div>
         </div>
-        <div className="rf-voting-result">
-          <span>FINAL CLASS</span>
-          <strong>{tally.label}</strong>
-          <small>{tally.count} of {tally.total} votes</small>
-        </div>
+        <p className="rf-demo-note reveal" style={at(7.2)}>
+          {"Illustrative Example — five fictional votes, not actual X-IDS predictions."}
+        </p>
       </div>
 
-      <div className="rf-demo-note reveal" style={at(7.1)}>
-        Illustrative Example — not actual X-IDS predictions.
+      {/* ── Teaching rail ── */}
+      <div className="rf-rail reveal" style={at(0.4)}>
+        <div className="rf-rail-head">HOW IT WORKS</div>
+        {NOTES.map((note) => (
+          <div
+            className="rf-note"
+            key={note.h}
+            style={{ "--rf-lit-at": `${note.lit}s` } as CSSProperties}
+          >
+            <h4>{note.h}</h4>
+            <p>{note.p}</p>
+          </div>
+        ))}
       </div>
 
-      <div className="rf-question reveal" style={at(8.2)}>
-        What if the next tree could learn from previous mistakes?
+      {/* ── Stage 5: the cinematic hand-off to Slide 14 ── */}
+      <div className="rf-question reveal" style={at(RF_TIMING.question)}>
+        <span className="rf-q-tag">STAGE 05</span>
+        <p>What if the next tree could learn from previous mistakes?</p>
+        <span className="rf-q-next reveal" style={at(8.3)}>
+          NEXT · XGBOOST
+        </span>
       </div>
     </section>
   );

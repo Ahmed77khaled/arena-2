@@ -2730,8 +2730,14 @@
 
 /* ══════════════════════════════════════════════════════════════════════
    SLIDE 13 — RANDOM FOREST
-   One central Decision Tree blossoms into an ensemble. Five illustrative
-   votes converge into one final class; the ending remains on screen.
+   Five-stage cinematic sequence: traffic in → one seed tree → forest
+   bloom → independent votes → majority tally → the XGBoost hand-off.
+
+   Every base style below is the FINISHED state; animations run
+   `from-hidden → finished` with fill-mode `both`, so
+   prefers-reduced-motion resolves the whole slide instantly just by
+   switching animation off. Choreography delays are injected per element
+   from RF_TIMING (see randomForestDemo.ts / RandomForestViz.tsx).
    ═══════════════════════════════════════════════════════════════════ */
 .rf-slide {
   position: absolute;
@@ -2740,6 +2746,10 @@
 .frame[data-slide="rf"] .network-mesh {
   opacity: 0.28;
 }
+/* The title block lifts slightly so the narrator strip clears it. */
+.rf-slide .deck-title {
+  top: 11.5%;
+}
 .rf-viz {
   position: absolute;
   inset: 0;
@@ -2747,293 +2757,594 @@
   height: 100%;
   pointer-events: none;
 }
+
+/* ── Ambient canopy halo ─────────────────────────────────────────────── */
 .rf-aura {
-  fill: #6b8af0;
-  opacity: 0.065;
+  opacity: 1;
 }
-.rf-input-label {
-  fill: #a6cadb;
-  font: 700 12px "Courier New", monospace;
-  letter-spacing: 0.12em;
+.slide[data-active="true"] .rf-aura {
+  animation: rf-aura-in 1.4s ease 0.6s both;
 }
+@keyframes rf-aura-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ── Traffic bus, ground line and the incoming packet ────────────────── */
 .rf-bus,
 .rf-stem,
-.rf-tree-branch,
-.rf-vote-link {
+.rf-branch,
+.rf-conduit {
   fill: none;
-  stroke: #6b8af0;
   stroke-linecap: round;
   stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+  stroke-dashoffset: 0;
 }
 .rf-bus {
   stroke: url(#rf-route-glow);
-  stroke-width: 2.1;
+  stroke-width: 2.2;
 }
 .slide[data-active="true"] .rf-bus {
-  animation: rf-link-draw 1s ease 2.85s both;
-}
-.rf-stem {
-  stroke-width: 1.7;
-}
-.slide[data-active="true"] .rf-stem {
-  animation: rf-link-draw 0.65s ease var(--rf-stem-at) both;
+  animation: rf-link-draw 0.85s ease var(--at) both;
 }
 @keyframes rf-link-draw {
   from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }
 }
-.rf-input-packet {
-  fill: #b8eeff;
-  opacity: 0;
-  filter: drop-shadow(0 0 8px #6b8af0);
+/* Travelling highlight dashes give the bus a live-data texture. */
+.rf-bus-flow {
+  fill: none;
+  stroke: #d8f6ff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 3 16;
+  opacity: 0.8;
 }
-.slide[data-active="true"] .rf-input-packet {
-  animation: rf-flow 1.8s ease 3.15s both;
+.slide[data-active="true"] .rf-bus-flow {
+  animation:
+    rf-bus-pulse 0.85s linear 3.9s infinite,
+    rf-bus-flow-in 0.6s ease 3.9s both;
 }
-@keyframes rf-flow {
-  0% { opacity: 0; offset-distance: 0%; }
-  12% { opacity: 1; }
-  85% { opacity: 1; }
-  100% { opacity: 0; offset-distance: 100%; }
+@keyframes rf-bus-pulse {
+  to { stroke-dashoffset: -19; }
 }
-.rf-tree {
-  opacity: 0;
+@keyframes rf-bus-flow-in {
+  from { opacity: 0; }
+  to { opacity: 0.8; }
 }
-.slide[data-active="true"] .rf-tree {
-  animation: rf-bloom 0.7s ease var(--rf-at) both;
+.rf-ground {
+  fill: none;
+  stroke: #24405e;
+  stroke-width: 1;
+  stroke-dasharray: 4 9;
+  opacity: 0.55;
 }
-@keyframes rf-bloom {
+.slide[data-active="true"] .rf-ground {
+  animation: rf-ground-in 0.8s ease var(--at) both;
+}
+@keyframes rf-ground-in {
+  from { opacity: 0; }
+  to { opacity: 0.55; }
+}
+.rf-flow-label {
+  fill: #8fb8d4;
+  font: 700 11px "Courier New", monospace;
+  letter-spacing: 0.14em;
+  opacity: 1;
+}
+.slide[data-active="true"] .rf-flow-label {
+  animation: rf-flow-label-in 0.6s ease 0.55s both;
+}
+@keyframes rf-flow-label-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
-.rf-tree-visual {
+.rf-input-packet {
+  fill: #b8eeff;
+  opacity: 0;
+  filter: drop-shadow(0 0 9px #6b8af0);
+}
+.slide[data-active="true"] .rf-input-packet {
+  animation: rf-flow 1.1s ease var(--at) both;
+}
+@keyframes rf-flow {
+  0% { opacity: 0; offset-distance: 0%; }
+  14% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { opacity: 0; offset-distance: 100%; }
+}
+
+/* ── Per-tree hardware: stem, bootstrap widget, feature pips ─────────── */
+.rf-stem {
+  stroke: #45689a;
+  stroke-width: 1.8;
+}
+.slide[data-active="true"] .rf-stem {
+  animation: rf-link-draw 0.45s ease var(--at) both;
+}
+.rf-sample,
+.rf-pips {
   transform-box: fill-box;
   transform-origin: center;
 }
-.slide[data-active="true"] .rf-tree-visual {
-  animation: rf-tree-open 0.9s cubic-bezier(0.12, 0.7, 0.25, 1) var(--rf-at) both;
+.slide[data-active="true"] .rf-sample,
+.slide[data-active="true"] .rf-pips {
+  animation: rf-gadget-in 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) var(--at) both;
 }
-@keyframes rf-tree-open {
-  from { transform: scale(0.3); }
-  to { transform: scale(1); }
+@keyframes rf-gadget-in {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: none; }
 }
-.rf-tree-label {
-  fill: #b8c9ff;
-  font: 700 12px "Courier New", monospace;
-  letter-spacing: 0.1em;
+.rf-sample rect {
+  fill: #0b1a30;
+  stroke: #3c6489;
+  stroke-width: 1;
 }
-.rf-tree-branch {
-  stroke-width: 2.15;
-  opacity: 0.9;
+.rf-sample-dot[data-lit="yes"] { fill: #4bdcf5; }
+.rf-sample-dot[data-lit="no"] { fill: #24405e; }
+.rf-pip[data-lit="yes"] {
+  fill: #59e6c7;
+  stroke: #9ff5e4;
+  stroke-width: 0.6;
 }
-.slide[data-active="true"] .rf-tree-branch {
-  animation: rf-link-draw 0.9s ease calc(var(--rf-at) + 0.3s) both;
+.rf-pip[data-lit="no"] {
+  fill: #0d1b33;
+  stroke: #33517a;
+  stroke-width: 0.8;
+}
+
+/* ── The trees ───────────────────────────────────────────────────────── */
+.rf-tree {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+.slide[data-active="true"] .rf-tree {
+  animation: rf-bloom 0.65s cubic-bezier(0.2, 0.75, 0.3, 1) var(--at) both;
+}
+@keyframes rf-bloom {
+  from { opacity: 0; transform: scale(0.45); }
+  to { opacity: 1; transform: scale(1); }
+}
+.rf-branch {
+  stroke: #6280d8;
+  stroke-width: 2.2;
+}
+.slide[data-active="true"] .rf-branch {
+  animation: rf-link-draw 0.85s ease var(--at) both;
+}
+.rf-node,
+.rf-leaf {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 .rf-root {
-  fill: #15253b;
-  stroke: #a5b8ff;
-  stroke-width: 2.4;
+  fill: #12233f;
+  stroke: #8ef0ff;
+  stroke-width: 2.2;
 }
-.rf-decision {
-  fill: #0a1a33;
-  stroke: #8299ff;
-  stroke-width: 2;
+.rf-dec {
+  fill: #0d1b33;
+  stroke: #7f9cff;
+  stroke-width: 1.8;
 }
 .rf-leaf {
-  fill: #102238;
-  stroke: #9aaefb;
+  fill: #0f2138;
   stroke-width: 1.8;
 }
 .rf-leaf[data-vote="BENIGN"] {
+  fill: #10322e;
   stroke: #77e8cf;
 }
 .rf-leaf[data-vote="ATTACK"] {
+  fill: #241a3a;
   stroke: #d6a5ff;
 }
-.rf-vote-link {
-  stroke: #496f9c;
-  stroke-width: 1.5;
+.slide[data-active="true"] .rf-node,
+.slide[data-active="true"] .rf-leaf {
+  animation: rf-node-pop 0.42s cubic-bezier(0.2, 0.8, 0.3, 1.25) var(--at) both;
 }
-.slide[data-active="true"] .rf-vote-link {
-  animation: rf-link-draw 0.6s ease 4.05s both;
+@keyframes rf-node-pop {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: scale(1); }
 }
-.rf-baseline {
-  fill: none;
-  stroke: #223f5c;
+
+/* ── Concept callouts above the bus ──────────────────────────────────── */
+.rf-pill rect {
+  fill: #0c1d33;
+  stroke: #35618a;
   stroke-width: 1;
-  stroke-dasharray: 4 8;
-  opacity: 0.45;
 }
-.rf-explainer {
+.rf-pill circle {
+  fill: #4bdcf5;
+}
+.rf-pill text {
+  fill: #bfe6f5;
+  font: 700 11px "Courier New", monospace;
+}
+.slide[data-active="true"] .rf-pill {
+  animation: rf-pill-in 0.55s ease var(--at) both;
+}
+@keyframes rf-pill-in {
+  from { opacity: 0; transform: translateY(-7px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ── Stage 2 caption that yields to the ensemble ─────────────────────── */
+.rf-seedcap {
+  opacity: 0;
+}
+.slide[data-active="true"] .rf-seedcap {
+  animation: rf-seedcap 1.6s ease 2.75s both;
+}
+@keyframes rf-seedcap {
+  0% { opacity: 0; transform: translateY(8px); }
+  12% { opacity: 1; transform: translateY(0); }
+  68% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.rf-seedcap-main {
+  fill: #dcecff;
+  font: 700 13px "Courier New", monospace;
+  letter-spacing: 0.14em;
+}
+.rf-seedcap-sub {
+  fill: #7e9dac;
+  font: 600 11.5px "Courier New", monospace;
+  letter-spacing: 0.06em;
+}
+
+/* ── Stage 3: each tree's copy of the flow drops in ──────────────────── */
+.rf-drop {
+  fill: #b8eeff;
+  opacity: 0;
+  filter: drop-shadow(0 0 7px #6b8af0);
+}
+.slide[data-active="true"] .rf-drop {
+  animation: rf-drop 0.5s ease var(--at) both;
+}
+@keyframes rf-drop {
+  0% { opacity: 0; transform: translateY(-44px); }
+  18% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(0); }
+}
+
+/* ── Stage 4: vote conduits into the tally meter ─────────────────────── */
+.rf-conduit {
+  stroke-width: 2;
+  opacity: 0.9;
+}
+.rf-conduit[data-vote="BENIGN"] { stroke: #59e6c7; }
+.rf-conduit[data-vote="ATTACK"] { stroke: #a678ef; }
+.slide[data-active="true"] .rf-conduit {
+  animation: rf-link-draw 0.75s ease var(--at) both;
+}
+.rf-land {
+  opacity: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.rf-land[data-vote="BENIGN"] { fill: #77e8cf; }
+.rf-land[data-vote="ATTACK"] { fill: #d6a5ff; }
+.slide[data-active="true"] .rf-land {
+  animation: rf-land-in 0.35s ease var(--at) both;
+}
+@keyframes rf-land-in {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ── Stage narrator (one line at a time) ─────────────────────────────── */
+.rf-narration {
   position: absolute;
-  left: 77.5%;
-  top: 26.3%;
-  width: 19%;
-  padding: 0.65cqw 0.85cqw;
-  border-left: 0.22cqw solid #8299ff;
-  background: linear-gradient(90deg, #0c1c39c9, #0b162800);
-  color: #bdd2e5;
-  font: 600 0.82cqw/1.36 "Courier New", monospace;
-}
-.rf-explainer p {
-  margin: 0 0 0.55cqw;
-  padding: 0;
-  border: 0;
-  color: inherit;
-  font-size: inherit;
-  line-height: inherit;
-}
-.rf-explainer .rf-definition {
-  color: #ebf4ff;
-  font-size: 0.9cqw;
-}
-.rf-explainer h3 {
-  margin: 0.65cqw 0 0.2cqw;
-  font: 700 0.94cqw/1.2 "Courier New", monospace;
-  color: #a4b9ff;
-}
-.rf-role {
-  display: block;
-  padding-top: 0.5cqw;
-  border-top: 1px solid #354563;
-  color: #99b4c7;
-  font-style: italic;
-}
-.rf-votes {
-  position: absolute;
-  left: 10.35%;
-  top: 55.2%;
-  width: 62.85%;
-  display: flex;
-  align-items: stretch;
+  left: 6.8%;
+  top: 28.15%;
+  width: 62.2%;
+  height: 5.2%;
+  border-left: 2px solid #2b6d85;
   pointer-events: none;
 }
-.rf-vote {
-  flex: 1;
-  min-width: 0;
-  margin: 0 0.65cqw;
-  padding: 0.55cqw 0.3cqw;
+.rf-cap {
+  position: absolute;
+  inset: 0;
+  padding-left: 0.9cqw;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8cqw;
+  opacity: 0;
+  font: 600 0.95cqw/1.45 "Courier New", monospace;
+  color: #c6d9ea;
+}
+.rf-cap b {
+  flex: none;
+  margin-top: 0.18cqw;
+  padding: 0.06cqw 0.45cqw 0.1cqw;
+  border-radius: 4px;
+  background: #4bdcf5;
+  color: #071726;
+  font: 700 0.72cqw/1.35 "Courier New", monospace;
+  letter-spacing: 0.08em;
+}
+.slide[data-active="true"] .rf-cap {
+  animation:
+    rf-cap-in 0.5s ease var(--rf-cap-in) both,
+    rf-cap-out 0.35s ease var(--rf-cap-out) forwards;
+}
+.slide[data-active="true"] .rf-cap:last-child {
+  animation: rf-cap-in 0.5s ease var(--rf-cap-in) both;
+}
+@keyframes rf-cap-in {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rf-cap-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(-7px); }
+}
+
+/* ── Stage 3: five independent, illustrative vote chips ──────────────── */
+.rf-chips {
+  position: absolute;
+  left: 6.8%;
+  top: 53.58%;
+  width: 62.2%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  pointer-events: none;
+}
+.rf-chip {
+  justify-self: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.2cqw;
+  gap: 0.12cqw;
+  padding: 0.48cqw 0.8cqw 0.55cqw;
   border: 1px solid #3e557b;
-  border-radius: 7px;
-  background: linear-gradient(160deg, #10223bdc, #0a182ad9);
-  opacity: 0;
+  border-radius: 8px;
+  background: linear-gradient(165deg, #12253fee, #0a182af2);
   box-shadow: 0 0 14px #3d6ea126;
 }
-.slide[data-active="true"] .rf-vote {
-  animation: rf-vote-pop 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) var(--rf-vote-at) both;
-}
-@keyframes rf-vote-pop {
-  from { opacity: 0; transform: translateY(14px) scale(0.93); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-.rf-vote span {
-  font: 700 0.64cqw "Courier New", monospace;
+.rf-chip span {
+  font: 700 0.68cqw/1.2 "Courier New", monospace;
   letter-spacing: 0.12em;
   color: #8cabc8;
 }
-.rf-vote strong {
-  font: 700 0.96cqw "Courier New", monospace;
+.rf-chip strong {
+  font: 700 1cqw/1.15 "Courier New", monospace;
   letter-spacing: 0.05em;
 }
-.rf-vote[data-label="BENIGN"] strong {
-  color: #77e8cf;
+.rf-chip[data-label="BENIGN"] {
+  border-color: #2f7f72;
+  box-shadow: 0 0 16px #4fd9bd2e;
 }
-.rf-vote[data-label="ATTACK"] strong {
-  color: #d6a5ff;
+.rf-chip[data-label="BENIGN"] strong { color: #77e8cf; }
+.rf-chip[data-label="ATTACK"] {
+  border-color: #6a4f97;
+  box-shadow: 0 0 16px #a678ef2e;
 }
-.rf-voting-panel {
+.rf-chip[data-label="ATTACK"] strong { color: #d6a5ff; }
+.slide[data-active="true"] .rf-chip {
+  animation: rf-vote-pop 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) var(--rf-chip-at) both;
+}
+@keyframes rf-vote-pop {
+  from { opacity: 0; transform: translateY(16px) scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ── Stage 4: majority tally panel ───────────────────────────────────── */
+.rf-tally {
   position: absolute;
-  left: 12.5%;
-  top: 64.3%;
-  width: 61.5%;
+  left: 6.8%;
+  top: 65.68%;
+  width: 62.2%;
+  padding: 0.65cqw 0.65cqw;
+  border: 1px solid #2d4a6b;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #0b1a2ee6, #0a1526e6);
+  box-shadow: 0 0 24px #1d3f6366, inset 0 1px 0 #ffffff0f;
+}
+.rf-tally-main {
   display: grid;
-  grid-template-columns: 22% 1fr 25%;
+  grid-template-columns: 1fr 16cqw;
+  gap: 1.1cqw;
   align-items: center;
-  gap: 1.3cqw;
-  padding: 0.65cqw 1.1cqw;
-  border-top: 1px solid #385378;
-  border-bottom: 1px solid #385378;
-  background: #0a1526b5;
 }
-.rf-voting-caption {
-  color: #cbd8f9;
-  font: 700 1.01cqw/1.3 "Courier New", monospace;
-  letter-spacing: 0.06em;
+.rf-meter {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5cqw;
+  height: 1.7cqw;
 }
-.rf-voting-meter {
-  display: flex;
-  gap: 0.38cqw;
-  height: 1.55cqw;
-}
-.rf-voting-meter span {
-  flex: 1;
-  border-radius: 3px;
-  transform: scaleY(0.15);
+.rf-meter span {
+  border-radius: 4px;
   transform-origin: center bottom;
 }
-.rf-voting-meter span[data-label="BENIGN"] { background: #77e8cf; }
-.rf-voting-meter span[data-label="ATTACK"] { background: #b88df5; }
-.slide[data-active="true"] .rf-voting-meter span {
-  animation: rf-meter-rise 0.35s ease var(--rf-meter-at) both;
+.rf-meter span[data-label="BENIGN"] {
+  background: linear-gradient(180deg, #8ff5df, #4fd9bd);
+  box-shadow: 0 0 10px #59e6c755;
+}
+.rf-meter span[data-label="ATTACK"] {
+  background: linear-gradient(180deg, #c9a4ff, #a678ef);
+  box-shadow: 0 0 10px #a678ef55;
+}
+.slide[data-active="true"] .rf-meter span {
+  animation: rf-meter-rise 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) var(--rf-seg-at) both;
 }
 @keyframes rf-meter-rise {
-  to { transform: scaleY(1); }
+  from { opacity: 0.3; transform: scaleY(0.08); }
+  to { opacity: 1; transform: scaleY(1); }
 }
-.rf-voting-result {
+.rf-result {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.1cqw;
-  color: #a8c6da;
+  gap: 0.05cqw;
   font-family: "Courier New", monospace;
+  text-align: center;
 }
-.rf-voting-result span {
-  font-size: 0.68cqw;
-  letter-spacing: 0.13em;
+.rf-result span {
+  font-size: 0.66cqw;
+  letter-spacing: 0.16em;
+  color: #8fb0c8;
 }
-.rf-voting-result strong {
+.rf-result strong {
+  font-size: 1.75cqw;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
   color: #91fce0;
-  font-size: 1.6cqw;
+  text-shadow: 0 0 6px #5af2c966;
 }
-.slide[data-active="true"] .rf-voting-result strong {
-  animation: rf-result-glow 1.2s ease 7.05s both;
+.slide[data-active="true"] .rf-result strong {
+  animation:
+    rf-stamp 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.2) var(--rf-result-at) both,
+    rf-result-glow 1.6s ease var(--rf-result-at) both;
+}
+@keyframes rf-stamp {
+  from { opacity: 0; transform: scale(1.5); }
+  to { opacity: 1; transform: scale(1); }
 }
 @keyframes rf-result-glow {
   0% { text-shadow: none; }
-  45% { text-shadow: 0 0 16px #5af2c9; }
-  100% { text-shadow: 0 0 5px #5af2c970; }
+  45% { text-shadow: 0 0 18px #5af2c9; }
+  100% { text-shadow: 0 0 6px #5af2c966; }
 }
-.rf-voting-result small {
-  color: #b0d5cd;
-  font-size: 0.75cqw;
+.rf-result small {
+  font-size: 0.78cqw;
+  letter-spacing: 0.06em;
+  color: #a8cfd8;
 }
 .rf-demo-note {
-  position: absolute;
-  left: 25%;
-  top: 75%;
-  font: 600 0.72cqw/1.2 "Courier New", monospace;
-  letter-spacing: 0.03em;
-  color: #9fb1c4;
+  margin: 0.55cqw 0 0;
+  padding: 0;
+  border: 0;
+  font: 600 0.72cqw/1.3 "Courier New", monospace;
+  letter-spacing: 0.04em;
+  color: #93a9bd;
+  text-align: center;
 }
+
+/* ── Teaching rail: principles light up as their idea plays out ──────── */
+.rf-rail {
+  position: absolute;
+  right: 6.8%;
+  top: 23.46%;
+  width: 21.5%;
+  bottom: 22.22%;
+  padding: 0.65cqw 0.75cqw;
+  border: 1px solid #24405c;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #0b1a2ed9, #0a1526a6);
+}
+.rf-rail-head {
+  font: 700 0.78cqw/1 "Courier New", monospace;
+  letter-spacing: 0.18em;
+  color: #6fd8ea;
+  padding-bottom: 0.5cqw;
+  margin-bottom: 0.5cqw;
+  border-bottom: 1px solid #24405c;
+}
+.rf-note {
+  position: relative;
+  padding-left: 0.8cqw;
+  margin-bottom: 0.4cqw;
+  border-left: 2px solid #4bdcf5;
+}
+.rf-note h4 {
+  margin: 0 0 0.12cqw;
+  font: 700 0.8cqw/1.2 "Courier New", monospace;
+  letter-spacing: 0.04em;
+  color: #9fe8ff;
+}
+.rf-note p {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: 600 0.78cqw/1.4 "Courier New", monospace;
+  color: #a9c2d4;
+}
+.slide[data-active="true"] .rf-note {
+  animation: rf-lit 0.6s ease var(--rf-lit-at) both;
+}
+.slide[data-active="true"] .rf-note h4 {
+  animation: rf-lit-h 0.6s ease var(--rf-lit-at) both;
+}
+@keyframes rf-lit {
+  from { border-left-color: #24405c; }
+  to { border-left-color: #4bdcf5; }
+}
+@keyframes rf-lit-h {
+  from { color: #7f97ad; }
+  to { color: #9fe8ff; }
+}
+
+/* ── Stage 5: the cinematic hand-off question ────────────────────────── */
 .rf-question {
   position: absolute;
-  left: 17.5%;
-  top: 79%;
-  width: 57%;
-  padding: 0.7cqw 1cqw;
-  border: 1px solid #8299ff;
-  border-radius: 10px;
-  background: linear-gradient(160deg, #172343eb, #09192bf0);
-  box-shadow: 0 0 25px #536ceb66;
-  text-align: center;
-  color: #eff3ff;
-  font: 700 1.48cqw/1.35 "Courier New", monospace;
+  left: 6.8%;
+  right: 6.8%;
+  top: 79.26%;
+  display: flex;
+  align-items: center;
+  gap: 1.1cqw;
+  padding: 0.62cqw 1cqw;
+  border: 1px solid #6f86ff;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #162343f0, #09192bf2);
+  box-shadow: 0 0 30px #4453d966, inset 0 1px 0 #ffffff12;
+  overflow: hidden;
 }
+.rf-question p {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  text-align: center;
+  font: 700 1.5cqw/1.3 "Courier New", monospace;
+  letter-spacing: 0.01em;
+  color: #eff3ff;
+}
+.rf-q-tag,
+.rf-q-next {
+  flex: none;
+  padding: 0.4cqw 0.7cqw;
+  border-radius: 6px;
+  font: 700 0.7cqw/1 "Courier New", monospace;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+.rf-q-tag {
+  color: #9fb4ff;
+  border: 1px solid #4657a8;
+  background: #131d4088;
+}
+.rf-q-next {
+  color: #071726;
+  background: linear-gradient(90deg, #59e6c7, #4bdcf5);
+  box-shadow: 0 0 14px #4bdcf566;
+}
+.rf-question::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(
+    105deg,
+    transparent 32%,
+    #ffffff1f 46%,
+    #9ff5ff3d 50%,
+    #ffffff1f 54%,
+    transparent 68%
+  );
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+.slide[data-active="true"] .rf-question::after {
+  animation: rf-shine 1.3s ease 7.95s both;
+}
+@keyframes rf-shine {
+  from { transform: translateX(-130%); }
+  to { transform: translateX(130%); }
+}
+
 
 /* ═══ Reduced motion: everything resolves instantly, nothing moves ══════ */
 @media (prefers-reduced-motion: reduce) {
@@ -3139,35 +3450,45 @@
   .dt-seed {
     opacity: 0 !important;
   }
-  /* Slide 13: hold the complete forest and the five-vote result. */
+  /* Slide 13 — base styles are the finished state, so switching the
+     choreography off resolves the forest, the votes and the tally. */
   .rf-tree,
-  .rf-vote {
-    opacity: 1 !important;
-  }
-  .rf-tree,
-  .rf-tree-visual,
-  .rf-tree-branch,
-  .rf-bus,
+  .rf-branch,
+  .rf-node,
+  .rf-leaf,
   .rf-stem,
-  .rf-vote-link,
-  .rf-vote,
-  .rf-voting-meter span,
-  .rf-voting-result strong,
-  .rf-input-packet {
+  .rf-bus,
+  .rf-bus-flow,
+  .rf-ground,
+  .rf-flow-label,
+  .rf-aura,
+  .rf-sample,
+  .rf-pips,
+  .rf-pill,
+  .rf-input-packet,
+  .rf-drop,
+  .rf-seedcap,
+  .rf-conduit,
+  .rf-land,
+  .rf-chip,
+  .rf-meter span,
+  .rf-result strong,
+  .rf-note,
+  .rf-note h4,
+  .rf-cap,
+  .rf-question::after {
     animation: none !important;
   }
-  .rf-tree-visual,
-  .rf-vote,
-  .rf-voting-meter span {
-    transform: none !important;
+  /* The narrator holds on its final line; transient packets stay hidden. */
+  .rf-cap {
+    opacity: 0 !important;
   }
-  .rf-tree-branch,
-  .rf-bus,
-  .rf-stem,
-  .rf-vote-link {
-    stroke-dashoffset: 0 !important;
+  .rf-cap:last-child {
+    opacity: 1 !important;
   }
-  .rf-input-packet {
+  .rf-input-packet,
+  .rf-drop,
+  .rf-seedcap {
     opacity: 0 !important;
   }
   .ffnub {
@@ -3302,4 +3623,102 @@
   .im-count {
     font-size: max(8px, 0.82cqw);
   }
+  /* Slide 13 — keep the Random Forest copy legible on small landscape
+     screens; floors mirror the deck-wide approach. */
+  .rf-cap {
+    font-size: max(9px, 0.95cqw);
+    line-height: 1.4;
+  }
+  .rf-cap b {
+    font-size: max(8px, 0.72cqw);
+  }
+  .rf-chip span {
+    font-size: max(8px, 0.68cqw);
+  }
+  .rf-chip strong {
+    font-size: max(11px, 1cqw);
+  }
+  .rf-result span {
+    font-size: max(8px, 0.66cqw);
+  }
+  .rf-result strong {
+    font-size: max(17px, 1.75cqw);
+  }
+  .rf-result small {
+    font-size: max(9px, 0.78cqw);
+  }
+  .rf-demo-note {
+    font-size: max(8px, 0.72cqw);
+  }
+  /* Phone-landscape frames are far shorter than the 16:9 design canvas and
+     the footer keeps a fixed height, so the full vertical stack (stage →
+     tally → question) no longer clears it. Scale the whole slide uniformly
+     about the top-centre: every SVG↔HTML pairing (trees/chips, conduit
+     ends/panel) scales together and stays aligned, while the stack ends
+     above the footer. Inactive states keep the deck's own transforms (the
+     data-active=false rule has higher specificity), so slide-away
+     behaviour is untouched. */
+  .rf-slide {
+    transform: scale(0.92);
+    transform-origin: 50% 0;
+  }
+  /* Lift the tally just clear of the chip row and slim its result block so
+     the closing question keeps a real gap above the panel. */
+  .rf-tally {
+    top: 62.68%;
+  }
+  .rf-result strong {
+    font-size: max(15px, 1.6cqw);
+  }
+  .rf-result small {
+    font-size: max(8px, 0.78cqw);
+  }
+  .rf-demo-note {
+    margin-top: 0.4cqw;
+  }
+  /* The stage/next chips are decorative at this size; the footer already
+     carries position and the next slide. One line keeps the banner clear
+     of the footer. */
+  .rf-q-tag,
+  .rf-q-next {
+    display: none;
+  }
+  .rf-question p {
+    line-height: 1.3;
+  }
+  /* Rail copy must stay inside its panel box (which cannot grow downward:
+     the question banner runs beneath it). Lift the box to just under the
+     figure label, then tighten leading and spacing until all eight notes
+     fit; the px floors keep the mono copy legible once the 0.92 scale
+     applies. */
+  .rf-rail {
+    top: 22.5%;
+    padding: 0.25cqw 0.35cqw 0.15cqw;
+  }
+  .rf-rail-head {
+    font-size: max(8px, 0.78cqw);
+    line-height: 1.1;
+    margin-bottom: 0.05cqw;
+  }
+  .rf-note {
+    margin-bottom: 0.02cqw;
+  }
+  .rf-note h4 {
+    font-size: max(8px, 0.8cqw);
+    line-height: 1;
+    margin-bottom: 0.02cqw;
+  }
+  .rf-note p {
+    font-size: max(7px, 0.78cqw);
+    line-height: 1;
+  }
+  .rf-question p {
+    font-size: max(13px, 1.5cqw);
+  }
+  .rf-q-tag,
+  .rf-q-next {
+    font-size: max(8px, 0.7cqw);
+    padding: 0.35cqw 0.55cqw;
+  }
+
 }

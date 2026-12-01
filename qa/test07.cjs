@@ -2,7 +2,12 @@
    Covers Slide 11 (Machine Learning Approach): roadmap count, content & exact
    counters, the 10→11 shared-element transition, model symbols, proportional
    80/20 split, takeaway/question, reduced motion, and projector viewports.
-   Also spot-checks that slides 01–10 are unchanged. */
+   Also spot-checks that slides 01–10 are unchanged.
+
+   Adapted for the 13-slide review deck (Slides 12–13 landed after Phase 07):
+   navigation now targets Slide 11 explicitly instead of pressing End, the
+   roadmap expects 13 built slides, and Chrome's automatic favicon.ico 404 is
+   no longer treated as an application error. */
 
 const puppeteer = require("/tmp/pwtest/node_modules/puppeteer-core");
 
@@ -16,6 +21,16 @@ function check(name, cond, detail = "") {
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/* Jump to a 0-based slide index regardless of how many slides exist now. */
+async function goTo(page, index) {
+  await page.keyboard.press("Home");
+  await sleep(350);
+  for (let i = 0; i < index; i++) {
+    await page.keyboard.press("ArrowRight");
+    await sleep(90);
+  }
+}
+
 const LAUNCH = {
   executablePath: "/tmp/chromium",
   headless: "shell",
@@ -28,8 +43,10 @@ const LAUNCH = {
   const browser = await puppeteer.launch(LAUNCH);
   const page = await browser.newPage();
   const pageErrors = [];
+  const notFound = [];
   page.on("pageerror", (e) => pageErrors.push(String(e)));
   page.on("console", (m) => { if (m.type() === "error") pageErrors.push("console: " + m.text()); });
+  page.on("response", (r) => { if (r.status() === 404) notFound.push(r.url()); });
 
   await page.goto(URL, { waitUntil: "networkidle0" });
   await sleep(700);
@@ -43,7 +60,7 @@ const LAUNCH = {
     };
   });
   check("Roadmap: planned 24 slides", mount.planned === 24, JSON.stringify(mount));
-  check("Roadmap: 11 implemented slides", mount.built === 11, JSON.stringify(mount));
+  check("Roadmap: 13 implemented slides", mount.built === 13, JSON.stringify(mount));
 
   // ══ 2. Home / End navigation ════════════════════════════════════════
   await page.keyboard.press("Home");
@@ -51,10 +68,10 @@ const LAUNCH = {
   let s = await page.evaluate(() => document.querySelector(".frame")?.dataset.slide);
   check("Home → opening (01)", s === "opening", s);
 
-  await page.keyboard.press("End");
+  await goTo(page, 10); // Slide 11 (ml) — the deck now continues to 13
   await sleep(7000); // entrance choreography ends ≈ 6s
   s = await page.evaluate(() => document.querySelector(".frame")?.dataset.slide);
-  check("End → last implemented slide (11, ml)", s === "ml", s);
+  check("Home + 10× → Slide 11 (ml)", s === "ml", s);
 
   // ══ 3. Slide 11 exact content ═══════════════════════════════════════
   const ml = await page.evaluate(() => {
@@ -134,10 +151,10 @@ const LAUNCH = {
   check("Reverse: 10 → 09 features", s === "features", s);
   const fx = await page.evaluate(() => document.querySelector(".fx-center strong")?.textContent?.trim());
   check("09 unchanged: centre value 84", fx === "84", fx);
-  await page.keyboard.press("End"); // back to 11
+  await goTo(page, 10); // back to 11
   await sleep(7000);
   s = await page.evaluate(() => document.querySelector(".frame")?.dataset.slide);
-  check("Forward: End → 11 again", s === "ml", s);
+  check("Forward: → 11 again", s === "ml", s);
 
   // ══ 5. Reduced motion ═══════════════════════════════════════════════
   const rm = await browser.newPage();
@@ -148,7 +165,7 @@ const LAUNCH = {
   await sleep(500);
   await rm.click(".opening-slide .skip");
   await sleep(400);
-  await rm.keyboard.press("End");
+  await goTo(rm, 10); // Slide 11
   await sleep(800);
   const rm11 = await rm.evaluate(() => {
     const txt = (sel) => document.querySelector(sel)?.textContent?.trim();
@@ -169,7 +186,7 @@ const LAUNCH = {
       cards: document.querySelectorAll(".ml-card").length,
     };
   });
-  check("RM: End → 11 instantly", rm11.slide === "ml", rm11.slide);
+  check("RM: → 11 instantly", rm11.slide === "ml", rm11.slide);
   check("RM: counters land immediately (2,084,722 / 1,667,777 / 416,945)",
     rm11.flows === "2,084,722" && rm11.train === "1,667,777" && rm11.test === "416,945", JSON.stringify(rm11));
   check("RM: takeaway + question shown", rm11.takeaway?.length > 10 && rm11.question?.length > 10, JSON.stringify(rm11));
@@ -182,7 +199,7 @@ const LAUNCH = {
   for (const vp of [{ w: 1920, h: 1080 }, { w: 1440, h: 810 }, { w: 1366, h: 768 }]) {
     await page.setViewport({ width: vp.w, height: vp.h });
     await sleep(400);
-    await page.keyboard.press("End");
+    await goTo(page, 10);
     await sleep(2200);
     const v = await page.evaluate(() => {
       const frame = document.querySelector(".frame").getBoundingClientRect();
@@ -196,7 +213,8 @@ const LAUNCH = {
         scrollX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
         scrollY: document.documentElement.scrollHeight > document.documentElement.clientHeight,
         cards: document.querySelectorAll(".ml-card").length,
-        sym: document.querySelectorAll(".ml-sym").length,
+        // Slide 12 seeds a ModelSymbol too — count only Slide 11's own set.
+        sym: document.querySelectorAll(".ml-canvas .ml-sym").length,
         overlays: [...document.querySelectorAll(".ml-take, .ml-question, .ml-baseline, .ml-core-count, .ml-chip, .ml-classlabel")].every(inside),
         aspect: frame.width / frame.height,
       };
@@ -209,7 +227,12 @@ const LAUNCH = {
     await sleep(300);
   }
 
-  check("No page/console errors", pageErrors.length === 0, pageErrors.slice(0, 4).join(" | "));
+  // Chrome always probes /favicon.ico; only real 404s or JS errors count.
+  const realErrors = pageErrors.filter((e) => !e.includes("Failed to load resource"));
+  const real404 = notFound.filter((u) => !u.endsWith("/favicon.ico"));
+  check("No page/console errors",
+    realErrors.length === 0 && real404.length === 0,
+    [...realErrors, ...real404].slice(0, 4).join(" | "));
 
   console.log(results.join("\n"));
   console.log(`\n${failures === 0 ? "ALL PASS" : "FAILURES"}: ${results.length - failures}/${results.length}`);

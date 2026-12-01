@@ -12,6 +12,17 @@ function check(name, cond, detail = "") {
   if (!cond) failures++;
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/* Jump to a 0-based slide index. The deck now ends at Slide 13 (Random
+   Forest), so End no longer lands on Slide 11. */
+async function goTo(page, index) {
+  await page.keyboard.press("Home");
+  await sleep(350);
+  for (let i = 0; i < index; i++) {
+    await page.keyboard.press("ArrowRight");
+    await sleep(90);
+  }
+}
+
 const matrixFull = (t) => {
   const m = /matrix\(([^)]+)\)/.exec(t || "");
   if (!m) return null;
@@ -54,6 +65,8 @@ const comma = (n) => n.toLocaleString("en-US");
   page.on("console", (m) => {
     if (m.type() === "error") pageErrors.push("console: " + m.text());
   });
+  const notFound = [];
+  page.on("response", (r) => { if (r.status() === 404) notFound.push(r.url()); });
   const cdp = await page.target().createCDPSession();
   // Screenshots are for visual QA only (checks are DOM-based). The headless
   // compositor intermittently returns a stale frame from the previous slide,
@@ -145,7 +158,7 @@ const comma = (n) => n.toLocaleString("en-US");
   check("ArrowRight → 07 dataset", s.slide === "dataset", s.slide);
   check("Deck bar 07 DATASET OVERVIEW", s.num === "07" && s.seq === "DATASET OVERVIEW",
     `${s.num} ${s.seq}`);
-  check("Progress current index 6, 10 built (11-slide deck)", s.current === 6 && s.built === 10,
+  check("Progress current index 6, 12 built (13-slide deck)", s.current === 6 && s.built === 12,
     `idx=${s.current} built=${s.built}`);
 
   const ds0 = await page.evaluate(() => {
@@ -359,10 +372,10 @@ const comma = (n) => n.toLocaleString("en-US");
     `${arch.slide} data=${arch.layer} journey=${arch.journey}`);
   check("Slide 06 chip wording persists", arch.chip === "DEPLOYED SYSTEM · FASTAPI + REACT", arch.chip);
 
-  await page.keyboard.press("End");
+  await goTo(page, 10); // Slide 11 (ml)
   await sleep(1600);
   s = await slideState();
-  check("End jumps to last built slide (11)", s.slide === "ml" && s.num === "11",
+  check("Jump to Slide 11 (ml)", s.slide === "ml" && s.num === "11",
     `${s.slide}/${s.num}`);
   await page.keyboard.press("Home");
   await sleep(900);
@@ -381,10 +394,10 @@ const comma = (n) => n.toLocaleString("en-US");
   await sleep(500);
   await rm.click(".opening-slide .skip");
   await sleep(400);
-  await rm.keyboard.press("End");
+  await goTo(rm, 10); // Slide 11 (ml)
   await sleep(500);
   const rmEnd = await rm.evaluate(() => document.querySelector(".frame")?.dataset.slide);
-  check("Reduced motion: End → 11 instantly", rmEnd === "ml", rmEnd);
+  check("Reduced motion: → 11 instantly", rmEnd === "ml", rmEnd);
   await rm.keyboard.press("ArrowLeft");
   await sleep(400);
   await rm.keyboard.press("ArrowLeft");
@@ -423,7 +436,7 @@ const comma = (n) => n.toLocaleString("en-US");
   for (const vp of [{ w: 1920, h: 1080 }, { w: 1366, h: 768 }]) {
     await page.setViewport({ width: vp.w, height: vp.h });
     await sleep(400);
-    await page.keyboard.press("End");
+    await goTo(page, 10); // Slide 11 (ml)
     await sleep(700);
     await page.keyboard.press("ArrowLeft");
     await sleep(700);
@@ -551,7 +564,12 @@ const comma = (n) => n.toLocaleString("en-US");
     await gp.close();
   }
 
-  check("No page/console errors", pageErrors.length === 0, pageErrors.slice(0, 4).join(" | "));
+  // Chrome always probes /favicon.ico; only real 404s or JS errors count.
+  const realErrors = pageErrors.filter((e) => !e.includes("Failed to load resource"));
+  const real404 = notFound.filter((u) => !u.endsWith("/favicon.ico"));
+  check("No page/console errors",
+    realErrors.length === 0 && real404.length === 0,
+    [...realErrors, ...real404].slice(0, 4).join(" | "));
 
   console.log(results.join("\n"));
   console.log(`\n${failures === 0 ? "ALL PASS" : "FAILURES"}: ${results.length - failures}/${results.length}`);

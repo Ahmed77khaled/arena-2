@@ -6,6 +6,17 @@ const puppeteer = require("puppeteer-core");
 
 const URL = "http://localhost:5173/";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/* Jump to a 0-based slide index. The deck now ends at Slide 13 (Random
+   Forest), so End no longer lands on Slide 11. */
+async function goTo(page, index) {
+  await page.keyboard.press("Home");
+  await sleep(350);
+  for (let i = 0; i < index; i++) {
+    await page.keyboard.press("ArrowRight");
+    await sleep(90);
+  }
+}
+
 const results = [];
 let failures = 0;
 const check = (name, ok, detail = "") => {
@@ -50,6 +61,8 @@ async function slideState(page) {
   const page = await browser.newPage();
   page.on("pageerror", (e) => pageErrors.push(String(e)));
   page.on("console", (m) => { if (m.type() === "error") pageErrors.push(m.text()); });
+  const notFound = [];
+  page.on("response", (r) => { if (r.status() === 404) notFound.push(r.url()); });
   await page.setViewport({ width: 1440, height: 810 });
   await page.goto(URL, { waitUntil: "networkidle0" });
   await sleep(700);
@@ -65,7 +78,7 @@ async function slideState(page) {
         ["built", "current"].includes(li.dataset.state)).length : 0,
     };
   });
-  check("Deck: planned 20, ten built slides", mount.planned === 24 && mount.built === 11, JSON.stringify(mount));
+  check("Deck: planned 24, thirteen built slides", mount.planned === 24 && mount.built === 13, JSON.stringify(mount));
 
   // Forward walk: opening → … → features (09)
   for (let i = 0; i < 8; i++) { await page.keyboard.press("ArrowRight"); await sleep(950); }
@@ -322,9 +335,9 @@ async function slideState(page) {
   await page.keyboard.press("Home"); await sleep(900);
   s = await slideState(page);
   check("Home → opening", s.slide === "opening", s.slide);
-  await page.keyboard.press("End"); await sleep(1800);
+  await goTo(page, 10); await sleep(1800); // Slide 11 (ml)
   s = await slideState(page);
-  check("End → slide 11", s.slide === "ml" && s.num === "11", `${s.slide}/${s.num}`);
+  check("→ slide 11", s.slide === "ml" && s.num === "11", `${s.slide}/${s.num}`);
   await page.keyboard.press("Home"); await sleep(900);
   await page.keyboard.press(" "); await sleep(1000);
   s = await slideState(page);
@@ -346,7 +359,7 @@ async function slideState(page) {
   await sleep(500);
   await rm.click(".opening-slide .skip");
   await sleep(400);
-  await rm.keyboard.press("End");
+  await goTo(rm, 10); // Slide 11 (ml)
   await sleep(900);
   await rm.keyboard.press("ArrowLeft"); // → 10 imbalance (RM resolves instantly)
   await sleep(900);
@@ -363,7 +376,7 @@ async function slideState(page) {
     spine: parseFloat(getComputedStyle(document.querySelector(".ffspine")).strokeDashoffset),
     node: getComputedStyle(document.querySelector(".ffnode-pos")).transform,
   }));
-  check("RM: End → 11 then 10 instant final bars + counts",
+  check("RM: → 11 then 10 instant final bars + counts",
     rm10.slide === "imbalance" && rm10.a.every((v) => v === 1) &&
     rm10.counts[0] === "314,095" && rm10.counts[9] === "1",
     `${rm10.slide} a=${rm10.a[0]} c=${rm10.counts[0]}/${rm10.counts[9]}`);
@@ -392,7 +405,7 @@ async function slideState(page) {
   for (const vp of [{ w: 1920, h: 1080 }, { w: 1440, h: 810 }, { w: 1366, h: 768 }]) {
     await page.setViewport({ width: vp.w, height: vp.h });
     await sleep(400);
-    await page.keyboard.press("End"); // → 11 (ml) from wherever
+    await goTo(page, 10); // → 11 (ml) from wherever
     await sleep(1900);
     const v11 = await page.evaluate(() => {
       const frame = document.querySelector(".frame").getBoundingClientRect();
@@ -406,7 +419,8 @@ async function slideState(page) {
         scrollX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
         scrollY: document.documentElement.scrollHeight > document.documentElement.clientHeight,
         cards: [...document.querySelectorAll(".ml-card")].length,
-        sym: [...document.querySelectorAll(".ml-sym")].length,
+        // Slide 12 seeds a ModelSymbol too — count only Slide 11's own set.
+        sym: [...document.querySelectorAll(".ml-canvas .ml-sym")].length,
         take: [...document.querySelectorAll(".ml-take, .ml-question, .ml-baseline")].every(inside),
         aspect: frame.width / frame.height,
       };
@@ -459,7 +473,12 @@ async function slideState(page) {
     await sleep(300);
   }
 
-  check("No page/console errors", pageErrors.length === 0, pageErrors.slice(0, 4).join(" | "));
+  // Chrome always probes /favicon.ico; only real 404s or JS errors count.
+  const realErrors = pageErrors.filter((e) => !e.includes("Failed to load resource"));
+  const real404 = notFound.filter((u) => !u.endsWith("/favicon.ico"));
+  check("No page/console errors",
+    realErrors.length === 0 && real404.length === 0,
+    [...realErrors, ...real404].slice(0, 4).join(" | "));
 
   console.log(results.join("\n"));
   console.log(`\n${failures === 0 ? "ALL PASS" : "FAILURES"}: ${results.length - failures}/${results.length}`);
