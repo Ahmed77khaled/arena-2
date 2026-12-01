@@ -12,13 +12,16 @@ const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
 
 const CARD_X = 680;
 const CARD_W = 210;
-const CARD_Y = [140, 262, 384];
+/* Cards lowered so the Decision Tree card clears the deck-title band. */
+const CARD_Y = [220, 332, 444];
 const CARD_CY = CARD_Y.map((y) => y + 46);
-const EVAL = { cx: 1160, cy: 300, r: 56 };
+const EVAL = { cx: 1160, cy: 380, r: 56 };
 
-const TRAIN_PATH = "M360 395 C425 395 425 285 490 285 H645";
-const TEST_PATH = "M360 395 C425 395 425 555 490 555 H1160 V360";
-const OUT_PATH = (yc: number) => `M890 ${yc} C1010 ${yc} 1010 300 1104 300`;
+/* Train path rises to the first (Decision Tree) card centre; test stream is
+   lowered to y=640 so the cinematic question can occupy the bottom band. */
+const TRAIN_PATH = "M360 395 C425 395 425 266 490 266 H645";
+const TEST_PATH = "M360 395 C425 395 425 640 490 640 H1160 V380";
+const OUT_PATH = (yc: number) => `M890 ${yc} C1010 ${yc} 1010 380 1104 380`;
 
 export function MLTrainingFlow() {
   return (
@@ -43,7 +46,7 @@ export function MLTrainingFlow() {
       <path d={TEST_PATH} pathLength={1} className="ml-stream ml-stream-test" style={at(2.15)} />
 
       {/* ── Bus distributing train split to the three models ── */}
-      <line x1={645} y1={186} x2={645} y2={430} className="ml-bus reveal" style={at(3.0)} />
+      <line x1={645} y1={220} x2={645} y2={536} className="ml-bus reveal" style={at(3.0)} />
       {CARD_CY.map((yc, i) => (
         <line
           key={`bus-${i}`}

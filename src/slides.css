@@ -2232,7 +2232,7 @@
 }
 .ml-label {
   fill: #cfe8f5;
-  font: 700 13px "Courier New", monospace;
+  font: 700 14px "Courier New", monospace;
   letter-spacing: 0.05em;
 }
 .ml-label-strong {
@@ -2245,7 +2245,7 @@
   fill: #b48cff;
 }
 .ml-mono {
-  font: 600 13px "Courier New", monospace;
+  font: 600 14px "Courier New", monospace;
   fill: #cfe8f5;
 }
 .ml-param {
@@ -2273,7 +2273,7 @@
 }
 .ml-eval-sub {
   fill: #cdb8ff;
-  font: 600 11px "Courier New", monospace;
+  font: 600 12px "Courier New", monospace;
 }
 
 /* Streams: proportional 80/20 (train ≈4× test width). */
@@ -2341,8 +2341,8 @@
   position: absolute;
   display: flex;
   align-items: center;
-  gap: 0.7cqw;
-  padding: 0.7cqw 0.9cqw;
+  gap: 0.9cqw;
+  padding: 0.85cqw 1cqw;
   border: 1px solid #6b8af0;
   border-radius: 10px;
   background: linear-gradient(180deg, #0c1c30ee, #0a1626ee);
@@ -2359,11 +2359,11 @@
   line-height: 1.15;
 }
 .ml-card-txt strong {
-  font: 700 0.9cqw "Courier New", monospace;
+  font: 700 1.05cqw "Courier New", monospace;
   letter-spacing: 0.04em;
 }
 .ml-card-txt em {
-  font: 600 0.58cqw "Courier New", monospace;
+  font: 600 0.7cqw "Courier New", monospace;
   color: #9fb6c8;
   font-style: normal;
 }
@@ -2414,7 +2414,7 @@
 }
 .ml-count-cap {
   display: block;
-  font: 700 0.7cqw "Courier New", monospace;
+  font: 700 0.8cqw "Courier New", monospace;
   letter-spacing: 0.3em;
   color: #7e9dac;
 }
@@ -2422,24 +2422,24 @@
 .ml-classlabel,
 .ml-classsub {
   position: absolute;
-  font: 700 0.8cqw "Courier New", monospace;
+  font: 700 0.95cqw "Courier New", monospace;
   color: #cfe8f5;
   letter-spacing: 0.05em;
 }
 .ml-chip strong,
 .ml-classlabel strong {
   color: #8ef0ff;
-  font-size: 1.2cqw;
+  font-size: 1.4cqw;
 }
 .ml-classsub {
   color: #9fb6c8;
-  font: 600 0.7cqw "Courier New", monospace;
+  font: 600 0.8cqw "Courier New", monospace;
   letter-spacing: 0.04em;
 }
 .ml-split-count {
   position: absolute;
   transform: translate(-50%, -50%);
-  font: 700 1.5cqw "Courier New", monospace;
+  font: 700 1.7cqw "Courier New", monospace;
   letter-spacing: -0.01em;
 }
 .ml-split-count.ml-train {
@@ -2471,23 +2471,26 @@
 }
 .ml-question {
   position: absolute;
-  width: 22.2%;
-  padding: 0.9cqw 1.1cqw;
+  left: 49%;
+  top: 67.5%;
+  width: 16%;
+  padding: 0.7cqw 1cqw;
   border: 1px solid #4bdcf5;
   border-radius: 10px;
   background: linear-gradient(180deg, #0c2233ee, #0a1626ee);
   color: #eef8fd;
-  font: 700 1.05cqw/1.3 "Courier New", monospace;
+  font: 700 1cqw/1.3 "Courier New", monospace;
   text-align: center;
   box-shadow: 0 0 20px #4bdcf577;
 }
 .ml-question::after {
   content: "";
   position: absolute;
-  left: 38%;
-  bottom: -0.85cqw;
+  left: 50%;
+  top: -0.85cqw;
+  transform: translateX(-50%);
   border: 0.8cqw solid transparent;
-  border-top-color: #0c2233ee;
+  border-bottom-color: #0c2233ee;
 }
 
 /* ═══ Reduced motion: everything resolves instantly, nothing moves ══════ */

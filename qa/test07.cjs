@@ -102,6 +102,20 @@ const LAUNCH = {
     `train=${ml.trainW} test=${ml.testW}`);
   check("11 node parked at ml coords (translate -527,-68)", ml.node.includes("-527") && ml.node.includes("-68"), ml.node);
 
+  // Mid-animation: counters must be whole numbers (no fractional flicker).
+  // Force a replay of the 11 entrance, then sample while counters are animating.
+  await page.keyboard.press("ArrowLeft"); // → 10 imbalance
+  await sleep(1600);
+  await page.keyboard.press("ArrowRight"); // → 11 ml (replay entrance)
+  await sleep(1400); // mid entrance, counters animating
+  const midCounters = await page.evaluate(() => {
+    const grab = (sel) => document.querySelector(sel)?.textContent?.trim() ?? "";
+    return [grab(".ml-count-main"), grab(".ml-split-count.ml-train span"), grab(".ml-split-count.ml-test span")];
+  });
+  const allIntegers = midCounters.every((c) => /^[0-9,]+$/.test(c) && !c.includes(".") && !c.includes("e"));
+  check("Counters show integers mid-animation (no decimals)", allIntegers, JSON.stringify(midCounters));
+  await sleep(5500); // let the entrance settle to final values
+
   await page.screenshot({ path: "/tmp/pwtest/ml-final.png" });
 
   // ══ 4. Slides 01–10 unchanged (spot checks) ══════════════════════════
