@@ -22,6 +22,8 @@ The preview is separate from the main site. Reviewing it does **not** require me
 ## Presentation controls
 
 - Navigate between slides using the keyboard.
+- On a phone or tablet, rotate to **landscape**, then swipe **left** for the next slide or **right** for the previous slide. Short taps and vertical movement do not change slides.
+- The slide-footer arrows are tappable, with larger touch targets on touch-screen devices. The opening slide also has a touch-only **Next slide** arrow.
 - Each slide's animation runs automatically; no clicking is needed.
 - Windows **Animation effects** should be enabled for the full cinematic experience, because this presentation respects the system's reduced-motion preference.
 

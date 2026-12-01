@@ -1,4 +1,4 @@
-import { useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useRef, useState, type MouseEvent, type ReactNode, type TouchEvent } from "react";
 import { createRoot } from "react-dom/client";
 import { Mark } from "./Mark";
 import { OpeningShieldSequence, PersistentNetworkBackground } from "./World";
@@ -19,6 +19,7 @@ import { DecisionTreeSlide } from "./DecisionTreeSlide";
 import { FeatureFlow } from "./FeatureFlow";
 import { usePlayback } from "./usePlayback";
 import { usePresentation } from "./usePresentation";
+import { swipeDirection } from "./touchNavigation";
 import { plannedSlideCount, slides } from "./deck";
 import "./identity.css";
 import "./presentation.css";
@@ -130,6 +131,7 @@ function DeckBar({
 function Scene() {
   const p = usePlayback(),
     screen = useRef<HTMLDivElement>(null),
+    touchStart = useRef<{ x: number; y: number } | null>(null),
     [notice, setNotice] = useState("");
 
   async function fullscreen() {
@@ -161,6 +163,25 @@ function Scene() {
     if (button instanceof HTMLButtonElement) button.blur();
   }
 
+  function startSwipe(event: TouchEvent<HTMLDivElement>) {
+    const target = event.target;
+    // Buttons keep their normal tap behavior; two-finger gestures are ignored.
+    if (event.touches.length !== 1 || (target instanceof Element && target.closest('button, a, input, select, textarea'))) {
+      touchStart.current = null;
+      return;
+    }
+    touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+  }
+
+  function endSwipe(event: TouchEvent<HTMLDivElement>) {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || event.changedTouches.length !== 1) return;
+    const end = event.changedTouches[0];
+    const direction = swipeDirection(start, { x: end.clientX, y: end.clientY });
+    if (direction) deck.navigate(deck.index + direction);
+  }
+
   return (
     <div ref={screen} className="screen" onClick={releaseControlFocus}>
       <div
@@ -168,6 +189,10 @@ function Scene() {
         data-slide={deck.slide.id}
         data-motion={deck.motion}
         data-transition={deck.slide.transition}
+        onTouchStart={startSwipe}
+        onTouchEnd={endSwipe}
+        onTouchCancel={() => { touchStart.current = null; }}
+        onTouchMove={event => { if (event.touches.length !== 1) touchStart.current = null; }}
       >
         <div className="art">
           <div className="network-layer">
@@ -252,6 +277,9 @@ function Scene() {
             <button className="skip" onClick={done ? p.replay : p.finish}>
               {done ? "Replay intro" : "Skip intro"}
               <ControlIcon name={done ? "replay" : "skip"} />
+            </button>
+            <button className="touch-next" aria-label="Next slide" onClick={() => deck.navigate(1)}>
+              <ControlIcon name="skip" />
             </button>
             <button
               className="full"

@@ -62,6 +62,36 @@ time strong {
 .frame {
   max-width: min(177.77778svh, 100vw);
 }
+/* Touch navigation keeps the cinematic 16:9 canvas and desktop keys intact. */
+.touch-next {
+  display: none;
+}
+@media (pointer: coarse) and (orientation: landscape) {
+  .frame {
+    touch-action: pan-y;
+  }
+  .deck-bar .nav,
+  .deck-bar .full,
+  .opening-slide .play,
+  .opening-slide .full,
+  .opening-slide .touch-next {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .opening-slide .skip {
+    min-height: 44px;
+  }
+  .opening-slide .touch-next {
+    display: grid;
+    place-items: center;
+    border: 1px solid #334857;
+    border-radius: 50%;
+  }
+  .opening-slide .touch-next svg {
+    width: 20px;
+    height: 20px;
+  }
+}
 @media (max-width: 950px) and (orientation: landscape) {
   p {
     font-size: max(12px, 1.15cqw);
