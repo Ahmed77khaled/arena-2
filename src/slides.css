@@ -2710,7 +2710,6 @@
 }
 .dt-question {
   position: absolute;
-  transform: translateX(-50%);
   text-align: center;
   padding: 0.7cqw 1cqw;
   border: 1px solid #4bdcf5;

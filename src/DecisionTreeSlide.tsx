@@ -67,18 +67,18 @@ export function DecisionTreeSlide({ active }: { active: boolean }) {
       <div className="dt-cond reveal" style={{ ...at(5.8), left: pctX(548), top: pctY(250) }}>
         RST Flag Count &gt; 0?
       </div>
-      <div className="dt-cond reveal" style={{ ...at(7.5), left: pctX(930), top: pctY(282), transform: "translateX(-50%)" }}>
+      <div className="dt-cond reveal" style={{ ...at(7.5), left: pctX(796), top: pctY(270), width: "19%", textAlign: "center" }}>
         Bwd Packet Length Max &gt; threshold?
       </div>
 
       {/* ── Classification result (illustrative only) ── */}
-      <div className="dt-class reveal" style={{ ...at(9.0), left: pctX(1080), top: pctY(602), transform: "translateX(-50%)" }}>
+      <div className="dt-class reveal" style={{ ...at(9.0), left: pctX(900), top: pctY(602), width: "25%" }}>
         <strong>Illustrative Example → BENIGN</strong>
         <span>Illustrative path — not an actual model prediction.</span>
       </div>
 
       {/* ── Final cinematic question ── */}
-      <div className="dt-question reveal" style={{ ...at(9.4), left: "30%", top: pctY(632), width: "40%" }}>
+      <div className="dt-question reveal" style={{ ...at(9.4), left: "30%", top: pctY(650), width: "40%" }}>
         What if one tree isn't enough?
       </div>
     </section>
