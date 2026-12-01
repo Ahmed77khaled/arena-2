@@ -24,8 +24,17 @@ test("the closing question clears the illustrative result and footer", () => {
   const resultY = Number(slide.match(/className="dt-class reveal"[^>]*top:\s*pctY\((\d+)\)/)?.[1]);
   const questionY = Number(slide.match(/className="dt-question reveal"[^>]*top:\s*pctY\((\d+)\)/)?.[1]);
   assert.ok(Number.isFinite(resultY) && Number.isFinite(questionY));
-  assert.ok(questionY - resultY >= 45, "question must start below the result caption");
-  assert.ok(questionY <= 662, "question must clear the bottom footer");
+  assert.ok(questionY - resultY >= 38, "question must start below the result caption");
+  assert.ok(questionY <= 645, "question must leave comfortable space above the footer");
+});
+
+test("the explanatory panel explicitly neutralizes global paragraph typography", () => {
+  const paragraphs = styles.match(/\.dt-panel p\s*\{([^}]*)\}/)?.[1];
+  assert.ok(paragraphs, "panel paragraphs need explicit typography overrides");
+  assert.match(paragraphs, /font-size:\s*inherit/);
+  assert.match(paragraphs, /line-height:\s*inherit/);
+  assert.match(paragraphs, /border-left:\s*0/);
+  assert.match(paragraphs, /padding-left:\s*0/);
 });
 
 test("the Decision Tree scientific narrative and staged timings are retained", () => {

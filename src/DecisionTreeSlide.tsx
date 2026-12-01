@@ -72,13 +72,13 @@ export function DecisionTreeSlide({ active }: { active: boolean }) {
       </div>
 
       {/* ── Classification result (illustrative only) ── */}
-      <div className="dt-class reveal" style={{ ...at(9.0), left: pctX(900), top: pctY(602), width: "25%" }}>
+      <div className="dt-class reveal" style={{ ...at(9.0), left: pctX(846), top: pctY(602), width: "25%" }}>
         <strong>Illustrative Example → BENIGN</strong>
         <span>Illustrative path — not an actual model prediction.</span>
       </div>
 
       {/* ── Final cinematic question ── */}
-      <div className="dt-question reveal" style={{ ...at(9.4), left: "30%", top: pctY(650), width: "40%" }}>
+      <div className="dt-question reveal" style={{ ...at(9.4), left: "30%", top: pctY(642), width: "40%" }}>
         What if one tree isn't enough?
       </div>
     </section>
