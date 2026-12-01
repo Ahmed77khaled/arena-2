@@ -1,0 +1,30 @@
+# X-IDS — Interactive Cybersecurity Presentation
+
+A cinematic 16:9 presentation of **Network Intrusion Detection Using Machine Learning**, built with React, TypeScript and animated SVG.
+
+## Live versions
+
+| Version | Link | Source |
+| --- | --- | --- |
+| **Main — approved presentation** | [Open X-IDS](https://ahmed77khaled.github.io/arena-2/) | [`main`](https://github.com/Ahmed77khaled/arena-2/tree/main) |
+| **Preview — review changes separately** | [Open X-IDS Preview](https://ahmed77khaled.github.io/arena-2-preview/) | [`chatgpt/phase-08-decision-tree-polish`](https://github.com/Ahmed77khaled/arena-2/tree/chatgpt/phase-08-decision-tree-polish) |
+
+> **Preview setup:** The preview URL only works after the separate `arena-2-preview` repository has been created and GitHub Pages has successfully deployed it. Until then, use the [branch comparison](https://github.com/Ahmed77khaled/arena-2/compare/main...chatgpt/phase-08-decision-tree-polish) to review the changes.
+
+## Which one should I open?
+
+- **During the actual presentation:** Use the **Main** link.
+- **When reviewing ChatGPT's experimental slide changes:** Use the **Preview** link.
+- **To compare code before accepting a change:** Open the [comparison with `main`](https://github.com/Ahmed77khaled/arena-2/compare/main...chatgpt/phase-08-decision-tree-polish).
+
+The preview is separate from the main site. Reviewing it does **not** require merging the experimental branch into `main`.
+
+## Presentation controls
+
+- Navigate between slides using the keyboard.
+- Each slide's animation runs automatically; no clicking is needed.
+- Windows **Animation effects** should be enabled for the full cinematic experience, because this presentation respects the system's reduced-motion preference.
+
+## Updating the preview
+
+The preview repository builds the source from the named review branch. After pushing another review change, run its **Deploy X-IDS Preview** GitHub Actions workflow to refresh the live preview. No changes to `main` are needed.
