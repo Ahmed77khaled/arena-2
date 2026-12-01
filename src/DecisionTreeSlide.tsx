@@ -1,0 +1,86 @@
+/* ═══ Slide 12 — Decision Tree: a cinematic, interactive explanation ═════
+   Shell: deck title + seed symbol (reused DT identity) + SVG tree + HTML
+   overlays for Stage-B callouts, the explanatory panel, Stage-C feature
+   conditions, the illustration-only classification, and the final question.
+   Choreography is fully automatic and replays on every (re)entry. */
+
+import { CSSProperties } from "react";
+import { DecisionTreeViz } from "./DecisionTreeViz";
+import { ModelSymbol } from "./ModelSymbol";
+
+const pctX = (x: number) => `${((x / 1440) * 100).toFixed(4)}%`;
+const pctY = (y: number) => `${((y / 810) * 100).toFixed(4)}%`;
+const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
+
+export function DecisionTreeSlide({ active }: { active: boolean }) {
+  return (
+    <section className="dt-slide" aria-labelledby="dt-heading">
+      <div className="deck-title reveal" style={at(0.2)}>
+        <div className="eyebrow">
+          <em /> MODEL EXPLANATION
+        </div>
+        <h2 id="dt-heading">Decision Tree</h2>
+        <p className="deck-subtitle">One Tree. One Decision.</p>
+      </div>
+
+      <DecisionTreeViz />
+
+      {/* Seed: the small cyan DT symbol expands into the root. */}
+      <div className="dt-seed" style={{ left: pctX(680), top: pctY(180) }}>
+        <ModelSymbol kind="dt" />
+      </div>
+
+      {/* ── Stage B: structure callouts ── */}
+      <div className="dt-callout reveal" style={{ ...at(2.6), left: pctX(522), top: pctY(112), width: "22%", textAlign: "center" }}>
+        Root Node — where the decision begins.
+      </div>
+      <div className="dt-callout reveal" style={{ ...at(2.9), left: pctX(190), top: pctY(330), width: "15%" }}>
+        Decision Nodes — test feature-based conditions.
+      </div>
+      <div className="dt-callout reveal" style={{ ...at(3.2), left: pctX(930), top: pctY(225), width: "13%" }}>
+        Branches — represent the possible outcomes.
+      </div>
+      <div className="dt-callout reveal" style={{ ...at(3.5), left: pctX(116), top: pctY(602), width: "20%", textAlign: "center" }}>
+        Leaf Nodes — provide the final classification.
+      </div>
+
+      {/* ── Explanatory panel (far right) ── */}
+      <div className="dt-panel reveal" style={{ ...at(3.0), left: pctX(1200), top: pctY(180), width: "14%" }}>
+        <p className="dt-def">
+          A Decision Tree classifies data by repeatedly splitting it according
+          to feature-based conditions until it reaches a prediction.
+        </p>
+        <h4>Advantages</h4>
+        <ul>
+          <li>Easy to understand and interpret.</li>
+          <li>Clear feature-based decision paths.</li>
+        </ul>
+        <h4>Limitations</h4>
+        <ul>
+          <li>Can overfit training data.</li>
+          <li>Small training-data changes can alter its structure.</li>
+        </ul>
+        <p className="dt-role">Role in X-IDS: an initial baseline model.</p>
+      </div>
+
+      {/* ── Stage C: feature conditions (illustrative) ── */}
+      <div className="dt-cond reveal" style={{ ...at(5.8), left: pctX(548), top: pctY(250) }}>
+        RST Flag Count &gt; 0?
+      </div>
+      <div className="dt-cond reveal" style={{ ...at(7.5), left: pctX(930), top: pctY(282), transform: "translateX(-50%)" }}>
+        Bwd Packet Length Max &gt; threshold?
+      </div>
+
+      {/* ── Classification result (illustrative only) ── */}
+      <div className="dt-class reveal" style={{ ...at(9.0), left: pctX(1080), top: pctY(602), transform: "translateX(-50%)" }}>
+        <strong>Illustrative Example → BENIGN</strong>
+        <span>Illustrative path — not an actual model prediction.</span>
+      </div>
+
+      {/* ── Final cinematic question ── */}
+      <div className="dt-question reveal" style={{ ...at(9.4), left: "30%", top: pctY(632), width: "40%" }}>
+        What if one tree isn't enough?
+      </div>
+    </section>
+  );
+}

@@ -15,6 +15,7 @@ import { PreprocessingSlide } from "./PreprocessingSlide";
 import { FeaturesSlide } from "./FeaturesSlide";
 import { ImbalanceSlide } from "./ImbalanceSlide";
 import { MLApproachSlide } from "./MLApproachSlide";
+import { DecisionTreeSlide } from "./DecisionTreeSlide";
 import { FeatureFlow } from "./FeatureFlow";
 import { usePlayback } from "./usePlayback";
 import { usePresentation } from "./usePresentation";
@@ -371,6 +372,18 @@ function Scene() {
           <MLApproachSlide active={deck.slide.id === "ml"} />
           <DeckBar
             position={10}
+            navigate={deck.navigate}
+            fullscreen={fullscreen}
+          />
+        </SlideCanvas>
+
+        <SlideCanvas
+          active={deck.slide.id === "dt"}
+          className="dt-canvas"
+        >
+          <DecisionTreeSlide active={deck.slide.id === "dt"} />
+          <DeckBar
+            position={11}
             navigate={deck.navigate}
             fullscreen={fullscreen}
           />
