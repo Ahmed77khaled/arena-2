@@ -71,7 +71,7 @@ export function DecisionTreeSlide({ active }: { active: boolean }) {
       </div>
 
       {/* ── Classification result (illustrative only) ── */}
-      <div className="dt-class reveal" style={{ ...at(9.0), left: pctX(846), top: pctY(602), width: "25%" }}>
+      <div className="dt-class reveal" style={{ ...at(9.0), left: pctX(905), top: pctY(580), width: "27%" }}>
         <strong>Illustrative Example → BENIGN</strong>
         <span>Illustrative path — not an actual model prediction.</span>
       </div>
