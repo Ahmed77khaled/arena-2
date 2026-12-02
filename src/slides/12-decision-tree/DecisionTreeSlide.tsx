@@ -37,7 +37,7 @@ export function DecisionTreeSlide({ active }: { active: boolean }) {
       <div className="dt-callout reveal" style={{ ...at(2.9), left: pctX(190), top: pctY(330), width: "15%" }}>
         Decision Nodes — ask yes/no questions.
       </div>
-      <div className="dt-callout reveal" style={{ ...at(3.2), left: pctX(930), top: pctY(225), width: "13%" }}>
+      <div className="dt-callout reveal" style={{ ...at(3.2), left: pctX(790), top: pctY(228), width: "22%", maxWidth: "none", textAlign: "center" }}>
         Branches — possible answers.
       </div>
       <div className="dt-callout reveal" style={{ ...at(3.5), left: pctX(116), top: pctY(602), width: "20%", textAlign: "center" }}>
@@ -66,7 +66,7 @@ export function DecisionTreeSlide({ active }: { active: boolean }) {
       <div className="dt-cond reveal" style={{ ...at(5.8), left: pctX(548), top: pctY(250) }}>
         RST Flag Count &gt; 0?
       </div>
-      <div className="dt-cond reveal" style={{ ...at(7.5), left: pctX(796), top: pctY(270), width: "19%", textAlign: "center" }}>
+      <div className="dt-cond reveal" style={{ ...at(7.5), left: pctX(790), top: pctY(266), width: "max-content", textAlign: "center" }}>
         Bwd Packet Length Max &gt; threshold?
       </div>
 
