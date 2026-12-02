@@ -232,3 +232,14 @@
   color: #eef8fd;
   box-shadow: 0 0 22px #4bdcf577;
 }
+
+/* Audience-first readability pass. */
+.dt-callout { font: 600 1.12cqw/1.2 Arial, sans-serif; color: #d4e4ef; letter-spacing: 0; }
+.dt-panel { font: 500 1.19cqw/1.2 Arial, sans-serif; color: #d4e4ef; padding: 0.55cqw 0.65cqw; }
+.dt-panel p { margin: 0 0 0.35cqw; }
+.dt-panel h4 { font: 700 1.32cqw/1.2 Arial, sans-serif; margin: 0.45cqw 0 0.15cqw; letter-spacing: 0; }
+.dt-panel ul { margin-left: 0.9cqw; }
+.dt-cond { font-size: 0.99cqw; }
+.dt-class strong { font-size: 1.14cqw; }
+.dt-class span { font-size: 0.85cqw; }
+.dt-question { font: 700 1.95cqw/1.2 Arial, sans-serif; }

@@ -18,3 +18,7 @@ This review branch is based on the organized ChatGPT version. Slides 03 and 05 a
 6. Only after reviewing the existing 13 slides, design Slide 14.
 
 Pilot visual verification is still required. No blanket font override; it could break absolute-positioned layouts.
+
+## Full checkpoint pass
+
+The approved 03/05 changes are retained. Slides 01, 02, 04, 06–13 have now received individually scoped typography/layout/copy edits. Technical figures, team identities and roles, the 13-slide order, existing visualization geometry, motion timings (apart from earlier RF disclaimer), keyboard/touch controls and background are unchanged. Smaller labels are deliberately retained where the 16:9 chart geometry requires it; the 18–22px target is for main narrative text, not a universal minimum. The final RF design is still a candidate, not a selection over Arena. No slide 14 has been added. Build and browser review must verify these changes before approval.

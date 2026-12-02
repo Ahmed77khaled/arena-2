@@ -304,3 +304,18 @@
   color: #eff3ff;
   font: 700 1.48cqw/1.35 "Courier New", monospace;
 }
+
+/* Audience-first readability pass. */
+.rf-explainer { left: 76%; width: 21%; top: 23%; font: 500 1.22cqw/1.2 Arial, sans-serif; padding: 0.6cqw 0.7cqw; color: #d4e4ef; }
+.rf-explainer .rf-definition { font-size: 1.35cqw; font-weight: 700; }
+.rf-explainer h3 { font: 700 1.27cqw/1.15 Arial, sans-serif; margin: 0.4cqw 0 0.12cqw; }
+.rf-explainer p { margin-bottom: 0.3cqw; }
+.rf-role { font-style: normal; }
+.rf-vote span { font-size: 0.78cqw; letter-spacing: 0.04em; }
+.rf-vote strong { font-size: 1.22cqw; letter-spacing: 0; }
+.rf-voting-caption { font-size: 1.18cqw; letter-spacing: 0; }
+.rf-voting-result span { font-size: 0.82cqw; }
+.rf-voting-result strong { font-size: 1.75cqw; }
+.rf-voting-result small { font-size: 0.9cqw; }
+.rf-demo-note { left: 12.5%; width: 61.5%; top: 75.2%; text-align: center; font-size: 0.91cqw; letter-spacing: 0; }
+.rf-question { left: 12.5%; width: 61.5%; top: 79%; font: 700 1.85cqw/1.2 Arial, sans-serif; padding: 0.55cqw 0.8cqw; }

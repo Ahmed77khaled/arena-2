@@ -86,6 +86,7 @@ export function ArchitectureSlide() {
           <em /> SYSTEM DESIGN
         </div>
         <h2 id="arch-heading">System Architecture</h2>
+        <p className="plain-lead">Train the model first. Then classify traffic in the dashboard.</p>
       </div>
 
       <div className="slide-figure reveal" style={at(0.3)}>

@@ -166,3 +166,12 @@
   letter-spacing: 0.04em;
   color: #66808f;
 }
+
+/* Audience-first readability pass. */
+.im-stat-label { font-size: 0.95cqw; letter-spacing: 0.05em; color: #c3d9e6; }
+.im-stat-sub { font-size: 1.2cqw; line-height: 1.18; color: #d4e4ef; }
+.im-take { padding: 0.5cqw 0.6cqw; font-size: 1.35cqw; line-height: 1.2; }
+.im-note { top: 72%; font-size: 1.15cqw; line-height: 1.24; color: #c5dbe8; border: 0; padding: 0; }
+.im-cnote { font-size: 0.9cqw; line-height: 1.2; color: #b8cddc; border: 0; padding: 0; }
+.im-rowlb { font-size: 0.88cqw; letter-spacing: 0; }
+.im-count { font-size: 0.98cqw; letter-spacing: 0; }

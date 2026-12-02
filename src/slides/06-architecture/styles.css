@@ -75,3 +75,9 @@
   line-height: 1.2;
   color: #e8f4fb;
 }
+
+/* Audience-first readability pass. */
+.arch-slide .plain-lead { margin: 0.45cqw 0 0; padding: 0; border: 0; font-size: 1.35cqw; line-height: 1.2; color: #d4e4ef; }
+.zone-chip { font-size: 0.86cqw; letter-spacing: 0.05em; }
+.arch-label strong { font-size: 1.27cqw; line-height: 1.12; }
+.arch-label { gap: 0.35cqw; }

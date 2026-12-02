@@ -90,8 +90,8 @@ const LAUNCH = {
   check("11 counter: 1,667,777 train rows", ml.train === "1,667,777", ml.train);
   check("11 counter: 416,945 test rows", ml.test === "416,945", ml.test);
   check("11 takeaway exact", ml.takeaway === "Same Data Split. Fair Model Comparison.", ml.takeaway);
-  check("11 cinematic question exact", ml.question === "How can a machine learn to make a decision?", ml.question);
-  check("11 baseline note exact", ml.baseline === "Starting with a Balanced Decision Tree Baseline before Ensemble & Boosting models.", ml.baseline);
+  check("11 cinematic question exact", ml.question === "How does a machine make a decision?", ml.question);
+  check("11 baseline note exact", ml.baseline === "Start with one balanced Decision Tree, then compare it with Random Forest and XGBoost.", ml.baseline);
   check("11 three model cards", ml.cards === 3, String(ml.cards));
   check("11 DT symbol visible + drawn", ml.dt.present && ml.dt.visible && ml.dt.drawn, JSON.stringify(ml.dt));
   check("11 RF symbol visible + drawn", ml.rf.present && ml.rf.visible && ml.rf.drawn, JSON.stringify(ml.rf));

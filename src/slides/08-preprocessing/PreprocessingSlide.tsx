@@ -19,11 +19,11 @@ const SOURCES = [
 /* Exact preprocessing operations — no resampling, no invented statistics. */
 const STEPS: { n: string; t: string; s: string; cut?: boolean; fd?: string }[] = [
   { n: "01", t: "COMBINE", s: "5 CSV → 1" },
-  { n: "02", t: "REPLACE INF", s: "∞ → NaN" },
-  { n: "03", t: "IMPUTE", s: "median · mode" },
-  { n: "04", t: "DEDUPE", s: "−15,253 rows", cut: true, fd: "3.4s" },
-  { n: "05", t: "CONFLICT", s: "−1 record", cut: true, fd: "4.05s" },
-  { n: "06", t: "LABEL MERGE", s: "classes unified" },
+  { n: "02", t: "FIX INFINITY", s: "∞ → NaN" },
+  { n: "03", t: "FILL GAPS", s: "median · mode" },
+  { n: "04", t: "REMOVE COPIES", s: "−15,253 rows", cut: true, fd: "3.4s" },
+  { n: "05", t: "FIX CONFLICT", s: "−1 record", cut: true, fd: "4.05s" },
+  { n: "06", t: "MERGE LABELS", s: "classes unified" },
 ];
 
 /* Row count only moves when a removal step completes:
@@ -68,6 +68,7 @@ export function PreprocessingSlide({ active }: { active: boolean }) {
           <em /> CLEANING PIPELINE
         </div>
         <h2 id="pre-heading">Data Preprocessing</h2>
+        <p className="plain-lead">Clean the records so the model can learn from reliable data.</p>
       </div>
 
       <div className="slide-figure reveal" style={at(0.3)}>

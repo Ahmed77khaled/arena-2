@@ -203,16 +203,15 @@ export function FeaturesSlide({ active }: { active: boolean }) {
       </ul>
 
       <p className="fx-note reveal" style={at(2.0)}>
-        Identifiers would let the model memorise hosts, not behaviour.
+        Learn traffic behaviour, not device identities.
       </p>
 
       <p className="fx-take reveal" style={at(2.35)}>
-        Prevents Data Leakage &amp; Host-Memorisation Overfitting
+        Features = clues, such as packet size and traffic speed.
       </p>
 
       <p className="fx-constraint reveal" style={at(2.7)}>
-        No model-based feature selection was applied — the 84 inputs are the
-        prepared numeric columns, not an ML-ranked subset.
+        No model-based feature selection was applied. All 84 prepared numeric inputs are used. Removing identifiers helps prevent data leakage.
       </p>
 
       {/* Donut centre + the nine proportional group labels. */}

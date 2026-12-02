@@ -234,3 +234,14 @@
 .pre-math b {
   color: #70deef;
 }
+
+/* Audience-first readability pass. */
+.pre-slide .plain-lead { margin: 0.4cqw 0 0; border: 0; padding: 0; color: #d4e4ef; font-size: 1.35cqw; line-height: 1.2; }
+.pre-step { padding: 0.45cqw 0.5cqw; gap: 0.12cqw; }
+.pre-step strong { font-size: 1.13cqw; line-height: 1.1; overflow-wrap: normal; }
+.pre-step span { font: 500 0.9cqw/1.1 Arial, sans-serif; color: #d4e4ef; }
+.pre-src-name { font-size: 0.85cqw; letter-spacing: 0.03em; }
+.pre-src-n { font-size: 0.97cqw; }
+.pre-hub-label { font-size: 0.9cqw; letter-spacing: 0.06em; }
+.pre-rows-label { font-size: 0.95cqw; letter-spacing: 0.06em; }
+.pre-math { font-size: 1.4cqw; letter-spacing: 0.02em; }

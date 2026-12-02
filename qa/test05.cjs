@@ -286,8 +286,8 @@ const comma = (n) => n.toLocaleString("en-US");
     pre0.hub.replace(/\s+/g, " "));
   check("08 six stage cards exact",
     JSON.stringify(pre0.steps) === JSON.stringify([
-      "01 COMBINE 5 CSV → 1", "02 REPLACE INF ∞ → NaN", "03 IMPUTE median · mode",
-      "04 DEDUPE −15,253 rows", "05 CONFLICT −1 record", "06 LABEL MERGE classes unified"]),
+      "01 COMBINE 5 CSV → 1", "02 FIX INFINITY ∞ → NaN", "03 FILL GAPS median · mode",
+      "04 REMOVE COPIES −15,253 rows", "05 FIX CONFLICT −1 record", "06 MERGE LABELS classes unified"]),
     pre0.steps.join(" | "));
   check("08 five chain arrows, two cut flags",
     pre0.arrows === 5 && pre0.cuts === 2, `arrows=${pre0.arrows} cuts=${pre0.cuts}`);

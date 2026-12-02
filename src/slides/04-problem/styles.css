@@ -135,3 +135,12 @@
   color: #ffb3a6;
   font-weight: 700;
 }
+
+/* Audience-first readability pass. */
+.traffic-panel { top: 51%; width: 39%; padding: 1cqw 1.2cqw; gap: 1cqw; }
+.panel-stat { min-width: 10cqw; }
+.panel-text h3 { font-size: 1.55cqw; line-height: 1.12; }
+.panel-text li { font-size: 1.35cqw; line-height: 1.22; color: #d4e4ef; padding-top: 0.18cqw; padding-bottom: 0.18cqw; }
+.stat-label { font-size: 0.9cqw; letter-spacing: 0.04em; color: #c5dbe8; }
+.attack-chips li { font-size: 0.85cqw; letter-spacing: 0.03em; }
+.challenge { top: 80%; font-size: 1.5cqw; font-weight: 600; }

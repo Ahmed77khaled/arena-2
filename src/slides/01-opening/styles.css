@@ -42,3 +42,12 @@ time strong {
   color: #a9d3e3;
 }
 .portrait {
+
+/* Audience-first readability pass. */
+.opening-slide main { top: 23%; width: 48%; }
+.opening-slide main p { font-size: 1.35cqw; line-height: 1.35; color: #d4e4ef; }
+.opening-credit { font-size: 0.85cqw; line-height: 1.35; letter-spacing: 0.055em; color: #b2ccdc; }
+@media (max-width: 950px) and (orientation: landscape) {
+  .opening-slide main p { font-size: max(10px, 1.35cqw); }
+  .opening-slide .opening-credit { font-size: max(8px, 0.85cqw); }
+}

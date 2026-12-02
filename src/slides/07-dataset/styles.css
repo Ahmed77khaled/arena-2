@@ -58,3 +58,12 @@
   letter-spacing: 0.18em;
   color: #70deef;
 }
+
+/* Audience-first readability pass. */
+.ds-stats { gap: 2cqw; }
+.ds-stat-label { font-size: 1cqw; letter-spacing: 0.06em; color: #bed7e6; }
+.ds-stat-sub { font-size: 1.35cqw; line-height: 1.25; color: #d4e4ef; }
+.ds-stat-row { gap: 1.7cqw; }
+.ds-stat-row .ds-stat { min-width: 0; flex: 1; }
+.ds-count { font-size: 1.08cqw; letter-spacing: 0; }
+.ds-day { font-size: 0.85cqw; letter-spacing: 0.04em; }

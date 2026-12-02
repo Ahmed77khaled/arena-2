@@ -32,35 +32,34 @@ export function DecisionTreeSlide({ active }: { active: boolean }) {
 
       {/* ── Stage B: structure callouts ── */}
       <div className="dt-callout reveal" style={{ ...at(2.6), left: pctX(522), top: pctY(112), width: "22%", textAlign: "center" }}>
-        Root Node — where the decision begins.
+        Root Node — first question.
       </div>
       <div className="dt-callout reveal" style={{ ...at(2.9), left: pctX(190), top: pctY(330), width: "15%" }}>
-        Decision Nodes — test feature-based conditions.
+        Decision Nodes — ask yes/no questions.
       </div>
       <div className="dt-callout reveal" style={{ ...at(3.2), left: pctX(930), top: pctY(225), width: "13%" }}>
-        Branches — represent the possible outcomes.
+        Branches — possible answers.
       </div>
       <div className="dt-callout reveal" style={{ ...at(3.5), left: pctX(116), top: pctY(602), width: "20%", textAlign: "center" }}>
-        Leaf Nodes — provide the final classification.
+        Leaf Nodes — final class.
       </div>
 
       {/* ── Explanatory panel (far right) ── */}
-      <div className="dt-panel reveal" style={{ ...at(3.0), left: pctX(1200), top: pctY(180), width: "14%" }}>
+      <div className="dt-panel reveal" style={{ ...at(3.0), left: pctX(1136), top: pctY(180), width: "17.5%" }}>
         <p className="dt-def">
-          A Decision Tree classifies data by repeatedly splitting it according
-          to feature-based conditions until it reaches a prediction.
+          A tree asks simple questions about traffic until it reaches a decision.
         </p>
         <h4>Advantages</h4>
         <ul>
-          <li>Easy to understand and interpret.</li>
-          <li>Clear feature-based decision paths.</li>
+          <li>Easy to follow.</li>
+          <li>Shows why it chose a class.</li>
         </ul>
         <h4>Limitations</h4>
         <ul>
-          <li>Can overfit training data.</li>
-          <li>Small training-data changes can alter its structure.</li>
+          <li>Can memorise training data (overfit).</li>
+          <li>Small data changes can alter the tree.</li>
         </ul>
-        <p className="dt-role">Role in X-IDS: an initial baseline model.</p>
+        <p className="dt-role">Role in X-IDS: baseline model.</p>
       </div>
 
       {/* ── Stage C: feature conditions (illustrative) ── */}
@@ -78,7 +77,7 @@ export function DecisionTreeSlide({ active }: { active: boolean }) {
       </div>
 
       {/* ── Final cinematic question ── */}
-      <div className="dt-question reveal" style={{ ...at(9.4), left: "30%", top: pctY(642), width: "40%" }}>
+      <div className="dt-question reveal" style={{ ...at(9.4), left: "26%", top: pctY(642), width: "48%" }}>
         What if one tree isn't enough?
       </div>
     </section>

@@ -132,3 +132,22 @@
     font-size: max(8px, 0.82cqw);
   }
 }
+
+/* Keep dense labels proportional in phone landscape; core prose stays readable. */
+@media (max-width: 950px) and (orientation: landscape) {
+  .problem-slide .panel-text li { font-size: max(10px, 1.35cqw); }
+  .problem-slide .panel-text h3 { font-size: max(11px, 1.55cqw); }
+  .problem-slide .challenge { font-size: max(11px, 1.5cqw); }
+  .arch-slide .plain-lead, .pre-slide .plain-lead { font-size: max(10px, 1.35cqw); }
+  .arch-slide .arch-label strong { font-size: max(9px, 1.27cqw); }
+  .ds-slide .ds-stat-sub { font-size: max(10px, 1.35cqw); }
+  .pre-slide .pre-step strong { font-size: max(8px, 1.13cqw); }
+  .pre-slide .pre-step span { font-size: max(7px, 0.9cqw); }
+  .fx-slide .fx-note, .fx-slide .fx-take { font-size: max(9px, 1.22cqw); }
+  .fx-slide .fx-constraint { font-size: max(7px, 0.98cqw); }
+  .im-slide .im-take, .im-slide .im-stat-sub { font-size: max(9px, 1.2cqw); }
+  .im-slide .im-note { font-size: max(8px, 1.15cqw); }
+  .dt-slide .dt-panel, .rf-slide .rf-explainer { font-size: max(8px, 1.15cqw); }
+  .dt-slide .dt-panel h4, .rf-slide .rf-explainer h3 { font-size: max(9px, 1.2cqw); }
+  .dt-slide .dt-question, .rf-slide .rf-question { font-size: max(12px, 1.85cqw); }
+}

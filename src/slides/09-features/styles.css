@@ -194,3 +194,15 @@
   width: 10.42%;
   text-align: center;
 }
+
+/* Audience-first readability pass. */
+.fx-lane { font-size: 0.85cqw; letter-spacing: 0.03em; }
+.fx-lane b { font-size: 1.35cqw; }
+.fx-ex-head { font-size: 0.9cqw; letter-spacing: 0.04em; }
+.fx-chip { font-size: 0.9cqw; letter-spacing: 0; color: #c1d4df; }
+.fx-note, .fx-take, .fx-constraint { border: 0; padding: 0; }
+.fx-note { top: 63.5%; font-size: 1.22cqw; line-height: 1.2; color: #d4e4ef; }
+.fx-take { top: 69.1%; font-size: 1.35cqw; line-height: 1.22; background: none; }
+.fx-constraint { top: 77.4%; font-size: 0.98cqw; line-height: 1.25; color: #b8cddc; }
+.fx-gpos { font-size: 0.92cqw; letter-spacing: 0; }
+.fx-center span { font-size: 0.94cqw; letter-spacing: 0.08em; }
