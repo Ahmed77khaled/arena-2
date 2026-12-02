@@ -89,7 +89,6 @@ export function ObjectivesSlide() {
       </ol>
       <div className="obj-takeaway reveal" style={at(3.8)}>
         <strong>From raw network data to a clear security decision.</strong>
-        <span>Upload a CSV file and view the predicted traffic class.</span>
       </div>
     </section>
   );
