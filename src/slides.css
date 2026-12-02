@@ -384,20 +384,20 @@
 .intro-points {
   position: absolute;
   left: 6.8%;
-  top: 30%;
-  width: 33.5%;
+  top: 25.2%;
+  width: 34%;
   margin: 0;
   padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 1.4cqw;
+  gap: 1.1cqw;
 }
 .intro-points li {
   display: flex;
   gap: 1.1cqw;
   align-items: flex-start;
-  padding: 1.1cqw 1.3cqw;
+  padding: 0.95cqw 1.15cqw;
   border: 1px solid #23465c;
   border-top-color: #3d8aa8;
   border-left-width: 2px;
@@ -427,20 +427,49 @@
 .intro-points li.automate .point-index {
   color: #f0b45c;
 }
+/* Section headings: 23–28px at 1366×768 (1.75cqw ≈ 23.9px). */
 .intro-points h3 {
   margin: 0 0 0.45cqw;
-  font-size: 1.3cqw;
+  font-size: 1.75cqw;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: #eef8fd;
 }
+/* Primary explanatory text: 18–22px at 1366×768 (1.42cqw ≈ 19.4px). */
 .intro-points p {
   margin: 0;
   border: 0;
   padding: 0;
-  font-size: 0.95cqw;
+  font-size: 1.42cqw;
   line-height: 1.5;
-  color: #a6bbc9;
+  color: #b9cdda;
+}
+
+/* Closing key message for Slide 03 — centred, one idea, no jargon. */
+.intro-takeaway {
+  position: absolute;
+  left: 6.8%;
+  top: 77.5%;
+  width: 34%;
+  padding: 0.85cqw 1.1cqw;
+  border: 1px solid #2d5a74;
+  border-left: 3px solid #3fd2ff;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #0a1d2e55 0%, #07131fd9 78%);
+  text-align: center;
+  box-shadow: 0 0 24px #1d3f6355;
+}
+.intro-takeaway p {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  font-size: 1.42cqw;
+  line-height: 1.45;
+  color: #d7ecf7;
+}
+.intro-takeaway strong {
+  color: #66e6ff;
+  font-weight: 700;
 }
 
 /* Positioning chips over the traffic stage (frame % coordinates). */
@@ -1099,12 +1128,12 @@
   text-align: right;
 }
 .obj-meta span {
-  font: 0.7cqw "Courier New", monospace;
-  letter-spacing: 0.1em;
+  font: 1.02cqw "Courier New", monospace;
+  letter-spacing: 0.08em;
   color: #87c2d8;
   border: 1px solid #23465c;
   background: rgba(7, 19, 31, 0.6);
-  padding: 0.32cqw 0.7cqw;
+  padding: 0.38cqw 0.8cqw;
   white-space: nowrap;
 }
 .obj-stages,
@@ -1130,7 +1159,7 @@
   justify-content: center;
   height: 1.85cqw;
   padding: 0 0.75cqw;
-  font: 700 0.72cqw "Courier New", monospace;
+  font: 700 0.8cqw "Courier New", monospace;
   letter-spacing: 0.2em;
   color: #66e6ff;
   border: 1px solid rgba(102, 230, 255, 0.55);
@@ -1149,20 +1178,60 @@
   height: 100%;
 }
 .obj-stage h3 {
-  margin: 0.95cqw 0 0;
-  font-size: 1.4cqw;
+  margin: 0.8cqw 0 0;
+  font-size: 1.85cqw;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: #eef8fd;
 }
+/* Purpose line — plain language first (18–22px at 1366×768). */
 .obj-stage p {
-  margin: 0.5cqw 0 0;
+  margin: 0.45cqw 0 0;
   width: 100%;
   border: 0;
   padding: 0;
-  font-size: 0.95cqw;
-  line-height: 1.5;
-  color: #a6bbc9;
+  font-size: 1.5cqw;
+  line-height: 1.4;
+  color: #cfe6f2;
+}
+/* Technical detail — the scientific term, secondary size, mono for the
+   numbers and tool names (14–16px at 1366×768). */
+.obj-detail {
+  display: block;
+  margin: 0.45cqw 0 0;
+  width: 100%;
+  font-family: "Courier New", monospace;
+  font-size: 1.05cqw;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  color: #8fb3c7;
+}
+
+/* Central takeaway for Slide 05 — the project's single objective. */
+.obj-takeaway {
+  position: absolute;
+  left: 6.8%;
+  right: 6.8%;
+  top: 72.5%;
+  padding: 1cqw 2cqw;
+  border-top: 1px solid #2d4a6b;
+  border-bottom: 1px solid #2d4a6b;
+  background: linear-gradient(180deg, #0a1d2e00 0%, #0a1d2e88 55%, #0a1d2e00 100%);
+  text-align: center;
+}
+.obj-takeaway p {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  font-size: 2.1cqw;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #eef8fd;
+}
+.obj-takeaway strong {
+  color: #66e6ff;
+  font-weight: 700;
 }
 
 /* ── Slide 06 HTML: zone chips + nine labelled nodes ───────────────── */
@@ -3501,10 +3570,23 @@
   .deck-title h2 {
     font-size: max(22px, 4.2cqw);
   }
-  .intro-points h3 {
-    font-size: max(11px, 1.3cqw);
+  .intro-points {
+    top: 25.5%;
+    gap: 0.7cqw;
   }
-  .intro-points p,
+  .intro-points li {
+    padding: 0.6cqw 0.8cqw;
+  }
+  .intro-points h3 {
+    font-size: max(13px, 1.75cqw);
+  }
+  .intro-points p {
+    font-size: max(11px, 1.42cqw);
+  }
+  .intro-takeaway {
+    /* No vertical room on phone landscape — the cards and footer win. */
+    display: none;
+  }
   .panel-text li {
     font-size: max(9px, 0.95cqw);
   }
@@ -3531,15 +3613,27 @@
     font-size: max(10px, 1.15cqw);
   }
   .stage-pill {
-    font-size: max(7px, 0.72cqw);
+    font-size: max(9px, 0.8cqw);
   }
   .obj-stage h3 {
-    font-size: max(11px, 1.4cqw);
+    font-size: max(13px, 1.85cqw);
   }
   .obj-stage p {
-    font-size: max(9px, 0.95cqw);
+    font-size: max(11px, 1.5cqw);
   }
-  .obj-meta span,
+  .obj-detail {
+    font-size: max(9px, 1.05cqw);
+  }
+  .obj-takeaway {
+    top: 70%;
+    padding: 0.5cqw 1cqw;
+  }
+  .obj-takeaway p {
+    font-size: max(15px, 2.1cqw);
+  }
+  .obj-meta span {
+    font-size: max(9px, 1.02cqw);
+  }
   .zone-chip,
   .arch-label em {
     font-size: max(7px, 0.68cqw);

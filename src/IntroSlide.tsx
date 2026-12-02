@@ -2,26 +2,28 @@ import type { CSSProperties } from "react";
 
 const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
 
+/* Simple meaning first, scientific term second — written for an audience
+   with no networking or security background. */
 const points = [
   {
     id: "01",
     tone: "traffic",
     title: "Network Traffic",
-    body: "Data exchanged between hosts, summarised as flows (ports, protocol, duration, packets, bytes).",
+    body: "Every login, call or download between devices is one network flow.",
     reveal: 1.1,
   },
   {
     id: "02",
     tone: "intrusion",
     title: "Network Intrusion",
-    body: "Malicious activity such as DoS/DDoS, port scans, brute force, web attacks and botnets.",
+    body: "Most flows are normal; an intrusion hides an attack inside them.",
     reveal: 2.8,
   },
   {
     id: "03",
     tone: "automate",
     title: "Why Automate",
-    body: "Millions of flows and evolving attacks: ML learns patterns from labelled traffic.",
+    body: "Millions of flows pass daily. Machine learning learns normal, flags the rest.",
     reveal: 3.8,
   },
 ];
@@ -46,6 +48,12 @@ export function IntroSlide() {
           </li>
         ))}
       </ol>
+      <div className="intro-takeaway reveal" style={at(3.9)}>
+        <p>
+          X-IDS watches this traffic <strong>automatically</strong> — and flags
+          the attacks.
+        </p>
+      </div>
       <div className="ml-chip reveal" style={at(3.8)}>
         <i /> ML ANALYSIS LAYER
       </div>

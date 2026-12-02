@@ -158,8 +158,16 @@ const matrixXY = (t) => {
     pts: document.querySelectorAll(".intro-points li").length,
     visible: [...document.querySelectorAll(".intro-points li")].every((li) => parseFloat(getComputedStyle(li).opacity) > 0.9),
     ml: parseFloat(getComputedStyle(document.querySelector(".ml-layer")).opacity),
+    take: parseFloat(getComputedStyle(document.querySelector(".intro-takeaway")).opacity),
+    takeText: document.querySelector(".intro-takeaway p")?.textContent || "",
   }));
   check("Intro renders + reveals", introOk.pts === 3 && introOk.visible && introOk.ml > 0.9, JSON.stringify(introOk));
+  // Readability review: plain-language key message under the cards.
+  check(
+    "Intro takeaway banner visible with key message",
+    introOk.take > 0.9 && /watches this traffic/.test(introOk.takeText) && /flags\s+the attacks/.test(introOk.takeText.replace(/\s+/g, " ")),
+    `take=${introOk.take} "${introOk.takeText.replace(/\s+/g, " ")}"`
+  );
 
   await page.keyboard.press("ArrowRight");
   await sleep(3300);
@@ -175,7 +183,7 @@ const matrixXY = (t) => {
 
   // ══ 3. Slide 05 — Project Objectives ════════════════════════════════
   await page.keyboard.press("ArrowRight");
-  await sleep(4700); // last stage reveal 3.5s + 0.75s
+  await sleep(5700); // last stage reveal 3.5s + 0.75s, takeaway 4.55s + 0.75s
   s = await slideState();
   check("ArrowRight → 05 objectives", s.slide === "objectives", s.slide);
   check("Deck bar on 05 shows PROJECT OBJECTIVES / 05", s.seq === "PROJECT OBJECTIVES" && s.num === "05", `${s.num} ${s.seq}`);
@@ -188,7 +196,10 @@ const matrixXY = (t) => {
     const frames = document.querySelector(".frame").getBoundingClientRect();
     return {
       titles: stages.map((el) => el.querySelector("h3")?.textContent),
-      descs: stages.map((el) => el.querySelector("p")?.textContent),
+      purposes: stages.map((el) => el.querySelector(".obj-purpose")?.textContent),
+      details: stages.map((el) => el.querySelector(".obj-detail")?.textContent),
+      take: parseFloat(getComputedStyle(document.querySelector(".obj-takeaway")).opacity),
+      takeText: document.querySelector(".obj-takeaway p")?.textContent || "",
       pills: stages.map((el) => el.querySelector(".stage-pill")?.textContent),
       meta: [...document.querySelectorAll(".obj-meta span")].map((el) => el.textContent),
       reveals: stages.map((el) => parseFloat(getComputedStyle(el).opacity)),
@@ -216,16 +227,36 @@ const matrixXY = (t) => {
     JSON.stringify(obj.titles) === JSON.stringify(["Analyze", "Extract", "Train", "Detect", "Deliver"]),
     obj.titles.join(", ")
   );
+  // Readability review: purpose (plain language) first, technical detail
+  // second. Replaces the legacy single-line descriptions — all technical
+  // facts (CIC-IDS2017, 84 features, three models, BENIGN + 26, the
+  // dashboard stack) are preserved in the detail line.
   check(
-    "05 five descriptions exact",
-    JSON.stringify(obj.descs) === JSON.stringify([
-      "Study CIC-IDS2017 flow records.",
-      "84 numeric flow features.",
-      "Decision Tree, Random Forest, XGBoost.",
-      "BENIGN + 26 attack classes.",
-      "CSV upload, FastAPI, React dashboard.",
+    "05 five purposes exact (plain language first)",
+    JSON.stringify(obj.purposes) === JSON.stringify([
+      "Understand the traffic",
+      "Find the useful clues",
+      "Train and compare models",
+      "Tell normal from attacks",
+      "Explain results clearly",
     ]),
-    obj.descs.join(" / ")
+    obj.purposes.join(" / ")
+  );
+  check(
+    "05 five technical details exact (facts preserved)",
+    JSON.stringify(obj.details) === JSON.stringify([
+      "CIC-IDS2017 flow records",
+      "84 numeric flow features",
+      "Decision Tree · Random Forest · XGBoost",
+      "BENIGN + 26 attack classes",
+      "CSV upload → FastAPI → React dashboard",
+    ]),
+    obj.details.join(" / ")
+  );
+  check(
+    "05 central takeaway visible with objective summary",
+    obj.take > 0.9 && /clear, trustworthy answers/.test(obj.takeText) && /Turn millions of network flows/.test(obj.takeText.replace(/\s+/g, " ")),
+    `take=${obj.take} "${obj.takeText.replace(/\s+/g, " ")}"`
   );
   check("05 pills 01–05", JSON.stringify(obj.pills) === JSON.stringify(["01", "02", "03", "04", "05"]), obj.pills.join(","));
   check(

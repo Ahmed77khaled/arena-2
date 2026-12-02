@@ -36,12 +36,39 @@ const icons: ReactNode[] = [
   </>,
 ];
 
+/* Stage name (technical) → plain-language purpose → preserved technical
+   fact. Understanding first, terminology second. */
 const stages = [
-  { n: "01", title: "Analyze", desc: "Study CIC-IDS2017 flow records." },
-  { n: "02", title: "Extract", desc: "84 numeric flow features." },
-  { n: "03", title: "Train", desc: "Decision Tree, Random Forest, XGBoost." },
-  { n: "04", title: "Detect", desc: "BENIGN + 26 attack classes." },
-  { n: "05", title: "Deliver", desc: "CSV upload, FastAPI, React dashboard." },
+  {
+    n: "01",
+    title: "Analyze",
+    purpose: "Understand the traffic",
+    detail: "CIC-IDS2017 flow records",
+  },
+  {
+    n: "02",
+    title: "Extract",
+    purpose: "Find the useful clues",
+    detail: "84 numeric flow features",
+  },
+  {
+    n: "03",
+    title: "Train",
+    purpose: "Train and compare models",
+    detail: "Decision Tree · Random Forest · XGBoost",
+  },
+  {
+    n: "04",
+    title: "Detect",
+    purpose: "Tell normal from attacks",
+    detail: "BENIGN + 26 attack classes",
+  },
+  {
+    n: "05",
+    title: "Deliver",
+    purpose: "Explain results clearly",
+    detail: "CSV upload → FastAPI → React dashboard",
+  },
 ];
 
 export function ObjectivesSlide() {
@@ -83,10 +110,18 @@ export function ObjectivesSlide() {
               </svg>
             </span>
             <h3>{stage.title}</h3>
-            <p>{stage.desc}</p>
+            <p className="obj-purpose">{stage.purpose}</p>
+            <span className="obj-detail">{stage.detail}</span>
           </li>
         ))}
       </ol>
+
+      <div className="obj-takeaway reveal" style={at(4.55)}>
+        <p>
+          Turn millions of network flows into{" "}
+          <strong>clear, trustworthy answers</strong> — automatically.
+        </p>
+      </div>
     </section>
   );
 }
