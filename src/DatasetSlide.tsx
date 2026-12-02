@@ -52,7 +52,7 @@ export function DatasetSlide({ active }: { active: boolean }) {
           <strong className="ds-stat-value">
             <Count active={active} target={2_099_976} delay={700} duration={1600} format={comma} />
           </strong>
-          <span className="ds-stat-sub">CIC-IDS2017 network traffic dataset</span>
+          <span className="ds-stat-sub">Traffic records from CIC-IDS2017</span>
         </div>
         <div className="ds-stat-row">
           <div className="ds-stat reveal" style={at(0.65)}>
@@ -60,14 +60,14 @@ export function DatasetSlide({ active }: { active: boolean }) {
             <strong className="ds-stat-value sm">
               <Count active={active} target={91} delay={950} duration={900} />
             </strong>
-            <span className="ds-stat-sub">columns in original dataset</span>
+            <span className="ds-stat-sub">measurements and labels</span>
           </div>
           <div className="ds-stat reveal" style={at(0.8)}>
             <span className="ds-stat-label">DATASET FILES</span>
             <strong className="ds-stat-value sm">
               <Count active={active} target={5} delay={1150} duration={700} />
             </strong>
-            <span className="ds-stat-sub">Monday – Friday CSVs</span>
+            <span className="ds-stat-sub">Five days of traffic (CSV)</span>
           </div>
         </div>
       </div>

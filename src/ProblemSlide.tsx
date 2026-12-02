@@ -17,7 +17,7 @@ export function ProblemSlide({ active }: { active: boolean }) {
       </div>
 
       <div className="stream-tag reveal" style={at(0.55)}>
-        <i /> BENIGN STREAM
+        <i /> NORMAL TRAFFIC
       </div>
       <ul className="attack-chips" aria-label="Attack categories">
         {attackCategories.map((category, i) => (
@@ -37,11 +37,11 @@ export function ProblemSlide({ active }: { active: boolean }) {
           <span className="stat-label">of the test set</span>
         </div>
         <div className="panel-text">
-          <h3 id="benign-heading">BENIGN Traffic</h3>
+          <h3 id="benign-heading">Normal Traffic (BENIGN)</h3>
           <ul>
-            <li>Normal user and service activity.</li>
-            <li>Majority class: 75.3% of the test set.</li>
-            <li>Must not be flagged by mistake.</li>
+            <li>Everyday user activity.</li>
+            <li>75.3% of test traffic.</li>
+            <li>Avoid false alarms.</li>
           </ul>
         </div>
       </article>
@@ -57,15 +57,15 @@ export function ProblemSlide({ active }: { active: boolean }) {
         <div className="panel-text">
           <h3 id="malicious-heading">Malicious Traffic</h3>
           <ul>
-            <li>DoS / DDoS, Portscan, Botnet, Infiltration.</li>
-            <li>Brute force (FTP/SSH) and web attacks.</li>
-            <li>Detecting the category matters: 26 attack classes.</li>
+            <li>Floods, scans and botnets.</li>
+            <li>Break-in attempts and web attacks.</li>
+            <li>Identify the attack type.</li>
           </ul>
         </div>
       </article>
 
       <p className="challenge reveal" style={at(1.1)}>
-        <span className="challenge-label">Challenge:</span> tell them apart, and name the attack, at scale.
+        <span className="challenge-label">Challenge:</span> Detect harmful traffic without flagging normal users.
       </p>
       <div className="slide-figure reveal" style={at(0.3)}>
         <span>FIG. 04</span> &nbsp;/&nbsp; CONCEPTUAL SPLIT

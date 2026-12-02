@@ -131,9 +131,9 @@ async function slideState(page) {
   check("09 six excluded identifiers exact",
     JSON.stringify(f09.chips) === JSON.stringify(EXCLUDED), f09.chips.join(","));
   check("09 memorisation explanation exact",
-    f09.note === "Identifiers would let the model memorise hosts, not behaviour.", f09.note);
+    f09.note === "Learn traffic behaviour, not device identities.", f09.note);
   check("09 takeaway exact",
-    f09.take === "Prevents Data Leakage & Host-Memorisation Overfitting", f09.take);
+    f09.take === "Features = clues, such as packet size and traffic speed.", f09.take);
   check("09 no-feature-selection constraint stated",
     f09.constraint.includes("No model-based feature selection was applied"), f09.constraint);
   check("09 all blocks inside frame", f09.allInside && f09.labelsInside, `labels=${f09.labelsInside} all=${f09.allInside}`);
@@ -264,7 +264,7 @@ async function slideState(page) {
     f10.subs[1] === "classes have fewer than 20 test samples",
     f10.subs.join(" | "));
   check("10 scientific takeaway exact",
-    f10.take === "Accuracy alone can hide poor detection of rare attacks.", f10.take);
+    f10.take === "High accuracy can hide missed rare attacks.", f10.take);
   check("10 macro-metrics motivation present",
     f10.note.includes("macro-averaged evaluation metrics"), f10.note);
   check("10 chart honesty note (ten of 27)",

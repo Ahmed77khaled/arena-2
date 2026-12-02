@@ -150,6 +150,16 @@ const comma = (n) => n.toLocaleString("en-US");
     chip06.join(" | ")
   );
   check("Slide 06 first chip unchanged", chip06[0] === "MACHINE LEARNING PIPELINE · NOTEBOOK", chip06[0]);
+  const sub06 = await page.evaluate(() => ({
+    lead: document.querySelector(".arch-slide .plain-lead")?.textContent?.trim() || "",
+    oldSub: document.body.innerText.includes("Train the model first"),
+  }));
+  check(
+    "Slide 06 approved plain-language subtitle exact",
+    sub06.lead === "How the system works, from collecting data to detecting cyber attacks.",
+    sub06.lead
+  );
+  check("Slide 06 previous subtitle removed", !sub06.oldSub, String(sub06.oldSub));
 
   // ══ 3. Slide 07 — Dataset Overview ══════════════════════════════════
   await page.keyboard.press("ArrowRight");
@@ -299,8 +309,8 @@ const comma = (n) => n.toLocaleString("en-US");
     pre0.hub.replace(/\s+/g, " "));
   check("08 six stage cards exact",
     JSON.stringify(pre0.steps) === JSON.stringify([
-      "01 COMBINE 5 CSV → 1", "02 REPLACE INF ∞ → NaN", "03 IMPUTE median · mode",
-      "04 DEDUPE −15,253 rows", "05 CONFLICT −1 record", "06 LABEL MERGE classes unified"]),
+      "01 COMBINE 5 CSV → 1", "02 FIX INFINITY ∞ → NaN", "03 FILL GAPS median · mode",
+      "04 REMOVE COPIES −15,253 rows", "05 FIX CONFLICT −1 record", "06 MERGE LABELS classes unified"]),
     pre0.steps.join(" | "));
   check("08 five chain arrows, two cut flags",
     pre0.arrows === 5 && pre0.cuts === 2, `arrows=${pre0.arrows} cuts=${pre0.cuts}`);

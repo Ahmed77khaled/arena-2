@@ -7,7 +7,7 @@ export function TeamSlide({ active }: { active: boolean }) {
           <em /> PROJECT CONTRIBUTORS
         </div>
         <h2 id="team-heading">Our Team</h2>
-        <p>The research group behind the X-IDS intrusion detection system.</p>
+        <p>Five team members. One network security project.</p>
       </div>
       <ul className="team-cards">
         {members.map(({ id, name, role, isPresenter }, i) => (

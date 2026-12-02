@@ -107,8 +107,8 @@ const LAUNCH = {
   check("11 counter: 1,667,777 train rows", ml.train === "1,667,777", ml.train);
   check("11 counter: 416,945 test rows", ml.test === "416,945", ml.test);
   check("11 takeaway exact", ml.takeaway === "Same Data Split. Fair Model Comparison.", ml.takeaway);
-  check("11 cinematic question exact", ml.question === "How can a machine learn to make a decision?", ml.question);
-  check("11 baseline note exact", ml.baseline === "Starting with a Balanced Decision Tree Baseline before Ensemble & Boosting models.", ml.baseline);
+  check("11 cinematic question exact", ml.question === "How does a machine make a decision?", ml.question);
+  check("11 baseline note exact", ml.baseline === "Start with one balanced Decision Tree, then compare it with Random Forest and XGBoost.", ml.baseline);
   check("11 three model cards", ml.cards === 3, String(ml.cards));
   check("11 DT symbol visible + drawn", ml.dt.present && ml.dt.visible && ml.dt.drawn, JSON.stringify(ml.dt));
   check("11 RF symbol visible + drawn", ml.rf.present && ml.rf.visible && ml.rf.drawn, JSON.stringify(ml.rf));
@@ -118,6 +118,53 @@ const LAUNCH = {
   check("11 split proportional (train ≈ 4× test width)", ml.trainW > ml.testW * 3 && ml.trainW < ml.testW * 5,
     `train=${ml.trainW} test=${ml.testW}`);
   check("11 node parked at ml coords (translate -527,-68)", ml.node.includes("-527") && ml.node.includes("-68"), ml.node);
+
+  // User-requested layout correction: all concluding copy lives in one
+  // dedicated band below the diagram — never over the train/test paths,
+  // never over the footer, never floating as unrelated fragments.
+  const band = await page.evaluate(() => {
+    const fr = document.querySelector(".frame").getBoundingClientRect();
+    const foot = document.querySelector(".deck-bar").getBoundingClientRect();
+    const b = document.querySelector(".ml-summary-band");
+    if (!b) return { present: false };
+    const raw = b.getBoundingClientRect();
+    const br = { t: raw.top, b: raw.bottom, l: raw.left, r: raw.right,
+      top: raw.top, bottom: raw.bottom, left: raw.left, right: raw.right };
+    const rect = (sel) => {
+      const el = document.querySelector(sel);
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { t: r.top, b: r.bottom, l: r.left, r: r.right };
+    };
+    const take = rect(".ml-take"), base = rect(".ml-baseline"), q = rect(".ml-question");
+    const contains = (el, box) => el && el.l >= box.l - 1 && el.r <= box.r + 1 &&
+      el.t >= box.t - 1 && el.b <= box.b + 1;
+    const overlap = (a, c) => a && c && a.t < c.b - 1 && c.t < a.b - 1 &&
+      a.l < c.r - 1 && c.l < a.r - 1;
+    const bandBox = { t: br.top, b: br.bottom, l: br.left, r: br.right };
+    const onDiagram = [...document.querySelectorAll(
+      ".ml-split-count, .ml-card, .ml-chip, .ml-eval, .ml-stream-train, .ml-stream-test"
+    )].some((el) => {
+      const r = el.getBoundingClientRect();
+      return overlap(bandBox, { t: r.top, b: r.bottom, l: r.left, r: r.right });
+    });
+    return {
+      present: true,
+      contains: contains(take, br) && contains(base, br) && contains(q, br),
+      inFrame: br.left >= fr.left - 1 && br.right <= fr.right + 1 &&
+        br.top >= fr.top - 1 && br.bottom <= fr.bottom + 1,
+      clearsFooter: br.bottom <= foot.top - 1,
+      belowDiagram: br.top >= fr.top + 0.78 * fr.height,
+      textsApart: !overlap(take, base) && !overlap(take, q) && !overlap(base, q),
+      onDiagram,
+    };
+  });
+  check(
+    "11 summary band groups all concluding copy below the diagram",
+    band.present && band.contains && band.inFrame && band.clearsFooter &&
+      band.belowDiagram && band.textsApart && !band.onDiagram,
+    JSON.stringify(band)
+  );
 
   // Mid-animation: counters must be whole numbers (no fractional flicker).
   // Force a replay of the 11 entrance, then sample while counters are animating.

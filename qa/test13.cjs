@@ -72,6 +72,9 @@ const rfState = (page) =>
         document.querySelector(".rf-result span")?.textContent || "",
       votes: document.querySelector(".rf-result small")?.textContent || "",
       note: +getComputedStyle(document.querySelector(".rf-demo-note")).opacity,
+      capPx: parseFloat(getComputedStyle(document.querySelector(".rf-cap")).fontSize),
+      railPPx: parseFloat(getComputedStyle(document.querySelector(".rf-note p")).fontSize),
+      notePx: parseFloat(getComputedStyle(document.querySelector(".rf-demo-note")).fontSize),
       noteText: document.querySelector(".rf-demo-note")?.textContent || "",
       question: +getComputedStyle(document.querySelector(".rf-question")).opacity,
       questionPx: parseFloat(
@@ -182,13 +185,25 @@ const overlap = (a, b) => a && b && a.t < b.b - 1 && b.t < a.b - 1 && a.l < b.r 
     chipsUp >= 1 && chipsUp <= 4 && s3.chips[0] > 0.9,
     `chips=${s3.chips.map((c) => c.toFixed(2))}`
   );
+  // Timing contract change (documented): the tally — which carries the
+  // illustrative disclaimer — now opens with the first votes at 4.35s so
+  // the disclaimer is on screen before/with the predictions, instead of
+  // hiding until 7.2s after the result.
   check(
-    "stage 3: tally not yet revealed",
-    s3.tallyOp < 0.5,
+    "stage 3: tally + disclaimer open with the first votes",
+    s3.tallyOp > 0.5,
     `tally=${s3.tallyOp}`
   );
 
-  await sleep(2900); // ~7.7s — meter fully risen, result stamped
+  await sleep(700); // ~5.5s — votes landing, result not yet stamped
+  const s3b = await rfState(page);
+  check(
+    "stage 3: disclaimer fully visible with the votes, before the stamped result",
+    s3b.note > 0.9 && s3b.chips[0] > 0.9 && s3b.strong < 0.5,
+    `note=${s3b.note} chip0=${s3b.chips[0]} strong=${s3b.strong}`
+  );
+
+  await sleep(2900); // ~8.4s — meter fully risen, result stamped
   const s4 = await rfState(page);
   const metersUp = s4.meterT.filter((t) => {
     if (t === "none" || /matrix\(1, 0, 0, 1,/.test(t)) return true;
@@ -238,6 +253,11 @@ const overlap = (a, b) => a && b && a.t < b.b - 1 && b.t < a.b - 1 && a.l < b.r 
     "stage 5: all eight rail notes lit",
     s5.railNotes === 8 && s5.railLit === 8,
     `notes=${s5.railNotes} lit=${s5.railLit}`
+  );
+  check(
+    "stage 5: narration, rail and disclaimer readable (≥18/13/13px @1440)",
+    s5.capPx >= 18 && s5.railPPx >= 13 && s5.notePx >= 13,
+    `cap=${s5.capPx} rail=${s5.railPPx} note=${s5.notePx}`
   );
 
   /* ── 3. No auto-advance — the slide holds its final frame ─────────── */

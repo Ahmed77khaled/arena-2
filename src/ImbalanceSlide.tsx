@@ -162,12 +162,11 @@ export function ImbalanceSlide({ active }: { active: boolean }) {
       </div>
 
       <p className="im-take reveal" style={at(1.5)}>
-        Accuracy alone can hide poor detection of rare attacks.
+        High accuracy can hide missed rare attacks.
       </p>
 
       <p className="im-note reveal" style={at(1.9)}>
-        This motivates examining macro-averaged evaluation metrics later in
-        the presentation.
+        So we also check macro-averaged evaluation metrics: every class gets equal weight.
       </p>
 
       {/* Per-row counts, anchored just past each bar's log-scaled end. */}
@@ -192,8 +191,7 @@ export function ImbalanceSlide({ active }: { active: boolean }) {
       ))}
 
       <p className="im-cnote reveal" style={at(4.1)}>
-        Ten selected classes displayed by the original chart — not the
-        complete list of 27 classes.
+        10 example classes shown, not the full set of 27. Each axis step is ×10.
       </p>
     </section>
   );

@@ -47,7 +47,7 @@ export function MLApproachSlide({ active }: { active: boolean }) {
           <em /> MODELING STRATEGY
         </div>
         <h2 id="ml-heading">Machine Learning Approach</h2>
-        <p className="deck-subtitle">From Data to Intelligence</p>
+        <p className="deck-subtitle">Learn on 80% of the data. Test on the other 20%.</p>
       </div>
 
       <div className="slide-figure reveal" style={at(0.3)}>
@@ -128,19 +128,19 @@ export function MLApproachSlide({ active }: { active: boolean }) {
         </span>
       </div>
 
-      {/* ── Baseline strategy note ── */}
-      <p className="ml-baseline reveal" style={at(4.2)}>
-        Starting with a Balanced Decision Tree Baseline before Ensemble &amp; Boosting models.
-      </p>
-
-      {/* ── Scientific takeaway ── */}
-      <p className="ml-take reveal" style={at(4.8)}>
-        Same Data Split. Fair Model Comparison.
-      </p>
-
-      {/* ── Cinematic question (Stage E) ── */}
-      <div className="ml-question reveal" style={at(5.3)}>
-        How can a machine learn to make a decision?
+      {/* All closing copy belongs in one aligned band below the test stream. */}
+      <div className="ml-summary-band">
+        <div className="ml-summary-copy">
+          <p className="ml-take reveal" style={at(4.8)}>
+            Same Data Split. Fair Model Comparison.
+          </p>
+          <p className="ml-baseline reveal" style={at(4.2)}>
+            Start with one balanced Decision Tree, then compare it with Random Forest and XGBoost.
+          </p>
+        </div>
+        <div className="ml-question reveal" style={at(5.3)}>
+          How does a machine make a decision?
+        </div>
       </div>
     </section>
   );

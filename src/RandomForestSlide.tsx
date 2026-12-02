@@ -62,31 +62,31 @@ const CAPTIONS: ReadonlyArray<{
 const NOTES: ReadonlyArray<{ h: string; p: string; lit: number }> = [
   {
     h: "What is a Random Forest?",
-    p: "An ensemble of decision trees whose combined vote makes the final prediction.",
+    p: "Many trees vote; one tree can be wrong.",
     lit: 1.7,
   },
   {
     h: "Bootstrap Sampling",
-    p: "Each tree learns from its own sample of the data, drawn with replacement.",
+    p: "Each tree trains on a resampled copy.",
     lit: 3.2,
   },
   {
     h: "Random Feature Selection",
-    p: "Each split considers only a random subset of the features.",
+    p: "Each split checks a few random features.",
     lit: 3.45,
   },
   {
     h: "Majority Voting",
-    p: "For classification, the class with the most tree votes wins.",
+    p: "Most votes win here; some models average probabilities.",
     lit: 5.95,
   },
   {
     h: "Why It's More Stable",
-    p: "Diverse errors cancel out \u2014 the forest is usually steadier than a single tree.",
+    p: "Steadier than a single decision tree.",
     lit: 6.95,
   },
-  { h: "Advantages", p: "Accurate, robust, resists overfitting.", lit: 7.35 },
-  { h: "Limitations", p: "Less interpretable; heavier to train.", lit: 7.5 },
+  { h: "Advantages", p: "Usually more stable; less overfitting.", lit: 7.35 },
+  { h: "Limitations", p: "Harder to explain; heavier to train.", lit: 7.5 },
   { h: "Role in X-IDS", p: "Ensemble comparison model.", lit: 7.65 },
 ];
 
@@ -152,7 +152,7 @@ export function RandomForestSlide({ active }: { active: boolean }) {
       </div>
 
       {/* ── Stage 4: majority tally ── */}
-      <div className="rf-tally reveal" style={at(RF_TIMING.tally)}>
+      <div className="rf-tally reveal" style={at(4.35)}>
         <div className="rf-tally-main">
           <div className="rf-meter" aria-hidden="true">
             {DEMO_PREDICTIONS.map((label, i) => (
@@ -179,7 +179,7 @@ export function RandomForestSlide({ active }: { active: boolean }) {
             </small>
           </div>
         </div>
-        <p className="rf-demo-note reveal" style={at(7.2)}>
+        <p className="rf-demo-note reveal" style={at(4.4)}>
           {"Illustrative Example — five fictional votes, not actual X-IDS predictions."}
         </p>
       </div>
