@@ -37,11 +37,11 @@ const icons: ReactNode[] = [
 ];
 
 const stages = [
-  { n: "01", title: "Analyze", desc: "Study CIC-IDS2017 flow records." },
-  { n: "02", title: "Extract", desc: "84 numeric flow features." },
-  { n: "03", title: "Train", desc: "Decision Tree, Random Forest, XGBoost." },
-  { n: "04", title: "Detect", desc: "BENIGN + 26 attack classes." },
-  { n: "05", title: "Deliver", desc: "CSV upload, FastAPI, React dashboard." },
+  { n: "01", title: "Analyze", desc: "Study real-world traffic records (CIC-IDS2017)." },
+  { n: "02", title: "Extract", desc: "Use 84 measurements to describe each flow." },
+  { n: "03", title: "Train", desc: "Compare three machine learning models." },
+  { n: "04", title: "Detect", desc: "Identify normal traffic or one of 26 attack types." },
+  { n: "05", title: "Deliver", desc: "Show predictions in an easy-to-use dashboard." },
 ];
 
 export function ObjectivesSlide() {
@@ -87,6 +87,10 @@ export function ObjectivesSlide() {
           </li>
         ))}
       </ol>
+      <div className="obj-takeaway reveal" style={at(3.8)}>
+        <strong>From raw network data to a clear security decision.</strong>
+        <span>Upload a CSV file and view the predicted traffic class.</span>
+      </div>
     </section>
   );
 }

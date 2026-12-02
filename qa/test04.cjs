@@ -206,11 +206,11 @@ const matrixXY = (t) => {
   check(
     "05 five descriptions exact",
     JSON.stringify(obj.descs) === JSON.stringify([
-      "Study CIC-IDS2017 flow records.",
-      "84 numeric flow features.",
-      "Decision Tree, Random Forest, XGBoost.",
-      "BENIGN + 26 attack classes.",
-      "CSV upload, FastAPI, React dashboard.",
+      "Study real-world traffic records (CIC-IDS2017).",
+      "Use 84 measurements to describe each flow.",
+      "Compare three machine learning models.",
+      "Identify normal traffic or one of 26 attack types.",
+      "Show predictions in an easy-to-use dashboard.",
     ]),
     obj.descs.join(" / ")
   );

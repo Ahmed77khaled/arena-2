@@ -14,13 +14,13 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 1.4cqw;
+  gap: 0.9cqw;
 }
 .intro-points li {
   display: flex;
   gap: 1.1cqw;
   align-items: flex-start;
-  padding: 1.1cqw 1.3cqw;
+  padding: 0.85cqw 1.1cqw;
   border: 1px solid #23465c;
   border-top-color: #3d8aa8;
   border-left-width: 2px;
@@ -52,7 +52,7 @@
 }
 .intro-points h3 {
   margin: 0 0 0.45cqw;
-  font-size: 1.3cqw;
+  font-size: 1.65cqw;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: #eef8fd;
@@ -61,9 +61,9 @@
   margin: 0;
   border: 0;
   padding: 0;
-  font-size: 0.95cqw;
-  line-height: 1.5;
-  color: #a6bbc9;
+  font-size: 1.35cqw;
+  line-height: 1.35;
+  color: #d4e4ef;
 }
 
 /* Positioning chips over the traffic stage (frame % coordinates). */
@@ -90,12 +90,12 @@
 .ml-chip {
   left: 42.3%;
   top: 15.6%;
-  font-size: 0.72cqw;
+  font-size: 1.05cqw;
   letter-spacing: 0.16em;
   color: #9be8ff;
 }
 .viz-label {
-  font-size: 0.74cqw;
+  font-size: 1.05cqw;
   letter-spacing: 0.13em;
   padding: 0.45cqw 0.8cqw;
   border: 1px solid;

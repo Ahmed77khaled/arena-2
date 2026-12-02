@@ -3,9 +3,12 @@
     font-size: max(22px, 4.2cqw);
   }
   .intro-points h3 {
-    font-size: max(11px, 1.3cqw);
+    font-size: max(12px, 1.65cqw);
   }
-  .intro-points p,
+  .intro-points p {
+    font-size: max(10px, 1.35cqw);
+    line-height: 1.25;
+  }
   .panel-text li {
     font-size: max(9px, 0.95cqw);
   }
@@ -35,11 +38,15 @@
     font-size: max(7px, 0.72cqw);
   }
   .obj-stage h3 {
-    font-size: max(11px, 1.4cqw);
+    font-size: max(12px, 1.85cqw);
   }
   .obj-stage p {
-    font-size: max(9px, 0.95cqw);
+    font-size: max(10px, 1.35cqw);
+    line-height: 1.25;
   }
+  .obj-takeaway { top: 70%; }
+  .obj-takeaway strong { font-size: max(12px, 1.8cqw); }
+  .obj-takeaway span { font-size: max(9px, 1.25cqw); }
   .obj-meta span,
   .zone-chip,
   .arch-label em {

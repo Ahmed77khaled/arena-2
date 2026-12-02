@@ -7,21 +7,21 @@ const points = [
     id: "01",
     tone: "traffic",
     title: "Network Traffic",
-    body: "Data exchanged between hosts, summarised as flows (ports, protocol, duration, packets, bytes).",
+    body: "Every online action creates network traffic. We study its patterns, such as speed and size.",
     reveal: 1.1,
   },
   {
     id: "02",
     tone: "intrusion",
     title: "Network Intrusion",
-    body: "Malicious activity such as DoS/DDoS, port scans, brute force, web attacks and botnets.",
+    body: "Some traffic is normal; some tries to disrupt services or gain access.",
     reveal: 2.8,
   },
   {
     id: "03",
     tone: "automate",
     title: "Why Automate",
-    body: "Millions of flows and evolving attacks: ML learns patterns from labelled traffic.",
+    body: "Too much traffic to check by hand. Machine learning helps identify suspicious patterns.",
     reveal: 3.8,
   },
 ];
@@ -47,13 +47,13 @@ export function IntroSlide() {
         ))}
       </ol>
       <div className="ml-chip reveal" style={at(3.8)}>
-        <i /> ML ANALYSIS LAYER
+        <i /> AI ANALYZES TRAFFIC
       </div>
       <div className="viz-label benign reveal" style={at(1.8)}>
         <i /> Normal traffic (BENIGN)
       </div>
       <div className="viz-label hostile reveal" style={at(2.8)}>
-        <i /> Malicious traffic: bursts, floods, scans
+        <i /> Suspicious traffic (ATTACK)
       </div>
       <div className="slide-figure reveal" style={at(0.3)}>
         <span>FIG. 03</span> &nbsp;/&nbsp; CONCEPTUAL TRAFFIC MODEL
