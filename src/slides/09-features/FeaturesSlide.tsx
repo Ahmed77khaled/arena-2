@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { useCountUp } from "./useCountUp";
+import { useCountUp } from "../../shared/hooks/useCountUp";
 
 const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
 const pctX = (x: number) => `${((x / 1440) * 100).toFixed(4)}%`;

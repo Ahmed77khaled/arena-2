@@ -1,6 +1,6 @@
 import { memo, type CSSProperties, type RefObject } from "react";
-import { Materials } from "./Materials";
-import { clusterCenters, clusterLinks } from "./deck";
+import { Materials } from "../components/Materials";
+import { clusterCenters, clusterLinks } from "../../deck";
 import { stars, nodes, edges, outline, facPts, tris } from "./geometry";
 
 function Fade({ at, duration = 0.65 }: { at: number; duration?: number }) {

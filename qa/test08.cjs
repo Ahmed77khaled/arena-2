@@ -5,8 +5,8 @@ const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
 
 const root = join(__dirname, "..");
-const slide = readFileSync(join(root, "src/DecisionTreeSlide.tsx"), "utf8");
-const styles = readFileSync(join(root, "src/slides.css"), "utf8");
+const slide = readFileSync(join(root, "src/slides/12-dt/DecisionTreeSlide.tsx"), "utf8");
+const styles = readFileSync(join(root, "src/shared/styles/slides.css"), "utf8");
 
 test("Slide 12 reveal overlays do not depend on translateX for centering", () => {
   assert.doesNotMatch(slide, /transform:\s*["']translateX\(-50%\)["']/);

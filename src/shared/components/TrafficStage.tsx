@@ -1,5 +1,5 @@
 import { memo, type CSSProperties } from "react";
-import { classifier, hosts, introLinks, packets, problemLinks, type Link } from "./traffic";
+import { classifier, hosts, introLinks, packets, problemLinks, type Link } from "../visuals/traffic";
 
 const translate = ([x, y]: readonly [number, number]) => `translate(${x}px, ${y}px)`;
 const segment = ({ x1, y1, x2, y2 }: Link) => `M${x1} ${y1}L${x2} ${y2}`;

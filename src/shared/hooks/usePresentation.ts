@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {slides} from './deck';
+import {slides} from '../../deck';
 export function usePresentation(leaveOpening:()=>void, fullscreen:()=>void){
  const [index,setIndex]=useState(0),[transitioning,setTransitioning]=useState(false);
  const timeout=useRef<number|undefined>(undefined);

@@ -1,133 +1,35 @@
-import { useRef, useState, type MouseEvent, type ReactNode, type TouchEvent } from "react";
+import { useRef, useState, type MouseEvent, type TouchEvent } from "react";
 import { createRoot } from "react-dom/client";
-import { Mark } from "./Mark";
-import { OpeningShieldSequence, PersistentNetworkBackground } from "./World";
-import { TeamSlide } from "./TeamSlide";
-import { IntroSlide } from "./IntroSlide";
-import { ProblemSlide } from "./ProblemSlide";
-import { TrafficStage } from "./TrafficStage";
-import { PipelineJourney } from "./PipelineJourney";
-import { ObjectivesSlide } from "./ObjectivesSlide";
-import { ArchitectureSlide } from "./ArchitectureSlide";
-import { DataFlow } from "./DataFlow";
-import { DatasetSlide } from "./DatasetSlide";
-import { PreprocessingSlide } from "./PreprocessingSlide";
-import { FeaturesSlide } from "./FeaturesSlide";
-import { ImbalanceSlide } from "./ImbalanceSlide";
-import { MLApproachSlide } from "./MLApproachSlide";
-import { DecisionTreeSlide } from "./DecisionTreeSlide";
-import { RandomForestSlide } from "./RandomForestSlide";
-import { FeatureFlow } from "./FeatureFlow";
-import { usePlayback } from "./usePlayback";
-import { usePresentation } from "./usePresentation";
-import { swipeDirection } from "./touchNavigation";
+import { Mark } from "./shared/components/Mark";
+import { OpeningShieldSequence, PersistentNetworkBackground } from "./shared/visuals/World";
+import { OpeningSlide } from "./slides/01-opening/OpeningSlide";
+import { TeamSlide } from "./slides/02-team/TeamSlide";
+import { IntroSlide } from "./slides/03-intro/IntroSlide";
+import { ProblemSlide } from "./slides/04-problem/ProblemSlide";
+import { TrafficStage } from "./shared/components/TrafficStage";
+import { PipelineJourney } from "./shared/components/PipelineJourney";
+import { ObjectivesSlide } from "./slides/05-objectives/ObjectivesSlide";
+import { ArchitectureSlide } from "./slides/06-architecture/ArchitectureSlide";
+import { DataFlow } from "./slides/06-architecture/DataFlow";
+import { DatasetSlide } from "./slides/07-dataset/DatasetSlide";
+import { PreprocessingSlide } from "./slides/08-preprocessing/PreprocessingSlide";
+import { FeaturesSlide } from "./slides/09-features/FeaturesSlide";
+import { ImbalanceSlide } from "./slides/10-imbalance/ImbalanceSlide";
+import { MLApproachSlide } from "./slides/11-ml/MLApproachSlide";
+import { DecisionTreeSlide } from "./slides/12-dt/DecisionTreeSlide";
+import { RandomForestSlide } from "./slides/13-rf/RandomForestSlide";
+import { FeatureFlow } from "./shared/components/FeatureFlow";
+import { SlideCanvas } from "./shared/components/SlideCanvas";
+import { DeckBar } from "./shared/components/DeckBar";
+import { usePlayback } from "./shared/hooks/usePlayback";
+import { usePresentation } from "./shared/hooks/usePresentation";
+import { swipeDirection } from "./shared/hooks/touchNavigation";
 import { plannedSlideCount, slides } from "./deck";
-import "./identity.css";
-import "./presentation.css";
-import "./slides.css";
-
-function ControlIcon({
-  name,
-}: {
-  name: "play" | "pause" | "replay" | "full" | "skip" | "back";
-}) {
-  const paths = {
-    play: "M7 4l12 8-12 8z",
-    pause: "M8 5v14m8-14v14",
-    replay: "M4 10a8 8 0 1 1 1.8 7M4 4v6h6",
-    full: "M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6",
-    skip: "M4 12h15m-6-6 6 6-6 6",
-    back: "M20 12H5m6-6-6 6 6 6",
-  };
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d={paths[name]}
-        fill={name === "play" ? "currentColor" : "none"}
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
+import "./shared/styles/identity.css";
+import "./shared/styles/presentation.css";
+import "./shared/styles/slides.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
-
-function SlideCanvas({
-  active,
-  className,
-  children,
-}: {
-  active: boolean;
-  className: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className={`slide ${className}`} data-active={active} inert={!active}>
-      {children}
-    </div>
-  );
-}
-
-// Shared footer for every content slide (02–20). `position` is this canvas's
-// own fixed slide number, so an outgoing slide never flashes the incoming
-// slide's title or number while the deck index has already advanced.
-function DeckBar({
-  position,
-  navigate,
-  fullscreen,
-}: {
-  position: number;
-  navigate: (target: number) => void;
-  fullscreen: () => void;
-}) {
-  return (
-    <footer className="deck-bar">
-      <button
-        className="nav"
-        aria-label="Previous slide"
-        onClick={() => navigate(position - 1)}
-      >
-        <ControlIcon name="back" />
-      </button>
-      <div className="seq">{slides[position].title.toUpperCase()}</div>
-      <ol className="deck-progress" aria-hidden="true">
-        {Array.from({ length: plannedSlideCount }, (_, i) => (
-          <li
-            key={i}
-            data-state={
-              i === position
-                ? "current"
-                : i < slides.length
-                  ? "built"
-                  : "planned"
-            }
-          />
-        ))}
-      </ol>
-      <time aria-live="polite">
-        <strong>{pad(position + 1)}</strong>{" "}
-        <span>/ {plannedSlideCount}</span>
-      </time>
-      <button
-        className="nav"
-        aria-label="Next slide"
-        disabled={position === slides.length - 1}
-        onClick={() => navigate(position + 1)}
-      >
-        <ControlIcon name="skip" />
-      </button>
-      <button
-        className="full"
-        aria-label="Toggle fullscreen"
-        onClick={fullscreen}
-      >
-        <ControlIcon name="full" />
-      </button>
-    </footer>
-  );
-}
 
 function Scene() {
   const p = usePlayback(),
@@ -229,68 +131,14 @@ function Scene() {
           </div>
         </header>
 
-        <SlideCanvas active={onOpening} className="opening-slide">
-          <main ref={p.title}>
-            <div className="eyebrow">
-              <em /> CYBERSECURITY RESEARCH
-            </div>
-            <h1>X-IDS</h1>
-            <h2>
-              Network Intrusion Detection
-              <br />
-              System Using Machine Learning
-            </h2>
-            <p>
-              Intelligent Network Traffic Classification
-              <br />
-              and Cyber Attack Detection
-            </p>
-            <div className="opening-credit">
-              <span>Supervisor: Dr. Lamiaa Elmenshawy</span>
-              <span>
-                Higher Institute for Engineering and Technology at Manzala
-                &nbsp;·&nbsp; Academic Year: 2025–2026
-              </span>
-            </div>
-          </main>
-          <aside>
-            <span className="dot" />
-            <span ref={p.status} />
-          </aside>
-          <div className="caption">
-            <span>FIG. 01</span> &nbsp;/&nbsp; NETWORK SHIELD
-          </div>
-          <footer>
-            <button
-              className="play"
-              onClick={done ? p.replay : paused ? p.play : p.pause}
-              aria-label={done ? "Replay intro" : paused ? "Resume" : "Pause"}
-            >
-              <ControlIcon name={done ? "replay" : paused ? "play" : "pause"} />
-            </button>
-            <div className="seq">OPENING SEQUENCE</div>
-            <div className="track">
-              <div ref={p.bar} />
-            </div>
-            <time>
-              <strong ref={p.time} /> <span>/ 00:10</span>
-            </time>
-            <button className="skip" onClick={done ? p.replay : p.finish}>
-              {done ? "Replay intro" : "Skip intro"}
-              <ControlIcon name={done ? "replay" : "skip"} />
-            </button>
-            <button className="touch-next" aria-label="Next slide" onClick={() => deck.navigate(1)}>
-              <ControlIcon name="skip" />
-            </button>
-            <button
-              className="full"
-              aria-label="Toggle fullscreen"
-              onClick={fullscreen}
-            >
-              <ControlIcon name="full" />
-            </button>
-          </footer>
-        </SlideCanvas>
+        <OpeningSlide
+          active={onOpening}
+          playback={p}
+          done={done}
+          paused={paused}
+          onNext={() => deck.navigate(1)}
+          fullscreen={fullscreen}
+        />
 
         <SlideCanvas active={deck.slide.id === "team"} className="team-canvas">
           <TeamSlide active={deck.slide.id === "team"} />
@@ -430,7 +278,7 @@ function Scene() {
           />
         </SlideCanvas>
 
-        {/* Shared09→10 classification pathway — sits above the slide
+        {/* Shared 09→10 classification pathway — sits above the slide
             canvases so the travelling node can overlap the donut ring. */}
         <FeatureFlow />
 

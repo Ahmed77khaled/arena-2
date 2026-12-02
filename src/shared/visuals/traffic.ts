@@ -1,4 +1,4 @@
-import { clusterCenters } from "./deck";
+import { clusterCenters } from "../../deck";
 
 /* Shared traffic geometry in the 1440×810 frame. Hosts keep their identity across
    Team → Introduction → Problem, so each slide reorganises the same network. */

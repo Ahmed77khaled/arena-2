@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { pathToFileURL } = require('node:url');
 const { join } = require('node:path');
 
-const touchModule = import(pathToFileURL(join(__dirname, '../src/touchNavigation.ts')).href);
+const touchModule = import(pathToFileURL(join(__dirname, '../src/shared/hooks/touchNavigation.ts')).href);
 
 test('swipe left advances and swipe right returns to the previous slide', async () => {
   const { swipeDirection } = await touchModule;

@@ -1,4 +1,4 @@
-import { members } from "./deck";
+import { members } from "../../deck";
 export function TeamSlide({ active }: { active: boolean }) {
   return (
     <section className="team-slide" aria-labelledby="team-heading">
