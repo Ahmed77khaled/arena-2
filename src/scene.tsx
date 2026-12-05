@@ -213,7 +213,7 @@ function Scene() {
         </header>
 
         <SlideCanvas active={onOpening} className="opening-slide">
-          <OpeningSlide playback={p} navigate={deck.navigate} fullscreen={fullscreen} />
+          <OpeningSlide playback={p} />
         </SlideCanvas>
 
         <SlideCanvas active={deck.slide.id === "team"} className="team-canvas">

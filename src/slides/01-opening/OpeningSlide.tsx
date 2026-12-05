@@ -1,15 +1,10 @@
-import { ControlIcon } from "../../shared/components/ControlIcon";
 import type { usePlayback } from "../../shared/hooks/usePlayback";
 
 type OpeningSlideProps = {
   playback: ReturnType<typeof usePlayback>;
-  navigate: (index: number) => void;
-  fullscreen: () => void;
 };
 
-export function OpeningSlide({ playback: p, navigate, fullscreen }: OpeningSlideProps) {
-  const done = p.mode === "complete";
-  const paused = p.mode === "paused";
+export function OpeningSlide({ playback: p }: OpeningSlideProps) {
 
   return (
     <>
@@ -43,36 +38,6 @@ export function OpeningSlide({ playback: p, navigate, fullscreen }: OpeningSlide
       <div className="caption">
         <span>FIG. 01</span> &nbsp;/&nbsp; NETWORK SHIELD
       </div>
-      <footer>
-        <button
-          className="play"
-          onClick={done ? p.replay : paused ? p.play : p.pause}
-          aria-label={done ? "Replay intro" : paused ? "Resume" : "Pause"}
-        >
-          <ControlIcon name={done ? "replay" : paused ? "play" : "pause"} />
-        </button>
-        <div className="seq">OPENING SEQUENCE</div>
-        <div className="track">
-          <div ref={p.bar} />
-        </div>
-        <time>
-          <strong ref={p.time} /> <span>/ 00:10</span>
-        </time>
-        <button className="skip" onClick={done ? p.replay : p.finish}>
-          {done ? "Replay intro" : "Skip intro"}
-          <ControlIcon name={done ? "replay" : "skip"} />
-        </button>
-        <button className="touch-next" aria-label="Next slide" onClick={() => navigate(1)}>
-          <ControlIcon name="skip" />
-        </button>
-        <button
-          className="full"
-          aria-label="Toggle fullscreen"
-          onClick={fullscreen}
-        >
-          <ControlIcon name="full" />
-        </button>
-      </footer>
     </>
   );
 }

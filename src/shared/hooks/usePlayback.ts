@@ -5,8 +5,6 @@ export function usePlayback() {
   const svg = useRef<SVGSVGElement>(null),
     network = useRef<SVGSVGElement>(null),
     title = useRef<HTMLElement>(null),
-    bar = useRef<HTMLDivElement>(null),
-    time = useRef<HTMLSpanElement>(null),
     status = useRef<HTMLSpanElement>(null);
   const [mode, setMode] = useState<OpeningMode>("waiting");
   const currentMode = useRef<OpeningMode>("waiting");
@@ -31,9 +29,7 @@ export function usePlayback() {
         }
       }
     }
-    if (bar.current) bar.current.style.transform = `scaleX(${t / END})`;
-    const stamp = `00:${String(Math.floor(t)).padStart(2, "0")}`,
-      phase =
+    const phase =
         t < 1
           ? "Initializing network"
           : t < 2.5
@@ -49,8 +45,6 @@ export function usePlayback() {
                     : t < 9
                       ? "Securing network"
                       : "System online";
-    if (time.current && time.current.textContent !== stamp)
-      time.current.textContent = stamp;
     if (status.current && status.current.textContent !== phase)
       status.current.textContent = phase;
   }
@@ -79,13 +73,6 @@ export function usePlayback() {
   }
   function start() {
     if (currentMode.current !== "waiting") return;
-    play();
-  }
-  function replay() {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
-    network.current!.setCurrentTime(0);
-    svg.current!.setCurrentTime(0);
-    paint(0);
     play();
   }
   useLayoutEffect(() => {
@@ -137,5 +124,5 @@ export function usePlayback() {
     id = requestAnimationFrame(update);
     return () => cancelAnimationFrame(id);
   }, [mode]);
-  return { svg, network, title, bar, time, status, mode, start, finish, pause, play, replay };
+  return { svg, network, title, status, mode, start, finish };
 }

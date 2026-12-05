@@ -34,3 +34,20 @@ test('forward navigation and touch start are wired; waiting presentation chrome 
   assert.match(css, /data-opening-state="waiting"/);
   assert.match(css, /visibility: hidden/);
 });
+
+test('opening has no footer, playback controls, replay or animation counter', () => {
+  const opening = read('src/slides/01-opening/OpeningSlide.tsx');
+  assert.doesNotMatch(opening, /<footer\b|<time\b|<button\b|Replay intro|Skip intro|OPENING SEQUENCE|p\.replay|p\.bar|p\.time/);
+  assert.match(opening, /ref=\{p\.title\}/);
+  assert.match(opening, /ref=\{p\.status\}/);
+  assert.match(opening, /NETWORK SHIELD/);
+});
+test('F and Escape remain fullscreen controls without the opening footer', () => {
+  const hook=read('src/shared/hooks/usePresentation.ts'), scene=read('src/scene.tsx');
+  assert.match(hook, /case 'f':fullscreen\(\);break;/);
+  assert.match(hook, /case 'escape':if\(document\.fullscreenElement\)fullscreen\(\);break;/);
+  assert.match(scene, /document\.exitFullscreen\(\)/);
+  assert.match(scene, /requestFullscreen\(\)/);
+  assert.match(scene, /if \(direction\) deck\.navigate\(deck\.index \+ direction\)/);
+  assert.match(scene, /<DeckBar/);
+});
