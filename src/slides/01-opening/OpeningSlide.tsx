@@ -29,7 +29,10 @@ export function OpeningSlide({
           and Cyber Attack Detection
         </p>
         <div className="opening-credit">
-          <span>Supervisor: Dr. Lamiaa Elmenshawy</span>
+          <span className="opening-supervision">
+            <span className="opening-supervision-label">Supervisor:</span>{" "}
+            <strong className="opening-supervisor-name">Dr. Lamiaa Elmenshawy</strong>
+          </span>
           <span>
             Higher Institute for Engineering and Technology at Manzala
             &nbsp;·&nbsp; Academic Year: 2025–2026
