@@ -1,11 +1,12 @@
 import {useEffect,useRef,useState} from 'react';
 import {slides} from '../../deck';
-export function usePresentation(leaveOpening:()=>void, fullscreen:()=>void){
+export function usePresentation(leaveOpening:()=>void, fullscreen:()=>void, allowOpeningAdvance:()=>boolean){
  const [index,setIndex]=useState(0),[transitioning,setTransitioning]=useState(false);
  const timeout=useRef<number|undefined>(undefined);
  function navigate(target:number){
    const next=Math.max(0,Math.min(slides.length-1,target));
    if(next===index)return;
+   if(index===0 && !allowOpeningAdvance())return;
    if(index===0)leaveOpening();
    window.clearTimeout(timeout.current);
    setIndex(next);

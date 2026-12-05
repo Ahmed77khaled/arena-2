@@ -22,12 +22,14 @@ import { FeatureFlow } from "./shared/components/FeatureFlow";
 import { SlideCanvas } from "./shared/components/SlideCanvas";
 import { DeckBar } from "./shared/components/DeckBar";
 import { usePlayback } from "./shared/hooks/usePlayback";
+import { openingAdvance, isOpeningTap } from "./shared/hooks/openingGate";
 import { usePresentation } from "./shared/hooks/usePresentation";
 import { swipeDirection } from "./shared/hooks/touchNavigation";
 import { plannedSlideCount, slides } from "./deck";
 import "./shared/styles/identity.css";
 import "./shared/styles/presentation.css";
 import "./shared/styles/slides.css";
+import "./shared/styles/opening-wait.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -51,7 +53,11 @@ function Scene() {
 
   const deck = usePresentation(() => {
     if (p.mode !== "complete") p.finish();
-  }, fullscreen);
+  }, fullscreen, () => {
+    const action = openingAdvance(p.mode);
+    if (action === "start") p.start();
+    return action === "advance";
+  });
 
   const done = p.mode === "complete",
     paused = p.mode === "paused",
@@ -83,6 +89,7 @@ function Scene() {
     const end = event.changedTouches[0];
     const direction = swipeDirection(start, { x: end.clientX, y: end.clientY });
     if (direction) deck.navigate(deck.index + direction);
+    else if (onOpening && p.mode === "waiting" && isOpeningTap(start, { x: end.clientX, y: end.clientY })) p.start();
   }
 
   return (
@@ -90,6 +97,7 @@ function Scene() {
       <div
         className="frame"
         data-slide={deck.slide.id}
+        data-opening-state={p.mode}
         data-motion={deck.motion}
         data-transition={deck.slide.transition}
         onTouchStart={startSwipe}

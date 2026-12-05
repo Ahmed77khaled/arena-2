@@ -1,0 +1,8 @@
+/* S01-01–04: only the original first frame is visible while waiting. */
+.frame[data-slide="opening"][data-opening-state="waiting"] > header,
+.frame[data-slide="opening"][data-opening-state="waiting"] > .opening-slide {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
+}
