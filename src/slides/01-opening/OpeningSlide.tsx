@@ -39,13 +39,10 @@ export function OpeningSlide({
           </span>
         </div>
       </main>
-      <aside>
+      <aside className="opening-phase">
         <span className="dot" />
         <span ref={p.status} />
       </aside>
-      <div className="caption">
-        <span>FIG. 01</span> &nbsp;/&nbsp; NETWORK SHIELD
-      </div>
     </SlideCanvas>
   );
 }

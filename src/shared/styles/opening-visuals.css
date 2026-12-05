@@ -1,0 +1,14 @@
+/* S01-15–17: no figure caption; phase label remains visible during the intro,
+   including phone landscape. Keep the existing final state pending approval. */
+.frame[data-slide="opening"] .opening-slide .opening-phase {
+  display: flex;
+  bottom: 4.7%;
+  font-size: max(9px, 0.85cqw);
+  letter-spacing: 0.08em;
+  color: #bfe6f3;
+}
+/* The opening waiting gate also hides the entire header and canvas. */
+.frame[data-slide="opening"][data-opening-state="waiting"] .opening-phase,
+.frame[data-slide="opening"][data-opening-state="waiting"] > header .edition {
+  visibility: hidden;
+}

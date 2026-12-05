@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import type { OpeningMode } from "./openingGate";
+import { openingPhaseAt } from "./openingPhase";
 const END = 10;
 export function usePlayback() {
   const svg = useRef<SVGSVGElement>(null),
@@ -29,22 +30,7 @@ export function usePlayback() {
         }
       }
     }
-    const phase =
-        t < 1
-          ? "Initializing network"
-          : t < 2.5
-            ? "Linking nodes"
-            : t < 3.6
-              ? "Classifying traffic"
-              : t < 5
-                ? "Gathering particles"
-                : t < 6.4
-                  ? "Tracing perimeter"
-                  : t < 7.6
-                    ? "Assembling facets"
-                    : t < 9
-                      ? "Securing network"
-                      : "System online";
+    const phase = openingPhaseAt(t);
     if (status.current && status.current.textContent !== phase)
       status.current.textContent = phase;
   }

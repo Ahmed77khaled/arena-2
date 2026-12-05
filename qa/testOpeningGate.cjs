@@ -40,7 +40,7 @@ test('opening has no footer, playback controls, replay or animation counter', ()
   assert.doesNotMatch(opening, /<footer\b|<time\b|<button\b|Replay intro|Skip intro|OPENING SEQUENCE|p\.replay|p\.bar|p\.time/);
   assert.match(opening, /ref=\{p\.title\}/);
   assert.match(opening, /ref=\{p\.status\}/);
-  assert.match(opening, /NETWORK SHIELD/);
+  assert.match(opening, /className="opening-phase"/);
 });
 test('F and Escape remain fullscreen controls without the opening footer', () => {
   const hook=read('src/shared/hooks/usePresentation.ts'), scene=read('src/scene.tsx');
@@ -82,4 +82,25 @@ test('projector typography is scoped to opening with responsive readable type', 
   assert.match(css, /\.opening-slide main p\s*\{\s*font-size: max\(11px, 1\.55cqw\)/);
   assert.match(css, /font: 500 max\(9px, 1\.05cqw\)\/1\.3 Arial, Helvetica, sans-serif/);
   assert.match(css, /@media \(max-width: 950px\) and \(orientation: landscape\)/);
+});
+
+test('opening figure caption is removed without removing the shield', () => {
+  const opening=read('src/slides/01-opening/OpeningSlide.tsx'), scene=read('src/scene.tsx');
+  assert.doesNotMatch(opening, /FIG\. 01|NETWORK SHIELD|className="caption"/);
+  assert.match(scene, /<OpeningShieldSequence svgRef=\{p\.svg\}/);
+});
+test('phase labels follow the existing SVG timing at every boundary', async () => {
+  const { openingPhaseAt }=await import(pathToFileURL(join(__dirname, '../src/shared/hooks/openingPhase.ts')).href);
+  const phases=[[0,'Initializing network'],[0.99,'Initializing network'],[1,'Linking nodes'],[2.49,'Linking nodes'],[2.5,'Classifying traffic'],[3.6,'Gathering particles'],[5,'Tracing perimeter'],[6.4,'Assembling facets'],[7.6,'Securing network'],[9,'System online'],[10,'System online']];
+  for (const [t,label] of phases) assert.equal(openingPhaseAt(t),label);
+  assert.match(read('src/shared/hooks/usePlayback.ts'), /const phase = openingPhaseAt\(t\)/);
+});
+test('waiting hides both corner labels; phase text stays available on phone landscape', () => {
+  const opening=read('src/slides/01-opening/OpeningSlide.tsx'), css=read('src/shared/styles/opening-visuals.css'), waiting=read('src/shared/styles/opening-wait.css'), scene=read('src/scene.tsx');
+  assert.match(opening, /<aside className="opening-phase">/);
+  assert.match(opening, /ref=\{p\.status\}/);
+  assert.match(css, /\.opening-slide \.opening-phase\s*\{\s*display: flex;/);
+  assert.match(css, /\[data-opening-state="waiting"\] \.opening-phase,[\s\S]*?\[data-opening-state="waiting"\] > header \.edition\s*\{\s*visibility: hidden;/);
+  assert.match(waiting, /\[data-opening-state="waiting"\] > header/);
+  assert.match(scene, /import "\.\/shared\/styles\/opening-visuals\.css"/);
 });
