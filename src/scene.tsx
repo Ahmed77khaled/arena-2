@@ -59,9 +59,7 @@ function Scene() {
     return action === "advance";
   });
 
-  const done = p.mode === "complete",
-    paused = p.mode === "paused",
-    onOpening = deck.index === 0;
+  const onOpening = deck.index === 0;
 
   // A pointer click on a control should not leave it focused: otherwise the
   // next Space would re-trigger the control instead of advancing the deck.
@@ -142,10 +140,6 @@ function Scene() {
         <OpeningSlide
           active={onOpening}
           playback={p}
-          done={done}
-          paused={paused}
-          onNext={() => deck.navigate(1)}
-          fullscreen={fullscreen}
         />
 
         <SlideCanvas active={deck.slide.id === "team"} className="team-canvas">
