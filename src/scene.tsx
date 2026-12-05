@@ -31,6 +31,7 @@ import "./shared/styles/presentation.css";
 import "./slides.css";
 import "./shared/styles/opening-wait.css";
 import "./shared/styles/opening-identity.css";
+import "./shared/styles/opening-typography.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 

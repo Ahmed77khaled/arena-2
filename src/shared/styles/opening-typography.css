@@ -1,0 +1,57 @@
+/* S01-12–14: projector-first typography, scoped to the opening slide. */
+.opening-slide main {
+  top: 20%;
+}
+.opening-slide main .eyebrow {
+  font-size: max(8px, 0.95cqw);
+  letter-spacing: 0.12em;
+  color: #9eeaf5;
+}
+.opening-slide main h2 {
+  font-size: max(17px, 2.5cqw);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #f2f8ff;
+}
+.opening-slide main p {
+  font-size: max(11px, 1.55cqw);
+  line-height: 1.35;
+  color: #e2eef6;
+}
+.opening-slide .opening-credit {
+  margin-top: 1.2cqw;
+  padding-top: 0.7cqw;
+  gap: 0.4cqw;
+  font: 500 max(9px, 1.05cqw)/1.3 Arial, Helvetica, sans-serif;
+  letter-spacing: 0.015em;
+  text-transform: none;
+  color: #d3e4ef;
+}
+.opening-slide .opening-credit .opening-supervision {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.55cqw;
+  row-gap: 0.12cqw;
+  color: #e8f7ff;
+}
+.opening-slide .opening-supervision .opening-supervision-label {
+  font-size: max(9px, 1.05cqw);
+  font-weight: 600;
+  color: #bfe6f3;
+}
+.opening-slide .opening-supervision .opening-supervisor-name {
+  font-size: max(12px, 1.55cqw);
+  line-height: 1.2;
+  font-weight: 700;
+  color: #f4fbff;
+}
+@media (max-width: 950px) and (orientation: landscape) {
+  .opening-slide main { top: 17.5%; }
+  .opening-slide .opening-credit {
+    margin-top: 0.7cqw;
+    padding-top: 0.45cqw;
+    gap: 0.3cqw;
+  }
+}

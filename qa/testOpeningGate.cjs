@@ -65,3 +65,21 @@ test('opening hides only the upper brand while retaining other slides and the sh
   assert.match(scene, /<OpeningShieldSequence svgRef=\{p\.svg\}/);
   assert.match(world, /id="glyph"\s+d="M-69 -59H-33L60 60H23ZM34 -59H69L18 5L0 -18ZM-23 14L-5 37L-23 60H-60Z"/);
 });
+
+test('opening supervision name is independently emphasized without changing academic credit wording', () => {
+  const opening=read('src/slides/01-opening/OpeningSlide.tsx'), css=read('src/shared/styles/opening-typography.css');
+  assert.match(opening, /<span className="opening-supervision-label">Supervisor:<\/span>/);
+  assert.match(opening, /<strong className="opening-supervisor-name">Dr\. Lamiaa Elmenshawy<\/strong>/);
+  assert.match(opening, /Higher Institute for Engineering and Technology at Manzala/);
+  assert.match(opening, /Academic Year: 2025–2026/);
+  assert.match(css, /\.opening-slide \.opening-supervision \.opening-supervisor-name\s*\{\s*font-size: max\(12px, 1\.55cqw\)/);
+  assert.match(css, /font-weight: 700/);
+});
+test('projector typography is scoped to opening with responsive readable type', () => {
+  const css=read('src/shared/styles/opening-typography.css'), scene=read('src/scene.tsx');
+  assert.match(scene, /import "\.\/shared\/styles\/opening-typography\.css"/);
+  assert.match(css, /\.opening-slide main h2\s*\{\s*font-size: max\(17px, 2\.5cqw\)/);
+  assert.match(css, /\.opening-slide main p\s*\{\s*font-size: max\(11px, 1\.55cqw\)/);
+  assert.match(css, /font: 500 max\(9px, 1\.05cqw\)\/1\.3 Arial, Helvetica, sans-serif/);
+  assert.match(css, /@media \(max-width: 950px\) and \(orientation: landscape\)/);
+});
