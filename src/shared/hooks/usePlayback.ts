@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import type { OpeningMode } from "./openingGate";
 const END = 10;
 export function usePlayback() {
   const svg = useRef<SVGSVGElement>(null),
@@ -7,9 +8,12 @@ export function usePlayback() {
     bar = useRef<HTMLDivElement>(null),
     time = useRef<HTMLSpanElement>(null),
     status = useRef<HTMLSpanElement>(null);
-  const [mode, setMode] = useState<"playing" | "paused" | "complete">(
-    "playing",
-  );
+  const [mode, setMode] = useState<OpeningMode>("waiting");
+  const currentMode = useRef<OpeningMode>("waiting");
+  function changeMode(next: OpeningMode) {
+    currentMode.current = next;
+    setMode(next);
+  }
   function paint(t: number) {
     if (title.current) {
       for (const [index, child] of Array.from(
@@ -19,7 +23,7 @@ export function usePlayback() {
           0,
           Math.min(1, (t - (8.15 + index * 0.25)) / 0.92),
         );
-        const eased = progress * progress * (3 - 2 * progress);
+        const eased = t >= END ? 1 : progress * progress * (3 - 2 * progress);
         const element = child as HTMLElement;
         if (Number(element.style.opacity) !== eased || !element.style.opacity) {
           element.style.opacity = String(eased);
@@ -54,22 +58,28 @@ export function usePlayback() {
     const s = svg.current!;
     s.pauseAnimations();
     s.setCurrentTime(END);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { network.current!.pauseAnimations(); network.current!.setCurrentTime(END); }
-    else network.current!.unpauseAnimations();
+    network.current!.pauseAnimations();
+    network.current!.setCurrentTime(END);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) network.current!.unpauseAnimations();
     paint(END);
-    setMode("complete");
+    changeMode("complete");
   }
   function pause() {
     const s = svg.current!;
     s.pauseAnimations();
     network.current!.pauseAnimations();
     paint(Math.min(END, s.getCurrentTime()));
-    setMode("paused");
+    changeMode("paused");
   }
   function play() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
     network.current!.unpauseAnimations();
     svg.current!.unpauseAnimations();
-    setMode("playing");
+    changeMode("playing");
+  }
+  function start() {
+    if (currentMode.current !== "waiting") return;
+    play();
   }
   function replay() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
@@ -81,12 +91,15 @@ export function usePlayback() {
   useLayoutEffect(() => {
     const s = svg.current!,
       reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    // Freeze the actual initial SVG frame, including the persistent network.
+    s.pauseAnimations();
+    network.current!.pauseAnimations();
     s.setCurrentTime(0);
+    network.current!.setCurrentTime(0);
     paint(0);
     const changed = () => {
-      if (reduce.matches) finish();
+      if (reduce.matches && currentMode.current !== "waiting") finish();
     };
-    changed();
     reduce.addEventListener("change", changed);
     return () => reduce.removeEventListener("change", changed);
   }, []);
@@ -97,12 +110,12 @@ export function usePlayback() {
     let resumeOnRotate = false;
     const rotate = () => {
       const s = svg.current!;
-      if (portrait.matches && !s.animationsPaused()) {
+      if (portrait.matches && currentMode.current === "playing" && !s.animationsPaused()) {
         pause();
         resumeOnRotate = true;
       } else if (!portrait.matches && resumeOnRotate) {
         resumeOnRotate = false;
-        if (s.getCurrentTime() < END) play();
+        if (currentMode.current === "paused" && s.getCurrentTime() < END) play();
       }
     };
     rotate();
@@ -124,5 +137,5 @@ export function usePlayback() {
     id = requestAnimationFrame(update);
     return () => cancelAnimationFrame(id);
   }, [mode]);
-  return { svg, network, title, bar, time, status, mode, finish, pause, play, replay };
+  return { svg, network, title, bar, time, status, mode, start, finish, pause, play, replay };
 }
