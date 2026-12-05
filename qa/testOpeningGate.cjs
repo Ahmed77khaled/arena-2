@@ -51,3 +51,17 @@ test('F and Escape remain fullscreen controls without the opening footer', () =>
   assert.match(scene, /if \(direction\) deck\.navigate\(deck\.index \+ direction\)/);
   assert.match(scene, /<DeckBar/);
 });
+
+test('opening wordmark keeps its exact identity with extra spacing after the hyphen', () => {
+  const opening=read('src/slides/01-opening/OpeningSlide.tsx'), css=read('src/shared/styles/opening-identity.css');
+  assert.match(opening, /<h1>X-<span className="opening-title-ids">IDS<\/span><\/h1>/);
+  assert.match(css, /\.opening-slide h1 \.opening-title-ids\s*\{\s*padding-inline-start: 0\.075em;/);
+});
+test('opening hides only the upper brand while retaining other slides and the shield', () => {
+  const scene=read('src/scene.tsx'), css=read('src/shared/styles/opening-identity.css'), world=read('src/shared/visuals/World.tsx');
+  assert.match(scene, /\{!onOpening && \(\s*<div className="brand">[\s\S]*?<Mark \/>[\s\S]*?<\/div>\s*\)\}/);
+  assert.match(scene, /<div className="edition">/);
+  assert.match(css, /\.frame\[data-slide="opening"\] > header\s*\{\s*justify-content: flex-end;/);
+  assert.match(scene, /<OpeningShieldSequence svgRef=\{p\.svg\}/);
+  assert.match(world, /id="glyph"\s+d="M-69 -59H-33L60 60H23ZM34 -59H69L18 5L0 -18ZM-23 14L-5 37L-23 60H-60Z"/);
+});

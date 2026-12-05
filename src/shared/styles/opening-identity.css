@@ -1,0 +1,9 @@
+/* S01-09–11: local opening wordmark refinement; leave all other slides and the shield unchanged. */
+.opening-slide h1 .opening-title-ids {
+  padding-inline-start: 0.075em;
+}
+
+/* The opening has no secondary brand; preserve the upper-right edition position. */
+.frame[data-slide="opening"] > header {
+  justify-content: flex-end;
+}

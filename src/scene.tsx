@@ -30,6 +30,7 @@ import "./slides/01-opening/styles.css";
 import "./shared/styles/presentation.css";
 import "./slides.css";
 import "./shared/styles/opening-wait.css";
+import "./shared/styles/opening-identity.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -197,12 +198,14 @@ function Scene() {
           </div>
         </div>
         <header>
-          <div className="brand">
-            <Mark />
-            <b>X-IDS</b>
-            <i />
-            <span>RESEARCH SYSTEMS</span>
-          </div>
+          {!onOpening && (
+            <div className="brand">
+              <Mark />
+              <b>X-IDS</b>
+              <i />
+              <span>RESEARCH SYSTEMS</span>
+            </div>
+          )}
           <div className="edition">
             TECHNICAL PRESENTATION <i />
             <b>

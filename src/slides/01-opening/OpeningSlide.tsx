@@ -12,7 +12,7 @@ export function OpeningSlide({ playback: p }: OpeningSlideProps) {
         <div className="eyebrow">
           <em /> CYBERSECURITY RESEARCH
         </div>
-        <h1>X-IDS</h1>
+        <h1>X-<span className="opening-title-ids">IDS</span></h1>
         <h2>
           Network Intrusion Detection
           <br />
