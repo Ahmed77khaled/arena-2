@@ -1,4 +1,5 @@
 import { members } from "../../deck";
+import { CyberPortrait } from "./CyberPortrait";
 export function TeamSlide({ active }: { active: boolean }) {
   return (
     <section className="team-slide" aria-labelledby="team-heading">
@@ -15,6 +16,7 @@ export function TeamSlide({ active }: { active: boolean }) {
             key={id}
             style={{ transitionDelay: active ? `${380 + i * 80}ms` : "0ms" }}
           >
+            <CyberPortrait id={id} index={i} active={active} />
             <div className="member-index">
               <span>MEMBER / {id}</span>
               <i />
