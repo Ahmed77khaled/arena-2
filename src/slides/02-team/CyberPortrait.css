@@ -1,0 +1,105 @@
+/* Slide 02 only. One component for all five cards; no frame loop or WebGL. */
+.team-slide .team-cards li { position: relative; }
+.frame[data-slide="team"] .network-layer .shared-cluster { opacity: 0; }
+.team-slide .cyber-portrait {
+  position: absolute;
+  left: .55cqw;
+  bottom: .38cqw;
+  width: 8.25cqw;
+  height: calc(100% - .8cqw);
+  isolation: isolate;
+  overflow: hidden;
+  contain: layout paint;
+  pointer-events: none;
+  --cp-init: 1800ms;
+  --cp-scan: 2000ms;
+}
+.cp-surface {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to top, transparent 0%, #000 16%);
+}
+.cp-photo, .cp-mesh, .cp-scan, .cp-mesh-detail, .cp-points, .cp-triangles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cp-photo, .cp-mesh-detail { object-fit: contain; object-position: center bottom; }
+.cp-mask {
+  mask-image: var(--cp-mask);
+  mask-mode: alpha;
+  mask-size: contain;
+  mask-position: center bottom;
+  mask-repeat: no-repeat;
+}
+.cp-mesh {
+  clip-path: inset(0);
+  background: #0a2839;
+  opacity: 0;
+  animation:
+    cp-mesh-in 650ms ease-out var(--cp-delay) both,
+    cp-mesh-cut var(--cp-scan) linear calc(var(--cp-delay) + var(--cp-init)) forwards;
+}
+.cp-mesh-detail { filter: grayscale(1) brightness(.64) contrast(1.35); opacity: .32; }
+.cp-points {
+  background-image:
+    radial-gradient(circle, #77e8fb 0, #77e8fb 0.55px, transparent 1px),
+    radial-gradient(circle, #2b9db7 0, #2b9db7 0.45px, transparent .8px);
+  background-size: 6px 7px, 9px 8px;
+  background-position: 0 0, 2px 3px;
+  opacity: .64;
+  animation: cp-points-in 800ms ease-out var(--cp-delay) both;
+}
+.cp-triangles {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M0 0H16V16H0ZM0 0L8 8 16 0M0 16L8 8 16 16M8 8V0M8 8V16' fill='none' stroke='%233fd2ff' stroke-opacity='.52' stroke-width='.45'/%3E%3Ccircle cx='8' cy='8' r='.8' fill='%2375dff6'/%3E%3C/svg%3E");
+  background-size: 16px 16px;
+  opacity: .72;
+  animation: cp-triangles-in 850ms ease-out calc(var(--cp-delay) + 600ms) both;
+}
+.cp-photo {
+  display: block;
+  clip-path: inset(100% 0 0);
+  animation: cp-reveal var(--cp-scan) linear calc(var(--cp-delay) + var(--cp-init)) both;
+}
+.cp-scan { overflow: hidden; }
+.cp-beam {
+  position: absolute;
+  inset: 0;
+  transform: translateY(100%);
+  opacity: 0;
+  /* Exact palette from TrafficStage's ml-beam, rotated for bottom-to-top. */
+  background: linear-gradient(to bottom, #bff4ff8c 0%, #3fd2ff29 2.5%, #3fd2ff00 17%, transparent 17%);
+  border-top: 1px solid #bff4ff;
+  animation: cp-scan-up var(--cp-scan) linear calc(var(--cp-delay) + var(--cp-init)) both;
+}
+.cyber-portrait[data-complete="true"] .cp-photo {
+  animation: none;
+  clip-path: none;
+}
+.cp-demo {
+  position: absolute;
+  bottom: 1px;
+  left: 0;
+  right: 0;
+  font: 600 max(7px,.45cqw)/1 monospace;
+  text-align: center;
+  letter-spacing: .12em;
+  color: #bff4ff;
+}
+@keyframes cp-mesh-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cp-points-in { from { opacity: 0; } to { opacity: .64; } }
+@keyframes cp-triangles-in { from { opacity: 0; } to { opacity: .72; } }
+@keyframes cp-mesh-cut { from { clip-path: inset(0); } to { clip-path: inset(0 0 100% 0); } }
+@keyframes cp-reveal { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+@keyframes cp-scan-up {
+  0% { transform: translateY(100%); opacity: 0; }
+  4% { opacity: 1; }
+  96% { opacity: 1; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cyber-portrait .cp-photo { animation: none; clip-path: none; }
+  .cyber-portrait .cp-mesh, .cyber-portrait .cp-scan { display: none; }
+}
