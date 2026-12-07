@@ -1,9 +1,9 @@
 import { members } from "../../deck";
 import { CyberPortrait } from "./CyberPortrait";
-import { teamDisplay } from "./teamDisplay";
+import { teamDisplay, showPresentationTopics } from "./teamDisplay";
 export function TeamSlide({ active, scanActive = active }: { active: boolean; scanActive?: boolean }) {
   return (
-    <section className="team-slide" aria-labelledby="team-heading">
+    <section className="team-slide" data-topics={showPresentationTopics ? "visible" : "hidden"} aria-labelledby="team-heading">
       <div className="team-intro">
         <div className="eyebrow">
           <em /> PROJECT CONTRIBUTORS
@@ -25,7 +25,7 @@ export function TeamSlide({ active, scanActive = active }: { active: boolean; sc
             </div>
             <div className="member-body">
               <h3>{display.name}</h3>
-              {display.role && <span className="member-role">{display.role}</span>}
+              {showPresentationTopics && display.role && <span className="member-role">{display.role}</span>}
             </div>
           </li>
         ); })}

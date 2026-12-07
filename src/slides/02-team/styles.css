@@ -146,3 +146,17 @@
   overflow-wrap: normal;
   text-wrap: balance;
 }
+
+/* Temporary names-only review. Keep the portrait area and card geometry intact. */
+.team-slide[data-topics="hidden"] .member-body {
+  grid-template-rows: auto;
+  row-gap: 0;
+  text-align: center;
+  align-self: stretch;
+  justify-items: center;
+}
+.team-slide[data-topics="hidden"] .member-body h3 {
+  font-size: 1.8cqw;
+  line-height: 1.2;
+  max-width: 100%;
+}
