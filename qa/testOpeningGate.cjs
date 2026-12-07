@@ -27,7 +27,10 @@ test('initial frame freezes both SVG clocks and reduced motion does not start wa
 });
 test('forward navigation and touch start are wired; waiting presentation chrome hidden', () => {
   const scene=read('src/scene.tsx'), hook=read('src/shared/hooks/usePresentation.ts'), css=read('src/shared/styles/opening-wait.css');
-  assert.match(hook, /index===0 && !allowOpeningAdvance\(\)/);
+  assert.match(hook, /index===0 && !allowOpeningAdvance\(next\)/);
+  assert.match(hook, /next===index \|\| !allowNavigation\(\)/);
+  assert.match(scene, /if \(internalHandoff\.current\) return true/);
+  assert.match(scene, /action === "advance" && target === 1/);
   assert.match(scene, /openingAdvance\(p\.mode\)/);
   assert.match(scene, /p\.mode === "waiting" && isOpeningTap/);
   assert.match(scene, /data-opening-state=\{p\.mode\}/);
@@ -59,7 +62,7 @@ test('opening wordmark keeps its exact identity with extra spacing after the hyp
 });
 test('opening hides only the upper brand while retaining other slides and the shield', () => {
   const scene=read('src/scene.tsx'), css=read('src/shared/styles/opening-identity.css'), world=read('src/shared/visuals/World.tsx');
-  assert.match(scene, /\{!onOpening && \(\s*<div className="brand">[\s\S]*?<Mark \/>[\s\S]*?<\/div>\s*\)\}/);
+  assert.match(scene, /\{\(!onOpening \|\| supervisionActive\) && \(\s*<div className="brand">[\s\S]*?<Mark \/>[\s\S]*?<\/div>\s*\)\}/);
   assert.match(scene, /<div className="edition">/);
   assert.match(css, /\.frame\[data-slide="opening"\] > header\s*\{\s*justify-content: flex-end;/);
   assert.match(scene, /<OpeningShieldSequence svgRef=\{p\.svg\}/);
@@ -104,3 +107,6 @@ test('waiting hides both corner labels; phase text stays available on phone land
   assert.match(waiting, /\[data-opening-state="waiting"\] > header/);
   assert.match(scene, /import "\.\/shared\/styles\/opening-visuals\.css"/);
 });
+
+// Exercise the new bridge contract in the existing preview CI test entry point.
+require("./test-supervision.cjs");
