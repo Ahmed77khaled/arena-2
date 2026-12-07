@@ -11,7 +11,7 @@ const expectedBlobs = {
   'abdul-rahman.webp': 'bafad4d129b6290a0b6df0aa38bc17413243c349',
   'ahmed.webp': '90d1f0b46023ab93fefdfde3fbe903fbef19de8c',
   'amr-yasser.webp': '1973fd42a5dd13c5aec584f0b5018be99fa85f0a',
-  'amr-hossam.webp': 'f48fea56f3b7f4cdfaec44130a83bad8e35e5680',
+  'amr-hossam.webp': '5e43e2b2814d625e0682a8cb5b6c677a92f35770',
   'aya.webp': '4a7f58c8b7fc59f3967e21c64d788d107143bf5f',
 };
 
