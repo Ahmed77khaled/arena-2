@@ -16,7 +16,7 @@ test('team display uses short names while retaining original member identities a
  assert.equal(members[4].role,'React Frontend & Dashboard Demo');
  const component=read('src/slides/02-team/TeamSlide.tsx');
  assert.match(component, /<CyberPortrait id=\{id\} index=\{i\} active=\{scanActive\}/);
- assert.equal(showPresentationTopics,false);
+ assert.equal(showPresentationTopics,true);
  assert.match(component, /showPresentationTopics && display\.role &&/);
  assert.match(read('src/slides/02-team/styles.css'),/\[data-topics="hidden"\] \.member-body/);
  assert.match(read('src/slides/02-team/styles.css'),/grid-template-rows: 1\.95cqw 2\.55cqw/);

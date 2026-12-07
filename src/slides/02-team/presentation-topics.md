@@ -1,6 +1,6 @@
 # Presentation topic allocation — retained for later review
 
-Slide 02 temporarily shows names only; do not discard this allocation. The approved short topics are preserved in teamDisplay.ts and disabled with showPresentationTopics.
+Slide 02 displays the approved short topics. The detailed allocation is retained for later review; teamDisplay.ts controls visibility with showPresentationTopics.
 
 ## Abdul Rahman Nasr
 Introduction, Problem Statement, Project Objectives, System Architecture.

@@ -1,7 +1,7 @@
 // Display-only short names for the team introduction. Full member records,
 // portrait IDs and presenter membership remain unchanged in deck.ts.
-// Preserve approved presentation topics for later restoration. Names-only is temporary.
-export const showPresentationTopics = false;
+// Preserve approved presentation topics for later restoration. Presentation topics are visible.
+export const showPresentationTopics = true;
 export const teamDisplay: Readonly<Record<string, { name: string; role: string }>> = {
   "01": { name: "Abdul Rahman Nasr", role: "Introduction & System Architecture" },
   "02": { name: "Ahmed Elfalah", role: "Dataset & Data Preprocessing" },
