@@ -119,3 +119,30 @@
 .presenter-badge { font-size: 0.72cqw; letter-spacing: 0.04em; }
 .member-body h3 { font-size: 1.55cqw; line-height: 1.12; }
 .member-body span { font: 500 1.03cqw/1.2 Arial, sans-serif; color: #c5dbe8; text-transform: none; letter-spacing: 0; }
+
+/* S02 short-name layout: keep the name baseline and the role area identical
+   across all five cards, including an intentionally empty responsibility. */
+.team-cards li { justify-content: flex-start; }
+.team-cards .member-index { flex: 0 0 auto; }
+.team-cards .member-body {
+  min-width: 0;
+  margin: auto 0;
+  display: grid;
+  grid-template-rows: 1.95cqw 2.55cqw;
+  align-content: center;
+  row-gap: .32cqw;
+}
+.team-cards .member-body h3 {
+  margin: 0;
+  font-size: 1.65cqw;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  text-wrap: nowrap;
+}
+.team-cards .member-body .member-role {
+  display: block;
+  font: 500 1.05cqw/1.2 Arial, sans-serif;
+  color: #c5dbe8;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}

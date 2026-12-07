@@ -1,5 +1,6 @@
 import { members } from "../../deck";
 import { CyberPortrait } from "./CyberPortrait";
+import { teamDisplay } from "./teamDisplay";
 export function TeamSlide({ active, scanActive = active }: { active: boolean; scanActive?: boolean }) {
   return (
     <section className="team-slide" aria-labelledby="team-heading">
@@ -11,7 +12,7 @@ export function TeamSlide({ active, scanActive = active }: { active: boolean; sc
         <p>Five team members. One network security project.</p>
       </div>
       <ul className="team-cards">
-        {members.map(({ id, name, role, isPresenter }, i) => (
+        {members.map(({ id, name, role, isPresenter }, i) => { const display = teamDisplay[id] ?? { name, role }; return (
           <li
             key={id}
             style={{ transitionDelay: active ? `${380 + i * 80}ms` : "0ms" }}
@@ -23,11 +24,11 @@ export function TeamSlide({ active, scanActive = active }: { active: boolean; sc
               {isPresenter && <b className="presenter-badge">Presenter</b>}
             </div>
             <div className="member-body">
-              <h3>{name}</h3>
-              <span>{role}</span>
+              <h3>{display.name}</h3>
+              {display.role && <span className="member-role">{display.role}</span>}
             </div>
           </li>
-        ))}
+        ); })}
       </ul>
       <div className="team-figure">
         <span>FIG. 02</span> &nbsp;/&nbsp; TEAM NETWORK

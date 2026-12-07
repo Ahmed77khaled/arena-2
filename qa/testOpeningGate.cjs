@@ -110,3 +110,5 @@ test('waiting hides both corner labels; phase text stays available on phone land
 
 // Exercise the new bridge contract in the existing preview CI test entry point.
 require("./test-supervision.cjs");
+
+require("./test-team-display.cjs");

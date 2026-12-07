@@ -1,0 +1,21 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {readFileSync}=require('node:fs');
+const {join}=require('node:path');
+const {pathToFileURL}=require('node:url');
+const root=join(__dirname,'..');
+const read=p=>readFileSync(join(root,p),'utf8');
+test('team display uses short names while retaining original member identities and presenter flags',async()=>{
+ const {teamDisplay}=await import(pathToFileURL(join(root,'src/slides/02-team/teamDisplay.ts')).href);
+ const {members}=await import(pathToFileURL(join(root,'src/deck.ts')).href);
+ assert.deepEqual(Object.keys(teamDisplay),members.map(m=>m.id));
+ assert.deepEqual(Object.values(teamDisplay).map(m=>m.name),['Abdul Rahman Nasr','Mohamed Elfalah','Omar Elrefaiy','Omar Elmowafy','Aya Nofal']);
+ assert.equal(teamDisplay['05'].role,'');
+ assert.doesNotMatch(teamDisplay['01'].role,/Team Lead/);
+ assert.equal(members.filter(m=>m.isPresenter).length,4);
+ assert.equal(members[4].role,'React Frontend & Dashboard Demo');
+ const component=read('src/slides/02-team/TeamSlide.tsx');
+ assert.match(component, /<CyberPortrait id=\{id\} index=\{i\} active=\{scanActive\}/);
+ assert.match(component, /display\.role &&/);
+ assert.match(read('src/slides/02-team/styles.css'),/grid-template-rows: 1\.95cqw 2\.55cqw/);
+});
