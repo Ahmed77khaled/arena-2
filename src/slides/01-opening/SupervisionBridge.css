@@ -1,0 +1,57 @@
+/* Isolated S01-B overlay; the shared network is never remounted. */
+.frame[data-supervision="active"][data-slide="opening"] .shield-wrap { opacity:0; transform:scale(.88); }
+.frame[data-supervision="active"][data-slide="opening"] .focus-veil { opacity:1; }
+.frame[data-supervision="active"][data-slide="opening"] .network-mesh { opacity:.4; }
+.supervision-bridge { position:absolute; inset:0; z-index:4; pointer-events:none; }
+.sup-title { position:absolute; top:15%; left:8%; right:8%; text-align:center; animation:sup-heading-in 800ms ease-out both,sup-out 500ms ease-in var(--sup-clear) forwards; }
+.sup-title > span { font:600 .95cqw "Courier New",monospace; letter-spacing:.28em; color:#80b2c9; }
+.sup-title h2 { margin:1.1cqw 0 0; font-size:3.75cqw; font-weight:700; letter-spacing:-.035em; }
+.sup-pair { position:absolute; left:14%; right:14%; top:32%; height:52%; display:grid; grid-template-columns:1fr 1fr; gap:8%; }
+.sup-card { --accent:#d9bb80; --subtle:#d9bb8044; position:relative; display:flex; align-items:center; justify-content:center; min-width:0; border:1px solid var(--accent); border-radius:8px; background:linear-gradient(150deg,#122738b3,#081421ec); box-shadow:inset 0 0 1.7cqw var(--subtle); animation:sup-card-in 1400ms cubic-bezier(.2,.7,.3,1) var(--sup-reveal) both,sup-decompose 800ms ease-in var(--sup-decompose) forwards; }
+.sup-card[data-color="cyan"] { --accent:#70d9ef; --subtle:#70d9ef38; }
+.sup-card::before,.sup-card::after { content:""; position:absolute; width:1.5cqw; height:1.5cqw; border-color:var(--accent); border-style:solid; opacity:.8; }
+.sup-card::before { top:.8cqw; left:.8cqw; border-width:1px 0 0 1px; }
+.sup-card::after { bottom:.8cqw; right:.8cqw; border-width:0 1px 1px 0; }
+.sup-card-content { width:88%; height:94%; display:flex; flex-direction:column; align-items:center; justify-content:center; animation:sup-out 800ms ease-in var(--sup-clear) forwards; }
+.sup-portrait { position:relative; overflow:hidden; width:64%; height:67%; color:var(--accent); mask-image:linear-gradient(to top,transparent,#000 12%); animation:sup-photo-in 1550ms ease-out 2200ms both; }
+.sup-portrait img,.sup-portrait svg { width:100%; height:100%; object-fit:contain; object-position:center bottom; display:block; }
+.sup-light { position:absolute; inset:0; background:linear-gradient(112deg,transparent 24%,#ffffff22 50%,transparent 76%); transform:translateX(-125%); animation:sup-light 1500ms ease-out 2200ms both; mix-blend-mode:screen; }
+.sup-card h3 { color:#edf8ff; font-size:2.05cqw; font-weight:600; text-align:center; margin:.7cqw 0 .45cqw; animation:sup-heading-in 650ms ease-out 3100ms both; }
+.sup-role { color:var(--accent); font:600 .87cqw "Courier New",monospace; text-transform:uppercase; letter-spacing:.12em; text-align:center; animation:sup-heading-in 650ms ease-out 3100ms both; }
+.sup-connection { position:absolute; left:46%; right:46%; top:50%; height:1px; background:linear-gradient(90deg,#d9bb80,#70d9ef); animation:sup-heading-in 600ms ease 3800ms both,sup-out 600ms ease 5000ms forwards; }
+.sup-units { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.sup-unit { transform-origin:0 0; opacity:0; color:#70d9ef; animation:sup-unit var(--sup-unit-duration) cubic-bezier(.35,.05,.2,1) var(--sup-decompose) both; }
+.sup-unit[data-origin="gold"] { color:#d9bb80; animation-name:sup-unit-gold; }
+.sup-unit-shell { fill:#0a1d2eaa; stroke:currentColor; stroke-width:1.4; }
+.sup-unit-edge { stroke:currentColor; opacity:.65; fill:none; stroke-width:1; }
+.sup-unit-core { fill:#c6f9ff; }
+@keyframes sup-heading-in { from {opacity:0; transform:translateY(8px)} to {opacity:1; transform:translateY(0)} }
+@keyframes sup-out { to {opacity:0} }
+@keyframes sup-card-in { from {opacity:0; transform:scale(.965)} to {opacity:1; transform:scale(1)} }
+@keyframes sup-photo-in { from {opacity:0; transform:translateY(5px)} to {opacity:1; transform:translateY(0)} }
+@keyframes sup-light { from {transform:translateX(-125%)} to {transform:translateX(125%)} }
+@keyframes sup-decompose { 0% {opacity:1; transform:scale(1)} 50% {opacity:.55; transform:scale(.92)} 100% {opacity:0; transform:scale(.78)} }
+@keyframes sup-unit {
+  0% { opacity:0; transform:translate(var(--dx),var(--dy)) scale(.025,.05); }
+  33.333% { opacity:1; transform:translate(var(--dx),var(--dy)) scale(var(--sx),var(--sy)); }
+  54% { opacity:1; transform:translate(var(--mx),var(--my)) scale(var(--sx),var(--sy)); }
+  75% { opacity:1; transform:translate(0,0) scale(var(--sx),var(--sy)); }
+  92% { opacity:1; transform:translate(0,0) scale(1); }
+  100% { opacity:0; transform:translate(0,0) scale(1); }
+}
+@keyframes sup-unit-gold {
+  0% { opacity:0; color:#d9bb80; transform:translate(var(--dx),var(--dy)) scale(.025,.05); }
+  33.333% { opacity:1; color:#d9bb80; transform:translate(var(--dx),var(--dy)) scale(var(--sx),var(--sy)); }
+  54% { opacity:1; color:#99e0ec; transform:translate(var(--mx),var(--my)) scale(var(--sx),var(--sy)); }
+  75% { opacity:1; color:#70d9ef; transform:translate(0,0) scale(var(--sx),var(--sy)); }
+  92% { opacity:1; color:#70d9ef; transform:translate(0,0) scale(1); }
+  100% { opacity:0; color:#70d9ef; transform:translate(0,0) scale(1); }
+}
+/* Only the bridge handoff bypasses the old stagger: frames are settled before
+   portraits mount. Normal Slide 02 entry and its scanner retain their timings. */
+.frame[data-supervision="active"][data-slide="team"] .team-cards li { transition-delay:0ms !important; transition-duration:.55s; }
+@media (prefers-reduced-motion:reduce) {
+  .supervision-bridge *, .supervision-bridge *::before, .supervision-bridge *::after { animation:none !important; transition:none !important; }
+  .sup-units,.sup-light { display:none; }
+  .frame[data-supervision="active"] .shield-wrap,.frame[data-supervision="active"] .focus-veil,.frame[data-supervision="active"] .network-mesh { transition:none; }
+}

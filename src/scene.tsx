@@ -1,9 +1,11 @@
-import { useRef, useState, type MouseEvent, type ReactNode, type TouchEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode, type TouchEvent } from "react";
 import { createRoot } from "react-dom/client";
 import { Mark } from "./shared/visuals/Mark";
 import { OpeningShieldSequence, PersistentNetworkBackground } from "./shared/visuals/World";
 import { OpeningSlide } from "./slides/01-opening/OpeningSlide";
 import { TeamSlide } from "./slides/02-team/TeamSlide";
+import { SupervisionBridge, measureTeamTargets, type TeamTarget } from "./slides/01-opening/SupervisionBridge";
+import { SUPERVISION_TIMING } from "./slides/01-opening/supervisionTiming";
 import { IntroSlide } from "./slides/03-introduction/IntroSlide";
 import { ProblemSlide } from "./slides/04-problem/ProblemSlide";
 import { TrafficStage } from "./shared/visuals/TrafficStage";
@@ -116,6 +118,10 @@ function Scene() {
     screen = useRef<HTMLDivElement>(null),
     touchStart = useRef<{ x: number; y: number } | null>(null),
     [notice, setNotice] = useState("");
+  const [supervision, setSupervision] = useState<TeamTarget[] | null>(null);
+  const supervisionLock = useRef(false);
+  const internalHandoff = useRef(false);
+  const frameRef = useRef<HTMLDivElement>(null);
 
   async function fullscreen() {
     try {
@@ -131,13 +137,41 @@ function Scene() {
 
   const deck = usePresentation(() => {
     if (p.mode !== "complete") p.finish();
-  }, fullscreen, () => {
+  }, fullscreen, (target) => {
+    if (internalHandoff.current) return true;
     const action = openingAdvance(p.mode);
     if (action === "start") p.start();
+    if (action === "advance" && target === 1 && frameRef.current) {
+      supervisionLock.current = true;
+      setSupervision(measureTeamTargets(frameRef.current));
+      return false;
+    }
     return action === "advance";
-  });
+  }, () => !supervisionLock.current || internalHandoff.current);
 
   const onOpening = deck.index === 0;
+  const supervisionActive = supervision !== null;
+  const navigateRef = useRef(deck.navigate);
+  navigateRef.current = deck.navigate;
+  useEffect(() => {
+    if (!supervisionActive) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const handoff = () => {
+      internalHandoff.current = true;
+      try { navigateRef.current(1); } finally { internalHandoff.current = false; }
+    };
+    const finish = () => {
+      supervisionLock.current = false;
+      setSupervision(null);
+    };
+    const handoffTimer = window.setTimeout(handoff, reduced ? SUPERVISION_TIMING.staticHold : SUPERVISION_TIMING.team);
+    const finishTimer = window.setTimeout(finish, reduced ? SUPERVISION_TIMING.staticHold : SUPERVISION_TIMING.scan);
+    return () => {
+      window.clearTimeout(handoffTimer);
+      window.clearTimeout(finishTimer);
+      supervisionLock.current = false;
+    };
+  }, [supervisionActive]);
 
   // A pointer click on a control should not leave it focused: otherwise the
   // next Space would re-trigger the control instead of advancing the deck.
@@ -171,7 +205,9 @@ function Scene() {
   return (
     <div ref={screen} className="screen" onClick={releaseControlFocus}>
       <div
+        ref={frameRef}
         className="frame"
+        data-supervision={supervisionActive ? "active" : "idle"}
         data-slide={deck.slide.id}
         data-opening-state={p.mode}
         data-motion={deck.motion}
@@ -200,7 +236,7 @@ function Scene() {
           </div>
         </div>
         <header>
-          {!onOpening && (
+          {(!onOpening || supervisionActive) && (
             <div className="brand">
               <Mark />
               <b>X-IDS</b>
@@ -217,12 +253,12 @@ function Scene() {
           </div>
         </header>
 
-        <SlideCanvas active={onOpening} className="opening-slide">
+        <SlideCanvas active={onOpening && !supervisionActive} className="opening-slide">
           <OpeningSlide playback={p} />
         </SlideCanvas>
 
         <SlideCanvas active={deck.slide.id === "team"} className="team-canvas">
-          <TeamSlide active={deck.slide.id === "team"} />
+          <TeamSlide active={deck.slide.id === "team"} scanActive={deck.slide.id === "team" && !supervisionActive} />
           <DeckBar
             position={1}
             navigate={deck.navigate}
@@ -358,6 +394,8 @@ function Scene() {
             fullscreen={fullscreen}
           />
         </SlideCanvas>
+
+        {supervision && <SupervisionBridge targets={supervision} />}
 
         {/* Shared09→10 classification pathway — sits above the slide
             canvases so the travelling node can overlap the donut ring. */}
