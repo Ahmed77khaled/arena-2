@@ -11,6 +11,7 @@ const expectedBlobs = {
   'abdul-rahman.webp': 'bafad4d129b6290a0b6df0aa38bc17413243c349',
   'ahmed.webp': '90d1f0b46023ab93fefdfde3fbe903fbef19de8c',
   'amr-yasser.webp': 'f595f182c4e04745ccae70c9425bfe9764fe6487',
+  'amr-hossam.webp': 'f48fea56f3b7f4cdfaec44130a83bad8e35e5680',
   'aya.webp': '4a7f58c8b7fc59f3967e21c64d788d107143bf5f',
 };
 
@@ -21,17 +22,13 @@ function gitBlobSha(buf) {
     .digest('hex');
 }
 
-test('Slide 02 approved WebP portrait assets exist with exact original Git blob SHAs and missing Member 04 falls back cleanly', () => {
+test('Slide 02 approved WebP portrait assets exist with exact original Git blob SHAs for all five members', () => {
   for (const [filename, sha] of Object.entries(expectedBlobs)) {
     const fp = join(root, 'slides/02-team/portraits', filename);
     assert.ok(existsSync(fp), `Missing approved portrait: ${filename}`);
     const actual = gitBlobSha(readFileSync(fp));
     assert.equal(actual, sha, `Blob SHA mismatch for ${filename}`);
   }
-  assert.ok(
-    !existsSync(join(root, 'slides/02-team/portraits/amr-hossam.webp')),
-    'Member 04 uses anonymous silhouette until approved portrait arrives',
-  );
 });
 
 test('CyberPortrait uses Vite eager glob discovery, HTMLImageElement.decode preloading, and exact member mapping', () => {
