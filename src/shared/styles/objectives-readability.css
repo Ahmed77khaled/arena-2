@@ -1,0 +1,71 @@
+/* S05 follow-up: five separate reading columns, aligned to the existing
+   shared SVG nodes. Each stage is 16.3% wide; neighbouring centres are
+   >=18.125% apart, giving at least 1.825% of frame width as a real gutter.
+   Do not alter the icon/number positions or S05 → S06 shared path. */
+.frame .obj-slide .obj-stage {
+  width: 16.3%;
+  margin-left: 0;
+  min-width: 0;
+}
+.frame .obj-slide .obj-copy {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 13.2cqw;
+  margin-top: .7cqw;
+  padding: .75cqw .65cqw .85cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .48cqw;
+  background: var(--projector-panel, #0b1c2e);
+  border: 1px solid var(--projector-border, #4b738d);
+  border-top: 2px solid var(--projector-cyan, #8aebff);
+  border-radius: .38cqw;
+}
+.frame .obj-slide .obj-copy h3 {
+  margin: 0;
+  width: 100%;
+  font-size: 2.3cqw;
+  line-height: 1.12;
+}
+.frame .obj-slide .obj-copy p {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.65cqw;
+  line-height: 1.23;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.frame .obj-slide .obj-copy .obj-detail {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: .18cqw 0 0;
+  font: 500 1.2cqw/1.23 Arial, sans-serif;
+  letter-spacing: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  color: var(--projector-secondary);
+}
+.frame[data-display-mode="cinematic"] .obj-slide .obj-copy {
+  background: linear-gradient(160deg,#102438e6,#0b1c2ef5);
+}
+@media (max-width: 950px) and (orientation: landscape) {
+  .frame .obj-slide .obj-copy {
+    min-height: 13.2cqw;
+    padding: .6cqw .45cqw;
+    gap: .4cqw;
+  }
+  .frame .obj-slide .obj-copy h3 { font-size: max(12px,2.1cqw); }
+  .frame .obj-slide .obj-copy p { font-size: max(10px,1.55cqw); line-height: 1.2; }
+  .frame .obj-slide .obj-copy .obj-detail { font-size: max(8px,1.15cqw); line-height: 1.18; }
+  .frame .obj-slide .obj-takeaway { top: 76%; }
+}
