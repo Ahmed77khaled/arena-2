@@ -1,0 +1,87 @@
+/* Projector Phase 01-B, Group C. Keep scientific data, motion and shared SVG anchors. */
+.fx-legend { display: contents; }
+.fx-legend-swatch, .im-count-heading { display: none; }
+@media (min-width: 951px) {
+  .frame .ds-slide .deck-title, .frame .pre-slide .deck-title,
+  .frame .fx-slide .deck-title, .frame .im-slide .deck-title { left: 4.8%; top: 12%; }
+  /* S07: enlarge labels around the original bar centres. */
+  .frame .ds-slide .ds-stats { left: 4.8%; top: 29%; width: 31.8%; gap: 2.4cqw; }
+  .frame .ds-slide .ds-stat-value { font-size: 4.7cqw; }
+  .frame .ds-slide .ds-stat-value.sm { font-size: 3.4cqw; }
+  .frame .ds-slide .ds-stat-label { font-size: 1.18cqw; }
+  .frame .ds-slide .ds-stat-sub { font-size: 1.55cqw; line-height: 1.23; }
+  .frame .ds-slide .ds-stat-row { gap: 1.35cqw; }
+  .frame .ds-slide .ds-count, .frame .ds-slide .ds-day {
+    width: 10.5%; margin-left: -1.08335%; white-space: nowrap;
+    letter-spacing: 0; text-align: center;
+  }
+  .frame .ds-slide .ds-count { font-size: 1.48cqw; }
+  .frame .ds-slide .ds-day { font-size: 1.24cqw; }
+  /* S08: source chips and hub remain registered to the SVG.
+     Six wider stages; first card centre remains x=285 in the design viewBox. */
+  .frame .pre-slide .plain-lead { font-size: 1.62cqw; line-height: 1.18; }
+  .frame .pre-slide .pre-src { box-sizing: border-box; padding-left: 1.3cqw; gap: .1cqw; }
+  .frame .pre-slide .pre-src-name { font-size: 1.12cqw; letter-spacing: 0; line-height: 1.05; }
+  .frame .pre-slide .pre-src-n { font-size: 1.16cqw; line-height: 1.05; letter-spacing: 0; }
+  .frame .pre-slide .pre-hub { gap: .15cqw; }
+  .frame .pre-slide .pre-hub-label { font-size: 1.15cqw; letter-spacing: .025em; }
+  .frame .pre-slide .pre-hub strong { font-size: 1.95cqw; line-height: 1.1; letter-spacing: 0; }
+  .frame .pre-slide .pre-hub strong small { font-size: 1.02cqw; margin-left: .45cqw; letter-spacing: 0; }
+  .frame .pre-slide .pre-steps {
+    inset: auto; left: 13.4375%; right: 6.7708%; top: 53.0864%;
+    height: 12.4%; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: .6944cqw;
+  }
+  .frame .pre-slide .pre-step {
+    position: relative; left: auto !important; top: auto;
+    width: auto; height: auto; min-width: 0; box-sizing: border-box;
+    padding: .6cqw .55cqw; gap: .22cqw;
+  }
+  .frame .pre-slide .pre-step em { font-size: 1.06cqw; letter-spacing: 0; }
+  .frame .pre-slide .pre-step strong { font-size: 1.42cqw; line-height: 1.08; }
+  .frame .pre-slide .pre-step span { font-size: 1.17cqw; line-height: 1.12; }
+  .frame .pre-slide .pre-rows { top: 67%; gap: .3cqw; }
+  .frame .pre-slide .pre-rows-label { font-size: 1.18cqw; letter-spacing: .04em; }
+  .frame .pre-slide .pre-tag { font-size: 1.07cqw; }
+  .frame .pre-slide .pre-rows-value { font-size: 5.25cqw; }
+  .frame .pre-slide .pre-math { top: 82%; font-size: 1.7cqw; letter-spacing: 0; }
+  /* S09: same nine animated labels, now an independent legend. */
+  .frame .fx-slide .fx-lane { font-size: 1.14cqw; letter-spacing: 0; }
+  .frame .fx-slide .fx-lane b { font-size: 1.8cqw; }
+  .frame .fx-slide .fx-ex-head { font-size: 1.15cqw; }
+  .frame .fx-slide .fx-chip { font-size: 1.12cqw; letter-spacing: -.015em; }
+  .frame .fx-slide .fx-note, .frame .fx-slide .fx-take, .frame .fx-slide .fx-constraint { left: 6.8%; width: 33%; }
+  .frame .fx-slide .fx-note { top: 63%; font-size: 1.4cqw; line-height: 1.16; }
+  .frame .fx-slide .fx-take { top: 68.5%; font-size: 1.5cqw; line-height: 1.16; }
+  .frame .fx-slide .fx-constraint { top: 76%; font-size: 1.17cqw; line-height: 1.18; }
+  .frame .fx-slide .fx-center strong { font-size: 5cqw; }
+  .frame .fx-slide .fx-center span { font-size: 1.18cqw; }
+  .frame .fx-slide .fx-legend {
+    display: grid; position: absolute; left: 82.7%; right: 3.2%;
+    top: 30.5%; grid-template-rows: repeat(9,2.85cqw); align-items: center;
+  }
+  .frame .fx-slide .fx-legend .fx-gpos {
+    position: static; transform: none; width: auto; text-align: left;
+    font: 500 1.23cqw/1.15 Arial,sans-serif; letter-spacing: -.025em; white-space: nowrap;
+  }
+  .frame .fx-slide .fx-legend .fx-gpos > span {
+    display: grid; grid-template-columns: .65cqw minmax(0,1fr) auto; align-items: center; gap: .35cqw;
+  }
+  .frame .fx-slide .fx-legend .fx-gpos b { margin: 0; font-size: 1.24cqw; text-align: right; }
+  .frame .fx-slide .fx-legend-swatch { display: block; width: .65cqw; height: .65cqw; border-radius: 2px; background: var(--fx-swatch); }
+  /* S10: keep log scale and shared spine. Dedicated count column. */
+  .frame .im-slide .im-stat { left: 4.8%; width: 28%; }
+  .frame .im-slide .im-stat-value { font-size: 4.8cqw; }
+  .frame .im-slide .im-stat-value.sm { font-size: 3.3cqw; }
+  .frame .im-slide .im-stat-sub { font-size: 1.5cqw; }
+  .frame .im-slide .im-take { left: 4.8%; width: 28%; font-size: 1.55cqw; line-height: 1.18; }
+  .frame .im-slide .im-note { left: 4.8%; width: 28%; top: 72.5%; font-size: 1.35cqw; line-height: 1.18; }
+  .frame .im-slide .im-rowlb { font-size: 18px; letter-spacing: -.35px; }
+  .frame .im-slide .im-tick { font-size: 17px; }
+  .frame .im-slide { --im-count-left: 89.6%; }
+  .frame .im-slide .im-count { font-size: 1.35cqw; line-height: 1.1; letter-spacing: -.02em; margin-top: -.25cqw; width: 7.4%; text-align: right; }
+  .frame .im-slide .im-count-heading {
+    display: block; position: absolute; left: 89.6%; width: 7.4%; top: 31.8%;
+    text-align: right; font: 600 1.03cqw/1.1 "Courier New", monospace; color: #cfe3ee;
+  }
+  .frame .im-slide .im-cnote { left: 35%; width: 62%; top: 84%; font-size: 1.12cqw; }
+}

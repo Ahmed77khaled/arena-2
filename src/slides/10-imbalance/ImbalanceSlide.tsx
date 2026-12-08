@@ -170,13 +170,14 @@ export function ImbalanceSlide({ active }: { active: boolean }) {
       </p>
 
       {/* Per-row counts, anchored just past each bar's log-scaled end. */}
+      <span className="im-count-heading reveal" style={at(0.95)}>TEST FLOWS</span>
       {CLASSES.map((c, i) => (
         <span
           key={`ct-${c.name}`}
           className={`reveal im-count im-count-${c.kind}`}
           style={{
             ...at(1.2 + i * 0.2),
-            left: pctX(IM_X0 + barW(c.n) + 10),
+            left: `var(--im-count-left, ${pctX(IM_X0 + barW(c.n) + 10)})`,
             top: pctY(IM_ROWS[i] - 7),
           }}
         >
