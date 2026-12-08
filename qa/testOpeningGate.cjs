@@ -114,3 +114,5 @@ require("./test-supervision.cjs");
 require("./test-team-display.cjs");
 
 require("./test-motion-timing.cjs");
+
+require("./test-display-mode.cjs");
