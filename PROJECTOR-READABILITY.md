@@ -18,3 +18,6 @@ Expanded S03 left text column and labels; S04 two traffic cards and attack label
 
 ## Phase 01-B — Group C (S07–S10)
 Desktop dataset labels expanded around existing bar anchors; preprocessing stages reflowed into a six-column grid aligned to the first SVG connector; feature group labels become a separate nine-row legend, retaining counts and animation; imbalance counts align in a reserved right column, preserving log-scale geometry and class values. Existing mobile geometry, palette and animation timings retained. Shared DataFlow/FeatureFlow SVG sources unchanged. Visual QA pending.
+
+## Phase 01-B — Group D (S11–S13)
+Expanded model cards and closing summary; Decision Tree explanatory rail widened and conditions allowed to wrap; Random Forest uses branch-specific explanatory layout and larger vote/result labels. Kept scientific content, all original counts, example disclaimers, SVG anchors and motion durations. All four layout groups are implemented in this source branch (S01-B remains absent in Arena). Visual collision checks and physical projector approval remain outstanding. Future slides: reserve separate diagram, explanation and takeaway zones before authoring animation.
