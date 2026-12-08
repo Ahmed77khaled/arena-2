@@ -15,3 +15,6 @@ The verified source snapshot is arena/readability-review at fe6f5cd. Preserve it
 
 ## Phase 01-B — Group A
 Expanded desktop opening and 3+2 team card geometry: 4.8% side margins, 32.5% top, 52% height, 10.05cqw portrait width. Full names and original presentation copy in this branch remain unchanged, with wrapping accommodated. Reserved S01-B styles for the external supervision implementation (not in this verified branch). All motion durations unchanged; no new photo assets. Visual collision and projector checks pending. Future slides must use a generous content band and local reflow rather than shrink-to-fit; keep SVG and HTML geometry aligned.
+
+## Phase 01-B — Group B (S03–S06)
+Expanded S03 left text column and labels; S04 two traffic cards and attack labels; S05 stage copy and icon/number size; S06 architecture labels and icons. Shared SVG node centres, links, original copy, timings, palette and mobile layout retained. Arena intro takeaway gets a separate reserved band. Visual inspection still required at reference and projector resolutions.

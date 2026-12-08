@@ -1,0 +1,63 @@
+/* Phase 01-B / Group B — projector layout only; retain animation timing,
+   palette, scientific copy and shared SVG node/connector coordinates.
+   The existing phone-landscape layout is deliberately unchanged. */
+@media (min-width: 951px) {
+  .frame .intro-slide .deck-title,
+  .frame .problem-slide .deck-title,
+  .frame .obj-slide .deck-title,
+  .frame .arch-slide .deck-title { left: 4.8%; top: 12%; }
+  /* S03 — increase left column area, stay left of the x=600 SVG stage. */
+  .frame .intro-slide .intro-points {
+    left: 4.8%; top: 26.5%; width: 35.8%; gap: .65cqw;
+  }
+  .frame .intro-points li { padding: .65cqw .85cqw; gap: .75cqw; }
+  .frame .intro-points li > div { min-width: 0; flex: 1; }
+  .frame .intro-points h3 { font-size: 2.05cqw; margin-bottom: .35cqw; }
+  .frame .intro-points p { font-size: 1.55cqw; line-height: 1.2; }
+  .frame .intro-points .point-index { font-size: 1.5cqw; letter-spacing: 0; flex: none; }
+  .frame .intro-slide .ml-chip { left: 42.3%; top: 19%; font-size: 1.18cqw; letter-spacing: .03em; }
+  .frame .intro-slide .viz-label { font-size: 1.18cqw; letter-spacing: .015em; padding: .5cqw .7cqw; }
+  .frame .intro-slide .viz-label.hostile { right: 5.3%; top: 14.6%; }
+  .frame .intro-slide .viz-label.benign { top: 78%; }
+  .frame .intro-slide .intro-takeaway { left: 4.8%; width: 35.8%; top: 76.5%; padding: .5cqw .65cqw; box-sizing: border-box; }
+  .frame .intro-slide .intro-takeaway p { font-size: 1.45cqw; line-height: 1.18; }
+  /* S04 — preserve the network, devote the lower band to two readable cards. */
+  .frame .problem-slide .stream-tag { left: 8%; top: 28%; font-size: 1.2cqw; }
+  .frame .problem-slide .attack-chips { right: 4.8%; top: 25%; width: 46%; gap: .4cqw; }
+  .frame .problem-slide .attack-chips li { font-size: 1.15cqw; padding: .25cqw .65cqw; }
+  .frame .problem-slide .traffic-panel {
+    box-sizing: border-box; top: 52%; width: 43.5%; min-height: 22%;
+    gap: 1.15cqw; padding: 1.15cqw 1.3cqw;
+  }
+  .frame .problem-slide .traffic-panel.benign { left: 4.8%; }
+  .frame .problem-slide .traffic-panel.hostile { right: 4.8%; }
+  .frame .problem-slide .panel-stat { min-width: 11.6cqw; }
+  .frame .problem-slide .stat-value { font-size: 5.3cqw; }
+  .frame .problem-slide .stat-label { font-size: 1.12cqw; letter-spacing: .015em; }
+  .frame .problem-slide .panel-text { flex: 1; }
+  .frame .problem-slide .panel-text h3 { font-size: 1.9cqw; margin-bottom: .6cqw; }
+  .frame .problem-slide .panel-text li { font-size: 1.58cqw; line-height: 1.24; }
+  .frame .problem-slide .challenge { left: 5%; right: 5%; top: 79%; font-size: 1.85cqw; }
+  /* S05 — keep each stage centred on OBJ_X and icon centred at OBJ_Y.
+     Original stage width 18% with inline offset -9%; width expands symmetrically. */
+  .frame .obj-stage { width: 19%; margin-left: -.5%; top: 29.61%; }
+  .frame .obj-stage .stage-pill { height: 2.15cqw; min-width: 2.15cqw; font-size: 1.15cqw; letter-spacing: .05em; }
+  .frame .obj-stage .stage-icon { width: 4.7cqw; height: 4.7cqw; margin-top: 1.275cqw; }
+  .frame .obj-stage h3 { font-size: 2.3cqw; margin-top: .85cqw; }
+  .frame .obj-stage p { font-size: 1.65cqw; line-height: 1.22; margin-top: .6cqw; }
+  .frame .obj-stage .obj-detail { font-size: 1.28cqw; line-height: 1.23; margin-top: .45cqw; letter-spacing: 0; }
+  .frame .obj-meta { right: 4.8%; top: 12.5%; gap: .35cqw; }
+  .frame .obj-meta span { font-size: 1cqw; letter-spacing: 0; }
+  .frame .obj-takeaway { left: 5%; right: 5%; top: 73%; padding: .8cqw 1.3cqw; }
+  .frame .obj-takeaway strong, .frame .obj-takeaway p { font-size: 2.15cqw; line-height: 1.2; }
+  /* S06 — retain ARCH centres, 80px ring and links. Larger SVG icons
+     remain inside the rings; labels end before the next horizontal link. */
+  .frame .arch-slide .deck-title .plain-lead { font-size: 1.65cqw; line-height: 1.18; margin-top: .35cqw; }
+  .frame .arch-node .arch-icon { inset: -.25cqw; }
+  .frame .arch-node .arch-label { left: calc(100% + .9cqw); width: 10.7cqw; gap: .3cqw; }
+  .frame .arch-node .arch-label em { font-size: 1.1cqw; flex: none; }
+  .frame .arch-node .arch-label strong { font-size: 1.48cqw; line-height: 1.12; min-width: 0; }
+  .frame .arch-slide .zone-chip { font-size: 1.08cqw; padding: .25cqw .55cqw; }
+  .frame .arch-slide .zone-chip.ml { top: 29.5%; }
+  .frame .arch-slide .zone-chip.app { top: 68.55%; }
+}
