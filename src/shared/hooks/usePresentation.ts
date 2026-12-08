@@ -1,7 +1,7 @@
 import { motionMs } from './motionTiming';
 import {useEffect,useRef,useState} from 'react';
 import {slides} from '../../deck';
-export function usePresentation(leaveOpening:()=>void, fullscreen:()=>void, allowOpeningAdvance:()=>boolean){
+export function usePresentation(leaveOpening:()=>void, fullscreen:()=>void, allowOpeningAdvance:()=>boolean, toggleDisplayMode:()=>void=()=>{}){
  const [index,setIndex]=useState(0),[transitioning,setTransitioning]=useState(false);
  const timeout=useRef<number|undefined>(undefined);
  function navigate(target:number){
@@ -31,6 +31,7 @@ export function usePresentation(leaveOpening:()=>void, fullscreen:()=>void, allo
      case 'arrowleft':navigate(index-1);break;
      case 'home':navigate(0);break;
      case 'end':navigate(slides.length-1);break;
+     case 'p':toggleDisplayMode();break;
      case 'f':fullscreen();break;
      case 'escape':if(document.fullscreenElement)fullscreen();break;
      default:return;

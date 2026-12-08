@@ -1,3 +1,4 @@
+import { useDisplayMode } from "./shared/hooks/useDisplayMode";
 import { useProjectorMotion } from "./shared/hooks/useProjectorMotion";
 import { useRef, useState, type MouseEvent, type TouchEvent } from "react";
 import { createRoot } from "react-dom/client";
@@ -41,6 +42,7 @@ import "./shared/styles/projector-layout-c.css";
 import "./shared/styles/projector-layout-d.css";
 import "./shared/styles/projector-contrast.css";
 import "./shared/styles/projector-diagrams.css";
+import "./shared/styles/display-modes.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -52,6 +54,7 @@ function Scene() {
 
   const frameRef = useRef<HTMLDivElement>(null);
   useProjectorMotion(frameRef);
+  const { toggleDisplayMode, statusRef } = useDisplayMode(frameRef);
 
   async function fullscreen() {
     try {
@@ -71,7 +74,7 @@ function Scene() {
     const action = openingAdvance(p.mode);
     if (action === "start") p.start();
     return action === "advance";
-  });
+  }, toggleDisplayMode);
 
   const onOpening = deck.index === 0;
 
@@ -118,6 +121,7 @@ function Scene() {
         onTouchCancel={() => { touchStart.current = null; }}
         onTouchMove={event => { if (event.touches.length !== 1) touchStart.current = null; }}
       >
+        <div ref={statusRef} className="display-mode-status" role="status" aria-live="polite" />
         <div className="art">
           <div className="network-layer">
             <PersistentNetworkBackground svgRef={p.network} />

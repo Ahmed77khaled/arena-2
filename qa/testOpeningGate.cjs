@@ -106,3 +106,5 @@ test('waiting hides both corner labels; phase text stays available on phone land
 });
 
 require("./test-motion-timing.cjs");
+
+require("./test-display-mode.cjs");
