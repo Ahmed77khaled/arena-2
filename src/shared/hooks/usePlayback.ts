@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import type { OpeningMode } from "./openingGate";
 import { openingPhaseAt } from "./openingPhase";
+import { logicalSeconds } from "./motionTiming";
 const END = 10;
 export function usePlayback() {
   const svg = useRef<SVGSVGElement>(null),
@@ -53,8 +54,9 @@ export function usePlayback() {
   }
   function play() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
-    network.current!.unpauseAnimations();
-    svg.current!.unpauseAnimations();
+    // Drive both paused SMIL clocks from the same accelerated logical time.
+    network.current!.pauseAnimations();
+    svg.current!.pauseAnimations();
     changeMode("playing");
   }
   function start() {
@@ -83,7 +85,7 @@ export function usePlayback() {
     let resumeOnRotate = false;
     const rotate = () => {
       const s = svg.current!;
-      if (portrait.matches && currentMode.current === "playing" && !s.animationsPaused()) {
+      if (portrait.matches && currentMode.current === "playing") {
         pause();
         resumeOnRotate = true;
       } else if (!portrait.matches && resumeOnRotate) {
@@ -98,8 +100,12 @@ export function usePlayback() {
   useLayoutEffect(() => {
     if (mode !== "playing") return;
     let id = 0;
-    const update = () => {
-      const t = svg.current!.getCurrentTime();
+    const base = svg.current!.getCurrentTime();
+    const start = performance.now();
+    const update = (now: number) => {
+      const t = Math.min(END, logicalSeconds(base, now - start));
+      svg.current!.setCurrentTime(t);
+      network.current!.setCurrentTime(t);
       if (t >= END) {
         finish();
         return;

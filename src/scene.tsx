@@ -1,3 +1,5 @@
+import { useProjectorMotion } from "./shared/hooks/useProjectorMotion";
+import { motionMs } from "./shared/hooks/motionTiming";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode, type TouchEvent } from "react";
 import { createRoot } from "react-dom/client";
 import { Mark } from "./shared/visuals/Mark";
@@ -129,6 +131,7 @@ function Scene() {
   const supervisionLock = useRef(false);
   const internalHandoff = useRef(false);
   const frameRef = useRef<HTMLDivElement>(null);
+  useProjectorMotion(frameRef);
 
   async function fullscreen() {
     try {
@@ -171,8 +174,8 @@ function Scene() {
       supervisionLock.current = false;
       setSupervision(null);
     };
-    const handoffTimer = window.setTimeout(handoff, reduced ? SUPERVISION_TIMING.staticHold : SUPERVISION_TIMING.team);
-    const finishTimer = window.setTimeout(finish, reduced ? SUPERVISION_TIMING.staticHold : SUPERVISION_TIMING.scan);
+    const handoffTimer = window.setTimeout(handoff, reduced ? SUPERVISION_TIMING.staticHold : motionMs(SUPERVISION_TIMING.team));
+    const finishTimer = window.setTimeout(finish, reduced ? SUPERVISION_TIMING.staticHold : motionMs(SUPERVISION_TIMING.scan));
     return () => {
       window.clearTimeout(handoffTimer);
       window.clearTimeout(finishTimer);

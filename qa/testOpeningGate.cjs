@@ -112,3 +112,5 @@ test('waiting hides both corner labels; phase text stays available on phone land
 require("./test-supervision.cjs");
 
 require("./test-team-display.cjs");
+
+require("./test-motion-timing.cjs");

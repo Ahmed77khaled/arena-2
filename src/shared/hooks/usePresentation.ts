@@ -1,3 +1,4 @@
+import { motionMs } from './motionTiming';
 import {useEffect,useRef,useState} from 'react';
 import {slides} from '../../deck';
 export function usePresentation(leaveOpening:()=>void, fullscreen:()=>void, allowOpeningAdvance:(target:number)=>boolean, allowNavigation:()=>boolean=()=>true){
@@ -14,7 +15,7 @@ export function usePresentation(leaveOpening:()=>void, fullscreen:()=>void, allo
    setTransitioning(motion);
    // The 05→06 morph (shared-element expansion) runs longer than a normal cut.
    const wait=slides[next].transition==='morph'?1100:920;
-   if(motion)timeout.current=window.setTimeout(()=>setTransitioning(false),wait);
+   if(motion)timeout.current=window.setTimeout(()=>setTransitioning(false),motionMs(wait));
  }
  useEffect(()=>()=>window.clearTimeout(timeout.current),[]);
  useEffect(()=>{

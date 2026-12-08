@@ -1,3 +1,4 @@
+import { motionMs } from "../../shared/hooks/motionTiming";
 import { useEffect, useRef, type CSSProperties } from "react";
 
 const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
@@ -43,14 +44,14 @@ function useRowsCounter(active: boolean) {
     const tween = (from: number, to: number, dur: number) => {
       const start = performance.now();
       const tick = (now: number) => {
-        const t = Math.min(1, (now - start) / dur);
+        const t = Math.min(1, (now - start) / motionMs(dur));
         node!.textContent = comma(from + (to - from) * (1 - Math.pow(1 - t, 3)));
         if (t < 1) frame = requestAnimationFrame(tick);
       };
       frame = requestAnimationFrame(tick);
     };
-    timers.push(window.setTimeout(() => tween(2_099_976, 2_084_723, 600), 3400));
-    timers.push(window.setTimeout(() => tween(2_084_723, 2_084_722, 400), 4050));
+    timers.push(window.setTimeout(() => tween(2_099_976, 2_084_723, 600), motionMs(3400)));
+    timers.push(window.setTimeout(() => tween(2_084_723, 2_084_722, 400), motionMs(4050)));
     return () => {
       timers.forEach((t) => window.clearTimeout(t));
       cancelAnimationFrame(frame);
