@@ -12,3 +12,6 @@ Phase 01: Typography (R01–R05). Scope: implemented slides 01–13, including e
 
 ## Phase 01-B — Group A
 Desktop/projector opening text area expanded; credit lines separated. S01-B two supervision cards expanded; team grid uses 4.8% side margins, 32.5% top, 52% height, 3+2 arrangement, 10.05cqw portrait width. ChatGPT bridge destinations use untransformed offset geometry and matching responsive fallback. Phone landscape geometry and all timings retained. Visual collision and actual projector checks pending. Future slides: reserve a usable main content band, reduce wasted space, reflow dense labels instead of shrinking; keep shared SVG and HTML geometry aligned.
+
+## Phase 01-B — Group B (S03–S06)
+Expanded S03 left text column and labels; S04 two traffic cards and attack labels; S05 stage copy and icon/number size; S06 architecture labels and icons. Shared SVG node centres, links, original copy, timings, palette and mobile layout retained. Arena intro takeaway gets a separate reserved band. Visual inspection still required at reference and projector resolutions.
