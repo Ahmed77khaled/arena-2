@@ -1,0 +1,38 @@
+import { useLayoutEffect, type RefObject } from "react";
+import { MOTION_RATE } from "./motionTiming";
+
+/** Scale CSS animations and transitions together, including their delays.
+ * The authored timing variables remain in logical seconds. No per-frame
+ * DOM polling: discover new effects after React changes the slide or
+ * inserts a portrait, and use native animation events as a fallback. */
+export function useProjectorMotion(frame: RefObject<HTMLDivElement | null>) {
+  useLayoutEffect(() => {
+    const root = frame.current;
+    if (!root || typeof root.getAnimations !== "function") return;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => {
+      const rate = reduced.matches ? 1 : MOTION_RATE;
+      for (const animation of root.getAnimations({ subtree: true })) {
+        if (animation.playbackRate !== rate) animation.playbackRate = rate;
+      }
+    };
+    const observer = new MutationObserver(records => {
+      // Counters mutate text nodes on each frame; ignore those changes.
+      if (records.some(record => record.type === "attributes" ||
+        Array.from(record.addedNodes).some(node => node.nodeType === Node.ELEMENT_NODE) ||
+        Array.from(record.removedNodes).some(node => node.nodeType === Node.ELEMENT_NODE))) sync();
+    });
+    observer.observe(root, { subtree: true, childList: true, attributes: true,
+      attributeFilter: ["data-active", "data-slide", "data-motion", "data-supervision", "data-complete", "data-playing", "class"] });
+    root.addEventListener("animationstart", sync);
+    root.addEventListener("transitionrun", sync);
+    reduced.addEventListener("change", sync);
+    sync();
+    return () => {
+      observer.disconnect();
+      root.removeEventListener("animationstart", sync);
+      root.removeEventListener("transitionrun", sync);
+      reduced.removeEventListener("change", sync);
+    };
+  }, [frame]);
+}

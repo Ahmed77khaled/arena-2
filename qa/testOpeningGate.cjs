@@ -104,3 +104,5 @@ test('waiting hides both corner labels; phase text stays available on phone land
   assert.match(waiting, /\[data-opening-state="waiting"\] > header/);
   assert.match(scene, /import "\.\/shared\/styles\/opening-visuals\.css"/);
 });
+
+require("./test-motion-timing.cjs");

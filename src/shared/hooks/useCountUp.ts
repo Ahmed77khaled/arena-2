@@ -1,3 +1,4 @@
+import { motionMs } from "./motionTiming";
 import { useEffect, useRef } from "react";
 
 /** Animates a number by writing to the DOM directly, so counting never re-renders React.
@@ -22,9 +23,9 @@ export function useCountUp(
     }
     node.textContent = render(0);
     let frame = 0;
-    const start = performance.now() + delayMs;
+    const start = performance.now() + motionMs(delayMs);
     const tick = (now: number) => {
-      const t = Math.min(1, Math.max(0, (now - start) / durationMs));
+      const t = Math.min(1, Math.max(0, (now - start) / motionMs(durationMs)));
       node.textContent = render(target * (1 - Math.pow(1 - t, 3)));
       if (t < 1) frame = requestAnimationFrame(tick);
     };

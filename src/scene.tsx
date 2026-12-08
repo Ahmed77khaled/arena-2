@@ -1,3 +1,4 @@
+import { useProjectorMotion } from "./shared/hooks/useProjectorMotion";
 import { useRef, useState, type MouseEvent, type TouchEvent } from "react";
 import { createRoot } from "react-dom/client";
 import { Mark } from "./shared/components/Mark";
@@ -48,6 +49,9 @@ function Scene() {
     screen = useRef<HTMLDivElement>(null),
     touchStart = useRef<{ x: number; y: number } | null>(null),
     [notice, setNotice] = useState("");
+
+  const frameRef = useRef<HTMLDivElement>(null);
+  useProjectorMotion(frameRef);
 
   async function fullscreen() {
     try {
@@ -103,6 +107,7 @@ function Scene() {
   return (
     <div ref={screen} className="screen" onClick={releaseControlFocus}>
       <div
+        ref={frameRef}
         className="frame"
         data-slide={deck.slide.id}
         data-opening-state={p.mode}
