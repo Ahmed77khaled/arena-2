@@ -45,6 +45,7 @@ import "./shared/styles/projector-diagrams.css";
 import "./shared/styles/display-modes.css";
 import "./shared/styles/objectives-readability.css";
 import "./shared/styles/visual-review-followup.css";
+import "./shared/styles/intro-scan-once.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 

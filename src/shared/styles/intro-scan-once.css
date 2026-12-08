@@ -1,0 +1,34 @@
+/* S03: a single out-and-back explanatory scan, never an endless loop.
+   Logical timing shares the teaching clock (0.75x) with the intro cards. */
+.frame[data-slide="intro"] {
+  --intro-scan-delay: 3.8s;
+  --intro-scan-duration: 6s;
+}
+.frame[data-slide="intro"] .ml-scan {
+  opacity: 0;
+  animation: intro-scan-pass var(--intro-scan-duration) ease-in-out var(--intro-scan-delay) 1 both;
+}
+@keyframes intro-scan-pass {
+  0% { transform: translateX(600px); opacity: 0; }
+  5% { opacity: 1; }
+  50% { transform: translateX(1345px); opacity: 1; }
+  93% { opacity: 1; }
+  100% { transform: translateX(600px); opacity: 0; }
+}
+/* Keep the analysis chip in one stable position as its status changes. */
+.intro-slide .scan-status { display: inline-grid; }
+.intro-slide .scan-status > span { grid-area: 1 / 1; }
+.intro-slide .scan-complete { opacity: 0; }
+.frame[data-slide="intro"] .intro-slide .scan-active {
+  animation: intro-scan-status-out .25s ease calc(var(--intro-scan-delay) + var(--intro-scan-duration)) both;
+}
+.frame[data-slide="intro"] .intro-slide .scan-complete {
+  animation: intro-scan-status-in .25s ease calc(var(--intro-scan-delay) + var(--intro-scan-duration) + .25s) both;
+}
+@keyframes intro-scan-status-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes intro-scan-status-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .frame[data-slide="intro"] .ml-scan { animation: none !important; opacity: 0 !important; }
+  .frame[data-slide="intro"] .intro-slide .scan-active { animation: none !important; opacity: 0 !important; }
+  .frame[data-slide="intro"] .intro-slide .scan-complete { animation: none !important; opacity: 1 !important; }
+}
