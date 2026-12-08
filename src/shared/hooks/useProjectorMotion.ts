@@ -1,5 +1,5 @@
 import { useLayoutEffect, type RefObject } from "react";
-import { MOTION_RATE } from "./motionTiming";
+import { presentationAnimationRate } from "./motionTiming";
 
 /** Scale CSS animations and transitions together, including their delays.
  * The authored timing variables remain in logical seconds. No per-frame
@@ -11,8 +11,13 @@ export function useProjectorMotion(frame: RefObject<HTMLDivElement | null>) {
     if (!root || typeof root.getAnimations !== "function") return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => {
-      const rate = reduced.matches ? 1 : MOTION_RATE;
       for (const animation of root.getAnimations({ subtree: true })) {
+        // CSS transitions (including shared host repositioning) and the
+        // persistent network are deliberately excluded from the slower clock.
+        const target = animation.effect instanceof KeyframeEffect ? animation.effect.target : null;
+        const teaching = "animationName" in animation && target instanceof Element &&
+          !!target.closest(".intro-slide, .problem-slide, .traffic-stage");
+        const rate = presentationAnimationRate(root.dataset.slide, teaching, reduced.matches);
         if (animation.playbackRate !== rate) animation.playbackRate = rate;
       }
     };

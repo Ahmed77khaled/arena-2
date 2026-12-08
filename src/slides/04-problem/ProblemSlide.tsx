@@ -1,12 +1,13 @@
 import type { CSSProperties } from "react";
 import { attackCategories } from "../../shared/visuals/traffic";
 import { useCountUp } from "../../shared/hooks/useCountUp";
+import { TEACHING_MOTION_RATE } from "../../shared/hooks/motionTiming";
 
 const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
 
 export function ProblemSlide({ active }: { active: boolean }) {
-  const benignShare = useCountUp(active, 75.3, 1, 700, 1200);
-  const attackClasses = useCountUp(active, 26, 0, 800, 1100);
+  const benignShare = useCountUp(active, 75.3, 1, 700, 1200, undefined, TEACHING_MOTION_RATE);
+  const attackClasses = useCountUp(active, 26, 0, 1450, 1100, undefined, TEACHING_MOTION_RATE);
   return (
     <section className="problem-slide" aria-labelledby="problem-heading">
       <div className="deck-title reveal" style={at(0.1)}>
@@ -21,7 +22,7 @@ export function ProblemSlide({ active }: { active: boolean }) {
       </div>
       <ul className="attack-chips" aria-label="Attack categories">
         {attackCategories.map((category, i) => (
-          <li key={category} className="reveal" style={at(0.75 + i * 0.1)}>
+          <li key={category} className="reveal" style={at(0.75 + i * 0.25)}>
             {category}
           </li>
         ))}
@@ -46,7 +47,7 @@ export function ProblemSlide({ active }: { active: boolean }) {
         </div>
       </article>
 
-      <article className="traffic-panel hostile reveal" style={at(0.6)} aria-labelledby="malicious-heading">
+      <article className="traffic-panel hostile reveal" style={at(1.2)} aria-labelledby="malicious-heading">
         <div className="panel-stat">
           <span className="stat-value" aria-hidden="true">
             <span ref={attackClasses}>26</span>
@@ -64,7 +65,7 @@ export function ProblemSlide({ active }: { active: boolean }) {
         </div>
       </article>
 
-      <p className="challenge reveal" style={at(1.1)}>
+      <p className="challenge reveal" style={at(2.7)}>
         <span className="challenge-label">Challenge:</span> Detect harmful traffic without flagging normal users.
       </p>
       <div className="slide-figure reveal" style={at(0.3)}>

@@ -45,3 +45,6 @@ Manual review of actual Phase 05/S08 deployed Chromium screenshots confirmed nei
 
 ## Visual review follow-up — S02, S09, S11 and S13
 Actual Chromium captures exposed several issues not covered by the prior frame-boundary check. S02 enlarges portrait slots from 10.05 to 10.9cqw, with matching text padding; all images, mask and card anchors stay intact. S09 fixes the nested count span overriding its parent type size; 84 now uses 5.8cqw. S11 allocates a dedicated lower band between the test stream and footer. Arena S13 moves the narrator below the subtitle and above the forest, with a two-line caption region; pill geometry matches the 14px monospace font. No new slides, values or timeline changes. Browser screenshots and element clearance checks remain required.
+
+## S03/S04 — calm explanatory motion
+Only CSS animations within active Introduction/Problem content or shared traffic stage run at 0.75x, half the previous 1.5x rate. Transitions, shared host repositioning, persistent network and all other slides including S08 retain timing. Problem counters share the slower clock; attack chip reveal spacing increases, malicious panel and final challenge are sequenced. Paths, packet patterns, data and text remain unchanged. Reduced motion remains static. Browser verification required.
