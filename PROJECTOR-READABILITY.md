@@ -12,3 +12,6 @@ Phase 01: Typography (R01–R05). Scope: implemented slides 01–13, including e
 
 ## Arena-specific note
 The verified source snapshot is arena/readability-review at fe6f5cd. Preserve its current full member names and teaching rail. The external S01-B V3 implementation has not been verified on this branch; do not claim it is present. Apply these typography rules to it when integrated.
+
+## Phase 01-B — Group A
+Expanded desktop opening and 3+2 team card geometry: 4.8% side margins, 32.5% top, 52% height, 10.05cqw portrait width. Full names and original presentation copy in this branch remain unchanged, with wrapping accommodated. Reserved S01-B styles for the external supervision implementation (not in this verified branch). All motion durations unchanged; no new photo assets. Visual collision and projector checks pending. Future slides must use a generous content band and local reflow rather than shrink-to-fit; keep SVG and HTML geometry aligned.
