@@ -36,3 +36,6 @@ P switches between Projector (default) and Cinematic. Both retain Phase 01–04 
 
 ## S08 — slower duplicate removal (presenter request)
 The duplicate counter now declines linearly over 2.7 logical seconds (1.8 real seconds at 1.5x), versus 0.4 real seconds previously. Holds the intermediate count 2,084,723 until the separate conflict-removal stage completes; merge, cleaned tag, glow and equation follow in order. Exact counts and all other slides remain unchanged. Reduced-motion still displays final values instantly. Browser QA must be rerun on this revision; the earlier 104-case pass refers to Phase 05.
+
+## S05 — separate objective reading columns
+Manual review of actual Phase 05/S08 deployed Chromium screenshots confirmed neighbouring objective text looked merged despite zero frame-overflow flags. Retain the directional five-stage workflow and existing SVG centers. Narrow the stage columns from 19% to 16.3%, giving >=1.825% frame-width gutter, place each original heading and explanation in a separate bounded card, wrap text into lines, preserve desktop 1.65cqw body text and mobile minimums. Keep all scientific content and original animation delays. New browser QA must explicitly check inter-card gaps and text bounds; zero frame-overflow flags alone do not establish readability.

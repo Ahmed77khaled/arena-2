@@ -66,7 +66,7 @@ export function ObjectivesSlide() {
             className="obj-stage reveal"
             style={{
               ...at(0.5 + i * 0.75),
-              left: `calc(${((OBJ_X[i] / 1440) * 100).toFixed(4)}% - 9%)`,
+              left: `calc(${((OBJ_X[i] / 1440) * 100).toFixed(4)}% - 8.15%)`,
             }}
           >
             <span className="stage-pill">{stage.n}</span>
@@ -82,8 +82,10 @@ export function ObjectivesSlide() {
                 {icons[i]}
               </svg>
             </span>
-            <h3>{stage.title}</h3>
+            <div className="obj-copy">
+              <h3>{stage.title}</h3>
             <p>{stage.desc}</p>
+            </div>
           </li>
         ))}
       </ol>
