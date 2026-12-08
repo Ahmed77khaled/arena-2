@@ -1,0 +1,147 @@
+/* Projector readability / Phase 01 — typography only.
+   Load after the deck styles. Design canvas: 1440 x 810.
+   These are targets, not a global zoom. Dense diagrams keep geometry.
+   Phone landscape retains its independently tuned layout. */
+.frame {
+  --projector-title: 4.65cqw;
+  --projector-heading: 1.95cqw;
+  --projector-body: 1.55cqw;
+  --projector-label: 1.15cqw;
+  --projector-value: 4.5cqw;
+}
+@media (min-width: 951px) {
+  /* Shared hierarchy, upper-right figure metadata above the title band. */
+  .frame .deck-title h2, .frame .team-intro h2 { font-size: var(--projector-title); }
+  .frame .eyebrow { font-size: 1.05cqw; letter-spacing: .1em; }
+  .frame .slide-figure, .frame .team-figure { top: 10%; font-size: 1cqw; letter-spacing: .04em; }
+  .frame .edition { font-size: 0; gap: .6cqw; }
+  .frame .edition b { font-size: 1.2cqw; }
+  .frame .edition i { display: none; }
+  .frame .brand span, .frame .seq, .frame time, .frame .skip { font-size: 1cqw; letter-spacing: .06em; }
+  /* S01: keep the approved wordmark and shield geometry. */
+  .frame .opening-slide main h2 { font-size: 2.7cqw; }
+  .frame .opening-slide main p { font-size: 1.7cqw; line-height: 1.28; }
+  .frame .opening-slide .opening-credit { font-size: 1.14cqw; line-height: 1.22; }
+  .frame .opening-slide .opening-supervision .opening-supervision-label { font-size: 1.15cqw; }
+  .frame .opening-slide .opening-supervision .opening-supervisor-name { font-size: 1.8cqw; }
+  .frame .opening-slide .opening-phase { font-size: 1.1cqw; }
+  .frame .sup-title h2 { font-size: 4.2cqw; }
+  .frame .sup-title > span { font-size: 1.2cqw; }
+  .frame .sup-card h3 { font-size: 2.3cqw; line-height: 1.12; }
+  .frame .sup-role { font-size: 1.12cqw; letter-spacing: .06em; }
+  /* S02: portrait and card coordinates untouched. */
+  .frame .team-intro p { font-size: 1.6cqw; }
+  .frame .team-cards li { padding: .7cqw .8cqw .75cqw 9.35cqw; }
+  .frame .member-index { font-size: .95cqw; letter-spacing: 0; gap: .35cqw; }
+  .frame .presenter-badge { font-size: .9cqw; letter-spacing: 0; }
+  .frame .team-cards .member-body { grid-template-rows: 2.2cqw 2.9cqw; row-gap: .18cqw; }
+  .frame .team-cards .member-body h3 { font-size: 1.85cqw; line-height: 1.12; }
+  .frame .member-body span, .frame .team-cards .member-body .member-role { font-size: 1.2cqw; line-height: 1.15; }
+  /* S03–S05: headings, explanatory copy and stage numbers. */
+  .frame .intro-points h3 { font-size: 1.95cqw; }
+  .frame .intro-points p { font-size: 1.55cqw; line-height: 1.24; }
+  .frame .intro-points li { padding: .7cqw .9cqw; }
+  .frame .point-index { font-size: 1.35cqw; }
+  .frame .intro-takeaway p { font-size: 1.55cqw; line-height: 1.2; }
+  .frame .viz-label, .frame .stream-tag { font-size: 1.12cqw; letter-spacing: .04em; }
+  .frame .attack-chips li { font-size: 1.04cqw; letter-spacing: 0; }
+  .frame .panel-text h3 { font-size: 1.8cqw; }
+  .frame .panel-text li { font-size: 1.52cqw; line-height: 1.2; }
+  .frame .stat-value { font-size: 5.05cqw; }
+  .frame .stat-label { font-size: 1.1cqw; letter-spacing: .025em; }
+  .frame .challenge { font-size: 1.72cqw; line-height: 1.2; }
+  .frame .obj-stage h3 { font-size: 2.1cqw; }
+  .frame .obj-stage p { font-size: 1.55cqw; line-height: 1.2; }
+  .frame .obj-detail { font-size: 1.2cqw; }
+  .frame .stage-pill, .frame .obj-meta span { font-size: 1.02cqw; letter-spacing: .02em; }
+  .frame .obj-takeaway strong, .frame .obj-takeaway p { font-size: 2.1cqw; }
+  .frame .obj-takeaway span { font-size: 1.45cqw; }
+  /* S06: longer labels can wrap, node positions and connectors stay fixed. */
+  .frame .arch-slide .plain-lead, .frame .pre-slide .plain-lead, .frame .ml-slide .deck-subtitle { font-size: 1.55cqw; line-height: 1.18; }
+  .frame .zone-chip { font-size: 1.1cqw; letter-spacing: .02em; }
+  .frame .arch-label { gap: .25cqw; width: 11.5cqw; }
+  .frame .arch-label em { font-size: 1.05cqw; letter-spacing: 0; }
+  .frame .arch-label strong { font-size: 1.5cqw; line-height: 1.12; }
+  /* S07–S08: counts on bars and preprocessing stages. */
+  .frame .ds-stats { gap: 1.5cqw; }
+  .frame .ds-stat-label, .frame .im-stat-label { font-size: 1.2cqw; letter-spacing: .02em; }
+  .frame .ds-stat-value, .frame .im-stat-value { font-size: var(--projector-value); margin-top: .35cqw; }
+  .frame .ds-stat-value.sm, .frame .im-stat-value.sm { font-size: 3.05cqw; }
+  .frame .ds-stat-sub, .frame .im-stat-sub { font-size: 1.45cqw; line-height: 1.15; margin-top: .3cqw; }
+  .frame .ds-count { font-size: 1.32cqw; letter-spacing: -.035em; }
+  .frame .ds-day { font-size: 1.14cqw; letter-spacing: .02em; }
+  .frame .pre-src-name, .frame .pre-hub-label, .frame .pre-step em, .frame .pre-rows-label { font-size: 1.08cqw; letter-spacing: .015em; }
+  .frame .pre-src-n { font-size: 1.2cqw; }
+  .frame .pre-hub strong { font-size: 1.85cqw; }
+  .frame .pre-hub strong small { font-size: 1cqw; }
+  .frame .pre-step strong { font-size: 1.35cqw; line-height: 1.12; }
+  .frame .pre-step span { font-size: 1.08cqw; line-height: 1.1; }
+  .frame .pre-tag { font-size: .98cqw; letter-spacing: 0; }
+  .frame .pre-rows-value { font-size: 5.4cqw; }
+  .frame .pre-math { font-size: 1.6cqw; letter-spacing: 0; }
+  /* S09: donut, groups and lane counts. */
+  .frame .fx-lane, .frame .fx-ex-head, .frame .fx-center span { font-size: 1.08cqw; letter-spacing: .015em; }
+  .frame .fx-lane b { font-size: 1.65cqw; }
+  .frame .fx-chip { font-size: 1.04cqw; letter-spacing: -.02em; padding-left: .45cqw; }
+  .frame .fx-note { font-size: 1.35cqw; line-height: 1.15; }
+  .frame .fx-take { font-size: 1.45cqw; line-height: 1.15; }
+  .frame .fx-constraint { font-size: 1.12cqw; line-height: 1.15; }
+  .frame .fx-center strong { font-size: 4.85cqw; }
+  .frame .fx-gpos { font-size: 1.08cqw; letter-spacing: -.02em; }
+  /* S10: viewBox typography uses design-space px; bars and values unchanged. */
+  .frame .im-tick { font-size: 16px; letter-spacing: 0; }
+  .frame .im-rowlb { font-size: 17px; letter-spacing: -.3px; }
+  .frame .im-count { font-size: 1.24cqw; letter-spacing: -.02em; line-height: 1; }
+  .frame .im-take { font-size: 1.5cqw; line-height: 1.15; }
+  .frame .im-note { font-size: 1.3cqw; line-height: 1.15; }
+  .frame .im-cnote { font-size: 1.08cqw; line-height: 1.1; letter-spacing: 0; }
+  /* S11: pipeline labels, numbers and compact summary. */
+  .frame .ml-label, .frame .ml-mono, .frame .ml-eval-label { font-size: 17px; letter-spacing: 0; }
+  .frame .ml-eval-sub { font-size: 15px; }
+  .frame .ml-card { gap: .35cqw; padding: .5cqw; }
+  .frame .ml-card-txt strong { font-size: 1.22cqw; letter-spacing: 0; }
+  .frame .ml-card-txt em { font-size: 1cqw; }
+  .frame .ml-count-main { font-size: 2.8cqw; }
+  .frame .ml-count-cap { font-size: 1.05cqw; letter-spacing: .12em; }
+  .frame .ml-chip, .frame .ml-classlabel, .frame .ml-classsub { font-size: 1.08cqw; letter-spacing: 0; }
+  .frame .ml-chip strong, .frame .ml-classlabel strong { font-size: 1.65cqw; }
+  .frame .ml-split-count { font-size: 2.05cqw; }
+  .frame .ml-take, .frame .ml-question { font-size: 1.5cqw; line-height: 1.1; }
+  .frame .ml-baseline { font-size: 1.3cqw; line-height: 1.1; }
+  /* S12: preserve the exact illustrative decision path. */
+  .frame .dt-nlabel { font-size: 14px; letter-spacing: 0; }
+  .frame .dt-callout { font-size: 1.25cqw; line-height: 1.15; }
+  .frame .dt-panel { font-size: 1.32cqw; line-height: 1.16; }
+  .frame .dt-panel h4 { font-size: 1.5cqw; line-height: 1.1; }
+  .frame .dt-cond { font-size: 1.08cqw; letter-spacing: -.025em; }
+  .frame .dt-class strong { font-size: 1.35cqw; }
+  .frame .dt-class span { font-size: 1.05cqw; }
+  .frame .dt-question { font-size: 2.15cqw; }
+  /* S13: Arena's original eight-note teaching rail and narration layout.
+     Fit larger type into the existing stage rather than use ChatGPT's grid. */
+  .frame .rf-cap { font-size: 1.5cqw; line-height: 1.22; }
+  .frame .rf-cap b { font-size: 1.08cqw; }
+  .frame .rf-flow-label, .frame .rf-pill text { font-size: 14px; letter-spacing: 0; }
+  .frame .rf-seedcap-main { font-size: 16px; letter-spacing: .025em; }
+  .frame .rf-seedcap-sub { font-size: 14px; letter-spacing: 0; }
+  .frame .rf-chip { padding: .35cqw .65cqw .4cqw; }
+  .frame .rf-chip span { font-size: 1cqw; letter-spacing: .015em; }
+  .frame .rf-chip strong { font-size: 1.4cqw; letter-spacing: 0; }
+  .frame .rf-result span, .frame .rf-result small { font-size: 1.04cqw; letter-spacing: .02em; }
+  .frame .rf-result strong { font-size: 2.15cqw; }
+  .frame .rf-demo-note { font-size: 1.15cqw; line-height: 1.15; }
+  .frame .rf-rail { top: 22.8%; padding: .45cqw .5cqw; }
+  .frame .rf-rail-head { font-size: 1.03cqw; letter-spacing: .05em; margin-bottom: .28cqw; padding-bottom: .25cqw; }
+  .frame .rf-note { padding-left: .45cqw; margin-bottom: .18cqw; }
+  .frame .rf-note h4 { font-size: 1.08cqw; line-height: 1.1; letter-spacing: 0; margin-bottom: .08cqw; }
+  .frame .rf-note p { font-size: 1.13cqw; line-height: 1.1; }
+  .frame .rf-question p { font-size: 2.04cqw; line-height: 1.1; }
+  .frame .rf-q-tag, .frame .rf-q-next { font-size: .95cqw; letter-spacing: 0; }
+  /* Arena retains full member names and its own topic copy: permit wrapping. */
+  .frame .team-cards li { justify-content: flex-start; }
+  .frame .team-cards .member-body { margin: auto 0; min-width: 0; }
+  .frame .team-cards .member-body h3 { font-size: 1.72cqw; line-height: 1.08; margin-bottom: .3cqw; text-wrap: balance; }
+  .frame .member-body span { font-size: 1.15cqw; line-height: 1.1; display: block; }
+  .frame .intro-points { top: 26.5%; gap: .65cqw; }
+  .frame .intro-takeaway { padding: .55cqw .75cqw; top: 78.2%; }
+}

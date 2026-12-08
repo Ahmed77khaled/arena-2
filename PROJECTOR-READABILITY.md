@@ -1,0 +1,14 @@
+# X-IDS projector readability standard — mandatory for new slides
+Phase 01: Typography (R01–R05). Scope: implemented slides 01–13, including existing S01-B where present. Phase 02 timing, Phase 03 contrast, Phase 04 chart geometry/stroke and Phase 05 physical projector test remain separate.
+
+## Design rules
+- At 1440×810 reference canvas: slide title target 4.65cqw (~67px), section heading 1.95cqw (~28px), explanatory text 1.55cqw (~22px), label/axis text target 1.15cqw (~16.6px), key number 4.5cqw (~65px). These are starting targets, not indiscriminate zoom. SVG viewBox text uses design-space px.
+- Prefer concise copy, adequate room and local reflow to reducing important text. Dense diagram exceptions must be documented and visually checked. Do not remove scientific details or fabricate numbers.
+- Upper-right redundant edition wording may be visually suppressed; retain slide number. Move figure metadata above the title band, preserve its meaning. Use labels and numbers legible from back of classroom.
+- Keep 16:9 navy/cyan identity, exact portrait mapping, supervised learning facts, chart data, animation choreography, reduced-motion behavior, keyboard/swipe/fullscreen and team membership unchanged.
+- Future S14–S24: use shared typography tokens from src/shared/styles/projector-typography.css and set local styles to fit; do not defer readability to a final polish pass.
+- Acceptance before each new slide: test 1440×810, 1366×768, 1920×1080 and phone landscape (844×390); inspect beginning and final animation states; no clipped or overlapping text, readable chart legends/axes, no footer collisions; run existing QA and build; test on actual projector when available. No claimed visual pass without screenshots/actual review.
+- Phase 01 is typography, not animation timing or palette changes. Physical back-row check remains pending.
+
+## Arena-specific note
+The verified source snapshot is arena/readability-review at fe6f5cd. Preserve its current full member names and teaching rail. The external S01-B V3 implementation has not been verified on this branch; do not claim it is present. Apply these typography rules to it when integrated.

@@ -33,6 +33,7 @@ import "./shared/styles/opening-wait.css";
 import "./shared/styles/opening-identity.css";
 import "./shared/styles/opening-typography.css";
 import "./shared/styles/opening-visuals.css";
+import "./shared/styles/projector-typography.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 

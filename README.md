@@ -38,3 +38,7 @@ Slides are presenter-controlled and never auto-advance. The deck still reserves 
 ## Updating the preview
 
 The preview repository builds the source from the named review branch. After pushing another review change, run its **Deploy X-IDS Preview** GitHub Actions workflow to refresh the live preview. No changes to `main` are needed.
+
+## New slide acceptance
+
+Follow [the projector readability standard](PROJECTOR-READABILITY.md) for every new slide (including S14–S24). Phase 01 typography is loaded after the presentation styles; future timing, contrast and chart geometry passes are separate.
