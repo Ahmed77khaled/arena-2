@@ -18,19 +18,46 @@ export const TrafficStage = memo(function TrafficStage() {
   return (
     <svg className="world traffic-stage" viewBox="0 0 1440 810" aria-hidden="true">
       <defs>
-        <linearGradient id="ml-beam" x1="0" x2="1">
-          <stop offset="0" stopColor="#3fd2ff" stopOpacity="0" />
-          <stop offset=".85" stopColor="#3fd2ff" stopOpacity=".16" />
-          <stop offset="1" stopColor="#bff4ff" stopOpacity=".55" />
+        {/* Proposal 1: the same soft trail is mirrored on the return pass.
+            No box shadow or expensive SVG blur filter. */}
+        <linearGradient id="ml-beam" x1="0%" x2="100%" y1="0%" y2="0%">
+          <stop offset="0" stopColor="#4bdcf5" stopOpacity="0" />
+          <stop offset=".35" stopColor="#4bdcf5" stopOpacity=".025" />
+          <stop offset=".7" stopColor="#4bdcf5" stopOpacity=".09" />
+          <stop offset=".94" stopColor="#70deef" stopOpacity=".23" />
+          <stop offset="1" stopColor="#a1f0ff" stopOpacity=".36" />
         </linearGradient>
+        <linearGradient id="ml-core-aura" x1="0%" x2="100%">
+          <stop offset="0" stopColor="#4bdcf5" stopOpacity="0" />
+          <stop offset=".5" stopColor="#4bdcf5" stopOpacity=".23" />
+          <stop offset="1" stopColor="#4bdcf5" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id="ml-beam-end-fade" x1="0%" x2="0%" y1="0%" y2="100%">
+          <stop offset="0" stopColor="white" stopOpacity="0" />
+          <stop offset=".045" stopColor="white" />
+          <stop offset=".955" stopColor="white" />
+          <stop offset="1" stopColor="white" stopOpacity="0" />
+        </linearGradient>
+        <mask id="ml-beam-mask" maskUnits="userSpaceOnUse" x="-90" y="150" width="180" height="482">
+          <rect x="-90" y="150" width="180" height="482" fill="url(#ml-beam-end-fade)" />
+        </mask>
+        <clipPath id="ml-beam-bounds" clipPathUnits="userSpaceOnUse">
+          <rect x="600" y="150" width="745" height="482" />
+        </clipPath>
       </defs>
 
       <g className="ml-layer">
         <path d={corners(600, 150, 1345, 632)} fill="none" stroke="#4fb8d6" strokeOpacity=".7" strokeWidth="1.4" />
         <rect x="600" y="150" width="745" height="482" fill="none" stroke="#2a5c72" strokeOpacity=".35" strokeDasharray="2 8" />
-        <g className="ml-scan">
-          <rect x="-80" y="151" width="80" height="480" fill="url(#ml-beam)" />
-          <line x1="0" y1="151" x2="0" y2="631" stroke="#bff4ff" strokeOpacity=".5" />
+        <g clipPath="url(#ml-beam-bounds)">
+          <g className="ml-scan">
+            <g mask="url(#ml-beam-mask)">
+              <rect className="ml-trail-forward" x="-60" y="150" width="60" height="482" fill="url(#ml-beam)" />
+              <rect className="ml-trail-reverse" x="-60" y="150" width="60" height="482" fill="url(#ml-beam)" transform="scale(-1 1)" />
+              <rect x="-9" y="150" width="18" height="482" fill="url(#ml-core-aura)" />
+              <line className="ml-beam-core" x1="0" y1="150" x2="0" y2="632" stroke="#bff4ff" strokeWidth="1.8" strokeOpacity=".92" />
+            </g>
+          </g>
         </g>
         {hosts.map(({ id, kind, intro: [x, y] }) => (
           <circle

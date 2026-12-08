@@ -48,3 +48,6 @@ Actual Chromium captures exposed several issues not covered by the prior frame-b
 
 ## S03/S04 — calm explanatory motion
 Only CSS animations within active Introduction/Problem content or shared traffic stage run at 0.75x, half the previous 1.5x rate. Transitions, shared host repositioning, persistent network and all other slides including S08 retain timing. Problem counters share the slower clock; attack chip reveal spacing increases, malicious panel and final challenge are sequenced. Paths, packet patterns, data and text remain unchanged. Reduced motion remains static. Browser verification required.
+
+## S03 — approved Directional Soft Beam (Proposal 1)
+The finite 8-real-second out-and-back scan now uses a 1.8-unit luminous core, a subtle 18-unit symmetric aura and a 60-unit transparent directional trail. The forward trail extends left of the core, the reverse trail mirrors it to the right. Both fade at the turn, with no position jump. Vertical feathering and a fixed scan-area clip prevent hard edges and leakage outside the network. Existing scan duration, completion state, reduced-motion behavior, packet paths, transitions and other slides are retained. Verify direction, opacity, completion and clipping in Chromium before final approval.
