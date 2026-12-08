@@ -106,7 +106,7 @@ export function ImbalanceSlide({ active }: { active: boolean }) {
               width={barW(c.n) + 6}
               height={26}
               rx={6}
-              style={{ "--hd": `${c.kind === "benign" ? 2.4 : 3.3}s` } as CSSProperties}
+              style={{ "--hd": `${c.kind === "benign" ? 2.4 : 3.3}s`, "--im-projector-y": `${IM_ROWS[i] - 15}px` } as CSSProperties}
             />
           ),
         )}
@@ -121,7 +121,7 @@ export function ImbalanceSlide({ active }: { active: boolean }) {
             width={barW(c.n)}
             height={20}
             rx={3}
-            style={{ "--rd": `${1.2 + i * 0.2}s` } as CSSProperties}
+            style={{ "--rd": `${1.2 + i * 0.2}s`, "--im-projector-y": `${IM_ROWS[i] - 13}px` } as CSSProperties}
           />
         ))}
 
