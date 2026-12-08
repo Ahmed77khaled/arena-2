@@ -73,7 +73,7 @@ const PILL_TEXTS = [
   "BOOTSTRAP SAMPLE \u00B7 EACH TREE",
   "RANDOM FEATURE SUBSET \u00B7 PER SPLIT",
 ];
-const pillWidth = (text: string) => 30 + text.length * 6.6; // 11px Courier = 0.6em
+const pillWidth = (text: string) => 30 + text.length * 8.4; // 14px Courier = 0.6em
 const PILL_GAP = 16;
 const PILL_SPAN =
   PILL_TEXTS.reduce((sum, text) => sum + pillWidth(text), 0) +

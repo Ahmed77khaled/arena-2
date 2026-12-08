@@ -1,0 +1,55 @@
+/* Final visual follow-up: use existing artwork, data, anchors and timeline. */
+.frame .fx-slide .fx-center strong {
+  font-size: 5.8cqw;
+  line-height: 1;
+}
+/* Count renders a nested span; it must inherit the large counter font,
+   not the small FEATURES caption's monospace rule. */
+.frame .fx-slide .fx-center strong > span {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  margin: 0;
+}
+.frame .fx-slide .fx-center > span > span {
+  font-size: 1.18cqw;
+  letter-spacing: .08em;
+  margin-top: .5cqw;
+}
+@media (min-width: 951px) {
+  /* S02: slightly larger portrait boxes without changing assets, alpha
+     masks, scan animation, card boundaries or shared network targets. */
+  .frame .team-slide .cyber-portrait {
+    left: .4cqw; bottom: .3cqw; width: 10.9cqw;
+    height: calc(100% - .55cqw);
+  }
+  .frame .team-cards li { padding-left: 11.75cqw; }
+  .frame .team-cards .member-body h3 { text-wrap: balance; overflow-wrap: anywhere; }
+  /* S11: 650–704 in the 810px reference frame, between the held-out
+     stream at y=640 and the footer at y≈713. */
+  .frame .ml-slide .ml-summary-band {
+    top: 80.25%; bottom: 13.1%;
+    grid-template-columns: minmax(0,1.55fr) minmax(0,1fr);
+    gap: 1.1cqw; align-items: center;
+  }
+  .frame .ml-slide .ml-summary-copy { gap: .18cqw; }
+  .frame .ml-slide .ml-take { font-size: 1.4cqw; line-height: 1.12; }
+  .frame .ml-slide .ml-baseline { font-size: 1.2cqw; line-height: 1.15; }
+  .frame .ml-slide .ml-question {
+    box-sizing: border-box; padding: .42cqw .55cqw;
+    font-size: 1.48cqw; line-height: 1.13; text-wrap: balance;
+  }
+  /* Arena S13: narrator has a dedicated 40px band below the subtitle
+     and above the SVG labels at y=278. Retain all four captions. */
+  .frame .rf-slide .rf-narration {
+    left: 4.8%; width: 64.2%; top: 29%; height: 5%;
+  }
+  .frame .rf-slide .rf-cap {
+    font: 600 1.28cqw/1.1 Arial,sans-serif;
+    padding-left: .7cqw; gap: .6cqw;
+  }
+  .frame .rf-slide .rf-cap b { margin-top: 0; }
+  .frame .rf-viz .rf-pill text {
+    font: 700 14px "Courier New", monospace; letter-spacing: 0;
+  }
+}
