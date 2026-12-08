@@ -49,6 +49,7 @@ import "./shared/styles/display-modes.css";
 import "./shared/styles/objectives-readability.css";
 import "./shared/styles/visual-review-followup.css";
 import "./shared/styles/intro-scan-once.css";
+import "./shared/styles/architecture-morph.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -227,6 +228,7 @@ function Scene() {
         data-slide={deck.slide.id}
         data-opening-state={p.mode}
         data-motion={deck.motion}
+        data-architecture-morph={deck.architectureMorph ? "true" : "false"}
         data-transition={deck.slide.transition}
         onTouchStart={startSwipe}
         onTouchEnd={endSwipe}
