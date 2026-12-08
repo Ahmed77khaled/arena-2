@@ -1,0 +1,55 @@
+/* Only the direct S05 <-> S06 navigation: calmer shared-element morph.
+   Authored CSS seconds are scaled by the existing 1.5x global clock.
+   Keep this attribute for the destination visit so delayed reveals are
+   not retimed when the transition state settles. */
+@media (prefers-reduced-motion: no-preference) {
+  .frame[data-architecture-morph="true"][data-motion="transition"] .journey-layer,
+  .frame[data-architecture-morph="true"][data-motion="transition"] .traffic-layer,
+  .frame[data-architecture-morph="true"][data-motion="transition"] .network-layer {
+    transform: none;
+  }
+  .frame[data-architecture-morph="true"][data-motion="transition"] .network-layer::after {
+    animation: none;
+    opacity: 0;
+  }
+  .frame[data-architecture-morph="true"] .journey .jnode,
+  .frame[data-architecture-morph="true"] .journey .jseg {
+    transition-duration: 2.1s, .6s;
+    transition-timing-function: cubic-bezier(.4,0,.2,1), ease;
+  }
+  .frame[data-architecture-morph="true"] .journey .jarrow {
+    transition-duration: 2.1s, .45s;
+    transition-timing-function: cubic-bezier(.4,0,.2,1), ease;
+  }
+  .frame[data-architecture-morph="true"] .traffic-stage .host {
+    transition-duration: 2.1s, .55s;
+    transition-timing-function: cubic-bezier(.4,0,.2,1), ease;
+  }
+  /* Avoid the old slide's glow and moving pulses competing with the morph.
+     New labels and lines follow after most of the geometry has settled. */
+  .frame[data-architecture-morph="true"][data-slide="architecture"] .arch-node,
+  .frame[data-architecture-morph="true"][data-slide="architecture"] .zone-chip,
+  .frame[data-architecture-morph="true"][data-slide="objectives"] .obj-stage,
+  .frame[data-architecture-morph="true"][data-slide="objectives"] .obj-takeaway {
+    animation-delay: calc(var(--at, 0s) + 1.6s);
+  }
+  .frame[data-architecture-morph="true"][data-slide="architecture"] .jglow {
+    animation-delay: calc(var(--ga, 0s) + 1.6s);
+  }
+  .frame[data-architecture-morph="true"][data-slide="objectives"] .jglow {
+    animation-delay: calc(var(--go, 0s) + 1.6s);
+  }
+  .frame[data-architecture-morph="true"][data-slide="architecture"] .jline.arch {
+    transition-delay: calc(var(--la, 0s) + 1.6s), calc(var(--la, 0s) + 1.6s);
+  }
+  .frame[data-architecture-morph="true"][data-slide="architecture"] .jarrow.arch {
+    transition-delay: calc(var(--i) * 45ms), calc(var(--aa, 0s) + 1.6s);
+  }
+  .frame[data-architecture-morph="true"][data-slide="architecture"] .jzone {
+    transition-delay: calc(var(--zd) + 1.4s);
+  }
+  .frame[data-architecture-morph="true"][data-slide="architecture"] .jp.arch,
+  .frame[data-architecture-morph="true"][data-slide="objectives"] .jp.obj {
+    animation-delay: calc(var(--pd) + 2.1s);
+  }
+}

@@ -10,8 +10,8 @@ export function useProjectorMotion(frame: RefObject<HTMLDivElement | null>) {
     const root = frame.current;
     if (!root || typeof root.getAnimations !== "function") return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => {
-      for (const animation of root.getAnimations({ subtree: true })) {
+    const sync = (animations: Animation[] = root.getAnimations({ subtree: true })) => {
+      for (const animation of animations) {
         // CSS transitions (including shared host repositioning) and the
         // persistent network are deliberately excluded from the slower clock.
         const target = animation.effect instanceof KeyframeEffect ? animation.effect.target : null;
@@ -28,16 +28,21 @@ export function useProjectorMotion(frame: RefObject<HTMLDivElement | null>) {
         Array.from(record.removedNodes).some(node => node.nodeType === Node.ELEMENT_NODE))) sync();
     });
     observer.observe(root, { subtree: true, childList: true, attributes: true,
-      attributeFilter: ["data-active", "data-slide", "data-motion", "data-supervision", "data-complete", "data-playing", "class"] });
-    root.addEventListener("animationstart", sync);
-    root.addEventListener("transitionrun", sync);
-    reduced.addEventListener("change", sync);
+      attributeFilter: ["data-active", "data-slide", "data-architecture-morph", "data-motion", "data-supervision", "data-complete", "data-playing", "class"] });
+    const syncTarget = (event: Event) => {
+      const element = event.target;
+      if (element instanceof Element && typeof element.getAnimations === "function") sync(element.getAnimations());
+    };
+    const syncAll = () => sync();
+    root.addEventListener("animationstart", syncTarget);
+    root.addEventListener("transitionrun", syncTarget);
+    reduced.addEventListener("change", syncAll);
     sync();
     return () => {
       observer.disconnect();
-      root.removeEventListener("animationstart", sync);
-      root.removeEventListener("transitionrun", sync);
-      reduced.removeEventListener("change", sync);
+      root.removeEventListener("animationstart", syncTarget);
+      root.removeEventListener("transitionrun", syncTarget);
+      reduced.removeEventListener("change", syncAll);
     };
   }, [frame]);
 }
