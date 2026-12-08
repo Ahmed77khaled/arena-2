@@ -8,22 +8,31 @@ const W = 1440, H = 810;
 // the outgoing/incoming CSS transforms, and normalizes to the SVG viewBox.
 export function measureTeamTargets(frame: HTMLElement): TeamTarget[] {
   const grid = frame.querySelector<HTMLElement>(".team-cards");
-  const bounds = frame.getBoundingClientRect();
-  if (grid && bounds.width && bounds.height && grid.children.length === 5) {
-    const g = grid.getBoundingClientRect();
-    return Array.from(grid.children, child => {
+  const fw = frame.clientWidth, fh = frame.clientHeight;
+  if (grid && fw && fh && grid.children.length === 5) {
+    // Sum offset-parent coordinates rather than using transformed DOMRects:
+    // the inactive slide is scaled/translated before the handoff.
+    let gx = 0, gy = 0, node: HTMLElement | null = grid;
+    while (node && node !== frame) {
+      gx += node.offsetLeft; gy += node.offsetTop;
+      node = node.offsetParent as HTMLElement | null;
+    }
+    if (node === frame) return Array.from(grid.children, child => {
       const card = child as HTMLElement;
-      return { x: (g.left - bounds.left + card.offsetLeft + card.offsetWidth / 2) * W / bounds.width,
-        y: (g.top - bounds.top + card.offsetTop + card.offsetHeight / 2) * H / bounds.height,
-        w: card.offsetWidth * W / bounds.width, h: card.offsetHeight * H / bounds.height };
+      return { x: (gx + card.offsetLeft + card.offsetWidth / 2) * W / fw,
+        y: (gy + card.offsetTop + card.offsetHeight / 2) * H / fh,
+        w: card.offsetWidth * W / fw, h: card.offsetHeight * H / fh };
     });
   }
-  // Same 3+2 grid as Slide 02, for layout-free environments.
-  const width = W * .864, gap = width * .0225, col = (width - 5 * gap) / 6;
-  const w = 2 * col + gap, h = H * .415 * .4643;
+  // Responsive fallback matches the two CSS grid geometries.
+  const desktop = typeof window === "undefined" || window.matchMedia("(min-width: 951px)").matches;
+  const left = desktop ? .048 : .068, top = desktop ? .325 : .375;
+  const height = desktop ? .52 : .415, row = desktop ? .475 : .4643;
+  const width = W * (1 - 2*left), gap = width * (desktop ? .018 : .0225), col = (width - 5 * gap) / 6;
+  const w = 2 * col + gap, h = H * height * row;
   return [[0,0],[2,0],[4,0],[1,1],[3,1]].map(([c,r]) => ({
-    x: W * .068 + c * (col + gap) + w/2,
-    y: H * .375 + (r ? H * .415 - h : 0) + h/2, w, h
+    x: W * left + c * (col + gap) + w/2,
+    y: H * top + (r ? H * height - h : 0) + h/2, w, h
   }));
 }
 

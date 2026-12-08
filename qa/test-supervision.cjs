@@ -23,3 +23,15 @@ test('Five measured destinations and separate cinematic reveal',()=>{
  assert.match(css,/prefers-reduced-motion:reduce/);
  assert.doesNotMatch(bridge,/CyberPortrait/);
 });
+
+test('Projector Group A layout and handoff share geometry',()=>{
+ const css=read('shared/styles/projector-layout-a.css');
+ const bridge=read('slides/01-opening/SupervisionBridge.tsx');
+ assert.match(read('scene.tsx'),/projector-layout-a\.css/);
+ assert.match(css,/left: 4\.8%; right: 4\.8%; top: 32\.5%; height: 52%/);
+ assert.match(css,/grid-template-rows: 47\.5% 47\.5%/);
+ assert.match(bridge,/desktop \? \.048 : \.068/);
+ assert.match(bridge,/desktop \? \.52 : \.415/);
+ assert.match(bridge,/node\.offsetParent/);
+ assert.match(css,/width: 10\.05cqw/);
+});

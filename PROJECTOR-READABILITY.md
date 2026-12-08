@@ -9,3 +9,6 @@ Phase 01: Typography (R01–R05). Scope: implemented slides 01–13, including e
 - Future S14–S24: use shared typography tokens from src/shared/styles/projector-typography.css and set local styles to fit; do not defer readability to a final polish pass.
 - Acceptance before each new slide: test 1440×810, 1366×768, 1920×1080 and phone landscape (844×390); inspect beginning and final animation states; no clipped or overlapping text, readable chart legends/axes, no footer collisions; run existing QA and build; test on actual projector when available. No claimed visual pass without screenshots/actual review.
 - Phase 01 is typography, not animation timing or palette changes. Physical back-row check remains pending.
+
+## Phase 01-B — Group A
+Desktop/projector opening text area expanded; credit lines separated. S01-B two supervision cards expanded; team grid uses 4.8% side margins, 32.5% top, 52% height, 3+2 arrangement, 10.05cqw portrait width. ChatGPT bridge destinations use untransformed offset geometry and matching responsive fallback. Phone landscape geometry and all timings retained. Visual collision and actual projector checks pending. Future slides: reserve a usable main content band, reduce wasted space, reflow dense labels instead of shrinking; keep shared SVG and HTML geometry aligned.

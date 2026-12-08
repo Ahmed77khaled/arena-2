@@ -30,7 +30,7 @@ export function OpeningSlide({ playback: p }: OpeningSlideProps) {
           </span>
           <span>
             Higher Institute for Engineering and Technology at Manzala
-            &nbsp;·&nbsp; Academic Year: 2025–2026
+            <br />Academic Year: 2025–2026
           </span>
         </div>
       </main>
