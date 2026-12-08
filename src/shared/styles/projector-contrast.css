@@ -1,0 +1,136 @@
+/* Phase 02 — projector color and contrast. Shared defaults for future slides.
+   No changes to layout, reveal timing, animation opacity/keyframes or data.
+   Phase 03 handles diagram stroke geometry; Phase 05 adds a mode toggle. */
+.frame {
+  --projector-ink: #f3f9ff;
+  --projector-secondary: #d6e5f0;
+  --projector-muted: #b9d1e0;
+  --projector-cyan: #8aebff;
+  --projector-blue: #9cb4ff;
+  --projector-purple: #d2baff;
+  --projector-benign: #8af5d8;
+  --projector-attack: #ffb5a8;
+  --projector-gold: #f4d391;
+  --projector-panel: #0b1c2e;
+  --projector-border: #4b738d;
+  color: var(--projector-ink);
+  background: radial-gradient(ellipse at 76% 50%, #0b2134 0%, #091726 42%, #08111f 75%, #060e1b 100%);
+}
+/* Keep the network alive but lower its decorative light behind content.
+   Do not change the shield, packets, traffic stage or semantic SVG paths. */
+.frame:not([data-slide="opening"]) .focus-veil {
+  background: linear-gradient(180deg,#050c18e6 0%,#050c1870 38%,#050c1866 62%,#050c18ed 100%);
+}
+.frame[data-supervision="active"][data-slide="opening"] .focus-veil {
+  background: linear-gradient(180deg,#050c18e6,#050c1870 50%,#050c18d9);
+}
+.frame[data-motion="transition"] .network-layer::after {
+  background: radial-gradient(ellipse 42% 60% at 50% 50%,#2ab6ff16,transparent 70%);
+}
+.frame h2, .frame .member-body h3 { color: var(--projector-ink); }
+.frame p { color: var(--projector-secondary); }
+.frame .eyebrow, .frame .slide-figure span, .frame .team-figure span, .frame .edition b { color: var(--projector-cyan); }
+.frame .slide-figure, .frame .team-figure, .frame .brand span, .frame .seq,
+.frame time span, .frame .caption, .frame .opening-credit { color: var(--projector-muted); }
+.frame > footer, .frame .deck-bar { border-top-color: var(--projector-border); }
+.frame .track { background-color: #37536b; }
+.frame .track div { background-color: var(--projector-cyan); box-shadow: none; }
+.frame .opening-slide main p, .frame .opening-slide .opening-credit { color: var(--projector-secondary); }
+.frame .opening-slide .opening-supervision .opening-supervisor-name { color: var(--projector-ink); }
+.frame .opening-slide .opening-supervision .opening-supervision-label { color: var(--projector-cyan); }
+.frame .sup-title > span { color: var(--projector-muted); }
+.frame .sup-card { --accent: var(--projector-gold); background: linear-gradient(150deg,#102438f5,#0a1728f5); box-shadow: inset 0 0 1.3cqw #d9bb8024; }
+.frame .sup-card[data-color="cyan"] { --accent: var(--projector-cyan); box-shadow: inset 0 0 1.3cqw #70d9ef24; }
+.frame .sup-card h3 { color: var(--projector-ink); }
+.frame .sup-role { color: var(--accent); }
+/* S02–S04: stronger card surfaces and secondary text. Preserve tone borders. */
+.frame .team-cards li, .frame .intro-points li, .frame .traffic-panel {
+  background: linear-gradient(180deg,#102438ed,#0b1c2ef5);
+  border-color: var(--projector-border);
+  border-top-color: #638ca7;
+}
+.frame .team-cards .member-body span, .frame .team-cards .member-body .member-role,
+.frame .team-intro p, .frame .intro-points p, .frame .panel-text li,
+.frame .stat-label, .frame .challenge, .frame .intro-takeaway p { color: var(--projector-secondary); }
+.frame .member-index, .frame .presenter-badge { color: var(--projector-cyan); }
+.frame .presenter-badge { border-color: #649ab0; background: #123044; }
+.frame .intro-points li.traffic, .frame .traffic-panel.benign { border-left-color: var(--projector-cyan); }
+.frame .intro-points li.intrusion, .frame .traffic-panel.hostile { border-left-color: var(--projector-attack); }
+.frame .intro-points li.automate { border-left-color: var(--projector-gold); }
+.frame .intro-points li.traffic .point-index, .frame .stream-tag, .frame .ml-chip { color: var(--projector-cyan); }
+.frame .intro-points li.intrusion .point-index, .frame .traffic-panel.hostile .stat-value,
+.frame .challenge-label, .frame .viz-label.hostile { color: var(--projector-attack); }
+.frame .intro-points li.automate .point-index { color: var(--projector-gold); }
+.frame .traffic-panel.benign .stat-value, .frame .viz-label.benign { color: var(--projector-benign); }
+.frame .viz-label.benign { border-color: #569e8c; }
+.frame .viz-label.hostile, .frame .attack-chips li { color: var(--projector-attack); border-color: #b9766b; background: #29191f; }
+.frame .intro-takeaway { background: var(--projector-panel); box-shadow: none; border-color: var(--projector-border); }
+/* S05–S06: stronger label contrast, preserve blue ML / purple deployed zones. */
+.frame .obj-meta span, .frame .obj-detail, .frame .obj-takeaway span, .frame .plain-lead { color: var(--projector-secondary); }
+.frame .stage-pill { color: var(--projector-cyan); border-color: #7ac3d4; background: var(--projector-panel); }
+.frame .obj-takeaway { background: #102438; border-color: var(--projector-border); }
+.frame .arch-node[data-zone="ml"] { --zc: #a4caff; }
+.frame .arch-node[data-zone="app"] { --zc: var(--projector-purple); }
+.frame .zone-chip.ml { color: #a4caff; border-color: #759cce; }
+.frame .zone-chip.app { color: var(--projector-purple); border-color: #a78cdb; }
+.frame .zone-chip { background: var(--projector-panel); }
+.frame .arch-label strong { color: var(--projector-ink); }
+.frame .jzone.ml { color: #8dbaff; }
+.frame .jzone.app { color: #c5a7ff; }
+/* S07–S10: numeric hierarchy, solid pipeline cards, distinguish class tiers. */
+.frame .ds-stat-label, .frame .ds-stat-sub, .frame .pre-src-n, .frame .pre-hub strong small,
+.frame .pre-step span, .frame .pre-rows-label, .frame .fx-ex-head, .frame .fx-note,
+.frame .fx-constraint, .frame .im-stat-label, .frame .im-stat-sub,
+.frame .im-note, .frame .im-cnote { color: var(--projector-secondary); }
+.frame .ds-count, .frame .ds-stat-value, .frame .pre-rows-value, .frame .fx-center strong, .frame .im-stat-value { color: var(--projector-ink); }
+.frame .ds-day, .frame .pre-src-name, .frame .pre-hub-label, .frame .pre-step em,
+.frame .pre-math b, .frame .fx-center span, .frame .fx-gpos b { color: var(--projector-cyan); }
+.frame .pre-step, .frame .fx-chip { background: var(--projector-panel); border-color: var(--projector-border); }
+.frame .fx-chip, .frame .fx-lane, .frame .fx-gpos { color: var(--projector-secondary); }
+.frame .fx-lane-mute b { color: var(--projector-muted); }
+.frame .fx-lane-y, .frame .fx-lane-y b { color: var(--projector-purple); }
+.frame .im-tick { fill: var(--projector-muted); }
+.frame .im-rowlb-benign { fill: var(--projector-cyan); }
+.frame .im-rowlb-attack { fill: var(--projector-secondary); }
+.frame .im-rowlb-rare { fill: var(--projector-purple); }
+.frame .im-count-benign { color: var(--projector-cyan); }
+.frame .im-count-attack { color: var(--projector-secondary); }
+.frame .im-count-rare { color: var(--projector-purple); }
+.frame .im-bar-benign { fill: #67e5f7; }
+.frame .im-bar-attack { fill: #92aaff; }
+.frame .im-bar-rare { fill: #cfacff; }
+.frame .ffnode-t { fill: var(--projector-purple); }
+/* S11–S13: keep the distinct cyan/blue/purple model identity.
+   Override inline model-name colors only; borders and symbols retain identity. */
+.frame .ml-slide .deck-subtitle, .frame .dt-slide .deck-subtitle,
+.frame .rf-slide .deck-subtitle, .frame .ml-card-txt em, .frame .ml-count-cap,
+.frame .ml-classsub, .frame .ml-baseline, .frame .dt-callout, .frame .dt-role,
+.frame .dt-class span, .frame .rf-role, .frame .rf-demo-note,
+.frame .rf-note p, .frame .rf-cap, .frame .rf-vote span, .frame .rf-chip span,
+.frame .rf-voting-result span, .frame .rf-result span,
+.frame .rf-voting-result small, .frame .rf-result small { color: var(--projector-secondary); }
+.frame .ml-card, .frame .ml-question, .frame .dt-question, .frame .dt-cond,
+.frame .rf-vote, .frame .rf-chip, .frame .rf-voting-panel, .frame .rf-tally,
+.frame .rf-question { background: var(--projector-panel); }
+.frame .ml-card-txt strong[style*="color: rgb(75, 220, 245)"] { color: var(--projector-cyan) !important; }
+.frame .ml-card-txt strong[style*="color: rgb(107, 138, 240)"] { color: var(--projector-blue) !important; }
+.frame .ml-card-txt strong[style*="color: rgb(180, 140, 255)"] { color: var(--projector-purple) !important; }
+.frame .ml-label, .frame .ml-mono, .frame .ml-param, .frame .rf-flow-label,
+.frame .rf-seedcap-sub, .frame .rf-input-label, .frame .rf-pill text { fill: var(--projector-secondary); }
+.frame .ml-label-strong, .frame .ml-eval-label, .frame .dt-nlabel { fill: var(--projector-ink); }
+.frame .ml-label-train { fill: var(--projector-cyan); }
+.frame .ml-label-test, .frame .ml-eval-sub { fill: var(--projector-purple); }
+.frame .ml-count-main { color: var(--projector-cyan); text-shadow: none; }
+.frame .ml-card-glow { box-shadow: 0 0 8px #4bdcf566; }
+.frame .dt-panel, .frame .rf-explainer, .frame .rf-rail {
+  background: #0b1c2ef5; color: var(--projector-secondary); border-color: var(--projector-border);
+}
+.frame .dt-panel h4, .frame .dt-cond, .frame .dt-class strong, .frame .rf-note h4, .frame .rf-rail-head { color: var(--projector-cyan); }
+.frame .rf-explainer h3 { color: var(--projector-blue); }
+.frame .rf-tree-label { fill: var(--projector-blue); }
+.frame .dt-cond, .frame .dt-question, .frame .ml-question, .frame .rf-question, .frame .rf-tally { box-shadow: 0 0 9px #4b9bb333; }
+.frame .rf-vote[data-label="BENIGN"] strong, .frame .rf-chip[data-label="BENIGN"] strong,
+.frame .rf-voting-result strong, .frame .rf-result strong { color: var(--projector-benign); }
+.frame .rf-vote[data-label="ATTACK"] strong, .frame .rf-chip[data-label="ATTACK"] strong { color: var(--projector-purple); }
+.frame .rf-voting-meter span[data-label="BENIGN"], .frame .rf-meter span[data-label="BENIGN"] { background: var(--projector-benign); }
+.frame .rf-voting-meter span[data-label="ATTACK"], .frame .rf-meter span[data-label="ATTACK"] { background: var(--projector-purple); }
