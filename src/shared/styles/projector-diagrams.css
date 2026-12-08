@@ -1,0 +1,83 @@
+/* Phase 03 — projector chart and diagram legibility.
+   Use explicit SVG viewBox units for strokes, node radii and SVG labels.
+   Preserve path coordinates, data lengths, log domain, timing and motion. */
+@media (min-width: 951px) {
+  /* S02–04: semantic foreground network, not decorative background. */
+  .frame .team-links path { stroke-width: 2; stroke-opacity: .8; }
+  .frame .traffic-stage .tlink { stroke-width: 2.2; }
+  .frame .traffic-stage .tlink.hostile { stroke-width: 2.6; }
+  .frame .traffic-stage .host .ring { stroke-width: 2.5; }
+  .frame .traffic-stage .host .core { r: 4px; }
+  .frame .traffic-stage .host .ring { r: 9px; }
+  .frame .traffic-stage .ml-layer > path { stroke-width: 2.4; }
+  .frame .traffic-stage .ml-ring { stroke-width: 2.2; }
+  .frame .traffic-stage .pk { r: 3.2px; }
+  /* S05–06: retain shared centres and morph matrices. */
+  .frame .journey .jring { stroke-width: 2.6; }
+  .frame .journey .jline, .frame .journey .jarrow { stroke-width: 2.8; }
+  .frame .journey .jzone { stroke-width: 2; }
+  .frame .stage-icon svg, .frame .arch-icon svg { stroke-width: 2.15; }
+  .frame .arch-label em { font-size: 1.18cqw; font-weight: 700; }
+  /* S07: higher visibility baseline, restrained supporting grid. */
+  .frame .data-viz .dfurn line { stroke: #60869b; stroke-width: 1.7; }
+  .frame .data-viz .dfurn line.base { stroke: var(--projector-cyan); stroke-width: 2.6; }
+  .frame[data-slide="dataset"] .data-viz .dfurn { opacity: .8; }
+  .frame .ds-slide .ds-count { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .frame .ds-slide .ds-day { font-weight: 700; }
+  /* S08: keep the bar-to-chip morph and first hub/step attachment.
+     Connector line lives behind the stage cards, visible in the grid gaps. */
+  .frame .data-viz .dconv, .frame .data-viz .dlink { stroke-width: 2.5; }
+  .frame .data-viz .dhub { stroke-width: 2.5; }
+  .frame .pre-slide .pre-steps {
+    background: linear-gradient(var(--projector-cyan),var(--projector-cyan)) center / calc(100% - 12cqw) 2px no-repeat;
+  }
+  .frame .pre-slide .pre-step { border-width: 2px; }
+  .frame .pre-slide .pre-step em { font-weight: 700; }
+  /* S09: preserve nine proportional arc angles and their shared node anchor.
+     Widen the ring inward/outward equally; keep legend labels from overflowing. */
+  .frame .fx-slide .fx-seg { stroke-width: 54; stroke-linecap: butt; }
+  .frame .fx-slide .fx-tick { height: 14px; }
+  .frame .fx-slide .fx-legend { left: 82.2%; right: 2.7%; }
+  .frame .fx-slide .fx-legend .fx-gpos { white-space: normal; font-size: 1.23cqw; line-height: 1.12; }
+  .frame .fx-slide .fx-legend .fx-gpos > span { grid-template-columns: .85cqw minmax(0,1fr) auto; gap: .4cqw; }
+  .frame .fx-slide .fx-legend-swatch { width: .85cqw; height: .85cqw; }
+  .frame .feature-layer .ffpath, .frame .feature-layer .ffspine, .frame .feature-layer .ffstub, .frame .feature-layer .ffnub { stroke-width: 2.5; }
+  .frame .feature-layer .ffnode-ring, .frame .feature-layer .ffnode-core { stroke-width: 2.5; }
+  /* S10: same log10 scale and 10 selected classes. Thicker bars are centred
+     on original rows via explicit y in the TSX (26px high, 37px pitch). */
+  .frame .im-slide .im-bar { height: 26px; y: var(--im-projector-y); }
+  .frame .im-slide .im-hl { height: 30px; y: var(--im-projector-y); }
+  .frame .im-slide .im-grid { stroke: #4e7088; stroke-width: 1.5; }
+  .frame .im-slide .im-axis { stroke: #96c0d7; stroke-width: 2.4; }
+  .frame .im-slide .im-tick { font: 600 19px Arial,sans-serif; letter-spacing: 0; }
+  .frame .im-slide .im-rowlb { font: 600 19px Arial,sans-serif; letter-spacing: 0; }
+  .frame .im-slide .im-count { font: 700 1.43cqw/1.1 Arial,sans-serif; font-variant-numeric: tabular-nums; }
+  .frame .im-slide .im-count-heading { font-size: 1.16cqw; }
+  .frame .im-slide .im-cnote { font-size: 1.18cqw; letter-spacing: 0; }
+  /* S11: width ratio of the 80/20 streams remains unchanged (26:7). */
+  .frame .ml-flow .ml-core-rect, .frame .ml-flow .ml-eval { stroke-width: 2.7; }
+  .frame .ml-flow .ml-bus, .frame .ml-flow .ml-bus-link { stroke-width: 2.8; }
+  .frame .ml-flow .ml-stream-out { stroke-width: 3.4; }
+  .frame .ml-flow .ml-label { font-size: 18px; }
+  .frame .ml-flow .ml-param { font-size: 17px; }
+  .frame .ml-flow .ml-eval-label { font: 700 17px Arial,sans-serif; letter-spacing: 0; }
+  .frame .ml-flow .ml-eval-sub { font: 600 15px Arial,sans-serif; }
+  /* S12: clearer tree topology; retain chosen path and symbolic conditions. */
+  .frame .dt-viz .dt-branch { stroke-width: 3.2; }
+  .frame .dt-viz .dt-route-path { stroke-width: 4.5; filter: drop-shadow(0 0 3px #4bdcf5); }
+  .frame .dt-viz .dt-node circle { stroke-width: 3; }
+  .frame .dt-viz .dt-node-root circle { stroke-width: 3.5; }
+  .frame .dt-viz .dt-nlabel { font: 700 15px Arial,sans-serif; letter-spacing: 0; }
+  /* S13: both variants share semantic forest and node classes. */
+  .frame .rf-viz .rf-bus { stroke-width: 3.4; }
+  .frame .rf-viz .rf-bus-flow { stroke-width: 3.2; }
+  .frame .rf-viz .rf-stem { stroke-width: 2.5; }
+  .frame .rf-viz .rf-branch, .frame .rf-viz .rf-tree-branch { stroke-width: 3.1; }
+  .frame .rf-viz .rf-root { stroke-width: 3; }
+  .frame .rf-viz .rf-dec, .frame .rf-viz .rf-decision, .frame .rf-viz .rf-leaf { stroke-width: 2.6; }
+  .frame .rf-viz .rf-vote-link, .frame .rf-viz .rf-conduit { stroke-width: 2.7; }
+  .frame .rf-viz .rf-sample rect, .frame .rf-viz .rf-pill rect { stroke-width: 1.6; }
+  .frame .rf-viz .rf-input-label, .frame .rf-viz .rf-tree-label, .frame .rf-viz .rf-flow-label { font-size: 17px; letter-spacing: 0; }
+  .frame .rf-viz .rf-pill text { font: 700 14px Arial,sans-serif; letter-spacing: 0; }
+  .frame .rf-voting-meter, .frame .rf-meter { min-height: 1.65cqw; }
+}
