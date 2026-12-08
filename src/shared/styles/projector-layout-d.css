@@ -1,0 +1,59 @@
+/* Phase 01-B / Group D — projector layout, no scientific or timing edits.
+   All SVG node anchors, paths, counts and phone-landscape geometry retained. */
+@media (min-width: 951px) {
+  .frame .ml-slide .deck-title, .frame .dt-slide .deck-title,
+  .frame .rf-slide .deck-title { left: 4.8%; top: 12%; }
+  .frame .ml-slide .deck-subtitle, .frame .dt-slide .deck-subtitle,
+  .frame .rf-slide .deck-subtitle { font: 500 1.65cqw/1.2 Arial,sans-serif; }
+  /* S11: expand cards toward the evaluation region; keep input edge and
+     vertical centers fixed. Existing output paths begin under opaque cards. */
+  .frame .ml-slide .ml-card { box-sizing: border-box; width: 17.36% !important; gap: .55cqw; padding: .6cqw; }
+  .frame .ml-slide .ml-card-glow { box-sizing: border-box; width: 18.1944% !important; }
+  .frame .ml-slide .ml-card-sym { flex: 0 0 auto; }
+  .frame .ml-slide .ml-card-txt { min-width: 0; flex: 1; }
+  .frame .ml-slide .ml-card-txt strong { font: 700 1.36cqw/1.14 Arial,sans-serif; }
+  .frame .ml-slide .ml-card-txt em { font: 500 1.14cqw/1.2 Arial,sans-serif; overflow-wrap: anywhere; }
+  .frame .ml-slide .ml-count-main { font-size: 2.55cqw; letter-spacing: -.04em; }
+  .frame .ml-slide .ml-count-cap { font-size: 1.13cqw; letter-spacing: .08em; }
+  .frame .ml-slide .ml-split-count { font-size: 2.25cqw; }
+  .frame .ml-slide .ml-chip, .frame .ml-slide .ml-classlabel { font-size: 1.1cqw; }
+  .frame .ml-slide .ml-chip strong, .frame .ml-slide .ml-classlabel strong { font-size: 1.75cqw; }
+  .frame .ml-slide .ml-summary-band {
+    left: 4.8%; right: 4.8%; top: 81%; bottom: 10.6%;
+    grid-template-columns: minmax(0,1.85fr) minmax(0,1fr); gap: 1.1cqw;
+  }
+  .frame .ml-slide .ml-summary-copy { gap: .25cqw; }
+  .frame .ml-slide .ml-take { font-size: 1.55cqw; line-height: 1.12; }
+  .frame .ml-slide .ml-baseline { font-size: 1.32cqw; line-height: 1.16; }
+  .frame .ml-slide .ml-question { font-size: 1.65cqw; line-height: 1.16; }
+  /* S12: allocate a wider explanatory rail, stay beyond the right leaf
+     at x=1080. The second condition wraps instead of entering the rail. */
+  .frame .dt-slide .dt-panel { box-sizing: border-box; left: 77.2% !important; width: 20.8% !important; top: 22% !important; padding: .65cqw .7cqw; font: 500 1.36cqw/1.2 Arial,sans-serif; }
+  .frame .dt-slide .dt-panel h4 { font: 700 1.55cqw/1.12 Arial,sans-serif; margin: .6cqw 0 .22cqw; }
+  .frame .dt-slide .dt-panel ul { margin-left: 1.05cqw; }
+  .frame .dt-slide .dt-panel .dt-role { margin-top: .7cqw; }
+  .frame .dt-slide .dt-callout { font: 600 1.35cqw/1.15 Arial,sans-serif; }
+  .frame .dt-slide .dt-cond { font-size: 1.2cqw; line-height: 1.15; white-space: normal; padding: .35cqw .5cqw; }
+  .frame .dt-slide .dt-cond:nth-of-type(9) { max-width: 20.5%; }
+  .frame .dt-slide .dt-cond { max-width: 20.5%; }
+  .frame .dt-slide .dt-class { left: 65% !important; width: 30% !important; }
+  .frame .dt-slide .dt-class strong { font-size: 1.42cqw; }
+  .frame .dt-slide .dt-class span { font-size: 1.12cqw; line-height: 1.15; }
+  .frame .dt-slide .dt-question { left: 22% !important; width: 56% !important; top: 81% !important; font: 700 2.08cqw/1.14 Arial,sans-serif; padding: .62cqw .8cqw; }
+  /* S13 Arena: keep all eight timed notes and meter/conduit registration. */
+  .frame .rf-slide .rf-rail { box-sizing: border-box; left: 70.8%; right: 3.5%; width: auto; top: 22.8%; bottom: 21.5%; padding: .55cqw .6cqw; }
+  .frame .rf-slide .rf-rail-head { font-size: 1.17cqw; margin-bottom: .3cqw; padding-bottom: .3cqw; }
+  .frame .rf-slide .rf-note { margin-bottom: .24cqw; padding-left: .5cqw; }
+  .frame .rf-slide .rf-note h4 { font-size: 1.2cqw; line-height: 1.12; margin-bottom: .12cqw; }
+  .frame .rf-slide .rf-note p { font-size: 1.25cqw; line-height: 1.14; }
+  .frame .rf-slide .rf-narration { top: 26.8%; height: 9.1%; }
+  .frame .rf-slide .rf-cap { font-size: 1.55cqw; line-height: 1.18; }
+  .frame .rf-slide .rf-chip { padding: .36cqw .7cqw .42cqw; }
+  .frame .rf-slide .rf-chip span { font-size: 1.1cqw; }
+  .frame .rf-slide .rf-chip strong { font-size: 1.52cqw; }
+  .frame .rf-slide .rf-result strong { font-size: 2.18cqw; }
+  .frame .rf-slide .rf-result small { font-size: 1.15cqw; }
+  .frame .rf-slide .rf-demo-note { font-size: 1.12cqw; line-height: 1.15; margin-top: .38cqw; }
+  .frame .rf-slide .rf-question { left: 4.8%; right: 4.8%; top: 81%; padding: .58cqw .8cqw; }
+  .frame .rf-slide .rf-question p { font-size: 1.95cqw; line-height: 1.15; }
+}
