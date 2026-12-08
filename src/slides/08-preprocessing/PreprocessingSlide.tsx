@@ -1,4 +1,5 @@
 import { motionMs } from "../../shared/hooks/motionTiming";
+import { PRE_TIMING, remainingRowsAt } from "./preprocessingTiming";
 import { useEffect, useRef, type CSSProperties } from "react";
 
 const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
@@ -22,8 +23,8 @@ const STEPS: { n: string; t: string; s: string; cut?: boolean; fd?: string }[] =
   { n: "01", t: "COMBINE", s: "5 CSV → 1" },
   { n: "02", t: "FIX INFINITY", s: "∞ → NaN" },
   { n: "03", t: "FILL GAPS", s: "median · mode" },
-  { n: "04", t: "REMOVE COPIES", s: "−15,253 rows", cut: true, fd: "3.4s" },
-  { n: "05", t: "FIX CONFLICT", s: "−1 record", cut: true, fd: "4.05s" },
+  { n: "04", t: "REMOVE COPIES", s: "−15,253 rows", cut: true, fd: `${PRE_TIMING.removeStart / 1000}s` },
+  { n: "05", t: "FIX CONFLICT", s: "−1 record", cut: true, fd: `${PRE_TIMING.conflictStart / 1000}s` },
   { n: "06", t: "MERGE LABELS", s: "classes unified" },
 ];
 
@@ -40,22 +41,15 @@ function useRowsCounter(active: boolean) {
     }
     node.textContent = comma(2_099_976);
     let frame = 0;
-    const timers: number[] = [];
-    const tween = (from: number, to: number, dur: number) => {
-      const start = performance.now();
-      const tick = (now: number) => {
-        const t = Math.min(1, (now - start) / motionMs(dur));
-        node!.textContent = comma(from + (to - from) * (1 - Math.pow(1 - t, 3)));
-        if (t < 1) frame = requestAnimationFrame(tick);
-      };
-      frame = requestAnimationFrame(tick);
+    const start = performance.now();
+    // A single clock avoids overlapping tweens or skipping the intermediate count.
+    const tick = (now: number) => {
+      const logicalMs = Math.max(0, now - start) / motionMs(1);
+      node.textContent = comma(remainingRowsAt(logicalMs));
+      if (logicalMs < PRE_TIMING.conflictEnd) frame = requestAnimationFrame(tick);
     };
-    timers.push(window.setTimeout(() => tween(2_099_976, 2_084_723, 600), motionMs(3400)));
-    timers.push(window.setTimeout(() => tween(2_084_723, 2_084_722, 400), motionMs(4050)));
-    return () => {
-      timers.forEach((t) => window.clearTimeout(t));
-      cancelAnimationFrame(frame);
-    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
   }, [active]);
   return ref;
 }
@@ -103,9 +97,10 @@ export function PreprocessingSlide({ active }: { active: boolean }) {
             className="pre-step reveal"
             data-cut={step.cut ? "" : undefined}
             style={{
-              ...at(1.7 + i * 0.3),
+              ...at(i === 4 ? PRE_TIMING.conflictReveal / 1000 : i === 5 ? PRE_TIMING.mergeReveal / 1000 : 1.7 + i * 0.3),
               left: pctX(STEP_X[i]),
-              "--sd": `${2.25 + i * 0.3}s`,
+              "--sd": `${i === 4 ? PRE_TIMING.conflictStart / 1000 : i === 5 ? PRE_TIMING.mergeReveal / 1000 : 2.25 + i * 0.3}s`,
+              "--cut-duration": i === 3 ? `${(PRE_TIMING.removeEnd - PRE_TIMING.removeStart) / 1000}s` : "1s",
               "--fd": step.fd,
             } as CSSProperties}
           >
@@ -119,10 +114,10 @@ export function PreprocessingSlide({ active }: { active: boolean }) {
         ))}
       </ol>
 
-      <div className="pre-rows reveal" style={at(1.65)}>
+      <div className="pre-rows reveal" style={{ ...at(1.65), "--pre-glow-at": `${PRE_TIMING.cleanedReveal / 1000}s` } as CSSProperties}>
         <span className="pre-rows-label">
           ROWS REMAINING
-          <span className="pre-tag reveal" style={at(4.6)}>
+          <span className="pre-tag reveal" style={at(PRE_TIMING.cleanedReveal / 1000)}>
             CLEANED DATASET
           </span>
         </span>
@@ -131,7 +126,7 @@ export function PreprocessingSlide({ active }: { active: boolean }) {
         </strong>
       </div>
 
-      <p className="pre-math reveal" style={at(4.9)}>
+      <p className="pre-math reveal" style={at(PRE_TIMING.equationReveal / 1000)}>
         2,099,976 <i>−</i> 15,253 <i>−</i> 1 <i>=</i> <b>2,084,722</b>
       </p>
     </section>

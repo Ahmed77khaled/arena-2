@@ -1661,7 +1661,7 @@
   opacity: 0;
 }
 .frame[data-slide="preprocessing"] .pre-step[data-cut]::after {
-  animation: pre-cut 1s ease var(--fd, 0s) both;
+  animation: pre-cut var(--cut-duration, 1s) ease var(--fd, 0s) both;
 }
 @keyframes pre-cut {
   0% {
@@ -1697,7 +1697,7 @@
   pointer-events: none;
 }
 .frame[data-slide="preprocessing"] .pre-rows::before {
-  animation: pre-glow 1.2s ease 4.6s both;
+  animation: pre-glow 1.2s ease var(--pre-glow-at, 4.6s) both;
 }
 @keyframes pre-glow {
   from {

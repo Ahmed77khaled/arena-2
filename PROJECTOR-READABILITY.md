@@ -36,3 +36,6 @@ Shared logical choreography at 1.5× speed: CSS animations and transitions inclu
 
 ## Phase 05 — Projector Mode
 P switches between Projector (default) and Cinematic. Both retain the Phase 01–04 geometry, readability and 1.5× timing. Projector uses flatter navy, lighter text, opaque surfaces and calmer decorative network; Cinematic restores richer backdrop and accent lighting. Root data-display-mode changes without rerendering the deck; saved preference uses localStorage when available, and ?mode=projector / ?mode=cinematic override initial selection. Small 1.4s mode confirmation; F/Space/arrows retained. Future slides share geometry and timing; scope decoration only to display mode. Browser interaction and physical projector testing remain pending.
+
+## S08 — slower duplicate removal (presenter request)
+The duplicate counter now declines linearly over 2.7 logical seconds (1.8 real seconds at 1.5x), versus 0.4 real seconds previously. Holds the intermediate count 2,084,723 until the separate conflict-removal stage completes; merge, cleaned tag, glow and equation follow in order. Exact counts and other slides remain unchanged. Reduced motion displays final values instantly. Prior 104-case browser pass applies to Phase 05; retest this revision.
