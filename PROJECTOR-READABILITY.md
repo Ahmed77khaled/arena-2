@@ -18,3 +18,6 @@ Expanded desktop opening and 3+2 team card geometry: 4.8% side margins, 32.5% to
 
 ## Phase 01-B — Group B (S03–S06)
 Expanded S03 left text column and labels; S04 two traffic cards and attack labels; S05 stage copy and icon/number size; S06 architecture labels and icons. Shared SVG node centres, links, original copy, timings, palette and mobile layout retained. Arena intro takeaway gets a separate reserved band. Visual inspection still required at reference and projector resolutions.
+
+## Phase 01-B — Group C (S07–S10)
+Desktop dataset labels expanded around existing bar anchors; preprocessing stages reflowed into a six-column grid aligned to the first SVG connector; feature group labels become a separate nine-row legend, retaining counts and animation; imbalance counts align in a reserved right column, preserving log-scale geometry and class values. Existing mobile geometry, palette and animation timings retained. Shared DataFlow/FeatureFlow SVG sources unchanged. Visual QA pending.

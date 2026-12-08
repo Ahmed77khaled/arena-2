@@ -227,6 +227,7 @@ export function FeaturesSlide({ active }: { active: boolean }) {
         </span>
       </div>
 
+      <div className="fx-legend" aria-label="Feature groups">
       {SEGS.map((s) => (
         <span
           key={s.name}
@@ -241,7 +242,8 @@ export function FeaturesSlide({ active }: { active: boolean }) {
           }
         >
           <span className="reveal" style={at(1.5 + s.i * 0.16)}>
-            {s.name}{" "}
+            <i className="fx-legend-swatch" aria-hidden="true" style={{ "--fx-swatch": s.color } as CSSProperties} />
+            <span>{s.name}</span>{" "}
             <b>
               <Count
                 active={active}
@@ -253,6 +255,7 @@ export function FeaturesSlide({ active }: { active: boolean }) {
           </span>
         </span>
       ))}
+      </div>
     </section>
   );
 }
