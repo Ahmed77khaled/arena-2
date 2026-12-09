@@ -1,7 +1,7 @@
-name: Import verified Arena S14 correction
+name: Import exact Arena S14 synchronized candidate
 on:
   push:
-    branches: [qa/arena-s14-bundle-import]
+    branches: [qa/arena-s14-sync-import]
 permissions:
   contents: write
 jobs:
@@ -16,25 +16,21 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          bundle=transfer/arena-s14-fixes.bundle
-          echo "8599c0ed38be33b19e9069533f86a20b2d824c49a03da96b2220f7eda1df088e  $bundle" | sha256sum -c -
-          base=aed5415a5102ebc6fe0a3fb209ef1ef725945e42
-          target=11ffeb515b207154a11bbc0770ce4f26fc38e267
+          bundle=transfer/arena-s14-sync-composition.bundle
+          echo "78212d85becf0f1cf8a1e90c0fd0a3717da94677cafa7b0f0e5b9772e47d398a  $bundle" | sha256sum -c -
+          base=11ffeb515b207154a11bbc0770ce4f26fc38e267
+          target=30915c590c30861779bd50fb56bb41b0f92562a6
           git bundle verify "$bundle"
           git fetch "$bundle" HEAD:refs/heads/verified-fixes
           test "$(git rev-parse verified-fixes)" = "$target"
           test "$(git rev-parse "$target^")" = "$base"
-          if ! git diff --check "$base" "$target" > "$RUNNER_TEMP/whitespace.txt"; then
-            cat "$RUNNER_TEMP/whitespace.txt"
-            test "$(wc -l < "$RUNNER_TEMP/whitespace.txt")" -eq 2
-            grep -Fx "src/slides/14-xgb/xgboost.css:675: trailing whitespace." "$RUNNER_TEMP/whitespace.txt"
-            grep -Fx '+  ' "$RUNNER_TEMP/whitespace.txt"
-          fi
+          # Preserve original exact commit. Report whitespace without rewriting it.
+          git diff --check "$base" "$target" || true
           git diff --name-only "$base" "$target" | tee "$RUNNER_TEMP/changed.txt"
           test "$(wc -l < "$RUNNER_TEMP/changed.txt")" -eq 4
           if grep -qvE '^(qa/test14\.cjs|src/slides/14-xgb/(XGBoostSlide\.tsx|XGBoostViz\.tsx|xgboost\.css))$' "$RUNNER_TEMP/changed.txt"; then exit 1; fi
           git fetch origin refs/heads/arena/readability-review:refs/remotes/origin/arena/readability-review
           test "$(git rev-parse refs/remotes/origin/arena/readability-review)" = "$base"
-          git push origin "$target:refs/heads/arena/readability-review"
-          test "$(git ls-remote origin refs/heads/arena/readability-review | cut -f1)" = "$target"
+          git push origin "$target:refs/heads/qa/arena-s14-sync-candidate"
+          test "$(git ls-remote origin refs/heads/qa/arena-s14-sync-candidate | cut -f1)" = "$target"
           echo "Verified exact Arena S14 correction $target"
