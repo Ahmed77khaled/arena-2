@@ -1,5 +1,8 @@
 # X-IDS | Project Memory — START HERE
 
+**Latest D48 checkpoint:** 2026-12-10 — D48 first independent run 48416611316 completed FAILURE overall: exact candidate build and 71/71 static passed; browser 12/18 passed (desktop/mobile projector and both reduced profiles, all three slides), six cases NOT TESTED due to pre-slide navigation/opening timeout in two animated cinematic profiles; no actual visual assertion failed, no browser errors reported. Downloaded artifact 16339253185, 2995770 bytes, SHA256 3cc8433538ec6e0cc12716268e80b88408666124bc87e9f0e43bff01d37c1943 matched, CRC clean, 12 screenshots and report, no failure screenshots for outer setup. Source review: opening playback depends on requestAnimationFrame, concurrent pages may throttle background animation; exact timeout phase not captured, hypothesis not proven. Authorized QA-only retry: run profiles sequentially, bring page to front, explicitly wait for ready/complete and capture phase/dataset on failure, extend job time; retain all geometry assertions and exact source SHA; no source changes, no integration until QA passes. Codex not used.
+
+
 **Latest D48 checkpoint:** D48 QA-only branch qa/d48-visual-polish in preview repo created at 60453041970a9f57690f8acbe525864cad6051cc. Pins source ee323e1; build plus static regression, Chromium 18 changed-slide cases across six profiles; checks actual SVG branch/card collision sampling, chart/heading and policy geometry, computed train/test widths, clipping, and browser errors; captures screenshots and report. Run 48416611316 status in_progress. No deployment, canonical integration or success claim. Notion candidate checkpoint repaired and verified before execution.
 
 

@@ -26,12 +26,12 @@
   "current_phase": "E",
   "last_task": {
     "id": "D48_BROWSER_QA",
-    "status": "browser_measurements_in_progress",
+    "status": "first_run_failed_retry_authorized",
     "run": 48416611316
   },
   "next_candidate": {
-    "id": "D48_BROWSER_QA_RESULT",
-    "status": "pending"
+    "id": "D48_QA_RETRY",
+    "status": "authorized"
   },
   "open_browser_qa": [
     {
@@ -1096,12 +1096,27 @@
     "qa": {
       "branch": "qa/d48-visual-polish",
       "sha": "60453041970a9f57690f8acbe525864cad6051cc",
-      "status": "in_progress",
+      "status": "completed",
       "run": 48416611316,
       "build_static_step": "success",
       "browser_install": "success",
       "browser_measurements": "in_progress",
-      "job": 148706312302
+      "job": 148706312302,
+      "conclusion": "failure",
+      "static": {
+        "passed": 71,
+        "total": 71
+      },
+      "browser": {
+        "passed": 12,
+        "total": 18,
+        "not_tested": 6,
+        "assertion_failures": 0,
+        "setup_timeouts": 2
+      },
+      "artifact": 16339253185,
+      "artifact_sha256": "3cc8433538ec6e0cc12716268e80b88408666124bc87e9f0e43bff01d37c1943",
+      "retry_scope": "sequential foreground profiles, phase diagnostics, same assertions and exact source"
     }
   }
 }
