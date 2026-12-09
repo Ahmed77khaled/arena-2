@@ -25,8 +25,8 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "DASHBOARD_DESIGN_HANDOFF",
-    "status": "documentation_complete_external_implementation_pending"
+    "id": "E1_SCIENTIFIC_CONTENT_AUDIT",
+    "status": "authorized_in_progress"
   },
   "next_candidate": {
     "id": "PARALLEL_PRESENTER_PREP_OR_ARENA_HANDOFF",
@@ -785,5 +785,17 @@
     ],
     "runtime_verified": false,
     "source_changes": false
+  },
+  "scientific_audit": {
+    "decision": "D-45",
+    "status": "E1_authorized_in_progress",
+    "scope": "S01–14 both variants, read-only",
+    "source_refs": {
+      "chatgpt": "fb0f51bcc912f77a03a976edcae85ec4720312e9",
+      "arena": "11ffeb515b207154a11bbc0770ce4f26fc38e267",
+      "ml": "b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2"
+    },
+    "no_source_edits": true,
+    "requires_approval_before_corrections": true
   }
 }
