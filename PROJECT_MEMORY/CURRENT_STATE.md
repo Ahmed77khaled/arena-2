@@ -7,7 +7,7 @@
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
 | ChatGPT refined | `c3dfad22538f52b84861c3e244d85900f685544f` |
 | Arena refined | `2c80f76f5d1eb661dc931d974e645d33c8048caf` |
-| Preview main | `4340e4a16cd76d3e5e6737e7db77e7fd647c247e` |
+| Preview main | `e192c0f80be493dc999e8f077421d59ec07e3614` |
 
 These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48266402463](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48266402463), completed success; 50/50 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 
@@ -87,6 +87,8 @@ Deploy [48271440912](https://github.com/Ahmed77khaled/arena-2-preview/actions/ru
 C12-05 final regression [48271588832](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48271588832) succeeded 8/8, no errors or tested overlaps, both mobile cases question/footer clearance 4.42px and question/result horizontal clearance 19.08px; both motion cases reach final offset 100%, rate 1.5, result before question and S12↔S13 navigation passed. Artifact 16268415559. Exact deployed source 598bab6/279cc38, 51/51 code tests each. User authorized beginning C13-01 (expand forest visual only); S12 automated gate passed, personal visual/projector acceptance not inferred. No S13 text, vote timing, other slides or main changes authorized.
 
 C13-01 implemented in both independent sources. ChatGPT parent 598bab6 → 63a78b11edfbb89a13ff99adbecf7216c3329868 (RandomForestViz.tsx) → c3dfad22538f52b84861c3e244d85900f685544f (qa/testModelLayout.cjs). Each tree outer leaf span 104→140 (+34.6%), height 96→104, radii 10/8/6→12/10/8, vote-link moved below leaves; original centres, bus and vote row retained. Arena parent 279cc38 → 106a084ac036350bb9f39deb08ec6d50bb5ee760 (RandomForestViz.tsx) → 2c80f76f5d1eb661dc931d974e645d33c8048caf (qa/testModelLayout.cjs). Outer leaf span 92→128 (+39.1%), height unchanged to preserve narration and chip lanes; radii 9/6.5/5.5→12/9/7, ground y434→438, feature pips shifted 3 units, original leaf reveal offsets explicitly preserved. Both retain five column centres, 3 BENIGN/2 ATTACK illustrative votes, final question, narration/text, and timing. Static geometry regression added; rendered QA and deployment pending. No S12 or main changes.
+
+Preview main (independent preview repository only) 4340e4a → e192c0f80be493dc999e8f077421d59ec07e3614 README trigger, deploy [48272855993](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48272855993) in progress. Source main remains e3efc19. New static and browser checks not yet confirmed.
 
 ## Outstanding / constraints
 
