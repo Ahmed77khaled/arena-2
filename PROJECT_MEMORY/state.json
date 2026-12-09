@@ -54,10 +54,10 @@
     }
   },
   "next_candidate": {
-    "id": "D6",
-    "description": "Two independent restorable archives of the frozen variants",
-    "status": "in_progress",
-    "requires_user_instruction": false
+    "id": "USER_ACCEPTANCE",
+    "description": "User review of both independent first-13 variants; real-hardware Cinematic/projector rehearsal remains open; no S14 before approval",
+    "status": "awaiting_user",
+    "requires_user_instruction": true
   },
   "open_browser_qa": [
     {
@@ -85,7 +85,7 @@
       "exact_legacy_assertion_rerun": false
     }
   ],
-  "phase_d": "d6_source_restore_pending",
+  "phase_d": "awaiting_user_acceptance_d5_hardware_warning_open",
   "slide14": "not_started",
   "main_merge_authorized": false,
   "final_selection": "user_only",
@@ -246,7 +246,7 @@
     }
   },
   "d6_audit": {
-    "status": "static_restore_verified_source_ci_pending",
+    "status": "verified_source_and_deployed_restore",
     "source_artifact_id": 16279229025,
     "backup_refs": {
       "chatgpt": "backup/s01-s13-chatgpt-2026-12-09",
@@ -267,6 +267,31 @@
     "qa_branch": "qa/phase-d6-backup-restore",
     "qa_commit": "308f86c2b0d99c8019d0ecdd253cd75763be1cdb",
     "qa_run_id": 48309565698,
-    "qa_status": "queued"
+    "qa_status": "success",
+    "restore_jobs": {
+      "chatgpt": {
+        "job_id": 148322809707,
+        "artifact_id": 16288226452,
+        "tests_passed": 61,
+        "tests_total": 61,
+        "source_files": 124,
+        "deployed_files": 9,
+        "archive_bytes": 493865,
+        "archive_sha256": "7ae0d5ae71dcf23e48541c4db5d804cc83ce7ed9d4606bb8fb1b9c355bdeb86d",
+        "byte_identical_rebuild": true
+      },
+      "arena": {
+        "job_id": 148322809231,
+        "artifact_id": 16287792175,
+        "tests_passed": 62,
+        "tests_total": 62,
+        "source_files": 100,
+        "deployed_files": 9,
+        "archive_bytes": 512704,
+        "archive_sha256": "cb94c573338c07b2855eab2b07fa6677d1223f645ef0da0f073a0aa824836862",
+        "byte_identical_rebuild": true
+      }
+    },
+    "local_download_verification": "outer and inner CRC, SHA256 manifest and source marker verified"
   }
 }

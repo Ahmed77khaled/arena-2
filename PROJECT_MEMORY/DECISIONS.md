@@ -54,7 +54,7 @@ The status of each decision matters. A meeting idea is not permission to impleme
 
 | D-32 | D5: measure frozen preview asset/load cost, RAF cadence, long tasks and repeated-navigation memory stability; investigate evidence before optimizing, preserve approved designs and motion. | Projector 6/6 passed; Cinematic 4/4 measured with ten desktop warning pairs. Neither tested optimization reliably improves cadence; preserve sources, physical hardware check open |
 
-| D-33 | At the frozen S01–S13 checkpoint, complete Desktop and Mobile checks in both display modes, then make an independent restorable backup for each variant and stop for user acceptance. | Authorized. Real hardware, personal approval and S14 are separate. |
+| D-33 | At the frozen S01–S13 checkpoint, complete Desktop and Mobile checks in both display modes, then make an independent restorable backup for each variant and stop for user acceptance. | D6 independent archives verified and clean rebuild passed. Real hardware, personal approval and S14 are separate. |
 
 ## Open decisions
 
