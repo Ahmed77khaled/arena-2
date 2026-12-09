@@ -6,7 +6,7 @@
 |---|---|
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
 | ChatGPT refined | `598bab6afc48bb6e7363e0c0010db0fe1f5d4759` |
-| Arena refined | `b789fa20fc30ae5aae19ce00c1c432d635c79bf9` |
+| Arena refined | `279cc3842bb47b819bd3cd9becd0203fba5cd884` |
 | Preview main | `4d353259910ecbd5dbb53011aafdb50c2eb73164` |
 
 These are a snapshot, not a promise of latest state forever. Re-fetch before editing. Latest verified deploy: [48266402463](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48266402463), completed success; 50/50 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
@@ -75,6 +75,8 @@ Arena-only retry run [48269263699](https://github.com/Ahmed77khaled/arena-2-prev
 Arena-only retry [48269263699](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48269263699) succeeded (1/1, all 11 assertions true; no browser errors). Packet visible, sampled progress 99.6089%, final offset 100%, exact route M720 180 L995 340 L1170 550, rate 1.5, result before question, final result/question visible, zero tested overlaps, navigation S12→S13→S12 passed. [Screenshots/report artifact 16267815162](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48269263699/artifacts/16267815162). Latest result per unique case across original and retry: 6/8 passed (all six desktop cases), 2/8 failed (mobile overlaps). The original Arena navigation timeout did not reproduce with settled transitions; no presentation code changed, so do not claim a product fix. Notion updated. Remaining: scoped approval for mobile-only clearance correction, retest those cases, user visual acceptance and physical projector check. S13 polish remains unauthorized.
 
 2026-12-09 user approved C12-05 mobile-only correction. ChatGPT parent c09ac186552c93931eb0dfda7b8c61d1cb0a00a4 → CSS 7ec9fd3aae8b0fd4257d6bbe1baf61d05bbcffa8 → static test 598bab6afc48bb6e7363e0c0010db0fe1f5d4759. Scoped max-width 950px landscape S12 question: left 30%, width 36%, top 78.5%, border-box, Arial 1.95cqw/1.15, reduced padding; retains desktop geometry, result, packet and timings. No rendered validation yet. Arena implementation next, then preview and QA. Main untouched.
+
+Arena parent b789fa20fc30ae5aae19ce00c1c432d635c79bf9 → CSS 41066355ff373e4b8357f2e250aa10202e6cb3ea → static regression test 279cc3842bb47b819bd3cd9becd0203fba5cd884. Same mobile-only CSS and test as ChatGPT; desktop rules, result, tree and timings untouched. Both source corrections committed; deployment and rendered QA pending.
 
 ## Outstanding / constraints
 
