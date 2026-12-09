@@ -34,7 +34,7 @@ const EDGES = ARCH.slice(1).map(([nx,ny],i) => {
    arbitrary row position. No old connector matrix is stretched. */
 const HANDOFF = [
   { from: 198, to: 0 }, // Analyze -> Dataset
-  { from: 459, to: 2 }, // Extract -> Feature Selection
+  { from: 459, to: 2 }, // Extract -> Feature Preparation
   { from: 721, to: 3 }, // Train -> Model Training
   { from: 984, to: 8 }, // Detect -> Prediction Results
   { from: 1246, to: 7 }, // Deliver -> React Frontend
@@ -51,7 +51,7 @@ const icons: ReactNode[] = [
   </>,
   // 02 Preprocessing — funnel
   <path d="M4 5h16l-6 7v6.5l-4-2.2V12z" />,
-  // 03 Feature selection — sliders
+  // 03 Feature preparation — sliders
   <>
     <path d="M4 7.5h9M17 7.5h3M4 16.5h3M11 16.5h9" />
     <circle cx="15" cy="7.5" r="2.4" fill="currentColor" stroke="none" />
@@ -98,9 +98,9 @@ const icons: ReactNode[] = [
 ];
 
 const nodes = [
-  { name: "CIC-IDS2017 Dataset", zone: "ml" },
+  { name: "Enhanced CIC-IDS2017", zone: "ml" },
   { name: "Data Preprocessing", zone: "ml" },
-  { name: "Feature Selection", zone: "ml" },
+  { name: "Feature Preparation", zone: "ml" },
   { name: "Model Training", zone: "ml" },
   { name: "Model Evaluation", zone: "ml" },
   { name: "Saved Model (.pkl)", zone: "ml" },
