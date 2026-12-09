@@ -9,7 +9,7 @@ test('team display uses short names while retaining original member identities a
  const {teamDisplay,showPresentationTopics}=await import(pathToFileURL(join(root,'src/slides/02-team/teamDisplay.ts')).href);
  const {members}=await import(pathToFileURL(join(root,'src/deck.ts')).href);
  assert.deepEqual(Object.keys(teamDisplay),members.map(m=>m.id));
- assert.deepEqual(Object.values(teamDisplay).map(m=>m.name),['Abdul Rahman Nasr','Ahmed Elfalah','Amr Elrefaiy','Amr Elmowafy','Aya Nofal']);
+ assert.deepEqual(Object.values(teamDisplay).map(m=>m.name),['Abdul Rahman Nasr','Ahmed Elfalah','Amr Elrefaiy','Amr Elmowafy','Aya Ahmed Mosleh']);
  assert.deepEqual(Object.values(teamDisplay).map(m=>m.role),['Introduction & System Architecture','Dataset & Data Preprocessing','ML Models & Evaluation','System Implementation & Live Demo','']);
  assert.doesNotMatch(teamDisplay['01'].role,/Team Lead/);
  assert.equal(members.filter(m=>m.isPresenter).length,4);
