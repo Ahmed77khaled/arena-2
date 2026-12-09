@@ -7,5 +7,5 @@ export const teamDisplay: Readonly<Record<string, { name: string; role: string }
   "02": { name: "Ahmed Elfalah", role: "Dataset & Data Preprocessing" },
   "03": { name: "Amr Elrefaiy", role: "ML Models & Evaluation" },
   "04": { name: "Amr Elmowafy", role: "System Implementation & Live Demo" },
-  "05": { name: "Aya Ahmed Mosleh", role: "" },
+  "05": { name: "Aya Mosleh", role: "" },
 };
