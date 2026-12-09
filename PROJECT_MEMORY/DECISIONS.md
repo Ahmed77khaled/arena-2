@@ -1,0 +1,31 @@
+# Decisions and design rules
+
+The status of each decision matters. A meeting idea is not permission to implement it.
+
+| ID | Decision | Status |
+|---|---|---|
+| D-01 | Work on ChatGPT first, then Arena Refined for shared approved changes; preserve independent designs. | Established |
+| D-02 | User owns final comparison/selection; assistant tracks and executes scoped work. No main merge without explicit approval. | Established |
+| D-03 | 16:9 Cyber Academic visual language, navy/cyan, persistent quiet network, SVG/CSS motion; visual-first, little text, projector-legible and scientific accuracy. | Established |
+| D-04 | Manual start of opening on forward/tap; wait for audience and speak after title/shield reveal. Preserve F fullscreen, user-controlled forward navigation, existing supervision handoff and current P display modes. | Implemented in stages; rehearsal open |
+| D-05 | Team membership and presenting status separate; use only approved portraits; maintain original identity and consistent treatment. | Established |
+| D-06 | S05 and S06: prevent redundant explanation using connected architecture/morph. Later implementation retains both slide numbers. Do not revive original proposed deletion/merge without explicit approval. | Phase A implementation |
+| D-07 | S08 links appear with next cards, preserve duplicate-count timing. A presenter-triggered drop was discussed earlier but not confirmed in current implementation. | Current code / earlier proposal separate |
+| D-08 | S09 84 feature inputs, excluded columns, target distinct; preserve donut and class handoff. S11 80% training to models, 20% testing independently to evaluation. | Phase B implemented |
+| D-09 | S05/S06 gentler pacing (~9→10 logical seconds example), align 26 on S04, S09 mobile footer clearance. | Implemented, browser recheck open |
+| D-10 | S12 & S13 diagram-first; Advantages left, Limitations right; keep instructional flow, illustrative prediction disclaimers and transition questions. | Approved direction, execute one task at a time |
+| D-11 | Do not confuse Random Forest with boosting: XGBoost sequentially improves predictions; don't claim retraining the same voting forest. | Scientific guardrail |
+| D-12 | Review first 13, aim for ≥90% user satisfaction, backup both versions, then continue S14–24. Final hardware/projector review later. | Approved roadmap |
+| D-13 | Dark Reader caused a misleading palette display; do not treat it as evidence for changing colors. | Meeting clarification |
+| D-14 | Save public-safe technical session record, decision changes and real SHAs after every meaningful step, including no-code discussions. | New continuity requirement |
+| D-15 | Do not add speculative visual effects, controls, dependency changes, or choose between variants without scope approval. Existing display modes are not removed silently. | Established |
+
+## Open decisions
+
+- S01 final corner text and any additional wow effect: do not assume approved.
+- S12 exact node dimensions and text layout: next incremental task, not yet executed.
+- S13 exact side-text reduction and vote glow: decide in its own approved task.
+- Browser QA failure diagnosis, final projector results and backup checkpoint: verify rather than guess.
+- Final version selection: user only.
+
+Historical meeting discussion and user preferences were summarized, not copied verbatim. Later source changes take precedence for actual implementation; user approval takes precedence for intended scope.

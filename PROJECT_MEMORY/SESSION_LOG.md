@@ -1,0 +1,33 @@
+# Session log (append-only, newest at bottom)
+
+Historical entries below are reconstructed from actual commit history and project discussion. They are milestone summaries, not a complete private chat transcript. See COMMIT_INDEX for original commit chronology.
+
+## 2026-12-05 — Opening and structure
+
+- S01-01–04 manual-start gate: ChatGPT [5477e34](https://github.com/Ahmed77khaled/arena-2/commit/5477e340bd9ab87b98350e7e16f6ccf8c22a1f02), Arena [16de735](https://github.com/Ahmed77khaled/arena-2/commit/16de735b542a495cada02a97b65c2e8fb1bdee5a).
+- S01-05–08 controls: be60476 / 5370dd5.
+- S01-09–11 identity: f4ddbbf / 702f934.
+- S01-12–14 typography: f3e47cd / 0d8db94.
+- Arena four structure checks: 354ef73; both 28/28 in run 47523733633.
+- S01-15–17 visual elements: 9cb388e / 2349f89; both 31/31 in run 47524112198.
+- User requested meeting roadmap; 7 stages / 48 tracking entries created in Notion. Rehearsal and physical review remained open.
+
+## Subsequent commits before 2026-12-09 — Team, supervision, projector
+
+- Portrait scan, approved WebP assets and replacement crops; team display label refinements. ChatGPT opening supervision V3 and navigation tests committed; inspect variant differences, do not assume identical.
+- Pre-projector backup refs: ChatGPT 04140790952f4222172f99deca63caeed5dace65; Arena fe6f5cd52a7d9e370e5711ca4d4e88b825183a49.
+- Projector typography, layouts groups A–D, contrast, semantic diagrams, synchronized logical motion and P-key modes committed. Follow-up edits slowed preprocessing countdown, split objectives into five cards, refined portraits/feature count/footer/RF labels, calmed S03/S04, implemented directional scan and S05–S06 morph. Exact commits indexed separately.
+
+## 2026-12-09 — Phase A, B and micro-polish (reconstructed)
+
+- A: architecture pipeline and progressive S08 connectors (7fabf5d / 6d94112); ChatGPT connector/hidden animation fix 36411b7. Browser QA run 48251919599 passed.
+- B: S09 distinct features/target and S11 held-out test flow (fabcd1a / 8c79c2f); deploy 48254993303 succeeded; browser QA 48255151011 failed.
+- Micro-polish: gentle S05/S06 pacing, 26 alignment, mobile clearance (d2bc413 / d08efb9); deploy 48256757400 succeeded; browser QA 48256933484 failed. User positive feedback on prior designs, with specific corrections; do not equate this with final QA acceptance.
+
+## 2026-12-09 — C12-01
+
+User asked to inspect prior commits and proceed slowly, one task at a time. Scope: expand Decision Tree only. Repositioned geometry and associated labels/seed. No node-radius change, no S13 or S14 work. ChatGPT 4193196a7b2e8f86e89614a6bcc2f80844bb6670; Arena 34bc60374cc82d43d71ee37bb6d5e78c47258bbb; preview 2886e39bd2b4a52fcee14dce7302759df81b7310. [Deploy and code tests](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48262128117) succeeded, 45/45 each. Notion updated. Actual browser/projector visual review pending; previous Browser QA failures still open. Next candidate C12-02 only, after review/approval.
+
+## 2026-12-09 — Project Memory setup
+
+User requested a durable, cross-chat project record so a new chat can resume without reconstructing the whole conversation. Established a single GitHub handoff folder on a separate project-memory branch, current-state snapshot, decision register, session log, commit index, and agent protocol. No presentation source edits authorized in this session. Continue from C12-01 checkpoint, not from S14. All future participating agents should explicitly update these files at each session; no automatic ingestion of chats is claimed.

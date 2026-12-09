@@ -1,0 +1,64 @@
+# Current state — 2026-12-09
+
+## Source-of-truth snapshot
+
+| Ref | Verified SHA |
+|---|---|
+| Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
+| ChatGPT refined | `4193196a7b2e8f86e89614a6bcc2f80844bb6670` |
+| Arena refined | `34bc60374cc82d43d71ee37bb6d5e78c47258bbb` |
+| Preview main | `2886e39bd2b4a52fcee14dce7302759df81b7310` |
+
+These are a snapshot, not a promise of latest state forever. Re-fetch before editing. Latest verified deploy: [48262128117](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48262128117), completed success; 45/45 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. New C12-01 has not been visually checked on browser/projector.
+
+## Presentation scope
+
+React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and SVG/CSS animation, browser presentation. User-directed navigation; animations self-run. Existing P-key persistent visual modes and synchronized 1.5x logical clock were introduced in later projector commits; keep these unless user requests a change. Do not assume old wall-clock timing: verify motionTiming.ts. Opening manually begins, and the subsequent supervision V3 bridge was added later; inspect latest navigation logic before modifying.
+
+| Slide | State / known focus |
+|---|---|
+| S01 Opening | Waiting/manual start, chrome removed, identity/typography/phase text refined; later supervision bridge. Actual rehearsal and projector acceptance open. |
+| S02 Our Team | Four approved portraits and scan effect committed; crop updates, topic labels and projector refinement; five members, four presenters. Check current assets/labels if touched; consent/visual confirmation not inferred. |
+| S03 Introduction | Directional soft scan, one bidirectional cycle/fade, calmer motion; preserve storytelling. |
+| S04 Problem Statement | Calmer motion; last micro-polish aligned attack count 26. Earlier browser QA failure unresolved. |
+| S05 Project Objectives | Five cards, gentler pacing; remains separate slide with morph to S06. No deletion or renumbering. |
+| S06 System Architecture | Phase A connected pipeline / noncrossing paths; morph; slower pacing. |
+| S07 Dataset Overview | Preserve source data and transition. |
+| S08 Data Preprocessing | Progressive connectors timed with next cards; duplicate countdown slowdown/final reveal; preserve current timing. Earlier manual-trigger idea not assumed implemented. |
+| S09 Features (X) and Target (y) | Phase B separated 84 features, six excluded columns and target (27 classes); donut preserved; phone footer clearance. |
+| S10 Target Classes and Imbalance | Projector readability; no palette changes based solely on Dark Reader. |
+| S11 Machine Learning Approach | Phase B independent 80% training / 20% held-out testing routes, evaluation and model areas. |
+| S12 Decision Tree | C12-01 widened diagram; C12-02+ pending. |
+| S13 Random Forest | Implemented, variants differ; Phase C polish not started. |
+| S14–S24 | Planned, do not start until first 13 reviewed and user approves. S14 intended XGBoost. |
+
+## Execution queue
+
+| Task | Status |
+|---|---|
+| Phase A — Architecture & Motion (S05→S06, S08) | Implemented/deployed, browser QA passed |
+| Phase B — Analytical Slides (S09, S11) | Implemented/deployed; browser QA failed, recheck open |
+| Micro-polish S04/S05/S06/S09 | Implemented/deployed; browser QA failed, recheck open |
+| C12-01 — enlarge tree | Implemented, 45/45 each, deployed; visual review pending |
+| C12-02 — enlarge nodes and labels | Next candidate; wait for C12-01 review and user instruction |
+| C12-03 — advantages left, limitations right | Pending |
+| C12-04 — reduce nonessential text | Pending |
+| C12-05 — preserve/check packet & closing handoff | Pending |
+| C13-01 — expand forest visual | Pending |
+| C13-02 — reduce side explanation | Pending |
+| C13-03 — align advantages/limitations layout | Pending |
+| C13-04 — preserve voting and animation | Pending |
+| C13-05 — preserve XGBoost handoff | Pending |
+| D1–D6 — visual/content/motion/navigation/performance/backup | Pending |
+| First 13 approval (target ≥90% user satisfaction) | Not yet approved |
+| S14–S24 | Locked pending approval |
+| Whole-deck review and rehearsal | Pending |
+
+C12-01 details: tree span 820→900 design units, height 360→370; symmetric root x=640, leaves x=190/540/740/1090 y=550, radii unchanged; related seed/callout coordinates aligned. Packet path derives from anchors, timing unchanged. Only DecisionTreeViz.tsx, DecisionTreeSlide.tsx, qa/testModelLayout.cjs changed in each working branch. Preview CI adds the two tests. No S13/S14/main changes.
+
+## Outstanding / constraints
+
+- Browser failures above; no false green claims. Inspect actual run logs/artifacts if accessible, then perform viewport tests and report exact result.
+- Projector and real hardware check, accessibility/reduced motion, mobile landscape, and presenter rehearsal remain open.
+- Compare/select versions belongs to the user, not the assistant.
+- Notion is the human-facing checklist; this GitHub branch is the portable handoff. Keep them aligned where access is available.

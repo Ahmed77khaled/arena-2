@@ -1,0 +1,220 @@
+# Git commit evidence — initial snapshot
+
+Generated from GitHub commit ancestry, not inferred from chat. Common ancestors may appear in both source histories. This index does not establish visual acceptance or approval. Follow current refs for newer changes.
+
+## ChatGPT source
+
+Snapshot: `4193196a7b2e8f86e89614a6bcc2f80844bb6670`. 76 reachable commits retrieved (newest first). Pagination completed.
+
+| Date (UTC) | Commit | Subject |
+|---|---|---|
+| 2026-12-09 | [4193196](https://github.com/Ahmed77khaled/arena-2/commit/4193196a7b2e8f86e89614a6bcc2f80844bb6670) | feat(phase-c): widen Decision Tree diagram and align overlays (C12-01) |
+| 2026-12-09 | [d2bc413](https://github.com/Ahmed77khaled/arena-2/commit/d2bc4136b9a209e1152cbecd073cd26cdea19e17) | fix: gentle roadmap pacing, attack count alignment and mobile footer clearance |
+| 2026-12-09 | [fabcd1a](https://github.com/Ahmed77khaled/arena-2/commit/fabcd1ae9f3dfc4625bdf47a553403f9a711e0bc) | feat(phase-b): separate features and target, clarify training and held-out test flow |
+| 2026-12-09 | [36411b7](https://github.com/Ahmed77khaled/arena-2/commit/36411b700576144561b12fc10a8e85ddf452ebe6) | fix(architecture): clear row-three connector and retire hidden animated layers |
+| 2026-12-09 | [7fabf5d](https://github.com/Ahmed77khaled/arena-2/commit/7fabf5d19ccc41c1e02303ccacee95e9480f1537) | feat(phase-a): readable architecture pipeline and progressive cleaning connectors |
+| 2026-12-08 | [0d1c7f0](https://github.com/Ahmed77khaled/arena-2/commit/0d1c7f0650a1315efde2771230067ed0734d90ee) | fix(morph): smooth S05–S06 transition and reduce animation event overhead |
+| 2026-12-08 | [192a6a8](https://github.com/Ahmed77khaled/arena-2/commit/192a6a837a11a3131ce36fda30278bb8de9726d0) | fix(intro): implement approved directional soft scan beam |
+| 2026-12-08 | [265f5f9](https://github.com/Ahmed77khaled/arena-2/commit/265f5f99ae4961e7d649b0de6d17d629b21f11c6) | fix(intro): finish one bidirectional scan and fade out beam |
+| 2026-12-08 | [71f5fcb](https://github.com/Ahmed77khaled/arena-2/commit/71f5fcbe7b4f9ff9974990f46ba6e7fbbb3d2d95) | fix(motion): calm S03/S04 explanatory animations independently |
+| 2026-12-08 | [9010e71](https://github.com/Ahmed77khaled/arena-2/commit/9010e713a872de4365e96fb1b754a28174b5d384) | fix(projector): refine portraits, feature count, ML footer and RF labels |
+| 2026-12-08 | [1d93b56](https://github.com/Ahmed77khaled/arena-2/commit/1d93b56b4c09c66848d1f4eb566f7d10db08967e) | fix(objectives): separate five explanations into readable cards |
+| 2026-12-08 | [253e1ab](https://github.com/Ahmed77khaled/arena-2/commit/253e1ab515cdba6638fd8b6d769293bb87806626) | fix(preprocessing): slow duplicate countdown and sequence final reveal |
+| 2026-12-08 | [21d27b4](https://github.com/Ahmed77khaled/arena-2/commit/21d27b4bf39766bcb302f4872dce8dafc21a682c) | feat(projector): phase 05 persistent P-key visual modes |
+| 2026-12-08 | [af9bc2e](https://github.com/Ahmed77khaled/arena-2/commit/af9bc2e555f9ddc74724057d4719a67532de46bd) | perf(projector): phase 04 synchronized 1.5x logical animation clock |
+| 2026-12-08 | [d55edca](https://github.com/Ahmed77khaled/arena-2/commit/d55edcacba1a55485345f80485250ae65db713f2) | style(projector): phase 03 readable charts and semantic diagrams |
+| 2026-12-08 | [ee5f173](https://github.com/Ahmed77khaled/arena-2/commit/ee5f173c57920d503778231e64c85762ad31e7b3) | style(projector): phase 02 high contrast palette and calmer surfaces |
+| 2026-12-08 | [ccca9aa](https://github.com/Ahmed77khaled/arena-2/commit/ccca9aa8cd7d7a174ed4744a6e4d05dca6157308) | style(projector): phase 01-B group D model explanation layouts |
+| 2026-12-08 | [a362fe1](https://github.com/Ahmed77khaled/arena-2/commit/a362fe125ea4543ed039383bdab7eb4f6f23ea09) | style(projector): phase 01-B group C data engineering layouts |
+| 2026-12-08 | [ce79017](https://github.com/Ahmed77khaled/arena-2/commit/ce790178383b9e5fcde65b8aca8fd467eeaf7d40) | style(projector): phase 01-B group B readable foundation layouts |
+| 2026-12-08 | [68b01c1](https://github.com/Ahmed77khaled/arena-2/commit/68b01c1951ee28f5cabd4740ff1e6768bf78c17c) | style(projector): phase 01-B group A opening, supervision and team layout |
+| 2026-12-08 | [8df5536](https://github.com/Ahmed77khaled/arena-2/commit/8df553635226d19f994719120cbdf6ec3e426dc7) | style(projector): phase 01 typography and future-slide readability standard |
+| 2026-12-07 | [0414079](https://github.com/Ahmed77khaled/arena-2/commit/04140790952f4222172f99deca63caeed5dace65) | style(team): restore approved presentation topic labels |
+| 2026-12-07 | [dfeb824](https://github.com/Ahmed77khaled/arena-2/commit/dfeb824cdd9a4d014d45facbbff96c19d44107a8) | style(team): review names-only cards while retaining presenter topic allocation |
+| 2026-12-07 | [073ea26](https://github.com/Ahmed77khaled/arena-2/commit/073ea266d6593759ab9ff989fe53f84fa0297cfe) | refactor(team): display approved presentation topics under each member |
+| 2026-12-07 | [dfae299](https://github.com/Ahmed77khaled/arena-2/commit/dfae29944306d15b0c791dcdaabcd70d5ba77c93) | fix(team): correct Ahmed and Amr display names |
+| 2026-12-07 | [d4b2757](https://github.com/Ahmed77khaled/arena-2/commit/d4b275738efd12e21d59e364d1cf949446569933) | refactor(team): align short display names and simplify responsibility labels |
+| 2026-12-07 | [bee0a63](https://github.com/Ahmed77khaled/arena-2/commit/bee0a63003b5871e85b0c2f6a3936fb7b0e2570c) | test(opening): verify V3 navigation gate and run supervision checks in preview CI |
+| 2026-12-07 | [7fe3ea6](https://github.com/Ahmed77khaled/arena-2/commit/7fe3ea648596ecd6b902818050693d5fc4fb7690) | feat(opening): add S01-B academic supervision V3 bridge |
+| 2026-12-07 | [293545d](https://github.com/Ahmed77khaled/arena-2/commit/293545d963b2256977cf621c89d984b55f92db89) | fix(team): replace Amr Hossam portrait with approved close crop |
+| 2026-12-07 | [8a65ee2](https://github.com/Ahmed77khaled/arena-2/commit/8a65ee2b6473ed92cb01f7ccf3e6724a30c6a011) | fix(team): replace Amr Yasser portrait with approved original crop |
+| 2026-12-07 | [98bc591](https://github.com/Ahmed77khaled/arena-2/commit/98bc59163cf71eceb1210be18671b6f9158790e9) | feat(team): add original Amr Hossam portrait |
+| 2026-12-06 | [e743b9d](https://github.com/Ahmed77khaled/arena-2/commit/e743b9d2504b5520b8af7b827f7a823815b85ae8) | feat(team): add four approved WebP portraits |
+| 2026-12-06 | [eb7a7af](https://github.com/Ahmed77khaled/arena-2/commit/eb7a7afafba6dd6f65002a8e475f74168b5f6f3c) | feat(team): connect portrait scanning to preferred preview |
+| 2026-12-06 | [436a025](https://github.com/Ahmed77khaled/arena-2/commit/436a025083e5a3e9a2d5a7a7857e0ea57fbda010) | feat(team): prepare CyberPortrait.css for ChatGPT preview |
+| 2026-12-06 | [55605f4](https://github.com/Ahmed77khaled/arena-2/commit/55605f443da5f94fcc3a4a81f86ac337e4f3b106) | feat(team): prepare CyberPortrait.tsx for ChatGPT preview |
+| 2026-12-06 | [c936fec](https://github.com/Ahmed77khaled/arena-2/commit/c936fecc8d29f4700acebc1e20274b62748dfce6) | feat(team): prepare portraits/README.md for ChatGPT preview |
+| 2026-12-05 | [9cb388e](https://github.com/Ahmed77khaled/arena-2/commit/9cb388e24eeefb333d94663a83dceda440fcf8fc) | feat(opening): remove figure caption and preserve timed phase labels (S01-15–17) |
+| 2026-12-05 | [f3e47cd](https://github.com/Ahmed77khaled/arena-2/commit/f3e47cd380936e64631e637eb010daacae4c11da) | feat(opening): emphasize supervisor and improve projector typography (S01-12–14) |
+| 2026-12-05 | [f4ddbbf](https://github.com/Ahmed77khaled/arena-2/commit/f4ddbbf9653122854841fd808bae5fe34a08adae) | feat(opening): refine title spacing and remove duplicate top brand (S01-09–11) |
+| 2026-12-05 | [be60476](https://github.com/Ahmed77khaled/arena-2/commit/be60476320968b6389d87599e08f4a81645cdbdb) | feat(opening): remove playback chrome; retain fullscreen (S01-05–08) |
+| 2026-12-05 | [5477e34](https://github.com/Ahmed77khaled/arena-2/commit/5477e340bd9ab87b98350e7e16f6ccf8c22a1f02) | feat(opening): wait for presenter before starting intro (S01-01–04) |
+| 2026-12-02 | [0cee637](https://github.com/Ahmed77khaled/arena-2/commit/0cee63780929084a66577e45b70caf6234f4b7ab) | fix(slide12): align branches label and fit condition box to text |
+| 2026-12-02 | [c6a03a8](https://github.com/Ahmed77khaled/arena-2/commit/c6a03a80b8ee5662a38e9a2735bc6fe88b24411f) | fix(slide12): move illustrative result up and right to clear question |
+| 2026-12-02 | [d801bb9](https://github.com/Ahmed77khaled/arena-2/commit/d801bb94592fdb2b5b8a0d6ff3a70e568b14a133) | fix(slide11): align concluding copy in a dedicated summary band |
+| 2026-12-02 | [8ba2ffb](https://github.com/Ahmed77khaled/arena-2/commit/8ba2ffbde1c01d530e129978846d88fb57c9f61c) | fix: use approved plain-language architecture subtitle |
+| 2026-12-02 | [8a77ffe](https://github.com/Ahmed77khaled/arena-2/commit/8a77ffe081a0892e7574cc5c82801576855dd348) | fix: remove two requested captions from slides 05 and 06 |
+| 2026-12-02 | [169b473](https://github.com/Ahmed77khaled/arena-2/commit/169b473b539cce620daadecf93fcdd958f054691) | design: complete audience-first readability pass for existing slides 01–13 |
+| 2026-12-02 | [c42afa8](https://github.com/Ahmed77khaled/arena-2/commit/c42afa802610e2231268c9d589b2d641af17b665) | design: pilot plain-language slides and larger presentation text |
+| 2026-12-01 | [b9599cd](https://github.com/Ahmed77khaled/arena-2/commit/b9599cd6241b61f0627ad9ca2074abb5fde77267) | refactor(slides): organize presentation into numbered slide folders |
+| 2026-12-01 | [97dde9a](https://github.com/Ahmed77khaled/arena-2/commit/97dde9af9468aea7441dabeeb04d7576b35a327a) | fix(slide13): render gradient bus reliably across browsers |
+| 2026-12-01 | [f1f39b6](https://github.com/Ahmed77khaled/arena-2/commit/f1f39b6d1e2c91b7469dcc6d209a0e4b7573c746) | feat(phase09): add animated Random Forest majority-vote slide |
+| 2026-12-01 | [e9551cf](https://github.com/Ahmed77khaled/arena-2/commit/e9551cff81ed4ae432ed324a05f2025433a15ae4) | feat(mobile): add swipe navigation and touch-friendly slide controls |
+| 2026-12-01 | [cd944ec](https://github.com/Ahmed77khaled/arena-2/commit/cd944ec8fcee21b3549e1b26f1eba14b53955831) | docs: mark isolated X-IDS preview as live |
+| 2026-12-01 | [76d327b](https://github.com/Ahmed77khaled/arena-2/commit/76d327b85eb9f9b4209c4d290168b610b429f42f) | fix(slide12): reset panel paragraph styles and clear footer |
+| 2026-12-01 | [e9dcb91](https://github.com/Ahmed77khaled/arena-2/commit/e9dcb91113b4c4da068052f90ff4319988b7c6eb) | docs: document main and preview presentation links |
+| 2026-12-01 | [d07341e](https://github.com/Ahmed77khaled/arena-2/commit/d07341ee91a0b0ac28375b20c50f1de472a976ed) | fix(slide12): align decision tree overlays and final question |
+| 2026-12-01 | [e3efc19](https://github.com/Ahmed77khaled/arena-2/commit/e3efc1913f73d83e19ec174ec329634b2df2e7b9) | Merge pull request #8 from Ahmed77khaled/feature/phase-08-decision-tree-recovery |
+| 2026-12-01 | [3574fd0](https://github.com/Ahmed77khaled/arena-2/commit/3574fd0b0edd6fb115a509f48d61eaf3f03bb68f) | Add recovered Phase 08 Decision Tree slide |
+| 2026-12-01 | [b6bd13a](https://github.com/Ahmed77khaled/arena-2/commit/b6bd13a9e16f23fd7c87f5feda000b395c680cb1) | Merge pull request #7 from Ahmed77khaled/fix/phase-07-ml-layout |
+| 2026-12-01 | [cc7991c](https://github.com/Ahmed77khaled/arena-2/commit/cc7991c5612efb62454015430c5b011061b7de00) | fix(phase-07): Slide 11 visual layout, question position, typo readability |
+| 2026-11-30 | [262e026](https://github.com/Ahmed77khaled/arena-2/commit/262e026ea93bcd532da2266946f7bb71e99b4933) | Merge pull request #6 from Ahmed77khaled/feature/phase-07-ml-approach |
+| 2026-11-30 | [3462a29](https://github.com/Ahmed77khaled/arena-2/commit/3462a29fb6aa419eef811c4f2aa7f6458105f489) | Phase 07: Slide 11 — Machine Learning Approach |
+| 2026-11-30 | [a3baca9](https://github.com/Ahmed77khaled/arena-2/commit/a3baca9209188f24818bbcb658f10489ca3644b6) | Merge pull request #5 from Ahmed77khaled/feature/phase-06-features-imbalance |
+| 2026-11-30 | [6cedf84](https://github.com/Ahmed77khaled/arena-2/commit/6cedf842312c6a2e55e1e4a6fc01d46d12121fac) | Phase 06: Slides 09 (Features X/y) + 10 (Target Classes and Imbalance) |
+| 2026-11-30 | [a3bbe00](https://github.com/Ahmed77khaled/arena-2/commit/a3bbe006d626aaba426c92f7e7f6fcac1a04bc24) | Merge pull request #4 from Ahmed77khaled/hotfix/drise-bars-copy |
+| 2026-11-30 | [e30ea1d](https://github.com/Ahmed77khaled/arena-2/commit/e30ea1d4d13ae3726dfe311829f606ab7077ac89) | Hotfix: restore slide 07 bar rise animation and correct stat caption |
+| 2026-11-30 | [f5afee5](https://github.com/Ahmed77khaled/arena-2/commit/f5afee52c7aefad48f64f5d59fc0c3345c13c751) | Merge pull request #3 from Ahmed77khaled/feature/phase-05-dataset-preprocessing |
+| 2026-11-30 | [581e139](https://github.com/Ahmed77khaled/arena-2/commit/581e13994499949229bfaf343712d89958a328e5) | Integrate slides 07 Dataset Overview and 08 Data Preprocessing |
+| 2026-11-30 | [fb779c5](https://github.com/Ahmed77khaled/arena-2/commit/fb779c5c9ce5148862285022e3399bb7f8c6aa6d) | Merge pull request #2 from Ahmed77khaled/feature/phase-04-objectives-architecture |
+| 2026-11-30 | [f8d7cd4](https://github.com/Ahmed77khaled/arena-2/commit/f8d7cd4ea2583c5d12b0800b3dd4bdec24c9f928) | Integrate slides 05 Project Objectives and 06 System Architecture |
+| 2026-11-30 | [cdcc337](https://github.com/Ahmed77khaled/arena-2/commit/cdcc3371f5a65e8ea9803b9d6129cd7e5edc6a3e) | fix(ci): split build and deploy jobs for GitHub Pages |
+| 2026-11-30 | [a0b8627](https://github.com/Ahmed77khaled/arena-2/commit/a0b8627e64dabe7f3e02d01152dfaa4b792f8076) | ci: add GitHub Pages continuous deployment workflow |
+| 2026-11-30 | [10e912f](https://github.com/Ahmed77khaled/arena-2/commit/10e912fadb7d67c9605a9cdc92ea03dc16d33ffe) | Merge pull request #1 from Ahmed77khaled/arena/0644fbdc-arena-2 |
+| 2026-11-30 | [9730487](https://github.com/Ahmed77khaled/arena-2/commit/9730487973650c804eca6256985bbac23425ca07) | Integrate slides 03 Introduction and 04 Problem Statement |
+| 2026-11-30 | [8f6f7b1](https://github.com/Ahmed77khaled/arena-2/commit/8f6f7b1ad041fdce23ace38ccc394e96f55f3fc2) | Add files via upload |
+| 2026-11-30 | [3925c9a](https://github.com/Ahmed77khaled/arena-2/commit/3925c9a0ea2b20e35fcba09b3ba60868c4373db4) | Add files via upload |
+
+## Arena Refined source
+
+Snapshot: `34bc60374cc82d43d71ee37bb6d5e78c47258bbb`. 63 reachable commits retrieved (newest first). Pagination completed.
+
+| Date (UTC) | Commit | Subject |
+|---|---|---|
+| 2026-12-09 | [34bc603](https://github.com/Ahmed77khaled/arena-2/commit/34bc60374cc82d43d71ee37bb6d5e78c47258bbb) | feat(phase-c): widen Decision Tree diagram and align overlays (C12-01) |
+| 2026-12-09 | [d08efb9](https://github.com/Ahmed77khaled/arena-2/commit/d08efb924bdd2fac167dad5c9f4921550b8ecb18) | fix: gentle roadmap pacing, attack count alignment and mobile footer clearance |
+| 2026-12-09 | [8c79c2f](https://github.com/Ahmed77khaled/arena-2/commit/8c79c2f411905f0a3f6eeab25359c0aa53f2fdd2) | feat(phase-b): separate features and target, clarify training and held-out test flow |
+| 2026-12-09 | [6d94112](https://github.com/Ahmed77khaled/arena-2/commit/6d941123f3b76c6abdf9e926cc71b43e2b320064) | feat(phase-a): readable architecture pipeline and progressive cleaning connectors |
+| 2026-12-08 | [111a03a](https://github.com/Ahmed77khaled/arena-2/commit/111a03a24854e9844a69d3072dc812c4d197519b) | fix(morph): smooth S05–S06 transition and reduce animation event overhead |
+| 2026-12-08 | [8e3e1ae](https://github.com/Ahmed77khaled/arena-2/commit/8e3e1ae50c1362a39f0eb18b885663ebc4c46d09) | fix(intro): implement approved directional soft scan beam |
+| 2026-12-08 | [9802757](https://github.com/Ahmed77khaled/arena-2/commit/98027574b775cbd12d0d2ed95be4414a9c9025c1) | fix(intro): finish one bidirectional scan and fade out beam |
+| 2026-12-08 | [a9660de](https://github.com/Ahmed77khaled/arena-2/commit/a9660de220a87ebe0bfa060b1b32cbfa142965ee) | fix(motion): calm S03/S04 explanatory animations independently |
+| 2026-12-08 | [681aa50](https://github.com/Ahmed77khaled/arena-2/commit/681aa5087158d843f0f00fd6625862b89941ae5a) | fix(projector): refine portraits, feature count, ML footer and RF labels |
+| 2026-12-08 | [787cfb2](https://github.com/Ahmed77khaled/arena-2/commit/787cfb219d871436a79b3a52beb5476a6d317c8d) | fix(objectives): separate five explanations into readable cards |
+| 2026-12-08 | [8bed5d6](https://github.com/Ahmed77khaled/arena-2/commit/8bed5d64826870baa19cfb32a54d34fd68c99e3a) | fix(preprocessing): slow duplicate countdown and sequence final reveal |
+| 2026-12-08 | [414cc44](https://github.com/Ahmed77khaled/arena-2/commit/414cc44a7fba971c7f5d83fdcdcd89892ca84647) | feat(projector): phase 05 persistent P-key visual modes |
+| 2026-12-08 | [a8128b2](https://github.com/Ahmed77khaled/arena-2/commit/a8128b2e1b7e81b14c52f5e5a23d7648b2665f88) | perf(projector): phase 04 synchronized 1.5x logical animation clock |
+| 2026-12-08 | [18ba8d3](https://github.com/Ahmed77khaled/arena-2/commit/18ba8d3283905f21bdeced687c576ca72f87f2c5) | style(projector): phase 03 readable charts and semantic diagrams |
+| 2026-12-08 | [9318539](https://github.com/Ahmed77khaled/arena-2/commit/9318539a6c2b42f74b89a4c3a0ca46ce000d0642) | style(projector): phase 02 high contrast palette and calmer surfaces |
+| 2026-12-08 | [8228896](https://github.com/Ahmed77khaled/arena-2/commit/8228896871e1d3723a4753aad888a82da8bfea4d) | style(projector): phase 01-B group D model explanation layouts |
+| 2026-12-08 | [da6315b](https://github.com/Ahmed77khaled/arena-2/commit/da6315bf052e2c7675370b4f947de9fbc020e645) | style(projector): phase 01-B group C data engineering layouts |
+| 2026-12-08 | [7bd220b](https://github.com/Ahmed77khaled/arena-2/commit/7bd220b687209282b2f80bc32c1c0f30bf0b2903) | style(projector): phase 01-B group B readable foundation layouts |
+| 2026-12-08 | [923405a](https://github.com/Ahmed77khaled/arena-2/commit/923405a20f0247e0c153de85db877f1c90c9999e) | style(projector): phase 01-B group A Arena opening and team layout |
+| 2026-12-08 | [86eff23](https://github.com/Ahmed77khaled/arena-2/commit/86eff23996248b87f6edadc267910ca7351ca8c3) | style(projector): phase 01 Arena typography with teaching rail fitting |
+| 2026-12-07 | [fe6f5cd](https://github.com/Ahmed77khaled/arena-2/commit/fe6f5cd52a7d9e370e5711ca4d4e88b825183a49) | fix(team): replace Amr Hossam portrait with approved close crop |
+| 2026-12-07 | [2086e52](https://github.com/Ahmed77khaled/arena-2/commit/2086e52f6b0ce67210831e8081a027de9ac07f7b) | fix(team): replace Amr Yasser portrait with approved original crop |
+| 2026-12-07 | [230108c](https://github.com/Ahmed77khaled/arena-2/commit/230108ca5294a1fec0ccfee54c42e7aa10beab00) | feat(team): add original Amr Hossam portrait and update portrait verification |
+| 2026-12-07 | [6b6fe94](https://github.com/Ahmed77khaled/arena-2/commit/6b6fe948bdfe29e5b0d97cb3d964f2b2084f1207) | feat(team): synchronize hybrid portrait reconstruction with approved reference |
+| 2026-12-05 | [2349f89](https://github.com/Ahmed77khaled/arena-2/commit/2349f894ff9b86ea9951099247e9108a0780977a) | feat(opening): remove figure caption and preserve timed phase labels (S01-15–17) |
+| 2026-12-05 | [354ef73](https://github.com/Ahmed77khaled/arena-2/commit/354ef731929ae42ecc8e296189c4bbe8b9357bc0) | test(arena): add four structure regression checks |
+| 2026-12-05 | [0d8db94](https://github.com/Ahmed77khaled/arena-2/commit/0d8db946d295ce4c1c983991af2a6903d0b5ea55) | feat(opening): emphasize supervisor and improve projector typography (S01-12–14) |
+| 2026-12-05 | [702f934](https://github.com/Ahmed77khaled/arena-2/commit/702f934166425d8f5229624bc59de265cee26064) | feat(opening): refine title spacing and remove duplicate top brand (S01-09–11) |
+| 2026-12-05 | [5370dd5](https://github.com/Ahmed77khaled/arena-2/commit/5370dd5a972fb55cca078b4e0c0258d89d2cdb9c) | feat(opening): remove playback chrome; retain fullscreen (S01-05–08) |
+| 2026-12-05 | [16de735](https://github.com/Ahmed77khaled/arena-2/commit/16de735b542a495cada02a97b65c2e8fb1bdee5a) | feat(opening): wait for presenter before starting intro (S01-01–04) |
+| 2026-12-02 | [46550f0](https://github.com/Ahmed77khaled/arena-2/commit/46550f03427e442dcb1a399c3f8e57fe07134d65) | docs(readability): full-deck refinement report (slides 01-13) |
+| 2026-12-02 | [a2f170c](https://github.com/Ahmed77khaled/arena-2/commit/a2f170ce554fd8484da3a564200b008478724011) | refactor(repo): reorganize flat src/ into slides/ and shared/ folders |
+| 2026-12-02 | [938db16](https://github.com/Ahmed77khaled/arena-2/commit/938db16bad4db26f11e44e35fee86e24b2449c01) | feat(readability): full-deck readability refinement for slides 01-13 |
+| 2026-12-02 | [0359365](https://github.com/Ahmed77khaled/arena-2/commit/035936568d57e24bf2bf438d5997788724486d3a) | docs(readability): readability review report for slides 03 & 05 |
+| 2026-12-02 | [257da17](https://github.com/Ahmed77khaled/arena-2/commit/257da1771c39938a01d3f375b066db5294fa0f8e) | feat(readability): redesign slides 03 & 05 for a non-technical audience |
+| 2026-12-01 | [85fba0a](https://github.com/Ahmed77khaled/arena-2/commit/85fba0a9ca2815d3487b6dadaf8cfd8a03289fbb) | feat(slide13): import Arena Random Forest implementation |
+| 2026-12-01 | [97dde9a](https://github.com/Ahmed77khaled/arena-2/commit/97dde9af9468aea7441dabeeb04d7576b35a327a) | fix(slide13): render gradient bus reliably across browsers |
+| 2026-12-01 | [f1f39b6](https://github.com/Ahmed77khaled/arena-2/commit/f1f39b6d1e2c91b7469dcc6d209a0e4b7573c746) | feat(phase09): add animated Random Forest majority-vote slide |
+| 2026-12-01 | [e9551cf](https://github.com/Ahmed77khaled/arena-2/commit/e9551cff81ed4ae432ed324a05f2025433a15ae4) | feat(mobile): add swipe navigation and touch-friendly slide controls |
+| 2026-12-01 | [cd944ec](https://github.com/Ahmed77khaled/arena-2/commit/cd944ec8fcee21b3549e1b26f1eba14b53955831) | docs: mark isolated X-IDS preview as live |
+| 2026-12-01 | [76d327b](https://github.com/Ahmed77khaled/arena-2/commit/76d327b85eb9f9b4209c4d290168b610b429f42f) | fix(slide12): reset panel paragraph styles and clear footer |
+| 2026-12-01 | [e9dcb91](https://github.com/Ahmed77khaled/arena-2/commit/e9dcb91113b4c4da068052f90ff4319988b7c6eb) | docs: document main and preview presentation links |
+| 2026-12-01 | [d07341e](https://github.com/Ahmed77khaled/arena-2/commit/d07341ee91a0b0ac28375b20c50f1de472a976ed) | fix(slide12): align decision tree overlays and final question |
+| 2026-12-01 | [e3efc19](https://github.com/Ahmed77khaled/arena-2/commit/e3efc1913f73d83e19ec174ec329634b2df2e7b9) | Merge pull request #8 from Ahmed77khaled/feature/phase-08-decision-tree-recovery |
+| 2026-12-01 | [3574fd0](https://github.com/Ahmed77khaled/arena-2/commit/3574fd0b0edd6fb115a509f48d61eaf3f03bb68f) | Add recovered Phase 08 Decision Tree slide |
+| 2026-12-01 | [b6bd13a](https://github.com/Ahmed77khaled/arena-2/commit/b6bd13a9e16f23fd7c87f5feda000b395c680cb1) | Merge pull request #7 from Ahmed77khaled/fix/phase-07-ml-layout |
+| 2026-12-01 | [cc7991c](https://github.com/Ahmed77khaled/arena-2/commit/cc7991c5612efb62454015430c5b011061b7de00) | fix(phase-07): Slide 11 visual layout, question position, typo readability |
+| 2026-11-30 | [262e026](https://github.com/Ahmed77khaled/arena-2/commit/262e026ea93bcd532da2266946f7bb71e99b4933) | Merge pull request #6 from Ahmed77khaled/feature/phase-07-ml-approach |
+| 2026-11-30 | [3462a29](https://github.com/Ahmed77khaled/arena-2/commit/3462a29fb6aa419eef811c4f2aa7f6458105f489) | Phase 07: Slide 11 — Machine Learning Approach |
+| 2026-11-30 | [a3baca9](https://github.com/Ahmed77khaled/arena-2/commit/a3baca9209188f24818bbcb658f10489ca3644b6) | Merge pull request #5 from Ahmed77khaled/feature/phase-06-features-imbalance |
+| 2026-11-30 | [6cedf84](https://github.com/Ahmed77khaled/arena-2/commit/6cedf842312c6a2e55e1e4a6fc01d46d12121fac) | Phase 06: Slides 09 (Features X/y) + 10 (Target Classes and Imbalance) |
+| 2026-11-30 | [a3bbe00](https://github.com/Ahmed77khaled/arena-2/commit/a3bbe006d626aaba426c92f7e7f6fcac1a04bc24) | Merge pull request #4 from Ahmed77khaled/hotfix/drise-bars-copy |
+| 2026-11-30 | [e30ea1d](https://github.com/Ahmed77khaled/arena-2/commit/e30ea1d4d13ae3726dfe311829f606ab7077ac89) | Hotfix: restore slide 07 bar rise animation and correct stat caption |
+| 2026-11-30 | [f5afee5](https://github.com/Ahmed77khaled/arena-2/commit/f5afee52c7aefad48f64f5d59fc0c3345c13c751) | Merge pull request #3 from Ahmed77khaled/feature/phase-05-dataset-preprocessing |
+| 2026-11-30 | [581e139](https://github.com/Ahmed77khaled/arena-2/commit/581e13994499949229bfaf343712d89958a328e5) | Integrate slides 07 Dataset Overview and 08 Data Preprocessing |
+| 2026-11-30 | [fb779c5](https://github.com/Ahmed77khaled/arena-2/commit/fb779c5c9ce5148862285022e3399bb7f8c6aa6d) | Merge pull request #2 from Ahmed77khaled/feature/phase-04-objectives-architecture |
+| 2026-11-30 | [f8d7cd4](https://github.com/Ahmed77khaled/arena-2/commit/f8d7cd4ea2583c5d12b0800b3dd4bdec24c9f928) | Integrate slides 05 Project Objectives and 06 System Architecture |
+| 2026-11-30 | [cdcc337](https://github.com/Ahmed77khaled/arena-2/commit/cdcc3371f5a65e8ea9803b9d6129cd7e5edc6a3e) | fix(ci): split build and deploy jobs for GitHub Pages |
+| 2026-11-30 | [a0b8627](https://github.com/Ahmed77khaled/arena-2/commit/a0b8627e64dabe7f3e02d01152dfaa4b792f8076) | ci: add GitHub Pages continuous deployment workflow |
+| 2026-11-30 | [10e912f](https://github.com/Ahmed77khaled/arena-2/commit/10e912fadb7d67c9605a9cdc92ea03dc16d33ffe) | Merge pull request #1 from Ahmed77khaled/arena/0644fbdc-arena-2 |
+| 2026-11-30 | [9730487](https://github.com/Ahmed77khaled/arena-2/commit/9730487973650c804eca6256985bbac23425ca07) | Integrate slides 03 Introduction and 04 Problem Statement |
+| 2026-11-30 | [8f6f7b1](https://github.com/Ahmed77khaled/arena-2/commit/8f6f7b1ad041fdce23ace38ccc394e96f55f3fc2) | Add files via upload |
+| 2026-11-30 | [3925c9a](https://github.com/Ahmed77khaled/arena-2/commit/3925c9a0ea2b20e35fcba09b3ba60868c4373db4) | Add files via upload |
+
+## Preview deployment
+
+Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retrieved (newest first). Pagination completed.
+
+| Date (UTC) | Commit | Subject |
+|---|---|---|
+| 2026-12-09 | [2886e39](https://github.com/Ahmed77khaled/arena-2-preview/commit/2886e39bd2b4a52fcee14dce7302759df81b7310) | ci: publish C12-01 and verify Decision Tree geometry |
+| 2026-12-09 | [22134c4](https://github.com/Ahmed77khaled/arena-2-preview/commit/22134c4cc7c0e44185aa1aeec3b81f5eada2d2dc) | chore(preview): publish pacing and alignment micro-polish |
+| 2026-12-09 | [ec02278](https://github.com/Ahmed77khaled/arena-2-preview/commit/ec0227892db06d33a2003dc40f88a61581cf7339) | chore(preview): publish Phase B analytical slide polish |
+| 2026-12-09 | [ea7d67f](https://github.com/Ahmed77khaled/arena-2-preview/commit/ea7d67f98241648f0a195d643a05a1ad79502663) | chore(preview): publish approved Phase A pipeline redesign |
+| 2026-12-08 | [13c34aa](https://github.com/Ahmed77khaled/arena-2-preview/commit/13c34aa20569cd706e74c8ab08f0dbdbb1b60775) | chore(preview): deploy smoother objectives to architecture transition |
+| 2026-12-08 | [948f096](https://github.com/Ahmed77khaled/arena-2-preview/commit/948f096078ad90c7307d9365378b6ad90bb2e6b3) | chore(preview): publish approved directional soft beam |
+| 2026-12-08 | [6935228](https://github.com/Ahmed77khaled/arena-2-preview/commit/69352280a584f0279ce006d1987c6a58405c2fa7) | chore(preview): deploy finite bidirectional intro scan |
+| 2026-12-08 | [1618bb7](https://github.com/Ahmed77khaled/arena-2-preview/commit/1618bb784c9f1ceba23924a9015ac3e16c035771) | chore(preview): deploy calmer introduction and problem motion |
+| 2026-12-08 | [821125f](https://github.com/Ahmed77khaled/arena-2-preview/commit/821125f4955b353114a844ddc7576761ea91f132) | chore(preview): deploy approved final visual refinements |
+| 2026-12-08 | [f3dfcf9](https://github.com/Ahmed77khaled/arena-2-preview/commit/f3dfcf93187c662e97ac71028391719e5befba49) | chore(preview): publish separated objectives cards |
+| 2026-12-08 | [ff6be3f](https://github.com/Ahmed77khaled/arena-2-preview/commit/ff6be3f8514b767c7b0c708e25967f485638dee5) | chore(preview): deploy slower preprocessing countdown |
+| 2026-12-08 | [4b84dd4](https://github.com/Ahmed77khaled/arena-2-preview/commit/4b84dd4abeba2bd4343d337b0cfcb68089ef1bac) | chore(preview): deploy projector phase 05 display modes |
+| 2026-12-08 | [4696030](https://github.com/Ahmed77khaled/arena-2-preview/commit/46960301011eb91cb7792dbbe97eb48bbcd8a9b6) | chore(preview): deploy projector phase 04 synchronized motion |
+| 2026-12-08 | [238e06b](https://github.com/Ahmed77khaled/arena-2-preview/commit/238e06b630faba1f9d0d666fba24a5938bef09ea) | chore(preview): deploy projector phase 03 diagrams |
+| 2026-12-08 | [799fa4b](https://github.com/Ahmed77khaled/arena-2-preview/commit/799fa4b5070ec938d2a8be67cf8b38991866a17e) | chore(preview): deploy projector phase 02 contrast |
+| 2026-12-08 | [aec424d](https://github.com/Ahmed77khaled/arena-2-preview/commit/aec424d0a617e9295bad239cc277a0b70c868d9c) | chore(preview): deploy projector phase 01-B group D |
+| 2026-12-08 | [99c30c7](https://github.com/Ahmed77khaled/arena-2-preview/commit/99c30c74adf54832776beb7b9b642c7e5240525f) | chore(preview): deploy projector phase 01-B group C |
+| 2026-12-08 | [693f76e](https://github.com/Ahmed77khaled/arena-2-preview/commit/693f76ee9ae9b188f8b8f69946b0004a8369293c) | chore(preview): deploy projector phase 01-B group B |
+| 2026-12-08 | [a32532c](https://github.com/Ahmed77khaled/arena-2-preview/commit/a32532cff0d79c164f2d2e551b54997157a83d49) | chore(preview): deploy projector phase 01-B group A |
+| 2026-12-08 | [92e22b7](https://github.com/Ahmed77khaled/arena-2-preview/commit/92e22b72ed9405e7c8e6f07ec1c23d2aa39323ed) | chore(preview): deploy projector typography phase 01 for both review versions |
+| 2026-12-07 | [d07b9eb](https://github.com/Ahmed77khaled/arena-2-preview/commit/d07b9eb9fbe2d09437afa036a4f8f94f27b8663b) | chore(preview): restore team presentation labels |
+| 2026-12-07 | [c670e30](https://github.com/Ahmed77khaled/arena-2-preview/commit/c670e301901cd6dac6a1fbf5f090c629911e8378) | chore(preview): publish names-only team card layout |
+| 2026-12-07 | [d06ed67](https://github.com/Ahmed77khaled/arena-2-preview/commit/d06ed676a47834da6ae59d680a9da6728f2dca84) | chore(preview): publish approved team presentation topics |
+| 2026-12-07 | [5709629](https://github.com/Ahmed77khaled/arena-2-preview/commit/5709629659a3fd72a55007ba8a7385872cc2c485) | chore(preview): publish corrected team names |
+| 2026-12-07 | [7855571](https://github.com/Ahmed77khaled/arena-2-preview/commit/78555719627974e4bbcfdb099840013d2a0633ed) | chore(preview): publish aligned S02 team cards |
+| 2026-12-07 | [ba24ff8](https://github.com/Ahmed77khaled/arena-2-preview/commit/ba24ff826b8fe0605b1a392a7d3081c8556a8efb) | chore(preview): rebuild S01-B V3 with integration tests |
+| 2026-12-07 | [74778b9](https://github.com/Ahmed77khaled/arena-2-preview/commit/74778b965f813fcf1aaca8aa0512dd2328992d74) | chore(preview): publish S01-B V3 ChatGPT preview |
+| 2026-12-07 | [5d3b45f](https://github.com/Ahmed77khaled/arena-2-preview/commit/5d3b45feadf1969d0a02300d0a6e9d7743ae4e22) | chore(preview): publish updated Amr Hossam portrait |
+| 2026-12-07 | [68c66e5](https://github.com/Ahmed77khaled/arena-2-preview/commit/68c66e54cba76227c41d2ec371c0546fd29e66e3) | chore(preview): publish updated Amr Yasser portrait |
+| 2026-12-07 | [dbe295a](https://github.com/Ahmed77khaled/arena-2-preview/commit/dbe295a11cf054223545e947d0492e51d0acd7b3) | ci: verify all five Arena portraits and redeploy previews |
+| 2026-12-07 | [b249a98](https://github.com/Ahmed77khaled/arena-2-preview/commit/b249a9882851106e608b9bc7f98566e89604b9bf) | chore(preview): deploy Arena Refined S02 portrait synchronization |
+| 2026-12-06 | [158e55d](https://github.com/Ahmed77khaled/arena-2-preview/commit/158e55d5e82fa93fbd7a5bd20cc903439e89179c) | chore(preview): deploy four team portraits |
+| 2026-12-06 | [4307026](https://github.com/Ahmed77khaled/arena-2-preview/commit/4307026a59ce30ddd9901f704ef06be76be4ad94) | chore(preview): rebuild Slide 02 portrait reconstruction checkpoint |
+| 2026-12-05 | [1dabd68](https://github.com/Ahmed77khaled/arena-2-preview/commit/1dabd68a7ffbffef70446cf8427f34ed93f5ddba) | deploy: refresh both previews for opening visual elements |
+| 2026-12-05 | [9358ba6](https://github.com/Ahmed77khaled/arena-2-preview/commit/9358ba6996ec1624f38ccda5e7e1213dfe119151) | ci: run Arena structure checks alongside opening regression tests |
+| 2026-12-05 | [8067b98](https://github.com/Ahmed77khaled/arena-2-preview/commit/8067b98c895f9c7436b13adcba0d1cc065196b03) | deploy: refresh both previews for opening typography |
+| 2026-12-05 | [4e735ae](https://github.com/Ahmed77khaled/arena-2-preview/commit/4e735ae2652a0a1f5ca830ef836e8f1709576ff1) | deploy: refresh both previews for opening identity |
+| 2026-12-05 | [9864363](https://github.com/Ahmed77khaled/arena-2-preview/commit/9864363d71350f5b1352d32fd9d4119be64f2b58) | deploy: refresh both previews for opening controls cleanup |
+| 2026-12-05 | [941afbc](https://github.com/Ahmed77khaled/arena-2-preview/commit/941afbc259616bcb44e0a4c21c50b10fc01b06af) | ci: verify opening gate in both refined previews |
+| 2026-12-02 | [b33e854](https://github.com/Ahmed77khaled/arena-2-preview/commit/b33e8547a4f4a1887e5d6adb228f41348c8bbdab) | ci: add isolated Arena refined presentation preview |
+| 2026-12-02 | [077139d](https://github.com/Ahmed77khaled/arena-2-preview/commit/077139d842450bff852f5fbb88f1944e09939f02) | ci: publish slide 12 condition alignment fix |
+| 2026-12-02 | [41179d9](https://github.com/Ahmed77khaled/arena-2-preview/commit/41179d9693239761a3a4184ad0bb2f901c0b89f5) | ci: publish slide 12 caption position adjustment |
+| 2026-12-02 | [7ca8f68](https://github.com/Ahmed77khaled/arena-2-preview/commit/7ca8f68ef3b7de19698ea13b3c7520373ba4ae30) | ci: publish slide 11 alignment fix |
+| 2026-12-02 | [b598ff4](https://github.com/Ahmed77khaled/arena-2-preview/commit/b598ff4fc5f99186684c1c8e73849d70c5294bca) | ci: publish approved architecture subtitle |
+| 2026-12-02 | [de5847b](https://github.com/Ahmed77khaled/arena-2-preview/commit/de5847b2664acd9a75d199004d8c0d52868583c4) | ci: refresh preview after requested caption removal |
+| 2026-12-02 | [99cda57](https://github.com/Ahmed77khaled/arena-2-preview/commit/99cda5702955ce62e400efcf7b537a47b07aa310) | ci: publish full readability checkpoint and run direct regression tests |
+| 2026-12-02 | [7c6c654](https://github.com/Ahmed77khaled/arena-2-preview/commit/7c6c6540a05b6e59ffa854f6bbf9eff9d81903a1) | docs: refresh ChatGPT preview with approved readability pilot |
+| 2026-12-02 | [9aa3f42](https://github.com/Ahmed77khaled/arena-2-preview/commit/9aa3f42490b82486d3e3914dcee1680a45f20d28) | ci: add independent readability pilot preview |
+| 2026-12-02 | [1967628](https://github.com/Ahmed77khaled/arena-2-preview/commit/19676282d1b414ab5d6b02b3f35d3f8f2fa651e8) | ci: publish isolated ChatGPT, Arena and Instinct comparison previews |
+| 2026-12-01 | [2a47e23](https://github.com/Ahmed77khaled/arena-2-preview/commit/2a47e2372d02a31ee98c3cda804d2ca519420d8a) | docs: deploy organized X-IDS slide folders to preview |
+| 2026-12-01 | [2e12760](https://github.com/Ahmed77khaled/arena-2-preview/commit/2e12760d3533a05576960baedf5d833cbdc10c87) | docs: publish Random Forest bus rendering fix to preview |
+| 2026-12-01 | [bc318c1](https://github.com/Ahmed77khaled/arena-2-preview/commit/bc318c12133c35f7e96500909137372dedb389c7) | docs: redeploy preview with Phase 09 Random Forest slide |
+| 2026-12-01 | [ec2c132](https://github.com/Ahmed77khaled/arena-2-preview/commit/ec2c132978d5a22348354ae63302bb6f5820107f) | docs: redeploy X-IDS preview with touch navigation |
+| 2026-12-01 | [a42c188](https://github.com/Ahmed77khaled/arena-2-preview/commit/a42c1887ee9edc01568f09613bffd73aff373c6b) | docs: request refreshed preview of Slide 12 fixes |
+| 2026-12-01 | [4b2e58a](https://github.com/Ahmed77khaled/arena-2-preview/commit/4b2e58a6b76168900cdb328e421875340a37a74c) | ci: deploy X-IDS review branch to independent Pages preview |
+| 2026-12-01 | [e500342](https://github.com/Ahmed77khaled/arena-2-preview/commit/e500342ed907491fe72e003368680cff7a079fb9) | docs: explain production and preview URLs |
+| 2026-12-01 | [a94d9cf](https://github.com/Ahmed77khaled/arena-2-preview/commit/a94d9cfeeedd34255d2c5f5a2460203beb88799f) | Initial commit |

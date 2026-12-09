@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "checkpoint_date": "2026-12-09",
+  "repo": "Ahmed77khaled/arena-2",
+  "preview_repo": "Ahmed77khaled/arena-2-preview",
+  "refs": {
+    "main": {
+      "branch": "main",
+      "sha": "e3efc1913f73d83e19ec174ec329634b2df2e7b9"
+    },
+    "chatgpt": {
+      "branch": "chatgpt/phase-08-decision-tree-polish",
+      "sha": "4193196a7b2e8f86e89614a6bcc2f80844bb6670"
+    },
+    "arena": {
+      "branch": "arena/readability-review",
+      "sha": "34bc60374cc82d43d71ee37bb6d5e78c47258bbb"
+    },
+    "preview": {
+      "branch": "main",
+      "sha": "2886e39bd2b4a52fcee14dce7302759df81b7310"
+    }
+  },
+  "planned_slides": 24,
+  "implemented_slides": 13,
+  "current_phase": "C",
+  "last_task": {
+    "id": "C12-01",
+    "implementation": "done",
+    "code_tests": {
+      "chatgpt": {
+        "pass": 45,
+        "total": 45
+      },
+      "arena": {
+        "pass": 45,
+        "total": 45
+      }
+    },
+    "deployment": {
+      "run_id": 48262128117,
+      "status": "success"
+    },
+    "visual_acceptance": "pending"
+  },
+  "next_candidate": {
+    "id": "C12-02",
+    "description": "Enlarge decision tree nodes and key labels",
+    "requires_user_instruction": true
+  },
+  "open_browser_qa": [
+    {
+      "run_id": 48255151011,
+      "status": "failure",
+      "scope": "Phase B"
+    },
+    {
+      "run_id": 48256933484,
+      "status": "failure",
+      "scope": "pacing and alignment"
+    }
+  ],
+  "phase_d": "pending",
+  "slide14": "not_started",
+  "main_merge_authorized": false,
+  "final_selection": "user_only",
+  "documentation_branch": "project-memory",
+  "privacy": "public-safe technical summaries only"
+}

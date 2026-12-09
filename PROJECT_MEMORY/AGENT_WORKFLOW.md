@@ -1,0 +1,36 @@
+# Agent workflow / handoff contract
+
+This file defines the process for all future sessions that are given the Project Memory link. It does not automatically run or override the user's instructions.
+
+## Before doing work
+
+- Read README, CURRENT_STATE, DECISIONS, latest SESSION_LOG, and relevant commit history. Fetch current branch refs and Actions runs; reconcile external changes before acting.
+- Confirm intended scope from the user's latest instruction. If instructed "continue", resume the next already-approved step only; do not convert a proposal into approval. No final comparisons/selection or main changes.
+- Inspect actual source files and variant-specific structure (ChatGPT S12 folder 12-decision-tree / S13 13-random-forest; Arena 12-dt / 13-rf). Treat recorded SHAs as historical checkpoints, not immutable live branch pointers.
+
+## After every meaningful step, including discussions
+
+1. Record user request, accepted design choices, rejected options/constraints, actual changes and files, and rationale. Summarize in public-safe language; do not copy unrelated private dialogue.
+2. Capture real parent and new SHAs for each affected branch. Use fast-forward/expected SHA leases. Never force-push. Record deployment SHA and run link, exact test counts, failures, and any visual checks or missing checks.
+3. Update CURRENT_STATE.md and state.json to match actual GitHub state; add/modify DECISIONS only when there is a new or changed decision. Append a dated entry to SESSION_LOG.md (do not overwrite earlier entries). Add new source commits to COMMIT_INDEX or regenerate from the latest refs. A planning-only session still gets a log entry if decisions change.
+4. Commit the handoff updates to the separate project-memory branch (not to source branches); verify the new memory commit and read back key files. Update Notion checklist if available. If a tool fails, explicitly report what is not recorded; do not claim successful sync.
+5. In final reply state status, links, blockers and next step. Never describe "build passed" as "visual QA passed". Keep visual verification and final approval separate from source implementation.
+
+## Entry format
+
+- Date/time (include timezone if known):
+- User request / approved scope:
+- Decision or design rationale:
+- Implemented changes / files:
+- ChatGPT commit / parent (or unchanged):
+- Arena commit / parent (or unchanged):
+- Preview commit and Actions run:
+- Checks: build, code tests, browser/viewport, real projector:
+- Known failures / assumptions:
+- Notion status (if applicable):
+- Remaining tasks, exact next approved step:
+- Explicitly untouched:
+
+## Recovery
+
+If the memory branch is stale, inspect the real Git history and deployment, append a reconciliation entry, and update the state. The repository's commit history is evidence of code changes, not evidence of private conversations or approval. Never assume another chat can see this current conversation. Use the stable README URL. Do not place secrets, raw personal chat or private access links in public GitHub files.
