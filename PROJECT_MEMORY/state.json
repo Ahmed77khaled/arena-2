@@ -67,19 +67,33 @@
     "id": "C13-02",
     "description": "Shorten S13 side explanation only; preserve concepts, layout, timing, votes and handoff",
     "requires_user_instruction": false,
-    "status": "source_corrected",
+    "status": "deployed_browser_pending",
     "chatgpt": "2279ba94cb3b115d36a17cca478207e8e153f198",
     "arena": "d2b41bd22ed12f87c44aa063abb9ac130c2f57ac",
     "validation": "pending",
-    "next_action": "Retry deployment and verify",
+    "next_action": "Verify C13-02 browser results before C13-03",
     "deploy_run_id": 48275047097,
-    "deploy_status": "in_progress",
+    "deploy_status": "success",
     "first_attempt": {
       "run_id": 48274730752,
       "chatgpt_pass": 52,
       "chatgpt_total": 53,
       "reason": "existing role teaching point required"
-    }
+    },
+    "artifact_id": 16268928495,
+    "code_tests": {
+      "chatgpt": {
+        "pass": 53,
+        "total": 53
+      },
+      "arena": {
+        "pass": 53,
+        "total": 53
+      }
+    },
+    "qa_commit": "3550bd909fb71b6de768c44aa40ec9a5acd59b88",
+    "qa_run_id": 48275255027,
+    "qa_status": "in_progress"
   },
   "open_browser_qa": [
     {
