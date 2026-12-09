@@ -43,7 +43,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C12-02 — enlarge nodes and labels | Implemented, 47/47 each, deployed; visual review pending |
 | C12-03 — advantages left, limitations right | Implemented, 49/49 each, deployed; visual review pending |
 | C12-04 — reduce nonessential text | Implemented, 50/50 each, deployed; visual review pending |
-| C12-05 — preserve/check packet & closing handoff | Next candidate; visual review before S13, no new code without approval |
+| C12-05 — preserve/check packet & closing handoff | Authorized, in progress; exact artifact verified; isolated QA workflow prepared, browser results pending |
 | C13-01 — expand forest visual | Pending |
 | C13-02 — reduce side explanation | Pending |
 | C13-03 — align advantages/limitations layout | Pending |
@@ -63,6 +63,8 @@ C12-03 details: two separate equal-width side columns at design-space x=72 and 1
 C12-04: user requested two-line Decision Nodes label, lowered panels, removed definition/baseline role, and centred tree. Both source heads implement this: root x=720 (all nodes +80), span 900 and radii 34/26/18 unchanged; panels y=285, adjusted overlays, illustrative result and closing question retained. Files: variant-specific DecisionTreeSlide.tsx, DecisionTreeViz.tsx, shared/styles/projector-layout-d.css, qa/testModelLayout.cjs. Logical timings retained in source; rendered clearance and packet playback not verified.
 
 Historical browser logs show failing checks including policyClear=false (Phase B) and dataNodeContained=false / mlFooterClearance=-17 (micro-polish); exact root cause/current reproducibility still open.
+
+C12-05 started with user authorization. Exact deployment artifact 16264153365 (run 48266402463) downloaded and source-commit.txt verified for both variants (c09ac18/b789fa2). Source route ROOT (720,180) → DR (995,340) → RR (1170,550), illustrative BENIGN disclaimer and closing question retained. Local Chromium navigation blocked by environment (ERR_BLOCKED_BY_ADMINISTRATOR); connected browser unavailable in this chat. Isolated QA branch qa/c12-05-decision-tree created in preview repository from 4d35325; [QA workflow commit](https://github.com/Ahmed77khaled/arena-2-preview/commit/00d197f7e3d683adce7e1c05c24c76957a94df39) tests exact artifact, layout, packet, reveal order and S12↔S13 navigation across eight planned cases. No Actions run/result confirmed yet (first lookup empty, subsequent lookup error). No visual pass or approval claimed. Presentation sources, production main and preview main untouched; C12-05 remains in progress pending actual results and user review.
 
 ## Outstanding / constraints
 
