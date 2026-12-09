@@ -18,7 +18,7 @@
     },
     "preview": {
       "branch": "main",
-      "sha": "5b60b8ce87d2e3d2adb26f550760d4b26ac8df61"
+      "sha": "a655685e9432583d5b1970108bf9469801d94354"
     }
   },
   "planned_slides": 24,
@@ -70,7 +70,9 @@
     "chatgpt": "d4a5394a791d3b53f3671f05a6253a2c32ba4574",
     "arena": "cd77d8b49dae4ff876687a5086a8cc5d3c133fe2",
     "validation": "pending",
-    "next_action": "Deploy and measure mobile footer and route clearances"
+    "next_action": "Deploy and measure mobile footer and route clearances",
+    "deploy_run_id": 48282742111,
+    "deploy_status": "queued"
   },
   "open_browser_qa": [
     {
