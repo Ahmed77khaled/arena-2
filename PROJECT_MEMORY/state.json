@@ -25,12 +25,13 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "D49_MICRO_POLISH",
-    "status": "candidate_committed_qa_pending"
+    "id": "D49_QA",
+    "status": "workflow_committed",
+    "run": 48422322290
   },
   "next_candidate": {
-    "id": "D49_QA",
-    "status": "authorized"
+    "id": "D49_QA_RESULT",
+    "status": "pending"
   },
   "open_browser_qa": [
     {
@@ -1217,6 +1218,12 @@
     "branch": "chatgpt/d49-micro-polish",
     "files": 4,
     "expected_static": 72,
-    "expected_browser": 24
+    "expected_browser": 24,
+    "qa": {
+      "branch": "qa/d49-micro-polish",
+      "sha": "cbe82026f7d10f72416fdea1eb22134ca6562265",
+      "run": 48422322290,
+      "status": "in_progress"
+    }
   }
 }
