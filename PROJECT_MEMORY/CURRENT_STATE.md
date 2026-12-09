@@ -6,7 +6,7 @@
 |---|---|
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
 | ChatGPT refined | `d7c9e2383550d91520301249d03f6c5738743e9b` |
-| Arena refined | `7921612dad51823453a86afbbbfb899aae019ca6` |
+| Arena refined | `bce88e6f9ab718a9dbc98eb502fe62083567765d` |
 | Preview main | `9a0dd24d774e506719411e6cb17dac7c2eb5d9db` |
 
 These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48266402463](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48266402463), completed success; 50/50 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
@@ -46,7 +46,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C12-05 — preserve/check packet & closing handoff | 8/8 browser cases passed; 51/51 code tests each; personal visual acceptance open |
 | C13-01 — expand forest visual | Deployed, 52/52 code tests each; browser QA 8/8 |
 | C13-02 — reduce side explanation | Deployed, 53/53 code tests each; browser QA 8/8 |
-| C13-03 — align advantages/limitations layout | Deployed, 54/54 code tests each; browser QA in progress |
+| C13-03 — align advantages/limitations layout | 4/8 browser cases; Arena rail correction committed, retry pending |
 | C13-04 — preserve voting and animation | Pending |
 | C13-05 — preserve XGBoost handoff | Pending |
 | D1–D6 — visual/content/motion/navigation/performance/backup | Pending |
@@ -113,6 +113,8 @@ C13-03 implemented in source (user reiterated save every step). ChatGPT parent 2
 C13-03 preview trigger parent 37409a2 → 9a0dd24d774e506719411e6cb17dac7c2eb5d9db, [deploy 48277012217](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48277012217) in progress. Latest successful deployment still C13-02 until verified. Browser regression must now inspect side panels in addition to original concepts and tree/vote alignment.
 
 C13-03 [deploy 48277012217](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48277012217) succeeded; build 148209313905 exact SHAs d7c9e23/7921612 and 54/54 code tests per variant, no failures; Pages artifact 16269522866. QA-only commit [480e30d](https://github.com/Ahmed77khaled/arena-2-preview/commit/480e30dcb77f63b65299174003a26c4247fb54f3) repeats eight cases, checking preserved copy across all three panels, equal dimensions/alignment, overlaps, text fit, normalized leaf-chip gap >=8 design units and footer clearance. [Run 48277228521](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48277228521) in progress. New screenshot review, browser result and projector acceptance pending; C13-04 not started.
+
+2026-12-09 C13-03 browser QA [48277228521](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48277228521) completed 4/8: all ChatGPT cases passed; all Arena cases failed only comparisonClearance (Limitations overlaps teaching rail). All other 14 checks passed each case; leaf-chip gap improved to 12.5 design units. Artifact 16269403148, desktop screenshot inspected confirming obscured role note. User authorized continuation; resolve C13-03 before C13-04. Arena parent 7921612 → bce88e6f9ab718a9dbc98eb502fe62083567765d: widen rail 17→19%, tighten its type/leading/padding only; retain all copy, card geometry, forest and animation. ChatGPT unchanged. Retry deploy/QA pending; no main changes.
 
 ## Outstanding / constraints
 
