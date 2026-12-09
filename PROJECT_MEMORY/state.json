@@ -10,11 +10,11 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "ae3ec39647ed8bb81ba9c2c92ef6b34e0ec44e79"
+      "sha": "8ee2ab201f1385155ce4c759deea332a16641383"
     },
     "arena": {
       "branch": "arena/readability-review",
-      "sha": "ad33f369aab51eba1568ffd2d32c2748d4e2d597"
+      "sha": "9a2dfd073c0ed88ed05d08453f9d11e0a2efcb6e"
     },
     "preview": {
       "branch": "main",
@@ -58,14 +58,14 @@
     "mobile_model_gap_px": 19.28
   },
   "next_candidate": {
-    "id": "S13-copy-removal",
-    "description": "Remove four approved static explanatory sections; D1-F02 next also authorized",
+    "id": "S13-copy-removal+D1-F02",
+    "description": "Remove requested static S13 sections; improve S10 mobile chart typography",
     "requires_user_instruction": false,
     "status": "source_committed",
-    "chatgpt": "ae3ec39647ed8bb81ba9c2c92ef6b34e0ec44e79",
-    "arena": "ad33f369aab51eba1568ffd2d32c2748d4e2d597",
+    "chatgpt": "8ee2ab201f1385155ce4c759deea332a16641383",
+    "arena": "9a2dfd073c0ed88ed05d08453f9d11e0a2efcb6e",
     "validation": "pending",
-    "next_action": "Implement D1-F02 then deploy and verify both scoped changes"
+    "next_action": "Deploy and verify both changes"
   },
   "open_browser_qa": [
     {
@@ -114,7 +114,7 @@
         "slide": 10,
         "scope": "mobile landscape",
         "issue": "small chart labels and footnote near axis ticks",
-        "status": "authorized"
+        "status": "source_committed"
       },
       {
         "id": "D2-F01",
