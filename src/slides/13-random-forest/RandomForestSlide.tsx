@@ -61,7 +61,7 @@ export function RandomForestSlide({ active }: { active: boolean }) {
             <span key={i} data-label={label} style={{ "--rf-meter-at": `${6.35 + i * 0.16}s` } as CSSProperties} />
           ))}
         </div>
-        <div className="rf-voting-result">
+        <div className="rf-voting-result" style={{ "--rf-result-at": "7.4s" } as CSSProperties}>
           <span>FINAL CLASS</span>
           <strong>{tally.label}</strong>
           <small>{tally.count} of {tally.total} votes</small>
