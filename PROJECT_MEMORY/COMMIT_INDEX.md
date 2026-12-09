@@ -518,3 +518,5 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | Preview isolated QA | 38286ff | 0854bdc072ce847ce5b2632533da5e6a54187e9a | E4-A regression run 48398232613 |
 
 | Arena isolated import | 4d960f5 | e1b61cd2aca064f8c3c6c505cd732c185187690d | Exact 30915c5 bundle import run 48401080104, candidate only |
+
+| Arena isolated browser QA | 720a4ef | fa0d3eea9a0960c90002d1de79b9bb6066558eb1 | Run 48401736584 exact sync candidate |

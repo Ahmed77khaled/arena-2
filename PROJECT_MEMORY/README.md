@@ -55,3 +55,5 @@ Use the stable [CONTINUE_PROMPT.md](CONTINUE_PROMPT.md) for any new chat or agen
 ## Scope and privacy
 
 This is a public repository. Log technical changes, approved design decisions, task state, checks, and evidence; do not publish raw private chat transcripts, private workspace links, credentials, contact details, or additional personal data. Git preserves code history automatically. Discussion/decision capture requires a deliberate write at each session; other chats do not automatically write to this branch. The initial historical reconstruction is based on reachable commits and supplied project context, not an exhaustive transcript of every past conversation.
+
+**Latest Arena candidate checkpoint:** Original 30915c5 imported exactly on isolated candidate branch; independent QA run 48401736584 in progress, no canonical/deployment changes.

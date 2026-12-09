@@ -25,14 +25,14 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "ARENA_S14_SYNC_IMPORT",
-    "status": "isolated_import_success",
-    "run": 48401080104
+    "id": "ARENA_S14_SYNC_QA",
+    "status": "independent_qa_running",
+    "run": 48401736584
   },
   "next_candidate": {
-    "id": "ARENA_S14_SYNC_QA",
-    "status": "authorized",
-    "description": "Run independent browser/build QA on exact isolated candidate. Adapt selectors only, strengthen measured synchronization; no source changes or deployment."
+    "id": "ARENA_S14_SYNC_QA_REVIEW",
+    "status": "verification_pending",
+    "description": "Review independent run 48401736584 logs/artifact and actual six profiles; only integrate if verified and approved. Codex E4-A separate, no S15."
   },
   "open_browser_qa": [
     {
@@ -696,7 +696,7 @@
         ]
       },
       "synchronized_revision": {
-        "status": "isolated_import_success_qa_pending",
+        "status": "isolated_import_success_independent_qa_running",
         "base_sha": "11ffeb515b207154a11bbc0770ce4f26fc38e267",
         "reported_short_sha": "30915c5",
         "reported_build": "pass",
@@ -755,7 +755,15 @@
           743,
           749,
           777
-        ]
+        ],
+        "independent_qa": {
+          "branch": "qa/s14-arena-sync-browser",
+          "sha": "fa0d3eea9a0960c90002d1de79b9bb6066558eb1",
+          "run": 48401736584,
+          "status": "in_progress",
+          "profiles": 6,
+          "scope": "expanded static and browser; exact candidate; centering, sync, classification timing, replay, reduced motion, layout"
+        }
       }
     }
   },
