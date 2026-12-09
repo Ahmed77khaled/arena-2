@@ -118,3 +118,19 @@ test('S14 synchronized inference shares contribution times and centered score ge
  assert.match(css,/grid-template-columns:25% 46% 25%/);
  assert.ok(slide.indexOf('Advantages')<slide.indexOf('DETECTED')&&slide.indexOf('DETECTED')<slide.indexOf('Limitations'));
 });
+
+test('E4-A scientific copy matches the documented notebook pipeline and preserves counts',()=>{
+ const pre=read('src/slides/08-preprocessing/PreprocessingSlide.tsx');
+ const stages=[...pre.matchAll(/\{ n: "0[1-6]", t: "([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(stages,['FIX INFINITY','FILL GAPS','SELECT & MERGE','REMOVE COPIES','FIX CONFLICT','CLEANED DATA']);
+ for(const phrase of ['SOURCE DATA TOTAL','91 SOURCE COLUMNS','5 CSV · 85 columns','2,099,976 <i>−</i> 15,253 <i>−</i> 1 <i>=</i> <b>2,084,722</b>']) assert.ok(pre.includes(phrase),phrase);
+ const fx=read('src/slides/09-features/FeaturesSlide.tsx');
+ assert.match(fx,/<strong>91<\/strong> SOURCE COLUMNS/);
+ assert.deepEqual([...fx.matchAll(/\{ name: "[^"]+", n: (\d+) \}/g)].map(m=>+m[1]),[3,14,14,6,4,8,8,16,11]);
+});
+test('E4-A model-specific preparation and RF probability aggregation are explicit',()=>{
+ const ml=read('src/slides/11-ml-approach/MLApproachSlide.tsx'),rf=read('src/slides/13-random-forest/RandomForestSlide.tsx');
+ for(const phrase of ['27 classes','Scaled inputs · balanced weights','Unscaled · balanced subsamples','Unscaled · encoded labels','Same Stratified Split. Shared Test Set.','1,667,777','416,945']) assert.ok(ml.includes(phrase),phrase);
+ assert.doesNotMatch(ml,/Fair Model Comparison|labels 0–26/);
+ for(const phrase of ['ILLUSTRATIVE VOTE','Toy votes; actual RF averages class probabilities.','not actual X-IDS predictions']) assert.ok(rf.includes(phrase),phrase);
+});

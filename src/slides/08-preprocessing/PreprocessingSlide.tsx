@@ -21,9 +21,9 @@ const SOURCES = [
 
 /* Documented cleaning stages; final card shows the reported outcome, not an additional operation. */
 const STEPS: { n: string; t: string; s: string; cut?: boolean; fd?: string }[] = [
-  { n: "01", t: "COMBINE", s: "5 CSV → 1" },
-  { n: "02", t: "FIX INFINITY", s: "∞ → NaN" },
-  { n: "03", t: "FILL GAPS", s: "median · mode" },
+  { n: "01", t: "FIX INFINITY", s: "∞ → NaN" },
+  { n: "02", t: "FILL GAPS", s: "median · mode" },
+  { n: "03", t: "SELECT & MERGE", s: "5 CSV · 85 columns" },
   { n: "04", t: "REMOVE COPIES", s: "−15,253 rows", cut: true, fd: `${PRE_TIMING.removeStart / 1000}s` },
   { n: "05", t: "FIX CONFLICT", s: "−1 record", cut: true, fd: `${PRE_TIMING.conflictStart / 1000}s` },
   { n: "06", t: "CLEANED DATA", s: "2,084,722 rows" },
@@ -64,7 +64,7 @@ export function PreprocessingSlide({ active }: { active: boolean }) {
           <em /> CLEANING PIPELINE
         </div>
         <h2 id="pre-heading">Data Preprocessing</h2>
-        <p className="plain-lead">Clean the records so the model can learn from reliable data.</p>
+        <p className="plain-lead">Clean each CSV first, then prepare and combine the records.</p>
       </div>
 
       <div className="slide-figure reveal" style={at(0.3)}>
@@ -85,9 +85,9 @@ export function PreprocessingSlide({ active }: { active: boolean }) {
       </ol>
 
       <div className="pre-hub reveal" style={at(1.4)}>
-        <span className="pre-hub-label">COMBINED DATASET</span>
+        <span className="pre-hub-label">SOURCE DATA TOTAL</span>
         <strong>
-          2,099,976 <small>ROWS · 91 COLUMNS</small>
+          2,099,976 <small>ROWS · 91 SOURCE COLUMNS</small>
         </strong>
       </div>
 

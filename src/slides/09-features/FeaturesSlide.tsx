@@ -5,7 +5,7 @@ const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
 const pctX = (x: number) => `${((x / 1440) * 100).toFixed(4)}%`;
 const pctY = (y: number) => `${((y / 810) * 100).toFixed(4)}%`;
 
-/* Exact groups from the original PowerPoint's embedded chart — sum = 84. */
+/* Editorial feature groups mapped one-to-one to the 84 notebook inputs; see SCIENTIFIC_AUDIT_E2.md. */
 const GROUPS: { name: string; n: number }[] = [
   { name: "Ports & protocol", n: 3 },
   { name: "IAT", n: 14 },
@@ -85,7 +85,7 @@ export function FeaturesSlide({ active }: { active: boolean }) {
       </div>
       <div className="slide-figure reveal" style={at(.3)}><span>FIG. 09</span> &nbsp;/&nbsp; FEATURE SPACE</div>
       <div className="fx-split-head reveal" style={at(.45)}>
-        <strong>91</strong> COLUMNS AFTER CLEANING
+        <strong>91</strong> SOURCE COLUMNS
         <span>84 + 6 + 1</span>
       </div>
       <div className="fx-panel-x fx-panel reveal" style={at(.7)}>

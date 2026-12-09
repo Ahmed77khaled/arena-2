@@ -45,7 +45,7 @@ export function RandomForestSlide({ active }: { active: boolean }) {
       </div>
 
       <div className="rf-voting-panel reveal" style={at(6.1)}>
-        <div className="rf-voting-caption">MAJORITY VOTE</div>
+        <div className="rf-voting-caption">ILLUSTRATIVE VOTE</div>
         <div className="rf-voting-meter" aria-hidden="true">
           {DEMO_PREDICTIONS.map((label, i) => (
             <span key={i} data-label={label} style={{ "--rf-meter-at": `${6.35 + i * 0.16}s` } as CSSProperties} />
@@ -58,8 +58,8 @@ export function RandomForestSlide({ active }: { active: boolean }) {
         </div>
       </div>
 
-      <div className="rf-demo-note reveal" style={at(4.0)}>
-        Illustrative Example — not actual X-IDS predictions.
+      <div className="rf-demo-note reveal" style={at(4.0)} aria-label="Illustrative Example — not actual X-IDS predictions. Our Random Forest averages class probabilities.">
+        Toy votes; actual RF averages class probabilities.
       </div>
 
       <div className="rf-question reveal" style={at(8.2)}>

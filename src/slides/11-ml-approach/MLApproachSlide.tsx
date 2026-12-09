@@ -4,9 +4,9 @@ import { ModelSymbol, ModelKind } from "../../shared/visuals/ModelSymbol";
 const at=(s:number)=>({"--at":`${s}s`}) as CSSProperties;
 const comma=(n:number)=>Math.round(n).toLocaleString("en-US");
 const models: {kind:ModelKind; title:string; sub:string; color:string}[]=[
- {kind:"dt",title:"Decision Tree",sub:"class_weight = 'balanced'",color:"#8aebff"},
- {kind:"rf",title:"Random Forest",sub:"Ensemble of trees",color:"#9cb4ff"},
- {kind:"xgb",title:"XGBoost",sub:"Boosted sequence",color:"#d2baff"},
+ {kind:"dt",title:"Decision Tree",sub:"Scaled inputs · balanced weights",color:"#8aebff"},
+ {kind:"rf",title:"Random Forest",sub:"Unscaled · balanced subsamples",color:"#9cb4ff"},
+ {kind:"xgb",title:"XGBoost",sub:"Unscaled · encoded labels",color:"#d2baff"},
 ];
 const pos=(x:number,y:number,w:number,h:number)=>({left:`${x/14.4}%`,top:`${y/8.1}%`,width:`${w/14.4}%`,height:`${h/8.1}%`});
 /* Ports match the card edges. Training and held-out testing do not intersect.
@@ -40,7 +40,7 @@ export function MLApproachSlide({active}:{active:boolean}){
    </svg>
    <div className="ml-b-box ml-b-dataset reveal" style={{...pos(72,340,265,170),...at(.55)}}>
      <h3>Cleaned dataset</h3><strong ref={flows}>2,084,722</strong><p>FLOWS</p>
-     <div className="ml-b-features"><b>84</b> numeric inputs<br/><span>labels 0–26</span></div>
+     <div className="ml-b-features"><b>84</b> numeric inputs<br/><span>27 classes</span></div>
    </div>
    <div className="ml-b-box ml-b-split reveal" data-kind="train" style={{...pos(390,300,235,96),...at(1.55)}}>
      <h3>80% TRAIN</h3><strong ref={train}>1,667,777</strong><p>Learn patterns</p>
@@ -60,7 +60,7 @@ export function MLApproachSlide({active}:{active:boolean}){
    </div>
    <div className="ml-b-test-label reveal" style={{...at(4.3),left:"50.5%",top:"74.4%"}}>SAME HELD-OUT TEST SET</div>
    <div className="ml-summary-band">
-     <div className="ml-summary-copy"><p className="ml-take reveal" style={at(4.9)}>Same Data Split. Fair Model Comparison.</p><p className="ml-baseline reveal" style={at(5.05)}>Start with one balanced Decision Tree, then compare it with Random Forest and XGBoost.</p></div>
+     <div className="ml-summary-copy"><p className="ml-take reveal" style={at(4.9)}>Same Stratified Split. Shared Test Set.</p><p className="ml-baseline reveal" style={at(5.05)}>Start with one balanced Decision Tree, then compare it with Random Forest and XGBoost.</p></div>
      <div className="ml-question reveal" style={at(5.3)}>How does a machine make a decision?</div>
    </div>
  </section>;
