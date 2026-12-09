@@ -57,40 +57,62 @@ export function accumulatedScoreAt(stepIndex: number): number {
   return BOOST_STEPS[Math.min(stepIndex, BOOST_STEPS.length - 1)].accumulated;
 }
 
-/** Shared choreography clock (seconds from slide entry) so the HTML
- *  overlays and the SVG stage stay in lock-step.
+/** Shared choreography clock (seconds from slide entry) for the
+ *  five-scene "From Error to Detection" cinematic story.
  *
- *  Tightened from the original to prevent desktop-projector timeout:
- *  total runtime under 9s so every finite CSS animation completes
- *  well before the 30s browser-QA deadline. */
+ *  Scene 01 (0-2s): Initial prediction with error visualization
+ *  Scene 02 (2-3.5s): Error analysis, gradient signals
+ *  Scene 03 (3.5-7s): Sequential tree building with improvement
+ *  Scene 04 (7-8s): Training → Prediction transition, MODEL READY
+ *  Scene 05 (8-10s): Live detection, score indicator, classification
+ *
+ *  Total runtime 10s to prevent timeout and allow smooth animation. */
 export const XGB_TIMING = {
-  /** Narration strip: fade-in moments for stages 01–06 … */
-  narration: [0.4, 1.6, 2.8, 4.1, 5.3, 6.5] as const,
-  /** … and fade-out moments for stages 01–05 (stage 06 holds). */
-  narrationOut: [1.3, 2.5, 3.8, 5.0, 6.2] as const,
-  busIn: 0.4,
-  packet: 0.6,
-  initialScore: 1.5,
-  tree1: 2.0,
-  tree1Branches: 2.2,
-  tree1Nodes: 2.45,
-  tree1Contribution: 2.7,
-  tree1Accumulated: 2.95,
-  pulse1to2: 3.4,
-  tree2: 3.55,
-  tree2Branches: 3.75,
-  tree2Nodes: 3.95,
-  tree2Contribution: 4.15,
-  tree2Accumulated: 4.35,
-  pulse2to3: 4.7,
-  tree3: 4.85,
-  tree3Branches: 5.05,
-  tree3Nodes: 5.25,
-  tree3Contribution: 5.45,
-  tree3Accumulated: 5.65,
-  classification: 6.8,
-  /** Stage 07: teaching rail, advantages, limitations, role. */
-  teaching: 7.4,
-  /** Final hold state — everything visible. */
-  hold: 8.2,
+  /** Scene 01: Initial prediction and error visualization */
+  scene01Start: 0.3,
+  errorMatrix: 0.6,
+  errorHighlight: 1.2,
+
+  /** Scene 02: Gradient signals */
+  scene02Start: 2.0,
+  gradientSignal1: 2.3,
+  gradientSignal2: 2.8,
+
+  /** Scene 03: Sequential tree building */
+  tree1: 3.5,
+  tree1Branches: 3.7,
+  tree1Nodes: 3.9,
+  tree1Contribution: 4.2,
+  tree1Accumulated: 4.4,
+  gradient1to2: 4.7,
+
+  tree2: 4.9,
+  tree2Branches: 5.1,
+  tree2Nodes: 5.3,
+  tree2Contribution: 5.5,
+  tree2Accumulated: 5.7,
+  gradient2to3: 6.0,
+
+  tree3: 6.2,
+  tree3Branches: 6.4,
+  tree3Nodes: 6.6,
+  tree3Contribution: 6.8,
+  tree3Accumulated: 7.0,
+
+  /** Scene 04: Training → Prediction transition */
+  scene04Start: 7.3,
+  modelReady: 7.6,
+  newFlow: 7.9,
+
+  /** Scene 05: Live detection and classification */
+  scoreIndicator: 8.2,
+  markerInitial: 8.4,
+  markerStep1: 8.7,
+  markerStep2: 9.0,
+  markerStep3: 9.3,
+  classification: 9.6,
+
+  /** Supporting content: advantages, limitations, role */
+  supporting: 10.0,
+  hold: 10.5,
 } as const;

@@ -1,27 +1,34 @@
-/* ═══ Slide 14 — XGBoost scoped styles ═════════════════════════════════
-   CORRECTED: Fixed all layout overlaps and footer collisions.
-   - Title at 4.5%, narration at 14% (narrow), rail at 14% right
-   - SVG handles score indicator (no HTML score cards)
-   - Result at 70%, advantages/limitations at 78%, role at 87%
-   - All elements clear the footer (~92%)
-   - Mobile landscape uses proper scaling without footer collision
-   - Reduced motion shows complete final state immediately
+/* ═══ Slide 14 — XGBoost "From Error to Detection" ═══════════════════
+   Complete layout rewrite: five-scene cinematic story with large central
+   visualization. No overlaps, footer clearance on all viewports.
+   
+   Layout zones (1440×810 design space):
+   - Title: 4-5% top, left-aligned
+   - Narration: 8-12% top, center-aligned, narrow (60% width)
+   - SVG visualization: 18-70% (large, central)
+   - Classification result: integrated in SVG at 60-65%
+   - Advantages: 75-82%, left 25%
+   - Limitations: 75-82%, right 25%
+   - Role strip: 85-90%, center 50%
+   - Footer: ~92-100%
+   
+   All elements have clear vertical separation.
    ═══════════════════════════════════════════════════════════════════════ */
 
-/* ── Slide root ─────────────────────────────────────────────────────── */
+/* ── Slide root ─────────────────────────────────────────────────── */
 .xgb-slide {
   position: absolute;
   inset: 0;
 }
 .frame[data-slide="xgb"] .network-mesh {
-  opacity: 0.25;
+  opacity: 0.22;
 }
 .xgb-slide .deck-title {
-  top: 4.5%;
+  top: 4%;
   left: 4%;
 }
 
-/* ── SVG visualization layer ────────────────────────────────────────── */
+/* ── SVG visualization layer ────────────────────────────────────── */
 .xgb-viz {
   position: absolute;
   inset: 0;
@@ -30,217 +37,270 @@
   pointer-events: none;
 }
 
-/* Aura halo */
+/* Background aura */
 .xgb-aura {
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-aura {
-  animation: xgb-aura-in 1.2s ease 0.3s both;
+  animation: xgb-aura-in 1s ease 0.2s both;
 }
 @keyframes xgb-aura-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-/* Bus and ground */
-.xgb-bus,
-.xgb-stem,
-.xgb-branch,
-.xgb-connector,
-.xgb-pulse-line {
+/* ── Scene 01: Error Matrix ─────────────────────────────────────── */
+.xgb-scene01 {
+  opacity: 0;
+}
+.slide[data-active="true"] .xgb-scene01 {
+  animation: xgb-fade-in 0.5s ease var(--at) both;
+}
+
+.xgb-scene-label {
+  fill: #8ab4d0;
+  font: 600 10px "Courier New", monospace;
+  letter-spacing: 0.06em;
+}
+
+.xgb-error-cell rect {
+  opacity: 0;
+}
+.slide[data-active="true"] .xgb-error-cell rect {
+  animation: xgb-fade-in 0.3s ease var(--at) both;
+}
+
+.xgb-error-cell .xgb-error {
+  fill: #3a1a1a;
+  stroke: #f59e42;
+  stroke-width: 1.5;
+}
+
+.xgb-error-cell .xgb-correct {
+  fill: #1a3a2e;
+  stroke: #59e6c7;
+  stroke-width: 1;
+}
+
+.xgb-error-mark {
+  fill: #f59e42;
+  font: 700 14px Arial, sans-serif;
+  opacity: 0;
+}
+.slide[data-active="true"] .xgb-error-mark {
+  animation: xgb-pop 0.3s ease var(--at) both;
+}
+
+.xgb-error-summary {
+  fill: #f59e42;
+  font: 500 10px "Courier New", monospace;
+  opacity: 0;
+}
+.slide[data-active="true"] .xgb-error-summary {
+  animation: xgb-fade-in 0.4s ease var(--at) both;
+}
+
+/* ── Scene 02: Gradient Signals ─────────────────────────────────── */
+.xgb-scene02 {
+  opacity: 0;
+}
+.slide[data-active="true"] .xgb-scene02 {
+  animation: xgb-fade-in 0.4s ease var(--at) both;
+}
+
+.xgb-gradient-arrow {
   fill: none;
+  stroke: #f59e42;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  stroke-dashoffset: 1;
+  opacity: 0.7;
+}
+.slide[data-active="true"] .xgb-gradient-arrow {
+  animation: xgb-draw 0.5s ease var(--at) both;
+}
+
+.xgb-gradient-label {
+  fill: #f59e42;
+  font: 600 9px "Courier New", monospace;
+  letter-spacing: 0.05em;
+  opacity: 0;
+}
+.slide[data-active="true"] .xgb-gradient-label {
+  animation: xgb-fade-in 0.3s ease var(--at) both;
+}
+
+/* ── Tree elements ──────────────────────────────────────────────── */
+.xgb-stem {
+  stroke: #4bdcf5;
+  stroke-width: 1.5;
+  stroke-linecap: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
 }
-.xgb-bus {
-  stroke: url(#xgb-route-glow);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-}
-.slide[data-active="true"] .xgb-bus {
-  animation: xgb-draw 0.7s ease var(--at) both;
-}
-
-/* Stem */
-.xgb-stem {
-  stroke: #4bdcf5;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-}
 .slide[data-active="true"] .xgb-stem {
-  animation: xgb-draw 0.35s ease var(--at) both;
+  animation: xgb-draw 0.3s ease var(--at) both;
 }
 
-/* Pulse line between trees */
 .xgb-pulse-line {
   stroke: #f59e42;
-  stroke-width: 1.5;
-  stroke-dasharray: 6 3;
-  opacity: 0.6;
+  stroke-width: 1.2;
+  stroke-dasharray: 5 3;
+  opacity: 0.5;
+  stroke-dashoffset: 1;
 }
 .slide[data-active="true"] .xgb-pulse-line {
   animation: xgb-draw 0.4s ease var(--at) both;
 }
 
-/* Connector lines between stages */
 .xgb-connector {
   stroke: #2e6080;
-  stroke-width: 1.2;
-  stroke-dasharray: 8 4;
+  stroke-width: 1;
+  stroke-dasharray: 6 3;
+  stroke-dashoffset: 1;
 }
 .slide[data-active="true"] .xgb-connector {
-  animation: xgb-draw 0.5s ease var(--at) both;
+  animation: xgb-draw 0.4s ease var(--at) both;
 }
 
-/* Input packet */
-.xgb-input-packet {
-  fill: #f59e42;
-  opacity: 0;
-  filter: drop-shadow(0 0 3px #f59e42);
-}
-.slide[data-active="true"] .xgb-input-packet {
-  animation: xgb-packet-travel 1s linear var(--at) both;
-}
-@keyframes xgb-packet-travel {
-  0% { opacity: 1; offset-distance: 0%; }
-  100% { opacity: 0.5; offset-distance: 25%; }
-}
-
-/* Flow label */
-.xgb-flow-label {
-  fill: #4bdcf5;
-  font: 600 11px "Courier New", monospace;
-  letter-spacing: 0.06em;
-  opacity: 0;
-}
-.slide[data-active="true"] .xgb-flow-label {
-  animation: xgb-fade-in 0.4s ease var(--at, 0.4s) both;
-}
-
-/* Tree label */
-.xgb-tree-label {
-  fill: #4bdcf5;
-  font: 600 11px "Courier New", monospace;
-  letter-spacing: 0.05em;
-  opacity: 0;
-}
-.slide[data-active="true"] .xgb-tree-label {
-  animation: xgb-fade-in 0.35s ease var(--at) both;
-}
-
-/* Sequential arrows */
 .xgb-arrow {
   fill: #4bdcf5;
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-arrow {
-  animation: xgb-fade-in 0.25s ease var(--at) both;
+  animation: xgb-fade-in 0.2s ease var(--at) both;
 }
 
-/* ── Section labels (TRAINING / INFERENCE) ─────────────────────────── */
-.xgb-section-label {
-  fill: #8ab4d0;
-  font: 600 11px "Courier New", monospace;
-  letter-spacing: 0.08em;
-  opacity: 0;
-}
-.slide[data-active="true"] .xgb-section-label {
-  animation: xgb-fade-in 0.4s ease var(--at) both;
-}
-
-.xgb-section-line {
-  stroke: #2e6080;
-  stroke-width: 0.8;
-  stroke-dasharray: 4 3;
-  opacity: 0;
-}
-.slide[data-active="true"] .xgb-section-line {
-  animation: xgb-fade-in 0.4s ease var(--at) both;
-}
-
-/* ── Tree elements ──────────────────────────────────────────────────── */
 .xgb-tree {
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-tree {
-  animation: xgb-fade-in 0.45s ease var(--at) both;
+  animation: xgb-fade-in 0.4s ease var(--at) both;
 }
 
 .xgb-branch {
   stroke: #4bdcf5;
-  stroke-width: 2;
+  stroke-width: 1.8;
   stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
 }
 .slide[data-active="true"] .xgb-branch {
-  animation: xgb-draw 0.4s ease var(--at) both;
+  animation: xgb-draw 0.35s ease var(--at) both;
 }
 
 .xgb-node {
   fill: #0b1c2e;
   stroke: #5fa8ff;
-  stroke-width: 1.8;
+  stroke-width: 1.5;
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-node {
-  animation: xgb-pop 0.25s ease var(--at) both;
+  animation: xgb-pop 0.2s ease var(--at) both;
 }
 
 .xgb-leaf {
   fill: #0b1c2e;
   stroke: #8299ff;
-  stroke-width: 1.2;
+  stroke-width: 1;
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-leaf {
-  animation: xgb-pop 0.25s ease var(--at) both;
+  animation: xgb-pop 0.2s ease var(--at) both;
 }
 
-/* Contribution badge */
+.xgb-tree-label {
+  fill: #4bdcf5;
+  font: 600 10px "Courier New", monospace;
+  letter-spacing: 0.04em;
+  opacity: 0;
+}
+.slide[data-active="true"] .xgb-tree-label {
+  animation: xgb-fade-in 0.3s ease var(--at) both;
+}
+
 .xgb-contrib {
   opacity: 0;
 }
 .xgb-contrib rect {
   fill: #1a3a2e;
   stroke: #59e6c7;
-  stroke-width: 1.2;
+  stroke-width: 1;
 }
 .xgb-contrib text {
   fill: #77e8cf;
-  font: 600 11px "Courier New", monospace;
+  font: 600 10px "Courier New", monospace;
 }
 .slide[data-active="true"] .xgb-contrib {
-  animation: xgb-pop-in 0.3s ease var(--at) both;
+  animation: xgb-pop-in 0.25s ease var(--at) both;
 }
 
-/* Initial score box on SVG */
-.xgb-initial {
+/* ── Scene 04: MODEL READY ──────────────────────────────────────── */
+.xgb-scene04 {
   opacity: 0;
 }
-.xgb-initial rect {
-  fill: #1a2540;
-  stroke: #f59e42;
-  stroke-width: 1.2;
-}
-.xgb-initial-label {
-  fill: #f59e42;
-  font: 500 9px "Courier New", monospace;
-  letter-spacing: 0.05em;
-}
-.xgb-initial-score {
-  fill: #ffe0a5;
-  font: 700 16px "Courier New", monospace;
-}
-.slide[data-active="true"] .xgb-initial {
+.slide[data-active="true"] .xgb-scene04 {
   animation: xgb-fade-in 0.4s ease var(--at) both;
 }
 
-/* ── Score indicator rail elements ─────────────────────────────────── */
+.xgb-model-ready {
+  opacity: 0;
+}
+.xgb-model-ready rect {
+  fill: #1a2540;
+  stroke: #4bdcf5;
+  stroke-width: 2;
+}
+.xgb-model-ready text {
+  fill: #4bdcf5;
+  font: 700 14px "Courier New", monospace;
+  letter-spacing: 0.08em;
+}
+.slide[data-active="true"] .xgb-model-ready {
+  animation: xgb-pop-in 0.4s ease var(--at) both;
+}
+
+.xgb-new-flow {
+  opacity: 0;
+}
+.xgb-new-flow circle {
+  fill: #f59e42;
+  filter: drop-shadow(0 0 4px #f59e42);
+}
+.slide[data-active="true"] .xgb-new-flow {
+  animation: xgb-fade-in 0.3s ease var(--at) both;
+}
+
+.xgb-flow-label {
+  fill: #f59e42;
+  font: 600 9px "Courier New", monospace;
+  letter-spacing: 0.05em;
+}
+
+.xgb-flow-path {
+  stroke: #f59e42;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  stroke-dashoffset: 1;
+}
+.slide[data-active="true"] .xgb-flow-path {
+  animation: xgb-draw 0.4s ease var(--at) both;
+}
+
+/* ── Scene 05: Score Indicator ──────────────────────────────────── */
+.xgb-scene05 {
+  opacity: 0;
+}
+.slide[data-active="true"] .xgb-scene05 {
+  animation: xgb-fade-in 0.4s ease var(--at) both;
+}
+
 .xgb-rail-bar {
   fill: #1e3a56;
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-rail-bar {
-  animation: xgb-fade-in 0.4s ease var(--at) both;
+  animation: xgb-fade-in 0.3s ease var(--at) both;
 }
 
 .xgb-zero-line {
@@ -250,16 +310,16 @@
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-zero-line {
-  animation: xgb-fade-in 0.3s ease var(--at) both;
+  animation: xgb-fade-in 0.25s ease var(--at) both;
 }
 
 .xgb-zero-label {
   fill: #4bdcf5;
-  font: 500 10px "Courier New", monospace;
+  font: 500 9px "Courier New", monospace;
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-zero-label {
-  animation: xgb-fade-in 0.3s ease var(--at) both;
+  animation: xgb-fade-in 0.25s ease var(--at) both;
 }
 
 .xgb-tick-mark {
@@ -271,25 +331,26 @@
 }
 .xgb-tick-label {
   fill: #8ab4d0;
-  font: 600 10px "Courier New", monospace;
+  font: 600 9px "Courier New", monospace;
 }
 .slide[data-active="true"] .xgb-tick-mark {
-  animation: xgb-fade-in 0.3s ease var(--at) both;
+  animation: xgb-fade-in 0.25s ease var(--at) both;
 }
 
-/* Score markers */
 .xgb-score-marker {
   fill: #f59e42;
   opacity: 0;
-  filter: drop-shadow(0 0 4px #f59e42);
+  filter: drop-shadow(0 0 3px #f59e42);
 }
 .slide[data-active="true"] .xgb-score-marker {
-  animation: xgb-pop 0.3s ease var(--at) both;
+  animation: xgb-pop 0.25s ease var(--at) both;
 }
 
-/* Hide intermediate markers after final appears */
+.xgb-marker-step {
+  fill: #f59e42;
+}
 .slide[data-active="true"] .xgb-marker-step {
-  animation: xgb-marker-seq 0.3s ease var(--at) both;
+  animation: xgb-marker-seq 0.25s ease var(--at) both;
 }
 @keyframes xgb-marker-seq {
   0% { opacity: 0; }
@@ -297,25 +358,47 @@
   100% { opacity: 0.3; }
 }
 
-/* Final marker stays bright */
 .xgb-marker-final {
   fill: #ffe0a5;
 }
 
-/* Rail segments that light up */
 .xgb-rail-segment {
   stroke: #59e6c7;
-  stroke-width: 3;
+  stroke-width: 2.5;
   stroke-linecap: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  opacity: 0.8;
+  opacity: 0.7;
 }
 .slide[data-active="true"] .xgb-rail-segment {
-  animation: xgb-draw 0.4s ease var(--at) both;
+  animation: xgb-draw 0.35s ease var(--at) both;
 }
 
-/* ── Shared draw and fade keyframes ─────────────────────────────────── */
+/* Classification result */
+.xgb-classification {
+  opacity: 0;
+}
+.xgb-classification circle {
+  fill: #ffe0a5;
+}
+.xgb-class-label {
+  fill: #f59e42;
+  font: 600 9px "Courier New", monospace;
+  letter-spacing: 0.05em;
+}
+.xgb-class-value {
+  fill: #ffe0a5;
+  font: 700 16px "Courier New", monospace;
+}
+.slide[data-active="true"] .xgb-classification {
+  animation: xgb-classification-reveal 0.5s ease var(--at) both;
+}
+@keyframes xgb-classification-reveal {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ── Shared keyframes ───────────────────────────────────────────── */
 @keyframes xgb-draw {
   to { stroke-dashoffset: 0; }
 }
@@ -328,17 +411,17 @@
   to { opacity: 1; transform: scale(1); }
 }
 @keyframes xgb-pop-in {
-  from { opacity: 0; transform: translateY(5px); }
+  from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ── Narration strip (left side, narrow) ───────────────────────────── */
+/* ── Narration strip (top-center, narrow) ───────────────────────── */
 .xgb-narration {
   position: absolute;
-  top: 14%;
-  left: 4%;
-  width: 55%;
-  height: 8%;
+  top: 8%;
+  left: 20%;
+  width: 60%;
+  height: 6%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -349,35 +432,34 @@
   inset: 0;
   display: flex;
   align-items: center;
-  gap: 0.5cqw;
+  justify-content: center;
+  gap: 0.4cqw;
   color: #c9dfec;
-  font: 500 1.35cqw/1.15 Arial, sans-serif;
+  font: 500 1.2cqw/1.12 Arial, sans-serif;
   opacity: 0;
-  padding: 0 0.3cqw;
+  text-align: center;
 }
 .xgb-cap b {
   flex-shrink: 0;
-  font: 600 0.75cqw/1 "Courier New", monospace;
+  font: 600 0.7cqw/1 "Courier New", monospace;
   color: #4bdcf5;
   background: #0b1c2e;
   border: 1px solid #2e6080;
-  border-radius: 0.25cqw;
-  padding: 0.12cqw 0.3cqw;
-  letter-spacing: 0.03em;
+  border-radius: 0.2cqw;
+  padding: 0.1cqw 0.25cqw;
 }
 .slide[data-active="true"] .xgb-cap {
-  animation: xgb-cap-seq 0.35s ease var(--xgb-cap-in) both;
+  animation: xgb-cap-seq 0.3s ease var(--xgb-cap-in) both;
 }
 .slide[data-active="true"] .xgb-cap:last-child {
   animation-fill-mode: both;
 }
-/* Cross-fade: each cap fades out when the next one fades in */
 .slide[data-active="true"] .xgb-cap:not(:last-child) {
-  animation: xgb-cap-seq 0.35s ease var(--xgb-cap-in) both,
-             xgb-cap-out 0.25s ease var(--xgb-cap-out) both;
+  animation: xgb-cap-seq 0.3s ease var(--xgb-cap-in) both,
+             xgb-cap-out 0.2s ease var(--xgb-cap-out) both;
 }
 @keyframes xgb-cap-seq {
-  from { opacity: 0; transform: translateY(3px); }
+  from { opacity: 0; transform: translateY(2px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes xgb-cap-out {
@@ -385,93 +467,47 @@
   to { opacity: 0; }
 }
 
-/* ── Teaching rail (right side, compact) ───────────────────────────── */
-.xgb-rail {
-  position: absolute;
-  top: 14%;
-  right: 3%;
-  width: 18%;
-  background: #0b1929;
-  border: 1px solid #2e6080;
-  border-radius: 0.4cqw;
-  padding: 0.4cqw 0.5cqw;
-  display: flex;
-  flex-direction: column;
-  opacity: 0;
-  box-sizing: border-box;
-}
-.xgb-rail-head {
-  font: 600 1cqw/1 "Courier New", monospace;
-  color: #4bdcf5;
-  letter-spacing: 0.05em;
-  border-bottom: 1px solid #2e6080;
-  padding-bottom: 0.2cqw;
-  margin-bottom: 0.2cqw;
-}
-.xgb-note {
-  padding-left: 0.4cqw;
-  margin-bottom: 0.15cqw;
-  opacity: 0;
-}
-.xgb-note h4 {
-  font: 600 0.95cqw/1.1 Arial, sans-serif;
-  color: #4bdcf5;
-  margin: 0 0 0.05cqw;
-}
-.xgb-note p {
-  font: 400 0.88cqw/1.12 Arial, sans-serif;
-  color: #c9dfec;
-  margin: 0;
-}
-.slide[data-active="true"] .xgb-rail {
-  animation: xgb-fade-in 0.4s ease var(--at, 0s) both;
-}
-.slide[data-active="true"] .xgb-note {
-  animation: xgb-fade-in 0.35s ease var(--xgb-lit-at, 0s) both;
-}
-
-/* ── Final classification result (compact, below score rail) ───────── */
+/* ── Final classification result (compact) ──────────────────────── */
 .xgb-result {
   position: absolute;
-  left: 10%;
-  right: 10%;
-  top: 70%;
+  left: 15%;
+  right: 15%;
+  top: 68%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.2cqw;
+  gap: 0.15cqw;
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-result {
-  animation: xgb-result-reveal 0.5s ease var(--at) both;
+  animation: xgb-result-reveal 0.4s ease var(--at) both;
 }
 @keyframes xgb-result-reveal {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .xgb-result-row {
   display: flex;
   align-items: center;
-  gap: 1.2cqw;
+  gap: 1cqw;
 }
 .xgb-final-score {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 0.25cqw 0.5cqw;
-  border-radius: 0.35cqw;
+  padding: 0.2cqw 0.4cqw;
+  border-radius: 0.3cqw;
   background: #0f1e33;
   border: 1px solid #2e6080;
 }
 .xgb-final-score span {
-  font: 500 0.65cqw/1 "Courier New", monospace;
+  font: 500 0.6cqw/1 "Courier New", monospace;
   color: #8ab4d0;
-  letter-spacing: 0.03em;
 }
 .xgb-final-score strong {
-  font: 700 1.35cqw/1.1 "Courier New", monospace;
-  margin-top: 0.05cqw;
+  font: 700 1.2cqw/1.1 "Courier New", monospace;
+  margin-top: 0.03cqw;
 }
 .xgb-final-score[data-class="BENIGN"] strong {
   color: #77e8cf;
@@ -484,222 +520,169 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 0.3cqw 0.7cqw;
-  border-radius: 0.4cqw;
+  padding: 0.25cqw 0.6cqw;
+  border-radius: 0.35cqw;
   background: #1a2540;
   border: 2px solid #f59e42;
-  box-shadow: 0 0 10px #f59e4233;
+  box-shadow: 0 0 8px #f59e4233;
 }
 .xgb-prediction span {
-  font: 600 0.6cqw/1 "Courier New", monospace;
+  font: 600 0.55cqw/1 "Courier New", monospace;
   color: #f59e42;
-  letter-spacing: 0.05em;
 }
 .xgb-prediction strong {
-  font: 700 1.8cqw/1.1 "Courier New", monospace;
+  font: 700 1.6cqw/1.1 "Courier New", monospace;
   color: #ffe0a5;
-  margin-top: 0.05cqw;
 }
 
 .xgb-demo-note {
-  font: 400 0.78cqw/1.15 Arial, sans-serif;
+  font: 400 0.7cqw/1.1 Arial, sans-serif;
   color: #6b93ac;
   text-align: center;
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-demo-note {
-  animation: xgb-fade-in 0.4s ease var(--at) both;
+  animation: xgb-fade-in 0.3s ease var(--at) both;
 }
 
-/* ── Advantages and Limitations panels (compact, below result) ─────── */
+/* ── Advantages and Limitations (bottom, no overlap) ────────────── */
 .xgb-comparison {
   position: absolute;
-  top: 78%;
-  width: 20%;
-  padding: 0.3cqw 0.4cqw;
+  top: 75%;
+  width: 22%;
+  padding: 0.25cqw 0.35cqw;
   background: #0b1929;
   border: 1px solid #2e6080;
-  border-radius: 0.35cqw;
+  border-radius: 0.3cqw;
   opacity: 0;
   box-sizing: border-box;
 }
 .xgb-advantages {
-  left: 4%;
+  left: 5%;
 }
 .xgb-limitations {
-  right: 4%;
+  right: 5%;
 }
 .xgb-comparison h4 {
-  font: 600 0.95cqw/1.1 Arial, sans-serif;
+  font: 600 0.85cqw/1.05 Arial, sans-serif;
   color: #4bdcf5;
-  margin: 0 0 0.1cqw;
+  margin: 0 0 0.08cqw;
 }
 .xgb-comparison li {
-  font: 400 0.85cqw/1.15 Arial, sans-serif;
+  font: 400 0.75cqw/1.12 Arial, sans-serif;
   color: #c9dfec;
-  margin: 0 0 0.04cqw;
+  margin: 0 0 0.03cqw;
 }
 .xgb-comparison ul {
   margin: 0;
-  padding-left: 0.8cqw;
+  padding-left: 0.7cqw;
   list-style: disc;
 }
 .slide[data-active="true"] .xgb-comparison {
-  animation: xgb-fade-in 0.35s ease var(--at) both;
+  animation: xgb-fade-in 0.3s ease var(--at) both;
 }
 
-/* ── Role in X-IDS strip (compact, above footer) ──────────────────── */
+/* ── Role in X-IDS (bottom-center, above footer) ────────────────── */
 .xgb-role {
   position: absolute;
-  left: 28%;
-  right: 28%;
-  top: 87%;
+  left: 30%;
+  right: 30%;
+  top: 85%;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6cqw;
-  padding: 0.35cqw 0.8cqw;
+  gap: 0.5cqw;
+  padding: 0.3cqw 0.7cqw;
   background: #0b1929;
   border: 1px solid #f59e42;
-  border-radius: 0.4cqw;
+  border-radius: 0.35cqw;
   opacity: 0;
 }
 .xgb-role-tag {
-  font: 600 0.7cqw/1 "Courier New", monospace;
+  font: 600 0.65cqw/1 "Courier New", monospace;
   color: #f59e42;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   flex-shrink: 0;
 }
 .xgb-role p {
-  font: 500 0.95cqw/1.15 Arial, sans-serif;
+  font: 500 0.85cqw/1.12 Arial, sans-serif;
   color: #ffe0a5;
   margin: 0;
 }
 .slide[data-active="true"] .xgb-role {
-  animation: xgb-fade-in 0.4s ease var(--at) both;
+  animation: xgb-fade-in 0.35s ease var(--at) both;
 }
 
-/* ── Reduced motion: show complete final state immediately ─────────── */
+/* ── Reduced motion: complete final state ───────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .xgb-slide .xgb-aura,
-  .xgb-slide .xgb-tree,
-  .xgb-slide .xgb-node,
-  .xgb-slide .xgb-leaf,
-  .xgb-slide .xgb-contrib,
-  .xgb-slide .xgb-initial,
-  .xgb-slide .xgb-flow-label,
-  .xgb-slide .xgb-tree-label,
-  .xgb-slide .xgb-arrow,
-  .xgb-slide .xgb-bus,
-  .xgb-slide .xgb-stem,
-  .xgb-slide .xgb-branch,
-  .xgb-slide .xgb-connector,
-  .xgb-slide .xgb-pulse-line,
-  .xgb-slide .xgb-section-label,
-  .xgb-slide .xgb-section-line,
-  .xgb-slide .xgb-rail-bar,
-  .xgb-slide .xgb-zero-line,
-  .xgb-slide .xgb-zero-label,
-  .xgb-slide .xgb-tick-mark,
-  .xgb-slide .xgb-score-marker,
-  .xgb-slide .xgb-rail-segment,
-  .xgb-slide .xgb-cap,
-  .xgb-slide .xgb-result,
-  .xgb-slide .xgb-demo-note,
-  .xgb-slide .xgb-rail,
-  .xgb-slide .xgb-note,
-  .xgb-slide .xgb-comparison,
-  .xgb-slide .xgb-role {
+  .xgb-slide * {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
     stroke-dashoffset: 0 !important;
   }
-  /* Hide transient elements in reduced motion */
-  .xgb-slide .xgb-input-packet {
+  .xgb-slide .xgb-new-flow circle,
+  .xgb-slide .xgb-flow-path,
+  .xgb-slide .xgb-marker-step {
     opacity: 0 !important;
   }
-  /* Show only the last narration line */
   .xgb-slide .xgb-cap {
     opacity: 0 !important;
   }
   .xgb-slide .xgb-cap:last-child {
     opacity: 1 !important;
   }
-  /* Show all score markers at full opacity */
-  .xgb-slide .xgb-marker-step {
-    opacity: 0.5 !important;
-  }
-  .xgb-slide .xgb-marker-final {
-    opacity: 1 !important;
-  }
 }
 
-/* ── Mobile landscape clearance ─────────────────────────────────────── */
+/* ── Mobile landscape (844×390) ─────────────────────────────────── */
 @media (max-width: 950px) and (orientation: landscape) {
-  .xgb-cap { font-size: max(9px, 1.2cqw); }
-  .xgb-cap b { font-size: max(7px, 0.75cqw); }
-  .xgb-demo-note { font-size: max(7px, 0.9cqw); }
-
-  /* Narrow the narration to avoid rail overlap */
   .xgb-narration {
-    width: 50%;
-    top: 15%;
-    height: 10%;
+    width: 70%;
+    left: 15%;
+    top: 9%;
+  }
+  .xgb-cap {
+    font-size: max(9px, 1.1cqw);
+  }
+  .xgb-cap b {
+    font-size: max(7px, 0.65cqw);
   }
 
-  /* Compact the teaching rail */
-  .xgb-rail {
-    top: 15%;
-    right: 2%;
-    width: 20%;
-    padding: 0.3cqw 0.4cqw;
-  }
-  .xgb-rail-head {
-    font-size: max(7px, 0.9cqw);
-  }
-  .xgb-note h4 {
-    font-size: max(7px, 0.85cqw);
-  }
-  .xgb-note p {
-    font-size: max(6px, 0.78cqw);
-  }
-
-  /* Move result up slightly to clear footer */
   .xgb-result {
-    top: 71%;
+    top: 69%;
   }
   .xgb-prediction strong {
-    font-size: max(13px, 1.6cqw);
+    font-size: max(12px, 1.4cqw);
   }
   .xgb-final-score strong {
-    font-size: max(10px, 1.15cqw);
+    font-size: max(9px, 1.05cqw);
   }
-
-  /* Move advantages/limitations up */
-  .xgb-comparison {
-    top: 79%;
-    width: 22%;
-    padding: 0.25cqw 0.35cqw;
-  }
-  .xgb-comparison h4 {
+  .xgb-demo-note {
     font-size: max(7px, 0.85cqw);
   }
+
+  .xgb-comparison {
+    top: 76%;
+    width: 24%;
+    padding: 0.2cqw 0.3cqw;
+  }
+  .xgb-comparison h4 {
+    font-size: max(7px, 0.8cqw);
+  }
   .xgb-comparison li {
-    font-size: max(6px, 0.75cqw);
+    font-size: max(6px, 0.7cqw);
   }
 
-  /* Role strip well above footer */
   .xgb-role {
-    top: 88%;
+    top: 86%;
     left: 25%;
     right: 25%;
-    padding: 0.3cqw 0.6cqw;
+    padding: 0.25cqw 0.5cqw;
   }
   .xgb-role p {
-    font-size: max(8px, 0.9cqw);
+    font-size: max(7px, 0.8cqw);
   }
   .xgb-role-tag {
-    font-size: max(6px, 0.65cqw);
+    font-size: max(6px, 0.6cqw);
   }
 }

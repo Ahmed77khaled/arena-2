@@ -1,75 +1,106 @@
-/* ═══ Slide 14 — XGBoost cinematic stage (pure SVG geometry) ═══════════
-   Corrected layout: sequential boosting trees with a continuous animated
-   score indicator rail, TRAINING/INFERENCE section labels, and proper
-   vertical clearance.
+/* ═══ Slide 14 — XGBoost "From Error to Detection" cinematic story ═════
+   Five-scene animated narrative:
+   Scene 01: Initial prediction with error visualization
+   Scene 02: Gradient signals traveling to next tree
+   Scene 03: Sequential tree building with improvement
+   Scene 04: Training → Prediction transition, MODEL READY
+   Scene 05: Live detection with continuous score indicator
 
-   The score indicator replaces the former discrete HTML score cards.
-   A horizontal bar with tick marks at each accumulated score and a
-   marker that "travels" along the rail as each tree contributes.
+   Layout: Large central visualization (18-70% height), no overlaps,
+   footer clearance on all viewports. Continuous animated score indicator
+   with smooth marker travel. Zero reference visible.
 
-   Geometry is in the shared 1440×810 frame. All teaching copy lives in
-   accessible HTML overlays (see XGBoostSlide); this figure stays
-   decorative (aria-hidden). */
+   Geometry in shared 1440×810 frame. All teaching copy in HTML overlays. */
 
 import { CSSProperties } from "react";
 import { BOOST_STEPS, INITIAL_SCORE, XGB_TIMING } from "./xgBoostDemo";
 
 const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
 
-/* ── Design space ─────────────────────────────────────────────────────── */
-const BUS_Y = 290;
+/* ── Design space ─────────────────────────────────────────────────── */
+const STAGE_L = 100;
+const STAGE_R = 1340;
+const STAGE_W = STAGE_R - STAGE_L;
 
-/** Three tree columns — left 66% of the frame to leave room for the rail */
-const TREE_ZONE_L = 260;
-const TREE_ZONE_R = 900;
-const COL_W = (TREE_ZONE_R - TREE_ZONE_L) / 3;
-const TREE_XS = [TREE_ZONE_L + COL_W * 0.5, TREE_ZONE_L + COL_W * 1.5, TREE_ZONE_L + COL_W * 2.5];
+/* Scene 01: Error matrix (top-left) */
+const ERROR_X = 200;
+const ERROR_Y = 240;
+const ERROR_W = 180;
+const ERROR_H = 120;
 
-const INITIAL_X = 160;
-const ROOT_Y = 320;
+/* Scene 02-03: Gradient signals and trees (center) */
+const TREE_ZONE_L = 350;
+const TREE_ZONE_R = 1100;
+const TREE_Y = 320;
+const TREE_SPACING = (TREE_ZONE_R - TREE_ZONE_L) / 3;
+const TREE_XS = [TREE_ZONE_L, TREE_ZONE_L + TREE_SPACING, TREE_ZONE_L + TREE_SPACING * 2];
 
-/* Score indicator rail — below the trees, spanning the tree zone */
-const RAIL_Y = 510;
-const RAIL_L = 140;
-const RAIL_R = 920;
+/* Scene 04: MODEL READY badge (center-top) */
+const READY_X = STAGE_L + STAGE_W / 2;
+const READY_Y = 180;
 
-/* Score → X mapping: -1.0 at RAIL_L, +1.0 at RAIL_R */
-const SCORE_RANGE = 2.0;
-const scoreToX = (score: number) => RAIL_L + ((score + 1.0) / SCORE_RANGE) * (RAIL_R - RAIL_L);
+/* Scene 05: Score indicator rail (bottom) */
+const RAIL_Y = 520;
+const RAIL_L = 200;
+const RAIL_R = 1240;
+const RAIL_W = RAIL_R - RAIL_L;
+
+/* Score → X mapping */
+const SCORE_RANGE = 2.0; // -1.0 to +1.0
+const scoreToX = (score: number) => RAIL_L + ((score + 1.0) / SCORE_RANGE) * RAIL_W;
 const INITIAL_TICK_X = scoreToX(INITIAL_SCORE);
 const TICK_XS = BOOST_STEPS.map(s => scoreToX(s.accumulated));
 
+/* Scene 05: New flow entering (left) */
+const NEW_FLOW_X = 140;
+const NEW_FLOW_Y = RAIL_Y;
+
+/* Scene 05: Final classification (right) */
+const CLASS_X = 1200;
+const CLASS_Y = RAIL_Y;
+
 /* Tree geometry */
+const TREE_H = 100;
 const BRANCHES = [
-  "M0 0 L-28 28 L-44 56",
-  "M-28 28 L-12 56",
-  "M0 0 L28 28 L44 56",
-  "M28 28 L12 56",
-  "M0 0 L0 34 L-18 56",
-  "M0 34 L18 56",
+  "M0 0 L-24 24 L-38 48",
+  "M-24 24 L-10 48",
+  "M0 0 L24 24 L38 48",
+  "M24 24 L10 48",
+  "M0 0 L0 30 L-16 48",
+  "M0 30 L16 48",
 ];
 const NODES: ReadonlyArray<readonly [number, number, number]> = [
-  [0, 0, 10],
-  [-28, 28, 7],
-  [28, 28, 7],
-  [0, 34, 6],
+  [0, 0, 8],
+  [-24, 24, 6],
+  [24, 24, 6],
+  [0, 30, 5],
 ];
 const LEAVES: ReadonlyArray<readonly [number, number]> = [
-  [-44, 56],
-  [-12, 56],
-  [12, 56],
-  [44, 56],
-  [-18, 56],
-  [18, 56],
+  [-38, 48],
+  [-10, 48],
+  [10, 48],
+  [38, 48],
+  [-16, 48],
+  [16, 48],
 ];
 
-function BoostTree({
-  stepIndex,
-  x,
-}: {
-  stepIndex: number;
-  x: number;
-}) {
+/* Error matrix cells (4x3 grid with some highlighted as errors) */
+const ERROR_CELLS = [
+  { x: 0, y: 0, error: false },
+  { x: 1, y: 0, error: true },
+  { x: 2, y: 0, error: false },
+  { x: 3, y: 0, error: false },
+  { x: 0, y: 1, error: false },
+  { x: 1, y: 1, error: false },
+  { x: 2, y: 1, error: true },
+  { x: 3, y: 1, error: true },
+  { x: 0, y: 2, error: false },
+  { x: 1, y: 2, error: false },
+  { x: 2, y: 2, error: false },
+  { x: 3, y: 2, error: false },
+];
+
+function BoostTree({ stepIndex, x }: { stepIndex: number; x: number }) {
   const t = XGB_TIMING;
   const treeAt = [t.tree1, t.tree2, t.tree3][stepIndex];
   const branchAt = [t.tree1Branches, t.tree2Branches, t.tree3Branches][stepIndex];
@@ -79,28 +110,26 @@ function BoostTree({
   const label = `T${String(stepIndex + 1).padStart(2, "0")}`;
 
   return (
-    <g transform={`translate(${x} ${ROOT_Y})`}>
-      {/* Stem connects to the bus */}
+    <g transform={`translate(${x} ${TREE_Y})`}>
+      {/* Stem */}
       <path
         className="xgb-stem"
-        d={`M0 ${BUS_Y - ROOT_Y} V0`}
+        d={`M0 -30 V0`}
         pathLength={1}
         style={at(treeAt)}
       />
 
-      {/* Sequential dependency: receives pulse from left */}
+      {/* Sequential pulse from left */}
       {stepIndex > 0 && (
-        <>
-          <path
-            className="xgb-pulse-line"
-            d={`M${-COL_W * 0.6} 0 H${-18}`}
-            pathLength={1}
-            style={at([0, t.pulse1to2, t.pulse2to3][stepIndex])}
-          />
-        </>
+        <path
+          className="xgb-pulse-line"
+          d={`M${-TREE_SPACING * 0.5} 0 H${-16}`}
+          pathLength={1}
+          style={at([0, t.gradient1to2, t.gradient2to3][stepIndex])}
+        />
       )}
 
-      {/* The tree itself */}
+      {/* Tree */}
       <g className="xgb-tree" style={at(treeAt)}>
         {BRANCHES.map((d) => (
           <path
@@ -118,7 +147,7 @@ function BoostTree({
             cx={cx}
             cy={cy}
             r={r}
-            style={at(nodeAt + i * 0.04)}
+            style={at(nodeAt + i * 0.03)}
           />
         ))}
         {LEAVES.map(([cx, cy], i) => (
@@ -127,21 +156,21 @@ function BoostTree({
             className="xgb-leaf"
             cx={cx}
             cy={cy}
-            r={4.5}
-            style={at(nodeAt + 0.15 + i * 0.02)}
+            r={4}
+            style={at(nodeAt + 0.12 + i * 0.015)}
           />
         ))}
       </g>
 
-      {/* Tree label below */}
-      <text className="xgb-tree-label" x={0} y={76} textAnchor="middle" style={at(treeAt)}>
+      {/* Label */}
+      <text className="xgb-tree-label" x={0} y={TREE_H - 20} textAnchor="middle" style={at(treeAt)}>
         {label}
       </text>
 
-      {/* Contribution badge above the tree */}
+      {/* Contribution badge */}
       <g className="xgb-contrib" style={at(contribAt)}>
-        <rect x={-34} y={-36} width={68} height={20} rx={10} />
-        <text x={0} y={-22} textAnchor="middle">
+        <rect x={-30} y={-32} width={60} height={18} rx={9} />
+        <text x={0} y={-19} textAnchor="middle">
           +{step.contribution.toFixed(1)}
         </text>
       </g>
@@ -160,237 +189,215 @@ export function XGBoostViz() {
       focusable="false"
     >
       <defs>
-        <linearGradient
-          id="xgb-route-glow"
-          gradientUnits="userSpaceOnUse"
-          x1={INITIAL_X}
-          y1={0}
-          x2={TREE_XS[2]}
-          y2={0}
-        >
+        <linearGradient id="xgb-route-glow" gradientUnits="userSpaceOnUse" x1={STAGE_L} y1={0} x2={STAGE_R} y2={0}>
           <stop offset="0" stopColor="#f59e42" />
           <stop offset="0.5" stopColor="#4bdcf5" />
           <stop offset="1" stopColor="#5fa8ff" />
         </linearGradient>
         <radialGradient id="xgb-aura-grad">
-          <stop offset="0" stopColor="#f59e42" stopOpacity="0.12" />
-          <stop offset="0.5" stopColor="#3f6fd8" stopOpacity="0.06" />
+          <stop offset="0" stopColor="#4bdcf5" stopOpacity="0.12" />
+          <stop offset="0.6" stopColor="#3f6fd8" stopOpacity="0.05" />
           <stop offset="1" stopColor="#0a1a33" stopOpacity="0" />
         </radialGradient>
+        <filter id="xgb-glow">
+          <feGaussianBlur stdDeviation="3" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
       </defs>
 
-      {/* Soft canopy halo */}
-      <ellipse
-        className="xgb-aura"
-        cx={530}
-        cy={340}
-        rx={460}
-        ry={110}
-        fill="url(#xgb-aura-grad)"
-      />
+      {/* Background aura */}
+      <ellipse className="xgb-aura" cx={720} cy={400} rx={500} ry={200} fill="url(#xgb-aura-grad)" />
 
-      {/* ── TRAINING section label ── */}
-      <text className="xgb-section-label" x={530} y={180} textAnchor="middle" style={at(t.busIn)}>
-        TRAINING — SEQUENTIAL TREE CONSTRUCTION
-      </text>
-      <line
-        className="xgb-section-line"
-        x1={140}
-        y1={190}
-        x2={920}
-        y2={190}
-        style={at(t.busIn)}
-      />
-
-      {/* ── Bus and incoming flow ── */}
-      <text className="xgb-flow-label" x={INITIAL_X - 40} y={BUS_Y - 10} style={at(t.busIn)}>
-        NETWORK FLOW
-      </text>
-      <path
-        className="xgb-bus"
-        d={`M${INITIAL_X - 40} ${BUS_Y} H${TREE_XS[2] + 60}`}
-        pathLength={1}
-        style={at(t.busIn)}
-      />
-
-      {/* ── Initial score box ── */}
-      <g className="xgb-initial" style={at(t.initialScore)}>
-        <rect
-          x={INITIAL_X - 42}
-          y={BUS_Y + 8}
-          width={84}
-          height={42}
-          rx={8}
-        />
-        <text className="xgb-initial-label" x={INITIAL_X} y={BUS_Y + 24} textAnchor="middle">
-          INITIAL
+      {/* ═══ Scene 01: Initial Prediction with Error Matrix ═══ */}
+      <g className="xgb-scene01" style={at(t.scene01Start)}>
+        {/* Title for error matrix */}
+        <text className="xgb-scene-label" x={ERROR_X} y={ERROR_Y - 30} textAnchor="middle">
+          INITIAL PREDICTIONS
         </text>
-        <text className="xgb-initial-score" x={INITIAL_X} y={BUS_Y + 40} textAnchor="middle">
-          {INITIAL_SCORE.toFixed(1)}
+
+        {/* Error matrix (4x3 grid) */}
+        {ERROR_CELLS.map((cell, i) => {
+          const cellW = ERROR_W / 4;
+          const cellH = ERROR_H / 3;
+          const cx = ERROR_X - ERROR_W / 2 + cell.x * cellW + cellW / 2;
+          const cy = ERROR_Y + cell.y * cellH + cellH / 2;
+          return (
+            <g key={i} className="xgb-error-cell" style={at(t.errorMatrix + i * 0.05)}>
+              <rect
+                x={cx - cellW / 2 + 2}
+                y={cy - cellH / 2 + 2}
+                width={cellW - 4}
+                height={cellH - 4}
+                rx={3}
+                className={cell.error ? "xgb-error" : "xgb-correct"}
+              />
+              {cell.error && (
+                <text className="xgb-error-mark" x={cx} y={cy + 4} textAnchor="middle" style={at(t.errorHighlight)}>
+                  ✗
+                </text>
+              )}
+            </g>
+          );
+        })}
+
+        {/* Error summary */}
+        <text className="xgb-error-summary" x={ERROR_X} y={ERROR_Y + ERROR_H + 20} textAnchor="middle" style={at(t.errorHighlight)}>
+          3 misclassified samples
         </text>
       </g>
 
-      {/* ── Connectors ── */}
+      {/* ═══ Scene 02: Gradient Signals ═══ */}
+      <g className="xgb-scene02" style={at(t.scene02Start)}>
+        {/* Gradient signal arrows from error matrix to first tree */}
+        <path
+          className="xgb-gradient-arrow"
+          d={`M${ERROR_X + ERROR_W / 2} ${ERROR_Y + ERROR_H / 2} Q${(ERROR_X + TREE_XS[0]) / 2} ${ERROR_Y + 40} ${TREE_XS[0]} ${TREE_Y}`}
+          pathLength={1}
+          style={at(t.gradientSignal1)}
+        />
+        <path
+          className="xgb-gradient-arrow"
+          d={`M${ERROR_X + ERROR_W / 2} ${ERROR_Y + ERROR_H / 2} Q${(ERROR_X + TREE_XS[0]) / 2} ${ERROR_Y + 60} ${TREE_XS[0]} ${TREE_Y + 20}`}
+          pathLength={1}
+          style={at(t.gradientSignal2)}
+        />
+
+        {/* Gradient label */}
+        <text className="xgb-gradient-label" x={(ERROR_X + TREE_XS[0]) / 2} y={ERROR_Y + 20} textAnchor="middle" style={at(t.gradientSignal1)}>
+          LOSS GRADIENT
+        </text>
+      </g>
+
+      {/* ═══ Scene 03: Sequential Tree Building ═══ */}
+      {/* Connectors between trees */}
       <path
         className="xgb-connector"
-        d={`M${INITIAL_X + 42} ${BUS_Y} H${TREE_XS[0] - 44}`}
+        d={`M${TREE_XS[0] + 40} ${TREE_Y} H${TREE_XS[1] - 40}`}
         pathLength={1}
-        style={at(t.tree1)}
+        style={at(t.gradient1to2)}
       />
       <path
         className="xgb-connector"
-        d={`M${TREE_XS[0] + 44} ${BUS_Y} H${TREE_XS[1] - 44}`}
+        d={`M${TREE_XS[1] + 40} ${TREE_Y} H${TREE_XS[2] - 40}`}
         pathLength={1}
-        style={at(t.pulse1to2)}
-      />
-      <path
-        className="xgb-connector"
-        d={`M${TREE_XS[1] + 44} ${BUS_Y} H${TREE_XS[2] - 44}`}
-        pathLength={1}
-        style={at(t.pulse2to3)}
+        style={at(t.gradient2to3)}
       />
 
-      {/* ── Sequential flow arrows ── */}
+      {/* Arrows */}
       {[
-        { to: TREE_XS[0] - 44, atTime: t.tree1 },
-        { to: TREE_XS[1] - 44, atTime: t.pulse1to2 },
-        { to: TREE_XS[2] - 44, atTime: t.pulse2to3 },
+        { to: TREE_XS[1] - 40, atTime: t.gradient1to2 },
+        { to: TREE_XS[2] - 40, atTime: t.gradient2to3 },
       ].map((arrow, i) => (
         <polygon
           key={`arrow${i}`}
           className="xgb-arrow"
-          points={`${arrow.to - 2},${BUS_Y - 4} ${arrow.to + 5},${BUS_Y} ${arrow.to - 2},${BUS_Y + 4}`}
+          points={`${arrow.to - 2},${TREE_Y - 3} ${arrow.to + 4},${TREE_Y} ${arrow.to - 2},${TREE_Y + 3}`}
           style={at(arrow.atTime)}
         />
       ))}
 
-      {/* ── Three sequential boosting trees ── */}
+      {/* Three sequential trees */}
       {TREE_XS.map((tx, i) => (
         <BoostTree key={i} stepIndex={i} x={tx} />
       ))}
 
-      {/* ── INFERENCE section label ── */}
-      <text className="xgb-section-label" x={530} y={RAIL_Y - 36} textAnchor="middle" style={at(t.initialScore)}>
-        INFERENCE — ADDITIVE SCORE RAIL
-      </text>
-      <line
-        className="xgb-section-line"
-        x1={140}
-        y1={RAIL_Y - 26}
-        x2={920}
-        y2={RAIL_Y - 26}
-        style={at(t.initialScore)}
-      />
+      {/* ═══ Scene 04: MODEL READY Transition ═══ */}
+      <g className="xgb-scene04" style={at(t.scene04Start)}>
+        {/* MODEL READY badge */}
+        <g className="xgb-model-ready" style={at(t.modelReady)}>
+          <rect x={READY_X - 80} y={READY_Y - 15} width={160} height={30} rx={15} />
+          <text x={READY_X} y={READY_Y + 5} textAnchor="middle">
+            MODEL READY
+          </text>
+        </g>
 
-      {/* ── Score indicator rail ── */}
-      {/* Rail background bar */}
-      <rect
-        className="xgb-rail-bar"
-        x={RAIL_L}
-        y={RAIL_Y - 3}
-        width={RAIL_R - RAIL_L}
-        height={6}
-        rx={3}
-        style={at(t.initialScore)}
-      />
-
-      {/* Zero line */}
-      <line
-        className="xgb-zero-line"
-        x1={scoreToX(0)}
-        y1={RAIL_Y - 12}
-        x2={scoreToX(0)}
-        y2={RAIL_Y + 12}
-        style={at(t.initialScore)}
-      />
-      <text className="xgb-zero-label" x={scoreToX(0)} y={RAIL_Y + 24} textAnchor="middle" style={at(t.initialScore)}>
-        0
-      </text>
-
-      {/* Initial score tick */}
-      <g className="xgb-tick-mark" style={at(t.initialScore)}>
-        <line x1={INITIAL_TICK_X} y1={RAIL_Y - 10} x2={INITIAL_TICK_X} y2={RAIL_Y + 10} />
-        <text className="xgb-tick-label" x={INITIAL_TICK_X} y={RAIL_Y + 24} textAnchor="middle">
-          {INITIAL_SCORE.toFixed(1)}
-        </text>
+        {/* New flow entering from left */}
+        <g className="xgb-new-flow" style={at(t.newFlow)}>
+          <circle cx={NEW_FLOW_X} cy={NEW_FLOW_Y} r={8} />
+          <text className="xgb-flow-label" x={NEW_FLOW_X} y={NEW_FLOW_Y - 20} textAnchor="middle">
+            NEW FLOW
+          </text>
+          <path
+            className="xgb-flow-path"
+            d={`M${NEW_FLOW_X + 10} ${NEW_FLOW_Y} H${RAIL_L}`}
+            pathLength={1}
+            style={at(t.newFlow + 0.2)}
+          />
+        </g>
       </g>
 
-      {/* Accumulated score ticks — appear as each tree contributes */}
-      {BOOST_STEPS.map((step, i) => {
-        const tickAt = [t.tree1Accumulated, t.tree2Accumulated, t.tree3Accumulated][i];
-        return (
-          <g key={`tick${i}`} className="xgb-tick-mark" style={at(tickAt)}>
-            <line x1={TICK_XS[i]} y1={RAIL_Y - 10} x2={TICK_XS[i]} y2={RAIL_Y + 10} />
-            <text className="xgb-tick-label" x={TICK_XS[i]} y={RAIL_Y + 24} textAnchor="middle">
-              {step.accumulated >= 0 ? "+" : ""}{step.accumulated.toFixed(1)}
-            </text>
-          </g>
-        );
-      })}
+      {/* ═══ Scene 05: Score Indicator and Classification ═══ */}
+      <g className="xgb-scene05" style={at(t.scoreIndicator)}>
+        {/* Score indicator rail */}
+        <rect
+          className="xgb-rail-bar"
+          x={RAIL_L}
+          y={RAIL_Y - 3}
+          width={RAIL_W}
+          height={6}
+          rx={3}
+          style={at(t.scoreIndicator)}
+        />
 
-      {/* ── Animated score marker — appears at initial, then hops to each step ── */}
-      {/* Initial position marker */}
-      <circle
-        className="xgb-score-marker"
-        cx={INITIAL_TICK_X}
-        cy={RAIL_Y}
-        r={6}
-        style={at(t.initialScore)}
-      />
+        {/* Zero line */}
+        <line
+          className="xgb-zero-line"
+          x1={scoreToX(0)}
+          y1={RAIL_Y - 12}
+          x2={scoreToX(0)}
+          y2={RAIL_Y + 12}
+          style={at(t.scoreIndicator)}
+        />
+        <text className="xgb-zero-label" x={scoreToX(0)} y={RAIL_Y + 24} textAnchor="middle" style={at(t.scoreIndicator)}>
+          0
+        </text>
 
-      {/* Step 1 marker — appears at T1 accumulated position */}
-      <circle
-        className="xgb-score-marker xgb-marker-step"
-        cx={TICK_XS[0]}
-        cy={RAIL_Y}
-        r={6}
-        style={at(t.tree1Accumulated)}
-      />
-      {/* Step 2 marker */}
-      <circle
-        className="xgb-score-marker xgb-marker-step"
-        cx={TICK_XS[1]}
-        cy={RAIL_Y}
-        r={6}
-        style={at(t.tree2Accumulated)}
-      />
-      {/* Step 3 marker — final */}
-      <circle
-        className="xgb-score-marker xgb-marker-final"
-        cx={TICK_XS[2]}
-        cy={RAIL_Y}
-        r={7}
-        style={at(t.tree3Accumulated)}
-      />
+        {/* Initial score tick */}
+        <g className="xgb-tick-mark" style={at(t.markerInitial)}>
+          <line x1={INITIAL_TICK_X} y1={RAIL_Y - 10} x2={INITIAL_TICK_X} y2={RAIL_Y + 10} />
+          <text className="xgb-tick-label" x={INITIAL_TICK_X} y={RAIL_Y + 24} textAnchor="middle">
+            {INITIAL_SCORE.toFixed(1)}
+          </text>
+        </g>
 
-      {/* Connecting segments that light up between ticks */}
-      <line
-        className="xgb-rail-segment"
-        x1={INITIAL_TICK_X}
-        y1={RAIL_Y}
-        x2={TICK_XS[0]}
-        y2={RAIL_Y}
-        pathLength={1}
-        style={at(t.tree1Accumulated)}
-      />
-      <line
-        className="xgb-rail-segment"
-        x1={TICK_XS[0]}
-        y1={RAIL_Y}
-        x2={TICK_XS[1]}
-        y2={RAIL_Y}
-        pathLength={1}
-        style={at(t.tree2Accumulated)}
-      />
-      <line
-        className="xgb-rail-segment"
-        x1={TICK_XS[1]}
-        y1={RAIL_Y}
-        x2={TICK_XS[2]}
-        y2={RAIL_Y}
-        pathLength={1}
-        style={at(t.tree3Accumulated)}
-      />
+        {/* Accumulated score ticks */}
+        {BOOST_STEPS.map((step, i) => {
+          const tickAt = [t.markerStep1, t.markerStep2, t.markerStep3][i];
+          return (
+            <g key={`tick${i}`} className="xgb-tick-mark" style={at(tickAt)}>
+              <line x1={TICK_XS[i]} y1={RAIL_Y - 10} x2={TICK_XS[i]} y2={RAIL_Y + 10} />
+              <text className="xgb-tick-label" x={TICK_XS[i]} y={RAIL_Y + 24} textAnchor="middle">
+                {step.accumulated >= 0 ? "+" : ""}{step.accumulated.toFixed(1)}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Animated score markers */}
+        <circle className="xgb-score-marker" cx={INITIAL_TICK_X} cy={RAIL_Y} r={6} style={at(t.markerInitial)} />
+        <circle className="xgb-score-marker xgb-marker-step" cx={TICK_XS[0]} cy={RAIL_Y} r={6} style={at(t.markerStep1)} />
+        <circle className="xgb-score-marker xgb-marker-step" cx={TICK_XS[1]} cy={RAIL_Y} r={6} style={at(t.markerStep2)} />
+        <circle className="xgb-score-marker xgb-marker-final" cx={TICK_XS[2]} cy={RAIL_Y} r={7} style={at(t.markerStep3)} />
+
+        {/* Rail segments */}
+        <line className="xgb-rail-segment" x1={INITIAL_TICK_X} y1={RAIL_Y} x2={TICK_XS[0]} y2={RAIL_Y} pathLength={1} style={at(t.markerStep1)} />
+        <line className="xgb-rail-segment" x1={TICK_XS[0]} y1={RAIL_Y} x2={TICK_XS[1]} y2={RAIL_Y} pathLength={1} style={at(t.markerStep2)} />
+        <line className="xgb-rail-segment" x1={TICK_XS[1]} y1={RAIL_Y} x2={TICK_XS[2]} y2={RAIL_Y} pathLength={1} style={at(t.markerStep3)} />
+
+        {/* Final classification */}
+        <g className="xgb-classification" style={at(t.classification)}>
+          <circle cx={CLASS_X} cy={CLASS_Y} r={12} filter="url(#xgb-glow)" />
+          <text className="xgb-class-label" x={CLASS_X} y={CLASS_Y - 25} textAnchor="middle">
+            PREDICTED
+          </text>
+          <text className="xgb-class-value" x={CLASS_X} y={CLASS_Y + 5} textAnchor="middle">
+            PORTSCAN
+          </text>
+        </g>
+      </g>
     </svg>
   );
 }
