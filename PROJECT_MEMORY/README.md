@@ -22,7 +22,7 @@ Mandatory documentation gate: record every substantive project decision, authori
 
 ## Parallel presenter preparation (approved)
 
-User approves provisional scientific study notes and defense questions for stable slides using [ML_SOURCE_EVIDENCE.md](ML_SOURCE_EVIDENCE.md). The actual notebook is notebooks/notebooks/01_data_preprocessing.ipynb at pinned original ML commit b1f4bb0; recovered and reviewed, no need to request it again. Final presenter assignments, scripts, animation timing and rehearsal after all 24 slides and final variant approval. Four presenters, five team members. Notes not yet drafted.
+User approves provisional scientific study notes and defense questions for stable slides using [ML_SOURCE_EVIDENCE.md](ML_SOURCE_EVIDENCE.md). The actual notebook is notebooks/notebooks/01_data_preprocessing.ipynb at pinned original ML commit b1f4bb0; recovered and reviewed, no need to request it again. Final presenter assignments, scripts, animation timing and rehearsal after all 24 slides and final variant approval. Four presenters, five team members. E1 scientific comparison completed; [SCIENTIFIC_AUDIT_E1.md](SCIENTIFIC_AUDIT_E1.md) lists findings; E2 validation and exact proposed copy pending. Presenter notes not yet drafted.
 
 ## Parallel dashboard design handoff
 

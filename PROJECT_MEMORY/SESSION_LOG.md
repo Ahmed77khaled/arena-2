@@ -376,3 +376,7 @@ D-44 completed documentation-only handoff XIDS_Dashboard_Reference_v2.zip (24,84
 ## 2026-12-09 — E1 scientific audit approved
 
 User approves scientific content audit proposal and asks what is needed to start E1. Existing pinned ML notebook/backend and both presentation source branches sufficient for read-only comparison. E1 authorized: inventory slide claims S01–14 against primary source, classify factual support and potential issues; E2–E4 review/detail and proposed corrections before any source change, E5–E6 presenter materials. No presentation edits, no Arena intervention, no S15, no retraining or live ML run. Missing raw dataset/real-world validation and any unrecorded changes remain limitations. No further input required for E1 unless sources inaccessible.
+
+## 2026-12-09 — E1 scientific comparison complete
+
+E1 completed read-only main-content inventory S01–14 in both pinned variants and reread notebook cells/backend. Results in SCIENTIFIC_AUDIT_E1.md: 6 retain, 4 clarify, 3 correction recommended, 1 evidence gap. Priority S08 actual order, S11 DT scaling/XGB encoding/shared split claim, S13 sklearn probability aggregation vs toy majority vote; S09 nine-group taxonomy requires explicit mapping. E2 validate exact wording and feature mapping; no changes until user approval. No additional input needed. No runtime retraining, visual review or exhaustive SVG audit, no source edits, no S15.
