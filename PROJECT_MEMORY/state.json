@@ -26,7 +26,7 @@
   "current_phase": "E",
   "last_task": {
     "id": "D48_QA_RETRY",
-    "status": "workflow_committed",
+    "status": "evidence_reviewed_retry_pending",
     "run": 48417540075
   },
   "next_candidate": {
@@ -1100,7 +1100,7 @@
       "run": 48416611316,
       "build_static_step": "success",
       "browser_install": "success",
-      "browser_measurements": "in_progress",
+      "browser_measurements": "completed_partial",
       "job": 148706312302,
       "conclusion": "failure",
       "static": {
@@ -1121,7 +1121,24 @@
         "sha": "e6ae8aabc4aa300c4931b7b362499b958eb07bdd",
         "run": 48417540075,
         "status": "in_progress",
-        "source": "ee323e11e26c862585f427cff639b6c5228de68e"
+        "source": "ee323e11e26c862585f427cff639b6c5228de68e",
+        "job": 148709613388,
+        "build_static_step": "success",
+        "browser_install": "success",
+        "browser_measurements": "in_progress"
+      },
+      "evidence_review": {
+        "artifact": 16339253185,
+        "sha256_verified": true,
+        "crc": "pass",
+        "screenshots_reviewed": 12,
+        "min_heading_gap_px": 7.15,
+        "min_donut_legend_gap_px": 13.71,
+        "min_policy_footer_gap_px": 8.86,
+        "policy_center_error_px": 0.008,
+        "branch_collisions": 0,
+        "clipping": 0,
+        "remaining_unverified": 6
       }
     }
   }
