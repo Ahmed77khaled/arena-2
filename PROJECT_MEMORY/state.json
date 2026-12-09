@@ -25,13 +25,13 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "SUPERVISION_PORTRAIT_PREP",
-    "status": "conversion_passed_count_gate_retry_authorized",
-    "run": 48430931575
+    "id": "SUPERVISION_PORTRAIT_QA_RETRY",
+    "status": "workflow_committed",
+    "run": 48431205843
   },
   "next_candidate": {
-    "id": "SUPERVISION_PORTRAIT_QA_RETRY",
-    "status": "authorized"
+    "id": "SUPERVISION_PORTRAIT_QA_RESULT",
+    "status": "pending"
   },
   "open_browser_qa": [
     {
@@ -1331,7 +1331,7 @@
       "candidate_branch": "chatgpt/supervision-portraits",
       "qa_branch": "qa/supervision-portrait-prep",
       "expected_profiles": 6,
-      "status": "count_gate_failed",
+      "status": "retry_launched",
       "qa_sha": "6ef60f70b4a0746f2cfc8cfc4f3ea72fb333b692",
       "run": 48430931575,
       "expected_static": 77,
@@ -1367,7 +1367,12 @@
           "bytes": 307032,
           "sha256": "a5c4eedd07d4d7d13ca131a1a96b7aa10fa4871ccd4bbd01470ae5447f33f0e3"
         }
-      ]
+      ],
+      "retry": {
+        "sha": "85b84ef8e3f4f2951fe2ef6291fa97f36b503e98",
+        "run": 48431205843,
+        "status": "in_progress"
+      }
     }
   }
 }

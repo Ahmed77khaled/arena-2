@@ -530,3 +530,6 @@ Isolated supervision portrait preparation QA workflow committed at 6ef60f70b4a07
 
 
 Supervision preparation first run 48430931575 completed failure overall solely at expected static test-count gate: conversion succeeded, build and all 77 tests passed (0 fail), expected count mistakenly set to 76; candidate commit and browser steps skipped. Dr. Lamiaa Menshawy: 1064x1600, lossless 520524 bytes SHA256 e9319af6ae0128f6e794ad9a4aa38df0eb434f43402291952394748e0418d374; Eng. Aml Yasser: 1194x1585, lossless 307032 bytes SHA256 a5c4eedd07d4d7d13ca131a1a96b7aa10fa4871ccd4bbd01470ae5447f33f0e3; both pixel-exact verified by runner. Artifact 16345868460 SHA256 614ef5ae61df05eb97d59b42ad000d9acf57333df6b27e261a3f7769b41d4371. Full quality derivatives total 827556 bytes (larger than source JPEGs due to lossless re-encoding; deliberate quality priority, no added detail). Retry changes only count guard from 76 to observed 77; preserve all tests, source, images, browser checks. No canonical/main/Arena/preview changes.
+
+
+Supervision QA retry committed 85b84ef8e3f4f2951fe2ef6291fa97f36b503e98, only expected pass-count guard 76→77; exact same conversion, source patch, complete suite and six browser profiles. Run 48431205843 in_progress. Candidate creation and browser result remain unverified. No canonical integration or publication.
