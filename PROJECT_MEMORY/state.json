@@ -46,12 +46,12 @@
   "next_candidate": {
     "id": "C12-05",
     "description": "Review S12 rendered clearance, packet and closing handoff before S13 polish",
-    "requires_user_instruction": false,
-    "status": "in_progress",
+    "requires_user_instruction": true,
+    "status": "review_complete_mobile_issues_open",
     "artifact_id": 16264153365,
     "qa_branch": "qa/c12-05-decision-tree",
     "qa_commit": "6337bc79daee46aef69439e43f8ce3a1bc7e2811",
-    "browser_result": "partial_failure_retry_prepared",
+    "browser_result": "partial_failure_mobile_only",
     "qa_run_id": 48268091864,
     "first_run": {
       "run_id": 48267888278,
@@ -60,17 +60,23 @@
     },
     "qa_cases": {
       "total": 8,
-      "passed": 5,
-      "failed": 3
+      "passed": 6,
+      "failed": 2
     },
     "results_artifact_id": 16265888563,
     "issues": [
       "ChatGPT mobile question/footer overlap 3.25px",
-      "Arena mobile result/question overlap",
-      "Arena motion navigation timeout; packet unverified"
+      "Arena mobile result/question overlap"
     ],
     "retry_run_id": 48269263699,
-    "retry_status": "in_progress"
+    "retry_status": "success",
+    "retry_artifact_id": 16267815162,
+    "retry_cases": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "next_action": "Approve mobile-only S12 clearance correction; retest; user review before S13"
   },
   "open_browser_qa": [
     {
