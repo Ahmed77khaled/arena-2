@@ -25,14 +25,13 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "E4_A_CHATGPT_PREVIEW_PUBLICATION",
-    "status": "ci_deploy_success_live_verification_pending",
-    "run": 48413757594
+    "id": "VISUAL_POLISH_S09_S11_S12",
+    "status": "authorized_source_reviewed"
   },
   "next_candidate": {
-    "id": "E4_A_CHATGPT_PREVIEW_LIVE_VERIFY",
-    "status": "pending",
-    "description": "Check direct live source markers and assets, then user visual review. No S15."
+    "id": "VISUAL_POLISH_S09_S11_S12",
+    "status": "authorized",
+    "description": "Implement isolated candidate then QA."
   },
   "open_browser_qa": [
     {
@@ -1081,5 +1080,15 @@
     "final_selection": "user_only",
     "main_merge_authorized": false,
     "s15_authorized": false
+  },
+  "visual_polish_D48": {
+    "status": "authorized",
+    "base": "7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1",
+    "slides": [
+      9,
+      11,
+      12
+    ],
+    "codex": "temporarily unavailable user-reported until 01:10 Cairo"
   }
 }
