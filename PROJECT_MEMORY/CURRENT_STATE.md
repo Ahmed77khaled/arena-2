@@ -7,7 +7,7 @@
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
 | ChatGPT refined | `2279ba94cb3b115d36a17cca478207e8e153f198` |
 | Arena refined | `d2b41bd22ed12f87c44aa063abb9ac130c2f57ac` |
-| Preview main | `90353e9db381c3b5f19858feebe995af49e70392` |
+| Preview main | `37409a25bfc37a1c31c5d89c113d3bf106efa554` |
 
 These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48266402463](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48266402463), completed success; 50/50 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 
@@ -45,7 +45,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C12-04 — reduce nonessential text | Implemented, 50/50 each, deployed; visual review pending |
 | C12-05 — preserve/check packet & closing handoff | 8/8 browser cases passed; 51/51 code tests each; personal visual acceptance open |
 | C13-01 — expand forest visual | Deployed, 52/52 code tests each; browser QA 8/8 |
-| C13-02 — reduce side explanation | Source committed in both branches; deploy/QA pending |
+| C13-02 — reduce side explanation | Source corrected after first build failure; retry in progress |
 | C13-03 — align advantages/limitations layout | Pending |
 | C13-04 — preserve voting and animation | Pending |
 | C13-05 — preserve XGBoost handoff | Pending |
@@ -101,6 +101,8 @@ C13-02 source implemented. ChatGPT parent c3dfad2 → 9a8351afa375f4f443b5df1626
 Preview main e192c0f → 90353e9db381c3b5f19858feebe995af49e70392 README trigger; C13-02 deploy [48274730752](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48274730752) in progress. Production main untouched.
 
 First C13-02 build [48274730752](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48274730752) failed: ChatGPT 52/53, existing qa/test09.cjs requires Role in X-IDS; deployment skipped. Arena test not reached. Restored concise role teaching point in both variants rather than weakening original guard. ChatGPT c6b5ccb → ce5461e368df298a05cf24562a51a33c93257542 → 2279ba94cb3b115d36a17cca478207e8e153f198; Arena da966bb → 3af860cc1e2b401b63b1e9475ab0f7c9fa1a0fde → d2b41bd22ed12f87c44aa063abb9ac130c2f57ac. C13-02 new test now requires role, still excludes repeated stability/definition prose. Arena retained seven notes (not six); role lit at original 7.65. No timing, geometry or main changes. Retry required.
+
+C13-02 retry preview 90353e9 → 37409a25bfc37a1c31c5d89c113d3bf106efa554; [48275047097](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48275047097) in progress. Latest successful deployment remains C13-01 until retry success confirmed.
 
 ## Outstanding / constraints
 
