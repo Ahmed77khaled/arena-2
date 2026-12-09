@@ -745,5 +745,13 @@
       "raw_dataset_available": false
     },
     "scope": "No source edits or S15; do not conflict with active Codex/Arena S14 tasks"
+  },
+  "system_design_review": {
+    "status": "proposed_awaiting_existing_zip",
+    "purpose": "Update system design for external colleague implementing an interactive dashboard",
+    "approach": "Review existing design first, compare against primary ML source, preserve useful content and revise/rebuild only where justified",
+    "source_sha": "b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2",
+    "scope": "Design documentation and implementation handoff only; no dashboard coding, no original ML or presentation changes",
+    "zip_received": false
   }
 }
