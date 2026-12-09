@@ -2,6 +2,8 @@
 
 ## Latest Arena correction import
 
+Exact correction 11ffeb5 deployment 48379124127 verified successful: ChatGPT 67/67, Arena 82/82, artifact 16323102856. Browser QA 48379029766 still in progress at check. Visual acceptance pending.
+
 Received actual slide14-fixes.bundle (2058 bytes, SHA256 8599c0ed38be33b19e9069533f86a20b2d824c49a03da96b2220f7eda1df088e) and slide14-fixes.patch (7985 bytes, SHA256 e13a877cfa3e09ecb27b5f9f716d0a9c233b3ad2b391648f76f692ff73643a2c). Bundle head and patch header both 11ffeb515b207154a11bbc0770ce4f26fc38e267; parent aed5415. Exact import successful 48378922563, import workflow commit 4d960f5d2e69c03291b865dc0299a0fcbe4560d5. Earlier attempts 48378689776 stopped at a whitespace-only added line, 48378838673 workflow quoting error; narrowly allowed exact known whitespace and preserved original commit. Remote compare confirms one commit ahead, zero behind, four expected files only (+64/-33). QA harness updated to measure one actual moving marker's visible travel and final alignment (including reduced motion), distinguish title/SVG wrapper overlap from sampled painted title collisions, retain all other checks. QA commit 720a4efe9cfe922bfc480594d7bb9d9d4f1c1146 run 48379029766 in progress; preview 8fb25fa471d84436d93920cc8296b4b6a6579fdc deploy 48379124127 in progress. Existing verified live Arena remains aed5415 until deployment verified. Patch has potential SMIL clock/replay/reduced-state issues requiring runtime evidence; do not claim success yet. ChatGPT unchanged, S15 not started.
 
 ## Historical pending Arena correction report

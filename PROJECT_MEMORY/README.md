@@ -1,6 +1,6 @@
 # X-IDS | Project Memory — START HERE
 
-**Latest verified checkpoint: 2026-12-09 — Both variants 14/24. ChatGPT ec6c663 67/67 code, 6/6 browser. Arena exact correction 11ffeb5 imported; new deployment and six-profile browser QA in progress. Previous deployed aed5415 had browser 0/6. S15 not started.**
+**Latest verified checkpoint: 2026-12-09 — Both variants 14/24. ChatGPT ec6c663 67/67 code, 6/6 browser. Arena exact correction 11ffeb5 imported; deployment successful (82/82 Arena code tests), six-profile browser QA in progress. Previous deployed aed5415 had browser 0/6. S15 not started.**
 
 This is the canonical handoff for the X-IDS presentation. Read this file first in every new chat or agent session. This branch is a documentation reference, NOT a working presentation branch. Its inherited source is historical; fetch the current working branches instead. Never merge this branch into production.
 
