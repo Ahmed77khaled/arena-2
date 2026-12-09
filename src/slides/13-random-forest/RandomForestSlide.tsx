@@ -21,16 +21,6 @@ export function RandomForestSlide({ active }: { active: boolean }) {
 
       <RandomForestViz />
 
-      <div className="rf-explainer reveal" style={at(2.8)}>
-        <h3>Bootstrap Sampling</h3>
-        <p>Resample rows with replacement.</p>
-        <h3>Random Feature Selection</h3>
-        <p>Random feature subset per split.</p>
-        <h3>Majority Voting</h3>
-        <p>Most votes win here.</p>
-        <span className="rf-role">Role in X-IDS: comparison model.</span>
-      </div>
-
       <div className="rf-comparison rf-advantages reveal" style={at(2.8)}>
         <h3>Advantages</h3>
         <p>More stable; less overfitting, typically.</p>
