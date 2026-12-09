@@ -18,7 +18,7 @@
     },
     "preview": {
       "branch": "main",
-      "sha": "07de6261088bc747394f579ace701d0f364e97b5"
+      "sha": "5b60b8ce87d2e3d2adb26f550760d4b26ac8df61"
     }
   },
   "planned_slides": 24,
@@ -65,7 +65,9 @@
     "chatgpt": "db83ae2e176874c748ff85afa5a89d914cc314ee",
     "arena": "3aca35530b90a57092d5fef8c15211ff044a16f4",
     "validation": "pending",
-    "next_action": "Deploy C13-05 and repeat temporal/geometry QA"
+    "next_action": "Deploy C13-05 and repeat temporal/geometry QA",
+    "deploy_run_id": 48279999282,
+    "deploy_status": "in_progress"
   },
   "open_browser_qa": [
     {
