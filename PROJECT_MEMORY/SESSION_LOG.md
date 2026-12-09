@@ -455,3 +455,6 @@ D48 isolated candidate ee323e11e26c862585f427cff639b6c5228de68e (parent 7e1f8ca)
 
 
 D48 QA-only branch qa/d48-visual-polish in preview repo created at 60453041970a9f57690f8acbe525864cad6051cc. Pins source ee323e1; build plus static regression, Chromium 18 changed-slide cases across six profiles; checks actual SVG branch/card collision sampling, chart/heading and policy geometry, computed train/test widths, clipping, and browser errors; captures screenshots and report. Run 48416611316 status in_progress. No deployment, canonical integration or success claim. Notion candidate checkpoint repaired and verified before execution.
+
+
+D48 QA checkpoint: run 48416611316, job 148706312302, exact candidate build/static step successful and Playwright/Chromium installation successful; Measure changed slides is in progress at last check, results not available. No candidate integration or publication. E4-A direct HTTP verification attempt via web reader could not access root or source-commit.txt (including arena-refined); not evidence of a site outage. CI publication success remains confirmed, independent live HTTP verification pending. No source or deployment changes; Codex not used.
