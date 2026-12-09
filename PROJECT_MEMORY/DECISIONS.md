@@ -46,7 +46,7 @@ The status of each decision matters. A meeting idea is not permission to impleme
 
 | D-28 | Continue D2 using supplied presentation as documentation; correct roster and terminology, replace contradictory label-merging card with reported cleaned-data outcome. Defer notebook-dependent claims and preserve all animation/geometry. | Implemented; browser QA 6/6 |
 
-| D-29 | Use short display names while preserving canonical roster; compact S05/S09 takeaways, one-second S05/S06 handoff, reposition S12/S13 comparison cards as requested. | Deployed; 61/61 code tests each; browser QA pending |
+| D-29 | Use short display names while preserving canonical roster; compact S05/S09 takeaways, one-second S05/S06 handoff, reposition S12/S13 comparison cards as requested. | Handoff verified; Arena mobile S05 clearance correction committed; retry pending |
 
 ## Open decisions
 
