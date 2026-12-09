@@ -476,3 +476,7 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | ChatGPT | 11aceb2 | 47642e35dab6671e3cca841d25f1286c9680db0a | From Error to Detection story pass |
 | Preview | cfb78d2 | 0c05f5e1d351c17e95aa73d62805d79903623251 | Deploy 48327600375 pending |
 | Preview QA | f0d34c6 | 5cd195449e0ce8d55598aaa4bc141cd4c500d175 | Browser 48327555826 pending |
+
+| ChatGPT | 47642e3 | dfcf89413563204464afb97562dff7b2970dd098 | Audience-facing simplification |
+| Preview | 0c05f5e | b388c6bd1d372937dc7e86186928eb73704f5f1b | Deploy 48329081191 pending |
+| Preview QA | 5cd1954 | 1901f2cbca410d0286109a2001d71f9a399a9ebb | Browser 48329025848 pending |

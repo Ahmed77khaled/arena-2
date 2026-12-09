@@ -10,7 +10,7 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "47642e35dab6671e3cca841d25f1286c9680db0a"
+      "sha": "dfcf89413563204464afb97562dff7b2970dd098"
     },
     "arena": {
       "branch": "arena/readability-review",
@@ -18,23 +18,23 @@
     },
     "preview": {
       "branch": "main",
-      "sha": "0c05f5e1d351c17e95aa73d62805d79903623251"
+      "sha": "b388c6bd1d372937dc7e86186928eb73704f5f1b"
     }
   },
   "planned_slides": 24,
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "S14_STORY_COMBINED",
-    "description": "Approved story pass and combined Arena correction",
-    "status": "chatgpt_committed_qa_pending_arena_delegated",
-    "source_sha": "47642e35dab6671e3cca841d25f1286c9680db0a",
-    "deploy_run_id": 48327600375,
-    "qa_run_id": 48327555826
+    "id": "S14_AUDIENCE_SIMPLIFICATION",
+    "description": "Reduce visible copy and preserve visual storyline",
+    "status": "committed_qa_pending",
+    "source_sha": "dfcf89413563204464afb97562dff7b2970dd098",
+    "deploy_run_id": 48329081191,
+    "qa_run_id": 48329025848
   },
   "next_candidate": {
     "id": "S14_COMBINED_REVIEW",
-    "description": "Verify new ChatGPT deployment and browser QA, receive and verify Arena combined revision, obtain user review before S15",
+    "description": "Verify simplified ChatGPT deploy/browser results; receive and verify Arena corrected simplified version before S15",
     "status": "pending",
     "requires_user_instruction": true
   },
@@ -273,7 +273,7 @@
     },
     "local_download_verification": "outer and inner CRC, SHA256 manifest and source marker verified"
   },
-  "phase_e": "s14_combined_story_and_correction_in_progress",
+  "phase_e": "s14_audience_simplification_pending_qa_arena_delegated",
   "qa_branch_disposition": {
     "reviewed": [
       "qa/phase-d5-desktop-diagnosis",
@@ -334,10 +334,27 @@
         "sha": "47642e35dab6671e3cca841d25f1286c9680db0a",
         "parent": "11aceb20120af71c74164f504d4924f5039b6d09",
         "design": "From Error to Detection",
-        "status": "committed_deploy_qa_pending",
+        "status": "deployed_browser_passed",
         "deploy_run": 48327600375,
         "qa_run": 48327555826,
-        "qa_commit": "5cd195449e0ce8d55598aaa4bc141cd4c500d175"
+        "qa_commit": "5cd195449e0ce8d55598aaa4bc141cd4c500d175",
+        "code_tests": {
+          "passed": 66,
+          "total": 66
+        },
+        "qa_cases": {
+          "passed": 6,
+          "total": 6
+        },
+        "deploy_artifact": 16295463800,
+        "qa_artifact": 16298000704
+      },
+      "audience_revision": {
+        "sha": "dfcf89413563204464afb97562dff7b2970dd098",
+        "status": "committed_deploy_qa_pending",
+        "deploy_run": 48329081191,
+        "qa_run": 48329025848,
+        "qa_commit": "1901f2cbca410d0286109a2001d71f9a399a9ebb"
       }
     },
     "arena": {
@@ -407,7 +424,7 @@
       "visual_acceptance": "not yet",
       "combined_revision": {
         "status": "delegated",
-        "scope": "previous geometry/footer/timeout fixes plus approved From Error to Detection scenario and animated score rail"
+        "scope": "previous geometry/footer/timeout fixes plus approved From Error to Detection scenario and animated score rail; simplified public-facing copy and three story beats"
       }
     }
   },
