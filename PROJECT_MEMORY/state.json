@@ -10,7 +10,7 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "c09ac186552c93931eb0dfda7b8c61d1cb0a00a4"
+      "sha": "598bab6afc48bb6e7363e0c0010db0fe1f5d4759"
     },
     "arena": {
       "branch": "arena/readability-review",
@@ -46,8 +46,8 @@
   "next_candidate": {
     "id": "C12-05",
     "description": "Review S12 rendered clearance, packet and closing handoff before S13 polish",
-    "requires_user_instruction": true,
-    "status": "review_complete_mobile_issues_open",
+    "requires_user_instruction": false,
+    "status": "mobile_fix_in_progress",
     "artifact_id": 16264153365,
     "qa_branch": "qa/c12-05-decision-tree",
     "qa_commit": "6337bc79daee46aef69439e43f8ce3a1bc7e2811",
@@ -76,7 +76,12 @@
       "passed": 1,
       "failed": 0
     },
-    "next_action": "Approve mobile-only S12 clearance correction; retest; user review before S13"
+    "next_action": "Apply same scoped fix to Arena, deploy both and retest",
+    "mobile_fix": {
+      "chatgpt": "598bab6afc48bb6e7363e0c0010db0fe1f5d4759",
+      "arena": null,
+      "validation": "pending"
+    }
   },
   "open_browser_qa": [
     {
