@@ -7,7 +7,7 @@
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
 | ChatGPT refined | `7f661e8b1c4be99ea23e1c9d24ce28b4be95699a` |
 | Arena refined | `645f690fd1c4d68734a7a25987e40b1503c7118f` |
-| Preview main | `1464b05ce970b99893ea38f4ddafd3df84211e66` |
+| Preview main | `07de6261088bc747394f579ace701d0f364e97b5` |
 
 These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48266402463](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48266402463), completed success; 50/50 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 
@@ -123,6 +123,8 @@ C13-03 rail correction deploy [48277957813](https://github.com/Ahmed77khaled/are
 C13-03 final retry [48278155319](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48278155319) passed 8/8, all 15 checks per case, no errors. Artifact 16271070918. Arena rail/card clearance 85.36px at 1440x810, 31.94px at 844x390; no comparison overlaps. Source heads d7c9e23/bce88e6, preview 1464b05, original main e3efc19 unchanged. User authorized C13-04 motion review, preserve independent designs, geometry and result semantics. Personal visual/projector acceptance remains pending.
 
 C13-04 implemented after C13-03 browser gate 8/8. Inspection found final class/count could reveal before the five tally segments finish. ChatGPT parent d7c9e23 → 77397a2da1b705bec0e71b3a52f9ed2769a0ed7b (result clock) → d53fe31cd8794b49985ea9a4014fc269e56805c0 (CSS) → 7f661e8b1c4be99ea23e1c9d24ce28b4be95699a (test). Arena parent bce88e6 → fe7e24ac1e1ffb180a364b03732052a1ebaa5cea (result clock) → 0ebd32d657981e4491343e150a659a3c73d0c03f (result 6.9→7.12 logical seconds) → 761fe9cc58b7b4bb8a9397091e27799d8dc5c333 (CSS) → 645f690fd1c4d68734a7a25987e40b1503c7118f (test). Both hide uncounted meter segments and reveal complete result after last fill (ChatGPT 7.34→7.4; Arena 7.07→7.12), before unchanged question (8.2/7.7). No geometry, vote labels, question wording or other slide changes. New animations limited to no-preference; reduced motion retains final state. Source committed; build and temporal browser QA pending.
+
+C13-04 preview trigger 1464b05 → 07de6261088bc747394f579ace701d0f364e97b5; [deployment 48278976573](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48278976573) in progress. Latest successful deployment still C13-03 until checked.
 
 ## Outstanding / constraints
 
