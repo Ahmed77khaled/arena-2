@@ -25,13 +25,13 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "D48_BROWSER_QA",
-    "status": "first_run_failed_retry_authorized",
-    "run": 48416611316
+    "id": "D48_QA_RETRY",
+    "status": "workflow_committed",
+    "run": 48417540075
   },
   "next_candidate": {
-    "id": "D48_QA_RETRY",
-    "status": "authorized"
+    "id": "D48_QA_RETRY_RESULT",
+    "status": "pending"
   },
   "open_browser_qa": [
     {
@@ -1116,7 +1116,13 @@
       },
       "artifact": 16339253185,
       "artifact_sha256": "3cc8433538ec6e0cc12716268e80b88408666124bc87e9f0e43bff01d37c1943",
-      "retry_scope": "sequential foreground profiles, phase diagnostics, same assertions and exact source"
+      "retry_scope": "sequential foreground profiles, phase diagnostics, same assertions and exact source",
+      "retry": {
+        "sha": "e6ae8aabc4aa300c4931b7b362499b958eb07bdd",
+        "run": 48417540075,
+        "status": "in_progress",
+        "source": "ee323e11e26c862585f427cff639b6c5228de68e"
+      }
     }
   }
 }
