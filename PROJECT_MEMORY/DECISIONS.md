@@ -48,7 +48,7 @@ The status of each decision matters. A meeting idea is not permission to impleme
 
 | D-29 | Use short display names while preserving canonical roster; compact S05/S09 takeaways, one-second S05/S06 handoff, reposition S12/S13 comparison cards as requested. | Implemented; final browser QA 6/6 and handoff timing passed |
 
-| D-30 | D3: audit natural playback of first 13 slides on frozen versions, including reduced motion and teaching clocks; correct only confirmed defects, retain user-led navigation and distinct designs. | Authorized; audit in progress |
+| D-30 | D3: audit natural playback of first 13 slides on frozen versions, including reduced motion and teaching clocks; correct only confirmed defects, retain user-led navigation and distinct designs. | Authorized; first run in-slide checks passed, opening-gate QA corrected; retry in progress |
 
 ## Open decisions
 
