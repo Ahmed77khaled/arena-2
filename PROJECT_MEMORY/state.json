@@ -33,9 +33,9 @@
     "qa_run_id": 48315235161
   },
   "next_candidate": {
-    "id": "S14_ARENA_SOURCE",
-    "description": "Obtain exact pushed Arena commit or patch/bundle, inspect implementation against revised brief, then build/deploy and targeted browser QA before S15",
-    "status": "awaiting_source",
+    "id": "S14_ARENA_ARTIFACT",
+    "description": "Receive actual bundle or patch, verify exact source and ancestry, then integrate/build/deploy/browser QA",
+    "status": "awaiting_file_upload",
     "requires_user_instruction": true
   },
   "open_browser_qa": [
@@ -273,7 +273,7 @@
     },
     "local_download_verification": "outer and inner CRC, SHA256 manifest and source marker verified"
   },
-  "phase_e": "s14_chatgpt_accepted_arena_local_handoff_unpushed",
+  "phase_e": "s14_chatgpt_accepted_arena_artifact_transfer_pending",
   "qa_branch_disposition": {
     "reviewed": [
       "qa/phase-d5-desktop-diagnosis",
@@ -331,14 +331,14 @@
       "design": "Progressive Error Correction + Animated Prediction Indicator"
     },
     "arena": {
-      "status": "local_handoff_reported_source_unavailable",
+      "status": "push_failed_bundle_not_received",
       "sha": "adaf9a016c0552ea03cb32b00705e07dc8e2590e",
       "implemented_slides": 13,
       "prompt": "Revised progressive correction brief delivered; implementation not yet received",
       "local_report": {
         "short_sha": "883b53a",
         "claimed_branch": "arena/readability-review",
-        "claimed_changed_files": 16,
+        "claimed_changed_files": 17,
         "claimed_static_tests": {
           "passed": 17,
           "total": 17
@@ -349,7 +349,15 @@
         "github_commit_lookup": 422,
         "handoff_file_lookup": 404,
         "design_conformance": "not_verified",
-        "source_available": false
+        "source_available": false,
+        "full_implementation_sha": "883b53a91c62b1c1c02308cbce58285495f69e9b",
+        "full_head_sha": "b7a68d087988cd500cf1492059cffdc31f5e290f",
+        "push_status": "failed_no_credentials",
+        "reported_artifacts": [
+          "slide14-implementation.bundle",
+          "slide14-implementation.patch"
+        ],
+        "artifacts_received": false
       }
     }
   }
