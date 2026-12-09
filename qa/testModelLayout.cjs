@@ -4,7 +4,7 @@ const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const read = name => readFileSync(join(__dirname, '..', 'src/slides/12-dt', name), 'utf8');
 
-test('C12-01 expands the existing tree lane symmetrically without entering the projector rail', () => {
+test('C12-01/04 retains the enlarged span and centres the diagram', () => {
   const viz = read('DecisionTreeViz.tsx');
   const nodes = Object.fromEntries([...viz.matchAll(/const (ROOT|DL|DR|LL|LR|RL|RR) = \{ x: (\d+), y: (\d+), r: (\d+) \};/g)].map(([,name,x,y,r]) => [name,{x:+x,y:+y,r:+r}]));
   assert.equal(Object.keys(nodes).length, 7);
@@ -14,13 +14,14 @@ test('C12-01 expands the existing tree lane symmetrically without entering the p
   assert.equal(ROOT.x, (DL.x + DR.x) / 2);
   assert.equal(LL.y - ROOT.y, 370);
   assert.deepEqual([LL.y,LR.y,RL.y,RR.y], [550,550,550,550]);
-  assert.ok(RR.x + RR.r < 1440 * .772, 'right leaf must clear the projector rail');
+  assert.equal(ROOT.x,720);
+  assert.equal(LL.x,1440-RR.x);
   assert.ok(RR.y + RR.r < 580, 'right leaf must clear the result caption');
-  assert.deepEqual([ROOT.x,ROOT.y,DL.x,DL.y,DR.x,DR.y,LL.x,LR.x,RL.x,RR.x],[640,180,365,340,915,340,190,540,740,1090]);
+  assert.deepEqual([ROOT.x,ROOT.y,DL.x,DL.y,DR.x,DR.y,LL.x,LR.x,RL.x,RR.x],[720,180,445,340,995,340,270,620,820,1170]);
 });
 test('C12-01 keeps seed and packet aligned with the enlarged tree and preserves the handoff', () => {
   const viz=read('DecisionTreeViz.tsx'), slide=read('DecisionTreeSlide.tsx');
-  assert.match(slide, /className="dt-seed" style=\{\{ left: pctX\(640\), top: pctY\(180\)/);
+  assert.match(slide, /className="dt-seed" style=\{\{ left: pctX\(720\), top: pctY\(180\)/);
   assert.ok(viz.includes('export const DT_ROUTE = `M${ROOT.x} ${ROOT.y} L${DR.x} ${DR.y} L${RR.x} ${RR.y}`;'));
   assert.ok(viz.includes('offsetPath: `path("${DT_ROUTE}")`'));
   assert.match(viz, /"--at": "6\.0s"/);
@@ -36,17 +37,17 @@ test('C12-02 enlarges all seven nodes while preserving anchors and stroke cleara
   const nodes=Object.fromEntries([...viz.matchAll(/const (ROOT|DL|DR|LL|LR|RL|RR) = \{ x: (\d+), y: (\d+), r: (\d+) \};/g)].map(([,name,x,y,r])=>[name,{x:+x,y:+y,r:+r}]));
   const {ROOT,DL,DR,LL,LR,RL,RR}=nodes;
   assert.deepEqual([ROOT.r,DL.r,DR.r,LL.r,LR.r,RL.r,RR.r],[34,26,26,18,18,18,18]);
-  assert.ok(RR.x+RR.r+1.75 < 1440*.772);
+  assert.ok(RR.x+RR.r+1.75 < 1440);
   assert.ok(RR.y+RR.r+1.75 < 580);
   for(const a of Object.values(nodes))for(const b of Object.values(nodes))if(a!==b)assert.ok(Math.hypot(a.x-b.x,a.y-b.y)>a.r+b.r+3.5);
 });
-test('C12-02 increases root label and all four structural callouts without changing wording or reveal times', () => {
+test('C12-02 increases root label and all four structural callouts while preserving the structural concepts and reveal times', () => {
   const viz=read('DecisionTreeViz.tsx'), slide=read('DecisionTreeSlide.tsx');
   assert.match(viz,/className="dt-nlabel" style=\{\{ font: "700 18px Arial, sans-serif"/);
   assert.match(slide,/fontSize: "max\(9px, 1\.5cqw\)"/);
   assert.match(slide,/fontWeight: 700, lineHeight: 1\.15/);
   assert.equal((slide.match(/className="dt-callout reveal" style=\{\{ \.\.\.calloutType, \.\.\.at\(/g)||[]).length,4);
-  for(const [time,phrase] of [[2.6,'Root Node — first question.'],[2.9,'Decision Nodes — ask yes/no questions.'],[3.2,'Branches — possible answers.'],[3.5,'Leaf Nodes — final class.']]) {
+  for(const [time,phrase] of [[2.6,'Root Node — first question.'],[2.9,'Ask Yes/No questions'],[3.2,'Branches — possible answers.'],[3.5,'Leaf Nodes — final class.']]) {
     assert.ok(slide.includes('...calloutType, ...at('+time+')'));
     assert.ok(slide.includes(phrase));
   }
@@ -56,15 +57,15 @@ test('C12-02 increases root label and all four structural callouts without chang
 test('C12-03 places advantages and limitations in matched independent side columns', () => {
   const slide=read('DecisionTreeSlide.tsx');
   const cards=[...slide.matchAll(/className="dt-panel dt-comparison dt-(advantages|limitations) reveal" style=\{\{ \.\.\.at\(3\.0\), left: pctX\((\d+)\), top: pctY\((\d+)\), width: pctX\((\d+)\) \}\}/g)].map(([,kind,x,y,w])=>({kind,x:+x,y:+y,w:+w}));
-  assert.deepEqual(cards,[{kind:'advantages',x:72,y:220,w:256},{kind:'limitations',x:1112,y:220,w:256}]);
+  assert.deepEqual(cards,[{kind:'advantages',x:72,y:285,w:256},{kind:'limitations',x:1112,y:285,w:256}]);
   assert.equal(cards[0].x,1440-cards[1].x-cards[1].w);
-  assert.ok(cards[0].x+cards[0].w < 365-26);
-  assert.ok(cards[1].x > 1090+18+1.75);
+  assert.ok(cards[0].x+cards[0].w < 445-26);
+  assert.ok(cards[1].x > 995+26);
   const css=readFileSync(join(__dirname,'../src/shared/styles/projector-layout-d.css'),'utf8');
   assert.doesNotMatch(css,/\.dt-panel\s*\{[^}]*left:[^}]*!important/);
   assert.match(css,/\.dt-comparison\s*\{\s*box-sizing: border-box;/);
 });
-test('C12-03 retains original explanatory copy and keeps each heading with its own bullet list', () => {
+test('C12-03/04 keeps each heading with its own bullet list and removes secondary paragraphs', () => {
   const slide=read('DecisionTreeSlide.tsx');
   const left=slide.split('dt-advantages reveal')[1].split('</div>')[0];
   const right=slide.split('dt-limitations reveal')[1].split('</div>')[0];
@@ -72,6 +73,17 @@ test('C12-03 retains original explanatory copy and keeps each heading with its o
   assert.doesNotMatch(left,/<h4>Limitations<\/h4>/);
   assert.match(right,/<h4>Limitations<\/h4>[\s\S]*Can memorise training data \(overfit\)\.[\s\S]*Small data changes can alter the tree\./);
   assert.doesNotMatch(right,/<h4>Advantages<\/h4>/);
-  assert.match(right,/A tree asks simple questions about traffic until it reaches a decision\./);
-  assert.match(right,/Role in X-IDS: baseline model\./);
+  assert.doesNotMatch(slide,/A tree asks simple questions|Role in X-IDS: baseline model/);
+});
+
+test('C12-04 keeps subtitle and decision callout in separate lanes and preserves the example', () => {
+  const slide=read('DecisionTreeSlide.tsx');
+  assert.match(slide,/One Tree\. One Decision\./);
+  assert.match(slide,/top: pctY\(440\), width: pctX\(240\), maxWidth: "none"/);
+  assert.match(slide,/<span className="dt-decision-name">Decision Nodes<\/span>\s*<span className="dt-decision-detail">Ask Yes\/No questions<\/span>/);
+  assert.equal((slide.match(/top: pctY\(285\), width: pctX\(256\)/g)||[]).length,2);
+  assert.match(slide,/left: pctX\(990\), top: pctY\(580\), width: pctX\(360\)/);
+  assert.match(slide,/RST Flag Count &gt; 0\?/);
+  assert.match(slide,/Bwd Packet Length Max &gt; threshold\?/);
+  assert.match(slide,/Illustrative Example → BENIGN/);
 });

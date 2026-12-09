@@ -14,17 +14,16 @@ import { CSSProperties } from "react";
 
 const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
 
-/* C12-01: spread the tree within the existing diagram lane; keep the right rail clear.
-   The root is centred between the outer leaves; every branch and the packet route
-   still derive from these same anchors. C12-02 increases node radii only;
-   positions and animation timings remain unchanged. */
-const ROOT = { x: 640, y: 180, r: 34 };
-const DL = { x: 365, y: 340, r: 26 };
-const DR = { x: 915, y: 340, r: 26 };
-const LL = { x: 190, y: 550, r: 18 };
-const LR = { x: 540, y: 550, r: 18 };
-const RL = { x: 740, y: 550, r: 18 };
-const RR = { x: 1090, y: 550, r: 18 };
+/* C12-04: translate the entire C12-01/02 tree 80 units right to centre it.
+   Preserve spacing, node radii and animation timings. Every branch and packet
+   route derives from these same anchors. */
+const ROOT = { x: 720, y: 180, r: 34 };
+const DL = { x: 445, y: 340, r: 26 };
+const DR = { x: 995, y: 340, r: 26 };
+const LL = { x: 270, y: 550, r: 18 };
+const LR = { x: 620, y: 550, r: 18 };
+const RL = { x: 820, y: 550, r: 18 };
+const RR = { x: 1170, y: 550, r: 18 };
 
 const B_ROOT_DL = `M${ROOT.x} ${ROOT.y} L${DL.x} ${DL.y}`;
 const B_ROOT_DR = `M${ROOT.x} ${ROOT.y} L${DR.x} ${DR.y}`;

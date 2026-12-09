@@ -36,7 +36,7 @@
   .frame .dt-slide .dt-cond { font-size: 1.2cqw; line-height: 1.15; white-space: normal; padding: .35cqw .5cqw; }
   .frame .dt-slide .dt-cond:nth-of-type(9) { max-width: 20.5%; }
   .frame .dt-slide .dt-cond { max-width: 20.5%; }
-  .frame .dt-slide .dt-class { left: 65% !important; width: 30% !important; }
+  .frame .dt-slide .dt-class { box-sizing: border-box; }
   .frame .dt-slide .dt-class strong { font-size: 1.42cqw; }
   .frame .dt-slide .dt-class span { font-size: 1.12cqw; line-height: 1.15; }
   .frame .dt-slide .dt-question { left: 22% !important; width: 56% !important; top: 81% !important; font: 700 2.08cqw/1.14 Arial,sans-serif; padding: .62cqw .8cqw; }
@@ -69,9 +69,17 @@
   font: 700 1.5cqw/1.12 Arial, sans-serif;
   margin: 0 0 .22cqw;
 }
-.frame .dt-slide .dt-comparison .dt-def {
-  margin-top: .65cqw;
-  padding-top: .45cqw;
-  border-top: 1px solid #4b9bb344;
+.frame .dt-slide .dt-decision-name,
+.frame .dt-slide .dt-decision-detail { display: block; }
+.frame .dt-slide .dt-decision-detail {
+  margin-top: .2cqw;
+  font-size: max(8px, 1.25cqw);
+  font-weight: 500;
+  color: var(--projector-secondary, #d4e4ef);
 }
-.frame .dt-slide .dt-comparison .dt-role { margin: .4cqw 0 0; }
+.frame .dt-slide .dt-cond {
+  box-sizing: border-box;
+  white-space: normal;
+  line-height: 1.15;
+  font-size: max(8px, 1.05cqw);
+}
