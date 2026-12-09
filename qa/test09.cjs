@@ -61,3 +61,24 @@ test('Random Forest has replaying staged animations and a reduced-motion final s
   assert.match(css, /\.frame\[data-slide="rf"\] \.network-mesh/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.rf-tree/);
 });
+
+test('S14 is the next and only new slide, with an independent component and existing navigation', async () => {
+  const { slides, plannedSlideCount } = await import(pathToFileURL(join(root, 'src/deck.ts')).href);
+  assert.equal(slides.length,14); assert.equal(plannedSlideCount,24);
+  assert.deepEqual(slides.slice(11).map(s=>s.id),['dt','rf','xgb']);
+  assert.match(read('src/scene.tsx'), /<XGBoostSlide active=\{deck\.slide\.id === "xgb"\}/);
+  assert.match(read('src/scene.tsx'), /<DeckBar position=\{13\}/);
+});
+test('S14 illustrative signed scores accumulate correctly and select the largest toy class score', async () => {
+  const { SCORE_STEPS, FINAL_SCORES, EXAMPLE_CLASS, signedScore } = await import(pathToFileURL(join(root,'src/slides/14-xgboost/boostDemo.ts')).href);
+  assert.deepEqual(SCORE_STEPS,[-10,-2,4,10]);
+  assert.deepEqual(FINAL_SCORES,{BENIGN:-10,PORTSCAN:10});
+  assert.equal(EXAMPLE_CLASS,'PORTSCAN'); assert.equal(signedScore(-2),'−0.2');
+});
+test('S14 separates training and prediction, labels toy scores, replays and settles under reduced motion',()=>{
+  const slide=read('src/slides/14-xgboost/XGBoostSlide.tsx'), css=read('src/slides/14-xgboost/styles.css');
+  for(const phrase of ['TRAINING','loss gradients','PREDICTION','not probabilities or actual X-IDS results','Advantages','Limitations','Deployed classifier']) assert.ok(slide.includes(phrase));
+  assert.match(css,/\.slide\[data-active="true"\] \.xgb-stage/);
+  assert.match(css,/@media \(prefers-reduced-motion:reduce\)/);
+  assert.match(slide,/STAGE_TIMES = \[1\.7, 3\.15, 4\.6\]/);
+});

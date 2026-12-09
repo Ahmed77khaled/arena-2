@@ -13,6 +13,7 @@ export const slides = [
   { id: 'ml', title: 'Machine Learning Approach', transition: 'gather' },
   { id: 'dt', title: 'Decision Tree', transition: 'gather' },
   { id: 'rf', title: 'Random Forest', transition: 'distribute' },
+  { id: 'xgb', title: 'XGBoost', transition: 'gather' },
 ] as const;
 
 export type Member = {
