@@ -205,7 +205,10 @@
     "network_experiment": {
       "commit": "3fc44a3b2fc92d07c4f91ebcdd911e4ba7805858",
       "run_id": 48307669315,
-      "status": "in_progress"
+      "status": "retry_in_progress",
+      "initial_arena_job": "failed_navigation_wait_before_metrics",
+      "retry_commit": "09160fcded06237b4e5f0739fcf408991e80f319",
+      "retry_run": 48308116001
     }
   }
 }
