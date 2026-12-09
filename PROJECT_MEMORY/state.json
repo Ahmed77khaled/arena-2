@@ -25,9 +25,8 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "CONTINUATION_RECONCILE_AND_DASHBOARD_REVIEW",
-    "status": "checkpoint_verified_design_review_in_progress",
-    "deploy_run_id": 48392671462
+    "id": "DASHBOARD_DESIGN_HANDOFF",
+    "status": "approved_in_progress"
   },
   "next_candidate": {
     "id": "DASHBOARD_DESIGN_HANDOFF",
@@ -751,7 +750,7 @@
     "scope": "No source edits or S15; do not conflict with active Codex/Arena S14 tasks"
   },
   "system_design_review": {
-    "status": "zip_received_audited_update_authorized",
+    "status": "approved_in_progress",
     "purpose": "Update system design for external colleague implementing an interactive dashboard",
     "approach": "Review existing design first, compare against primary ML source, preserve useful content and revise/rebuild only where justified",
     "source_sha": "b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2",
@@ -763,6 +762,8 @@
       "DESIGN-SYSTEM.md",
       "xids-theme.css",
       "xids-mark.svg"
-    ]
+    ],
+    "decision": "D-44",
+    "approved_scope": "Audit and update reference, gap analysis, architecture/UI/API docs, acceptance checklist and implementation prompt, portable ZIP; external colleague implements"
   }
 }
