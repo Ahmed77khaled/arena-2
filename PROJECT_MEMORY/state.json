@@ -25,8 +25,8 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "D49_INTEGRATION",
-    "status": "completed_verified"
+    "id": "D49_PREVIEW_PUBLICATION",
+    "status": "authorized_preflight_passed"
   },
   "next_candidate": {
     "id": "D49_PREVIEW_PUBLICATION",
@@ -1263,10 +1263,14 @@
       "preview_main_unchanged": true
     },
     "publication": {
-      "status": "pending",
+      "status": "authorized",
       "currently_published_sha": "ee323e11e26c862585f427cff639b6c5228de68e",
       "baseline_artifact": 16342545616,
-      "baseline_sha256": "3e7af02937fc4424b4c25ec3b00b1788453aa09244de1fe88000293d005b5c76"
+      "baseline_sha256": "3e7af02937fc4424b4c25ec3b00b1788453aa09244de1fe88000293d005b5c76",
+      "target": "ac9f2acea188ac991251b8ed01e471d000960cbd",
+      "preview_parent": "34737d98e19fab02106f43e50a631367ce3c613a",
+      "expected_static": 72,
+      "frozen_file_count": 21
     }
   }
 }
