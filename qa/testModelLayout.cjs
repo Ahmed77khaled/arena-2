@@ -161,3 +161,15 @@ test('D1-F01 keeps mobile ML summary clear and restores wire registration withou
   assert.ok(slide.includes('Held out from training'));
   assert.ok(slide.includes('Start with one balanced Decision Tree, then compare it with Random Forest and XGBoost.'));
 });
+
+test('D1-F02 keeps the mobile logarithmic chart readable without changing data', () => {
+  const css=readFileSync(join(__dirname,'../src/shared/styles/analytical-polish.css'),'utf8').split('/* D1-F02:')[1];
+  const slide=readFileSync(join(__dirname,'../src/slides/10-imbalance/ImbalanceSlide.tsx'),'utf8');
+  assert.match(css, /@media \(max-width: 950px\) and \(orientation: landscape\)/);
+  assert.match(css, /\.im-rowlb \{ font: 600 20px/);
+  assert.match(css, /\.im-tick \{ font: 600 18px/);
+  assert.match(css, /\.im-cnote \{[^}]*top: 82\.7%;/);
+  assert.ok(slide.includes('Math.log10(n) - Math.log10(0.1)'));
+  assert.ok(slide.includes('314_095'));
+  assert.ok(slide.includes('10 example classes shown, not the full set of 27. Each axis step is ×10.'));
+});
