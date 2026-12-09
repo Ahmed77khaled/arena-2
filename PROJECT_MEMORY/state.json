@@ -18,7 +18,7 @@
     },
     "preview": {
       "branch": "main",
-      "sha": "1464b05ce970b99893ea38f4ddafd3df84211e66"
+      "sha": "07de6261088bc747394f579ace701d0f364e97b5"
     }
   },
   "planned_slides": 24,
@@ -83,7 +83,9 @@
     "chatgpt": "7f661e8b1c4be99ea23e1c9d24ce28b4be95699a",
     "arena": "645f690fd1c4d68734a7a25987e40b1503c7118f",
     "validation": "pending",
-    "next_action": "Deploy C13-04 and test real temporal sequence"
+    "next_action": "Deploy C13-04 and test real temporal sequence",
+    "deploy_run_id": 48278976573,
+    "deploy_status": "in_progress"
   },
   "open_browser_qa": [
     {
