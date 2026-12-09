@@ -25,43 +25,9 @@
   "implemented_slides": 13,
   "current_phase": "D",
   "last_task": {
-    "id": "D2-document-corrections",
-    "description": "Document-based content corrections S02/03/06/07/08/09",
-    "status": "browser_passed",
-    "requires_user_instruction": false,
-    "chatgpt": "6af166cb9a2532cf1c1b4c150e01669122d56b13",
-    "arena": "b12f6aadf7d1459afcecac56da5e6ab545fb9cef",
-    "deploy_run_id": 48289713376,
-    "deploy_status": "failure",
-    "next_action": "Verify D2 rendered content and screenshots; D3 motion review next",
-    "retry_deploy_run_id": 48289995852,
-    "retry_deploy_status": "success",
-    "artifact_id": 16274828957,
-    "code_tests": {
-      "chatgpt": {
-        "pass": 60,
-        "total": 60
-      },
-      "arena": {
-        "pass": 60,
-        "total": 60
-      }
-    },
-    "qa_commit": "741c2cb4e821a9f745df17c7191686ffc48bf2ee",
-    "qa_run_id": 48290231906,
-    "qa_status": "success",
-    "qa_cases": {
-      "total": 6,
-      "passed": 6,
-      "failed": 0
-    },
-    "screenshots": 78,
-    "results_artifact_id": 16277850151
-  },
-  "next_candidate": {
     "id": "D-user-refinement",
     "description": "Short names, compact takeaways, faster architecture handoff and S12/S13 card repositioning",
-    "status": "corrected_deployed_browser_pending",
+    "status": "browser_passed",
     "requires_user_instruction": false,
     "chatgpt": "ead8fcbf29a599b5f2c1d8f3bad4ed94b41b444f",
     "arena": "adaf9a016c0552ea03cb32b00705e07dc8e2590e",
@@ -86,17 +52,15 @@
     "qa_status": "failure",
     "qa_cases": {
       "total": 6,
-      "passed": 5,
-      "failed": 1
+      "passed": 6,
+      "failed": 0
     },
     "results_artifact_id": 16278959943,
     "measured_handoff_ms": {
-      "chatgpt": 975.7,
-      "arena": 990
+      "chatgpt": 988.2,
+      "arena": 991.2
     },
-    "issues": [
-      "Arena S05 mobile takeaway/footer collision; scoped CSS correction committed"
-    ],
+    "issues": [],
     "correction_deploy_run_id": 48295787990,
     "correction_deploy_status": "success",
     "correction_artifact_id": 16279229025,
@@ -112,7 +76,24 @@
     },
     "correction_qa_commit": "a579eb6005223cc026f3f96b70e7e9245e14c0a9",
     "correction_qa_run_id": 48295990940,
-    "correction_qa_status": "in_progress"
+    "correction_qa_status": "success",
+    "validation": "passed",
+    "correction_results_artifact_id": 16279289445,
+    "screenshots": 78
+  },
+  "next_candidate": {
+    "id": "D3",
+    "description": "Automatic animation and reduced-motion audit across first 13 slides",
+    "status": "evidence_in_progress",
+    "requires_user_instruction": false,
+    "source_deploy_run_id": 48295787990,
+    "source_artifact_id": 16279229025,
+    "qa_branch": "qa/phase-d3-motion-audit",
+    "qa_commit": "411bb3d6ccfe19afcb25964dd4d2b47219b9143f",
+    "qa_run_id": 48297128993,
+    "qa_status": "in_progress",
+    "expected_slide_states": 78,
+    "next_action": "Inspect completed D3 results, distinguish instrumentation from actual timing defects, record findings and scope corrections"
   },
   "open_browser_qa": [
     {
@@ -126,7 +107,7 @@
       "scope": "pacing and alignment"
     }
   ],
-  "phase_d": "d1_findings_recorded",
+  "phase_d": "d3_audit_in_progress",
   "slide14": "not_started",
   "main_merge_authorized": false,
   "final_selection": "user_only",
