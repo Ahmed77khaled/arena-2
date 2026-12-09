@@ -17,7 +17,7 @@ This is the canonical handoff for the X-IDS presentation. Read this file first i
 - Two independent previews, 13 implemented slides out of 24 planned.
 - C12-01 through C12-04: widened/centred tree, enlarged nodes, split and lowered comparison panels, two-line Decision Nodes label, redundant definition and baseline-role copy removed; latest build 50/50 code tests each; deployment succeeded.
 - Visual acceptance of C12-01 through C12-04 is still open. Do not mark them approved until checked.
-- **C12-05** complete: 8/8 browser cases passed, 51/51 code tests each, mobile overlap resolved in tested viewports. **C13-01** forest enlargement implemented in both source branches; deployed successfully (52/52 code tests each), browser QA 8/8 after scale correction. C13-02 text reduction deployed after restoring concise role; 53/53 code tests each, browser QA 8/8. C13-03 layout changes committed in both sources; deployment and QA pending. Personal visual/projector acceptance remains open.
+- **C12-05** complete: 8/8 browser cases passed, 51/51 code tests each, mobile overlap resolved in tested viewports. **C13-01** forest enlargement implemented in both source branches; deployed successfully (52/52 code tests each), browser QA 8/8 after scale correction. C13-02 text reduction deployed after restoring concise role; 53/53 code tests each, browser QA 8/8. C13-03 layout changes deployed; 54/54 code tests each, browser QA in progress. Personal visual/projector acceptance remains open.
 - Two earlier browser QA runs failed; deployment success does not resolve them.
 - No changes to main, no final comparison or selection by the assistant.
 
