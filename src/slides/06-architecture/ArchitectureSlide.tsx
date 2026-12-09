@@ -137,7 +137,7 @@ export function ArchitectureSlide() {
           return <g key={item.from} className="arch-handoff-dot" style={{
             "--from": `translate(${item.from}px,323px)`,
             "--to": `translate(${x+45}px,${y+CARD_H/2}px)`,
-            "--handoff-delay": `${i*.09}s`,
+            "--handoff-delay": `${i*.045}s`,
           } as CSSProperties}>
             <circle r="26" fill="none" stroke="#8aebff" strokeWidth="2"/>
             <circle r="5" fill="#a1f0ff"/>
