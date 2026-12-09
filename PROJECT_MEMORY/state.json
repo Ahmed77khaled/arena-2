@@ -10,61 +10,30 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "2d168021289eb4ecc45bb39ceb2853fd14fd452b"
+      "sha": "ef7e58a16285ca9cc72f5dc450111190b77c6305"
     },
     "arena": {
       "branch": "arena/readability-review",
-      "sha": "d11fbd6729accbe895f197c22825c0b2e63740bc"
+      "sha": "b12f6aadf7d1459afcecac56da5e6ab545fb9cef"
     },
     "preview": {
       "branch": "main",
-      "sha": "dbc392317eb1aee156b5fd55bd1288416d7edc6e"
+      "sha": "e79e0536c4930f9b688507490cb8f252da6b91e2"
     }
   },
   "planned_slides": 24,
   "implemented_slides": 13,
   "current_phase": "D",
   "last_task": {
-    "id": "S13-copy-removal+D1-F02",
-    "description": "Remove requested static S13 sections; improve S10 mobile chart typography",
-    "requires_user_instruction": false,
-    "status": "browser_passed",
-    "chatgpt": "8ee2ab201f1385155ce4c759deea332a16641383",
-    "arena": "9a2dfd073c0ed88ed05d08453f9d11e0a2efcb6e",
-    "validation": "passed",
-    "next_action": "Confirm deploy and browser results; then D2 scientific content review",
-    "deploy_run_id": 48285392490,
-    "deploy_status": "success",
-    "artifact_id": 16274346716,
-    "code_tests": {
-      "chatgpt": {
-        "pass": 58,
-        "total": 58
-      },
-      "arena": {
-        "pass": 58,
-        "total": 58
-      }
-    },
-    "qa_commit": "e1ff02611fb5ca03e19b40be75d03619d5cdad9d",
-    "qa_run_id": 48285503777,
-    "qa_status": "success",
-    "qa_cases": {
-      "total": 8,
-      "passed": 8,
-      "failed": 0
-    }
-  },
-  "next_candidate": {
     "id": "D1-user-visual-revision",
     "description": "Remove shared wordmark from all slides; rebalance S13 in both variants",
-    "status": "deployed_browser_pending",
+    "status": "browser_passed",
     "requires_user_instruction": false,
     "chatgpt": "2d168021289eb4ecc45bb39ceb2853fd14fd452b",
     "arena": "d11fbd6729accbe895f197c22825c0b2e63740bc",
     "deploy_run_id": 48287722843,
     "deploy_status": "failure",
-    "validation": "pending",
+    "validation": "passed",
     "next_action": "Check browser results and user visual review before resuming D2",
     "retry_deploy_run_id": 48288109768,
     "retry_deploy_status": "success",
@@ -81,7 +50,24 @@
     },
     "qa_commit": "7eb4bb25be6d632c0d611a653810567718435504",
     "qa_run_id": 48288356470,
-    "qa_status": "in_progress"
+    "qa_status": "success",
+    "qa_cases": {
+      "total": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "results_artifact_id": 16275727512
+  },
+  "next_candidate": {
+    "id": "D2-document-corrections",
+    "description": "Document-based content corrections S02/03/06/07/08/09",
+    "status": "source_committed",
+    "requires_user_instruction": false,
+    "chatgpt": "ef7e58a16285ca9cc72f5dc450111190b77c6305",
+    "arena": "b12f6aadf7d1459afcecac56da5e6ab545fb9cef",
+    "deploy_run_id": 48289713376,
+    "deploy_status": "in_progress",
+    "next_action": "Validate content and layout; D3 motion review next after validation"
   },
   "open_browser_qa": [
     {
@@ -137,12 +123,12 @@
         "slide": 2,
         "scope": "ChatGPT",
         "issue": "fifth member displayed name differs from Arena full name; verify approved roster",
-        "status": "content_review"
+        "status": "source_corrected"
       }
     ]
   },
   "d2_audit": {
-    "status": "paused_notebook_unavailable",
+    "status": "document_corrections_committed_notebook_verification_open",
     "findings": [
       "S02 display name discrepancy",
       "S03 flow definition",
