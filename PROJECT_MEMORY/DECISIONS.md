@@ -23,7 +23,7 @@ The status of each decision matters. A meeting idea is not permission to impleme
 ## Open decisions
 
 - S01 final corner text and any additional wow effect: do not assume approved.
-- S12 C12-02 node sizes and structural label typography implemented; visual approval remains open. Side-panel layout (C12-03) is the next incremental task.
+- S12 C12-02 node sizes and structural label typography and C12-03 side-panel split implemented; visual approval remains open. Exact text reductions (C12-04) are the next incremental task.
 - S13 exact side-text reduction and vote glow: decide in its own approved task.
 - Browser QA failure diagnosis, final projector results and backup checkpoint: verify rather than guess.
 - Final version selection: user only.

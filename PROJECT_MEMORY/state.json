@@ -10,42 +10,42 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "0befd47053d5cd0a642a08ff3c495f700a5636b1"
+      "sha": "60c9a358dbd89bcc375bf15e3daea5b412c37da2"
     },
     "arena": {
       "branch": "arena/readability-review",
-      "sha": "7825854c1f81dbb17a642288c6a384e77d53f8db"
+      "sha": "a01d574cf32a5bab2b65f58c30796bc06bc2333b"
     },
     "preview": {
       "branch": "main",
-      "sha": "56c123e7cd35b71e3304ee7c7cf5eb047dcdc41b"
+      "sha": "f76a788777b820c0ebeb0d237d963080bc8d7954"
     }
   },
   "planned_slides": 24,
   "implemented_slides": 13,
   "current_phase": "C",
   "last_task": {
-    "id": "C12-02",
+    "id": "C12-03",
     "implementation": "done",
     "code_tests": {
       "chatgpt": {
-        "pass": 47,
-        "total": 47
+        "pass": 49,
+        "total": 49
       },
       "arena": {
-        "pass": 47,
-        "total": 47
+        "pass": 49,
+        "total": 49
       }
     },
     "deployment": {
-      "run_id": 48264026976,
+      "run_id": 48265080554,
       "status": "success"
     },
     "visual_acceptance": "pending"
   },
   "next_candidate": {
-    "id": "C12-03",
-    "description": "Move advantages left and limitations right on Decision Tree",
+    "id": "C12-04",
+    "description": "Reduce nonessential text on Decision Tree, preserve scientific meaning and handoff",
     "requires_user_instruction": true
   },
   "open_browser_qa": [

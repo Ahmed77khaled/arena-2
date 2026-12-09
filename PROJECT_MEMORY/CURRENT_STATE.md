@@ -5,11 +5,11 @@
 | Ref | Verified SHA |
 |---|---|
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
-| ChatGPT refined | `0befd47053d5cd0a642a08ff3c495f700a5636b1` |
-| Arena refined | `7825854c1f81dbb17a642288c6a384e77d53f8db` |
-| Preview main | `56c123e7cd35b71e3304ee7c7cf5eb047dcdc41b` |
+| ChatGPT refined | `60c9a358dbd89bcc375bf15e3daea5b412c37da2` |
+| Arena refined | `a01d574cf32a5bab2b65f58c30796bc06bc2333b` |
+| Preview main | `f76a788777b820c0ebeb0d237d963080bc8d7954` |
 
-These are a snapshot, not a promise of latest state forever. Re-fetch before editing. Latest verified deploy: [48264026976](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48264026976), completed success; 47/47 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 and C12-02 have not been visually checked on browser/projector.
+These are a snapshot, not a promise of latest state forever. Re-fetch before editing. Latest verified deploy: [48265080554](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48265080554), completed success; 49/49 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-03 have not been visually checked on browser/projector.
 
 ## Presentation scope
 
@@ -28,7 +28,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | S09 Features (X) and Target (y) | Phase B separated 84 features, six excluded columns and target (27 classes); donut preserved; phone footer clearance. |
 | S10 Target Classes and Imbalance | Projector readability; no palette changes based solely on Dark Reader. |
 | S11 Machine Learning Approach | Phase B independent 80% training / 20% held-out testing routes, evaluation and model areas. |
-| S12 Decision Tree | C12-01 widened diagram; C12-02 enlarged nodes and labels; C12-03+ pending. |
+| S12 Decision Tree | C12-01 widened diagram; C12-02 enlarged nodes and labels; C12-03 split comparison columns; C12-04+ pending. |
 | S13 Random Forest | Implemented, variants differ; Phase C polish not started. |
 | S14–S24 | Planned, do not start until first 13 reviewed and user approves. S14 intended XGBoost. |
 
@@ -41,8 +41,8 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | Micro-polish S04/S05/S06/S09 | Implemented/deployed; browser QA failed, recheck open |
 | C12-01 — enlarge tree | Implemented, 45/45 each, deployed; visual review pending |
 | C12-02 — enlarge nodes and labels | Implemented, 47/47 each, deployed; visual review pending |
-| C12-03 — advantages left, limitations right | Next candidate; wait for review and user instruction |
-| C12-04 — reduce nonessential text | Pending |
+| C12-03 — advantages left, limitations right | Implemented, 49/49 each, deployed; visual review pending |
+| C12-04 — reduce nonessential text | Next candidate; wait for review and user instruction |
 | C12-05 — preserve/check packet & closing handoff | Pending |
 | C13-01 — expand forest visual | Pending |
 | C13-02 — reduce side explanation | Pending |
@@ -57,6 +57,8 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 C12-01 details: tree span 820→900 design units, height 360→370; symmetric root x=640, leaves x=190/540/740/1090 y=550, radii unchanged; related seed/callout coordinates aligned. Packet path derives from anchors, timing unchanged. Only DecisionTreeViz.tsx, DecisionTreeSlide.tsx, qa/testModelLayout.cjs changed in each working branch. Preview CI adds the two tests. No S13/S14/main changes.
 
 C12-02 details: Root radius 26→34, decision nodes 20→26, leaves 15→18. ROOT label 18 SVG px Arial bold; four structural callouts max(9px, 1.5cqw), Arial bold. Anchors, route, timings, original wording, side panel and question retained. Updated previous geometry test to preserve anchor coordinates rather than obsolete radii; added two C12-02 static source/geometry tests. Changed only DecisionTreeViz.tsx, DecisionTreeSlide.tsx and qa/testModelLayout.cjs per working branch. Preview README triggers existing deployment CI. Latest user instruction authorized this step, not visual approval.
+
+C12-03 details: two separate equal-width side columns at design-space x=72 and 1112, top y=220, width=256, reveal at logical 3.0s. Advantages left, Limitations right; original definition and X-IDS role retained below the right-hand list for the separately authorized C12-04 text review. Removed old right-only !important positioning from S12 projector layout; added scoped matched typography and border-box sizing. No tree geometry, route or timing changes. Files: DecisionTreeSlide.tsx, shared/styles/projector-layout-d.css, qa/testModelLayout.cjs in both variants. Added two static tests for coordinates, separation, and original text. No rendered-browser clearance claim; visual review remains open.
 
 ## Outstanding / constraints
 
