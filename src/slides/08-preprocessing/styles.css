@@ -245,3 +245,10 @@
 .pre-hub-label { font-size: 0.9cqw; letter-spacing: 0.06em; }
 .pre-rows-label { font-size: 0.95cqw; letter-spacing: 0.06em; }
 .pre-math { font-size: 1.4cqw; letter-spacing: 0.02em; }
+
+/* Fit the full source-column descriptor and the two-line step headings. */
+@media (min-width: 951px) {
+  .frame[data-slide="preprocessing"] .pre-slide .pre-hub strong { white-space: nowrap; }
+  .frame[data-slide="preprocessing"] .pre-slide .pre-hub strong small { font-size: .92cqw; margin-left: 0; }
+  .frame[data-slide="preprocessing"] .pre-slide .pre-step { padding-block: .3cqw; }
+}
