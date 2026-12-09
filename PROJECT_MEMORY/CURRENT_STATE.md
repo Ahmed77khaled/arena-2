@@ -28,8 +28,8 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | S09 Features (X) and Target (y) | Phase B separated 84 features, six excluded columns and target (27 classes); donut preserved; phone footer clearance. |
 | S10 Target Classes and Imbalance | Projector readability; no palette changes based solely on Dark Reader. |
 | S11 Machine Learning Approach | Phase B independent 80% training / 20% held-out testing routes, evaluation and model areas. |
-| S12 Decision Tree | C12-01 widened diagram; C12-02 enlarged nodes and labels; C12-03 split comparison columns; C12-04 implemented and deployed; visual review pending, C12-05 pending. |
-| S13 Random Forest | C13-01 canopy enlargement committed; independent variants retained. |
+| S12 Decision Tree | C12-01–05 implemented; targeted browser QA 8/8; personal approval pending. |
+| S13 Random Forest | C13-01–05 implemented; final targeted browser QA 8/8; personal approval pending. |
 | S14–S24 | Planned, do not start until first 13 reviewed and user approves. S14 intended XGBoost. |
 
 ## Execution queue
@@ -48,8 +48,9 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C13-02 — reduce side explanation | Deployed, 53/53 code tests each; browser QA 8/8 |
 | C13-03 — align advantages/limitations layout | Corrected deployment; 54/54 code tests each; browser QA 8/8 |
 | C13-04 — preserve voting and animation | Deployed, 55/55 code tests each; temporal QA 8/8 |
-| C13-05 — preserve XGBoost handoff | Deployed; 7/8 browser QA; text-bound measurement retry |
-| D1–D6 — visual/content/motion/navigation/performance/backup | Authorized review; D1 first, source changes require scoped findings |
+| C13-05 — preserve XGBoost handoff | Deployed; 56/56 code tests each; final browser QA 8/8 |
+| D1 — visual audit | Evidence capture in progress (78 expected screenshots) |
+| D2–D6 — content/motion/navigation/performance/backup | Pending; follow D1 findings |
 | First 13 approval (target ≥90% user satisfaction) | Not yet approved |
 | S14–S24 | Locked pending approval |
 | Whole-deck review and rehearsal | Pending |
@@ -137,6 +138,8 @@ C13-05 preview trigger 07de626 → 5b60b8ce87d2e3d2adb26f550760d4b26ac8df61; [de
 C13-05 [deployment 48279999282](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48279999282) succeeded; build 148219731140 verified exact source heads db83ae2/3aca355 and 56/56 code tests each; artifact 16272160709. QA-only commit [fb0479e](https://github.com/Ahmed77khaled/arena-2-preview/commit/fb0479ead38224b5c6b9df35331bda642bf60a70) retains all eight viewport/motion cases, asserts exact sequential-learning question and text fit; [run 48280213696](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48280213696) queued at last verification. Final C13 browser gate, personal visual/projector approval and D1–D6 review remain pending. S14–24 locked, original main unchanged.
 
 C13-05 first browser [48280213696](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48280213696) returned 7/8; Arena 1440x810 projector motion failed only handoffFits, reporting scroll overflowX=1509 and overflowY=1. Actual screenshot from artifact 16271761138 inspected: full question and both tags visibly contained. Source inspection finds existing clipped ::after decorative shine translating 130% (projector background none), explaining inflated scroll width, not observed text clipping. QA-only correction [1cbb303](https://github.com/Ahmed77khaled/arena-2-preview/commit/1cbb303f63fb6bf31f6aed738c4fdec864e2ca35) measures real text-node Range rectangles, requires containment and verifies clipping for any decorative scroll overflow; logs shine transform/background. All other prior assertions retained. [Retry 48280826338](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48280826338) in progress. User authorized Phase D review, beginning with D1 visual audit of fixed first-13 snapshots; no S14/main changes or automatic personal approval.
+
+C13-05 final retry [48280826338](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48280826338) passed 8/8; zero errors, zero actual text overflow in every case. Arena motion scrollWidth still reports 1509px decoration, confirmed by shine transform +1508.37px and clipped overflow, background none; text rects all contained. Artifact 16270489088. Phase C source implementation and targeted automated checks complete; personal visual acceptance still open. Phase D1 authorized and started as read-only evidence capture in separate preview branch qa/phase-d1-visual-audit from frozen preview 5b60b8c; workflow commit [3a65afa](https://github.com/Ahmed77khaled/arena-2-preview/commit/3a65afafd48432d696cac2360b10252c8297dc44), [run 48281107154](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48281107154) in progress. Six settled cases (both variants 1440x810 projector, 1280x720 cinematic, 844x390 landscape projector, reduced motion), expected 78 screenshots and text/asset candidate report. Candidate detection is not personal approval or complete visual overlap analysis; manually inspect evidence and identify scoped corrections. Source heads db83ae2/3aca355, production main e3efc19 and preview main 5b60b8c unchanged.
 
 ## Outstanding / constraints
 
