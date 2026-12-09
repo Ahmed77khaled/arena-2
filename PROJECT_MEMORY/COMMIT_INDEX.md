@@ -410,3 +410,6 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | 2026-12-09 | [a8e9c13](https://github.com/Ahmed77khaled/arena-2/commit/a8e9c1373d61f397d8ef8e58e198567c69fdf426) | Arena features |
 | 2026-12-09 | [b12f6aa](https://github.com/Ahmed77khaled/arena-2/commit/b12f6aadf7d1459afcecac56da5e6ab545fb9cef) | Arena test |
 | 2026-12-09 | [e79e053](https://github.com/Ahmed77khaled/arena-2-preview/commit/e79e0536c4930f9b688507490cb8f252da6b91e2) | D2 preview trigger |
+
+| 2026-12-09 | [6af166c](https://github.com/Ahmed77khaled/arena-2/commit/6af166cb9a2532cf1c1b4c150e01669122d56b13) | Update historical roster assertion |
+| 2026-12-09 | [c69ac2d](https://github.com/Ahmed77khaled/arena-2-preview/commit/c69ac2d01c76495afd959ee38f9b4af3705691ac) | D2 retry deployment |
