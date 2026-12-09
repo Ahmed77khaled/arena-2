@@ -1,3 +1,7 @@
+## Supervision candidate verified; browser environment retry
+
+Supervision retry 48431205843 completed failure overall after successful pixel-exact conversion, build, 77/77 tests and isolated candidate push. Exact candidate cfadd446d3fa7d2184c69b84c19c36680eb07d91, comparison 1 ahead/0 behind canonical ac9f2ac, five expected files. Browser install failed because ubuntu-latest resolved to ubuntu26.04, unsupported by Playwright 1.51.1; zero browser cases executed. Artifact 16347805130, SHA256 2b74379fda643a1d4c989c47b60278d56195005ca781fd58389c60f28aacde38. Retry QA-only on ubuntu-24.04 with read-only permissions, pin existing exact candidate, validate both lossless assets against manifest, run 77 tests and same six browser cases; no second candidate push. User reports Codex renewed and requests selective use. Delegate complementary local temporal/replay/preload and visual quality audit; no changes unless necessary, separate Codex branch and evidence. No publication or canonical update before QA/evidence review. npm temporary Playwright install reported 1 high severity audit finding, not yet investigated; do not change app dependencies on this basis.
+
 ## Supervision QA retry launched
 
 Supervision QA retry committed 85b84ef8e3f4f2951fe2ef6291fa97f36b503e98, only expected pass-count guard 76→77; exact same conversion, source patch, complete suite and six browser profiles. Run 48431205843 in_progress. Candidate creation and browser result remain unverified. No canonical integration or publication.

@@ -26,12 +26,12 @@
   "current_phase": "E",
   "last_task": {
     "id": "SUPERVISION_PORTRAIT_QA_RETRY",
-    "status": "workflow_committed",
+    "status": "candidate_verified_browser_install_failed",
     "run": 48431205843
   },
   "next_candidate": {
-    "id": "SUPERVISION_PORTRAIT_QA_RESULT",
-    "status": "pending"
+    "id": "SUPERVISION_BROWSER_QA",
+    "status": "authorized"
   },
   "open_browser_qa": [
     {
@@ -1293,7 +1293,7 @@
     "user_visual_acceptance": "positive; first 14 provisionally accepted about 90%, future revisions reserved"
   },
   "supervision_portraits": {
-    "status": "preparation_authorized",
+    "status": "candidate_created_browser_pending",
     "branch": "assets/supervisor-portraits",
     "sha": "f2568e513591bab69df83960a6a1efb4a17b1418",
     "base": "ac9f2acea188ac991251b8ed01e471d000960cbd",
@@ -1331,7 +1331,7 @@
       "candidate_branch": "chatgpt/supervision-portraits",
       "qa_branch": "qa/supervision-portrait-prep",
       "expected_profiles": 6,
-      "status": "retry_launched",
+      "status": "candidate_verified_browser_pending",
       "qa_sha": "6ef60f70b4a0746f2cfc8cfc4f3ea72fb333b692",
       "run": 48430931575,
       "expected_static": 77,
@@ -1371,8 +1371,29 @@
       "retry": {
         "sha": "85b84ef8e3f4f2951fe2ef6291fa97f36b503e98",
         "run": 48431205843,
-        "status": "in_progress"
-      }
+        "status": "completed",
+        "conclusion": "failure",
+        "job": 148757976844,
+        "static": {
+          "passed": 77,
+          "total": 77
+        },
+        "candidate_push": "success",
+        "browser_install": "failed_ubuntu26.04_unsupported",
+        "browser_cases_executed": 0,
+        "artifact": 16347805130,
+        "artifact_sha256": "2b74379fda643a1d4c989c47b60278d56195005ca781fd58389c60f28aacde38"
+      },
+      "candidate_sha": "cfadd446d3fa7d2184c69b84c19c36680eb07d91",
+      "candidate_files": 5
+    },
+    "codex": {
+      "status": "prompt_prepared_user_handoff_required",
+      "branch": "codex/supervision-portrait-qa",
+      "effort": "High",
+      "prompt": "PROJECT_MEMORY/CODEX_SUPERVISION_QA_PROMPT.md",
+      "base": "cfadd446d3fa7d2184c69b84c19c36680eb07d91",
+      "scope": "local temporal/replay/preload and visual audit"
     }
   }
 }
