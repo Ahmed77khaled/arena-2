@@ -5,11 +5,11 @@
 | Ref | Verified SHA |
 |---|---|
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
-| ChatGPT refined | `60c9a358dbd89bcc375bf15e3daea5b412c37da2` |
-| Arena refined | `a01d574cf32a5bab2b65f58c30796bc06bc2333b` |
-| Preview main | `f76a788777b820c0ebeb0d237d963080bc8d7954` |
+| ChatGPT refined | `c09ac186552c93931eb0dfda7b8c61d1cb0a00a4` |
+| Arena refined | `b789fa20fc30ae5aae19ce00c1c432d635c79bf9` |
+| Preview main | `4d353259910ecbd5dbb53011aafdb50c2eb73164` |
 
-These are a snapshot, not a promise of latest state forever. Re-fetch before editing. Latest verified deploy: [48265080554](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48265080554), completed success; 49/49 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-03 have not been visually checked on browser/projector.
+These are a snapshot, not a promise of latest state forever. Re-fetch before editing. Latest verified deploy: [48266402463](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48266402463), completed success; 50/50 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 
 ## Presentation scope
 
@@ -28,7 +28,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | S09 Features (X) and Target (y) | Phase B separated 84 features, six excluded columns and target (27 classes); donut preserved; phone footer clearance. |
 | S10 Target Classes and Imbalance | Projector readability; no palette changes based solely on Dark Reader. |
 | S11 Machine Learning Approach | Phase B independent 80% training / 20% held-out testing routes, evaluation and model areas. |
-| S12 Decision Tree | C12-01 widened diagram; C12-02 enlarged nodes and labels; C12-03 split comparison columns; C12-04+ pending. |
+| S12 Decision Tree | C12-01 widened diagram; C12-02 enlarged nodes and labels; C12-03 split comparison columns; C12-04 implemented and deployed; visual review pending, C12-05 pending. |
 | S13 Random Forest | Implemented, variants differ; Phase C polish not started. |
 | S14–S24 | Planned, do not start until first 13 reviewed and user approves. S14 intended XGBoost. |
 
@@ -42,8 +42,8 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C12-01 — enlarge tree | Implemented, 45/45 each, deployed; visual review pending |
 | C12-02 — enlarge nodes and labels | Implemented, 47/47 each, deployed; visual review pending |
 | C12-03 — advantages left, limitations right | Implemented, 49/49 each, deployed; visual review pending |
-| C12-04 — reduce nonessential text | Next candidate; wait for review and user instruction |
-| C12-05 — preserve/check packet & closing handoff | Pending |
+| C12-04 — reduce nonessential text | Implemented, 50/50 each, deployed; visual review pending |
+| C12-05 — preserve/check packet & closing handoff | Next candidate; visual review before S13, no new code without approval |
 | C13-01 — expand forest visual | Pending |
 | C13-02 — reduce side explanation | Pending |
 | C13-03 — align advantages/limitations layout | Pending |
@@ -59,6 +59,10 @@ C12-01 details: tree span 820→900 design units, height 360→370; symmetric ro
 C12-02 details: Root radius 26→34, decision nodes 20→26, leaves 15→18. ROOT label 18 SVG px Arial bold; four structural callouts max(9px, 1.5cqw), Arial bold. Anchors, route, timings, original wording, side panel and question retained. Updated previous geometry test to preserve anchor coordinates rather than obsolete radii; added two C12-02 static source/geometry tests. Changed only DecisionTreeViz.tsx, DecisionTreeSlide.tsx and qa/testModelLayout.cjs per working branch. Preview README triggers existing deployment CI. Latest user instruction authorized this step, not visual approval.
 
 C12-03 details: two separate equal-width side columns at design-space x=72 and 1112, top y=220, width=256, reveal at logical 3.0s. Advantages left, Limitations right; original definition and X-IDS role retained below the right-hand list for the separately authorized C12-04 text review. Removed old right-only !important positioning from S12 projector layout; added scoped matched typography and border-box sizing. No tree geometry, route or timing changes. Files: DecisionTreeSlide.tsx, shared/styles/projector-layout-d.css, qa/testModelLayout.cjs in both variants. Added two static tests for coordinates, separation, and original text. No rendered-browser clearance claim; visual review remains open.
+
+C12-04: user requested two-line Decision Nodes label, lowered panels, removed definition/baseline role, and centred tree. Both source heads implement this: root x=720 (all nodes +80), span 900 and radii 34/26/18 unchanged; panels y=285, adjusted overlays, illustrative result and closing question retained. Files: variant-specific DecisionTreeSlide.tsx, DecisionTreeViz.tsx, shared/styles/projector-layout-d.css, qa/testModelLayout.cjs. Logical timings retained in source; rendered clearance and packet playback not verified.
+
+Historical browser logs show failing checks including policyClear=false (Phase B) and dataNodeContained=false / mlFooterClearance=-17 (micro-polish); exact root cause/current reproducibility still open.
 
 ## Outstanding / constraints
 
