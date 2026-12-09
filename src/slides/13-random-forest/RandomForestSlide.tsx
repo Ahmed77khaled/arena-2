@@ -73,7 +73,7 @@ export function RandomForestSlide({ active }: { active: boolean }) {
       </div>
 
       <div className="rf-question reveal" style={at(8.2)}>
-        What if the next tree could learn from previous mistakes?
+        What if trees learned sequentially to reduce prediction errors?
       </div>
     </section>
   );
