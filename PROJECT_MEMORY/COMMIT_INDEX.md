@@ -295,3 +295,13 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | 2026-12-09 | [37409a2](https://github.com/Ahmed77khaled/arena-2-preview/commit/37409a25bfc37a1c31c5d89c113d3bf106efa554) | Retry C13-02 deploy |
 
 | 2026-12-09 | [3550bd9](https://github.com/Ahmed77khaled/arena-2-preview/commit/3550bd909fb71b6de768c44aa40ec9a5acd59b88) | C13-02 browser QA |
+
+## C13-03 comparison layout
+
+| 2026-12-09 | [f4251be](https://github.com/Ahmed77khaled/arena-2/commit/f4251be31a5b49db76163b7627796731aa8fed33) | ChatGPT comparison panels |
+| 2026-12-09 | [1c367b1](https://github.com/Ahmed77khaled/arena-2/commit/1c367b1d3942553846f49190b4e92f0bd600c4d0) | ChatGPT layout CSS |
+| 2026-12-09 | [d7c9e23](https://github.com/Ahmed77khaled/arena-2/commit/d7c9e2383550d91520301249d03f6c5738743e9b) | ChatGPT test |
+| 2026-12-09 | [053cece](https://github.com/Ahmed77khaled/arena-2/commit/053cece75e11700e8bf4878d947977809cd0e72a) | Arena panels |
+| 2026-12-09 | [62edf90](https://github.com/Ahmed77khaled/arena-2/commit/62edf9019ee751c647f84c2984ae15a4ef04b232) | Arena layout CSS |
+| 2026-12-09 | [793fa86](https://github.com/Ahmed77khaled/arena-2/commit/793fa867ed3a1a81147f0c1ec55f9495cf684db2) | Arena conduit registration |
+| 2026-12-09 | [7921612](https://github.com/Ahmed77khaled/arena-2/commit/7921612dad51823453a86afbbbfb899aae019ca6) | Arena test |
