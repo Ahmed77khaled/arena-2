@@ -5,7 +5,7 @@
 | Ref | Verified SHA |
 |---|---|
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
-| ChatGPT refined | `c09ac186552c93931eb0dfda7b8c61d1cb0a00a4` |
+| ChatGPT refined | `598bab6afc48bb6e7363e0c0010db0fe1f5d4759` |
 | Arena refined | `b789fa20fc30ae5aae19ce00c1c432d635c79bf9` |
 | Preview main | `4d353259910ecbd5dbb53011aafdb50c2eb73164` |
 
@@ -73,6 +73,8 @@ C12-05 browser run [48268091864](https://github.com/Ahmed77khaled/arena-2-previe
 Arena-only retry run [48269263699](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48269263699) started; exact artifact verification and browser install passed, S12 QA in progress at last check. Notion checklist updated with the 5/8 results, two mobile overlaps and retry link.
 
 Arena-only retry [48269263699](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48269263699) succeeded (1/1, all 11 assertions true; no browser errors). Packet visible, sampled progress 99.6089%, final offset 100%, exact route M720 180 L995 340 L1170 550, rate 1.5, result before question, final result/question visible, zero tested overlaps, navigation S12→S13→S12 passed. [Screenshots/report artifact 16267815162](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48269263699/artifacts/16267815162). Latest result per unique case across original and retry: 6/8 passed (all six desktop cases), 2/8 failed (mobile overlaps). The original Arena navigation timeout did not reproduce with settled transitions; no presentation code changed, so do not claim a product fix. Notion updated. Remaining: scoped approval for mobile-only clearance correction, retest those cases, user visual acceptance and physical projector check. S13 polish remains unauthorized.
+
+2026-12-09 user approved C12-05 mobile-only correction. ChatGPT parent c09ac186552c93931eb0dfda7b8c61d1cb0a00a4 → CSS 7ec9fd3aae8b0fd4257d6bbe1baf61d05bbcffa8 → static test 598bab6afc48bb6e7363e0c0010db0fe1f5d4759. Scoped max-width 950px landscape S12 question: left 30%, width 36%, top 78.5%, border-box, Arial 1.95cqw/1.15, reduced padding; retains desktop geometry, result, packet and timings. No rendered validation yet. Arena implementation next, then preview and QA. Main untouched.
 
 ## Outstanding / constraints
 
