@@ -3255,7 +3255,7 @@
   animation: rf-meter-rise 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) var(--rf-seg-at) both;
 }
 @keyframes rf-meter-rise {
-  from { opacity: 0.3; transform: scaleY(0.08); }
+  from { opacity: 0; transform: scaleY(0.08); }
   to { opacity: 1; transform: scaleY(1); }
 }
 .rf-result {
@@ -4017,4 +4017,15 @@
   /* Slide 11: shrink the title so its text stops left of the shifted
      Decision-Tree card (card left edge sits at ~403px at 844x390). */
   .frame[data-slide="ml"] .deck-title h2 { font-size: max(19px, 3.2cqw); }
+}
+
+/* C13-04: reveal label, class and count together only after all votes land. */
+@media (prefers-reduced-motion: no-preference) {
+  .slide[data-active="true"] .rf-result {
+    animation: rf-result-reveal .4s ease var(--rf-result-at) both;
+  }
+  @keyframes rf-result-reveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
 }
