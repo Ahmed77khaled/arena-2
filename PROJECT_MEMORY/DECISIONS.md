@@ -22,6 +22,8 @@ The status of each decision matters. A meeting idea is not permission to impleme
 
 | D-16 | S12: separate Decision Nodes heading and Yes/No explanation, lower side panels, remove definition/baseline role, centre tree; retain node sizes, illustrative example and closing question. | Implemented C12-04; visual approval pending |
 
+| D-17 | C12-05 mobile landscape only: correct closing question clearance without changing desktop design, content or animation. | User authorized; validation pending |
+
 ## Open decisions
 
 - S01 final corner text and any additional wow effect: do not assume approved.
