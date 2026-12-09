@@ -250,3 +250,5 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | 2026-12-09 | [00d197f](https://github.com/Ahmed77khaled/arena-2-preview/commit/00d197f7e3d683adce7e1c05c24c76957a94df39) | Test exact C12-04 artifact on isolated QA branch; not a presentation or deployment commit |
 
 | 2026-12-09 | [6c026ec](https://github.com/Ahmed77khaled/arena-2-preview/commit/6c026ecb6bab862421125a69528a845c4ec87797) | Pin supported Ubuntu runner for isolated S12 QA |
+
+| 2026-12-09 | [6337bc7](https://github.com/Ahmed77khaled/arena-2-preview/commit/6337bc79daee46aef69439e43f8ce3a1bc7e2811) | Isolate Arena motion retry and log navigation checkpoints |
