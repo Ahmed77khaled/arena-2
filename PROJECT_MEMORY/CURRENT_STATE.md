@@ -5,8 +5,8 @@
 | Ref | Verified SHA |
 |---|---|
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
-| ChatGPT refined | `d4a5394a791d3b53f3671f05a6253a2c32ba4574` |
-| Arena refined | `cd77d8b49dae4ff876687a5086a8cc5d3c133fe2` |
+| ChatGPT refined | `ae3ec39647ed8bb81ba9c2c92ef6b34e0ec44e79` |
+| Arena refined | `ad33f369aab51eba1568ffd2d32c2748d4e2d597` |
 | Preview main | `a655685e9432583d5b1970108bf9469801d94354` |
 
 These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48282742111](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48282742111), completed success; 57/57 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
@@ -49,7 +49,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C13-03 — align advantages/limitations layout | Corrected deployment; 54/54 code tests each; browser QA 8/8 |
 | C13-04 — preserve voting and animation | Deployed, 55/55 code tests each; temporal QA 8/8 |
 | C13-05 — preserve XGBoost handoff | Deployed; 56/56 code tests each; final browser QA 8/8 |
-| D1 — visual audit | 78/78 evidence captured; contact sheets and targeted full-size review complete; S11 mobile correction deployed; browser regression in progress |
+| D1 — visual audit | 78/78 evidence captured; contact sheets and targeted full-size review complete; S11 mobile correction passed 6/6; S13 copy removal committed; D1-F02 authorized |
 | D2–D6 — content/motion/navigation/performance/backup | Pending; follow D1 findings |
 | First 13 approval (target ≥90% user satisfaction) | Not yet approved |
 | S14–S24 | Locked pending approval |
@@ -150,6 +150,8 @@ D1-F01 implemented in both variants: mobile landscape <=950px only, reset obsole
 D1-F01 preview trigger 5b60b8c → a655685e9432583d5b1970108bf9469801d94354; [deployment 48282742111](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48282742111) queued. Previous verified live version is C13-05 until deployment confirmed.
 
 D1-F01 deployment [48282742111](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48282742111) completed successfully, exact d4a5394/cd77d8b and 57/57 code tests per variant in build 148229315644; artifact 16273475574. Initial QA workflow update returned Action failed and readback confirmed unchanged; successful replacement [7dd1a0b](https://github.com/Ahmed77khaled/arena-2-preview/commit/7dd1a0b7ca9da31cc246ca55ba4ebbee721c2846) reuses six settled D1 viewport cases, captures all 78 slides again, measures S11 footer, label and model clearance and test-path endpoint registration. [Run 48283028354](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48283028354) in progress. No animated browser or physical projector check in this run. No production main changes.
+
+2026-12-09: D1-F01 [48283028354](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48283028354) passed 6/6, 78/78 captures, no errors. Both mobile cases footer gap 10.11px, model gap 19.28px, test port error <0.02px; desktop cases also pass. User explicitly superseded D-19: remove four static sections from S13 (Bootstrap Sampling, Random Feature Selection, Majority Voting, Role in X-IDS), including their body copy. ChatGPT removed entire rf-explainer; Arena removed four NOTES entries, retained existing separate definition and timed narration, illustrative votes, advantages/limitations, handoff and geometry. ChatGPT d4a5394 → bf7adb4d57b209eed5bf9e2914b25350067fb651 → 4211701915581f7cf49c749a172f5dd5416f286d → ae3ec39647ed8bb81ba9c2c92ef6b34e0ec44e79; Arena cd77d8b → 6e854b264ce6439e77693640457a78efe0c3cd30 → 20a0107061d0f11208448c439dcea77cbc8bb827 → ad33f369aab51eba1568ffd2d32c2748d4e2d597. Updated old exact-copy guards to require retention of comparisons/handoff and absence of removed static sections. User also authorized next D1-F02 S10 mobile readability. S13 validation pending; no main/S14 changes.
 
 ## Outstanding / constraints
 
