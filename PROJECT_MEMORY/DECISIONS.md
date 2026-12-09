@@ -26,12 +26,14 @@ The status of each decision matters. A meeting idea is not permission to impleme
 
 | D-18 | C13-01: enlarge each variant's own forest graphic; retain vote semantics, timing, text and handoff. | Implemented; 8/8 browser cases passed |
 
-| D-19 | C13-02: concise side teaching copy, retaining bootstrap, random feature selection, majority-vote illustration and comparison headings; retain a concise X-IDS role, remove redundant definition/stability prose where appropriate. Keep timing and layout unchanged. | Authorized |
+| D-19 | C13-02: concise side teaching copy, retaining bootstrap, random feature selection, majority-vote illustration and comparison headings; retain a concise X-IDS role, remove redundant definition/stability prose where appropriate. Keep timing and layout unchanged. | Implemented; browser QA 8/8 |
+
+| D-20 | C13-03: Advantages left, Limitations right; preserve teaching content and vote geometry while improving clearance. | Authorized |
 
 ## Open decisions
 
 - S01 final corner text and any additional wow effect: do not assume approved.
-- S12 C12-01 through C12-04 implemented; visual approval remains open. C12-05 automated review passed; C13-01 browser QA passed; C13-02 authorized only.
+- S12 C12-01 through C12-04 implemented; visual approval remains open. C12-05 automated review passed; C13-01 browser QA passed; C13-02 browser QA passed; C13-03 authorized only.
 - S13 exact side-text reduction and vote glow: decide in its own approved task.
 - Browser QA failure diagnosis, final projector results and backup checkpoint: verify rather than guess.
 - Final version selection: user only.
