@@ -329,3 +329,12 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | 2026-12-09 | [07de626](https://github.com/Ahmed77khaled/arena-2-preview/commit/07de6261088bc747394f579ace701d0f364e97b5) | C13-04 preview trigger |
 
 | 2026-12-09 | [ed23469](https://github.com/Ahmed77khaled/arena-2-preview/commit/ed23469b4673881d60076e32623b512a82ffd54a) | C13-04 temporal browser QA |
+
+## C13-05 scientific handoff
+
+| 2026-12-09 | [7cecd73](https://github.com/Ahmed77khaled/arena-2/commit/7cecd73ce9fb7af79cfee32666748b5c864f1772) | ChatGPT handoff copy |
+| 2026-12-09 | [5d4d448](https://github.com/Ahmed77khaled/arena-2/commit/5d4d4487a59c204bf32cd1cffd120250b2407046) | ChatGPT teaching test |
+| 2026-12-09 | [db83ae2](https://github.com/Ahmed77khaled/arena-2/commit/db83ae2e176874c748ff85afa5a89d914cc314ee) | ChatGPT handoff regression |
+| 2026-12-09 | [eb56c9d](https://github.com/Ahmed77khaled/arena-2/commit/eb56c9d981b77ecb941b75a24fdb6c203b72c2df) | Arena handoff copy |
+| 2026-12-09 | [482e5a5](https://github.com/Ahmed77khaled/arena-2/commit/482e5a59125f304b2983e3dc775774c74a7f0310) | Arena teaching test |
+| 2026-12-09 | [3aca355](https://github.com/Ahmed77khaled/arena-2/commit/3aca35530b90a57092d5fef8c15211ff044a16f4) | Arena handoff regression |
