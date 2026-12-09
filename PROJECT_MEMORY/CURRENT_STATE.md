@@ -44,7 +44,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C12-03 — advantages left, limitations right | Implemented, 49/49 each, deployed; visual review pending |
 | C12-04 — reduce nonessential text | Implemented, 50/50 each, deployed; visual review pending |
 | C12-05 — preserve/check packet & closing handoff | 8/8 browser cases passed; 51/51 code tests each; personal visual acceptance open |
-| C13-01 — expand forest visual | Both source branches committed; deployment and browser QA pending |
+| C13-01 — expand forest visual | Deployed, 52/52 tests each; browser QA in progress |
 | C13-02 — reduce side explanation | Pending |
 | C13-03 — align advantages/limitations layout | Pending |
 | C13-04 — preserve voting and animation | Pending |
@@ -89,6 +89,8 @@ C12-05 final regression [48271588832](https://github.com/Ahmed77khaled/arena-2-p
 C13-01 implemented in both independent sources. ChatGPT parent 598bab6 → 63a78b11edfbb89a13ff99adbecf7216c3329868 (RandomForestViz.tsx) → c3dfad22538f52b84861c3e244d85900f685544f (qa/testModelLayout.cjs). Each tree outer leaf span 104→140 (+34.6%), height 96→104, radii 10/8/6→12/10/8, vote-link moved below leaves; original centres, bus and vote row retained. Arena parent 279cc38 → 106a084ac036350bb9f39deb08ec6d50bb5ee760 (RandomForestViz.tsx) → 2c80f76f5d1eb661dc931d974e645d33c8048caf (qa/testModelLayout.cjs). Outer leaf span 92→128 (+39.1%), height unchanged to preserve narration and chip lanes; radii 9/6.5/5.5→12/9/7, ground y434→438, feature pips shifted 3 units, original leaf reveal offsets explicitly preserved. Both retain five column centres, 3 BENIGN/2 ATTACK illustrative votes, final question, narration/text, and timing. Static geometry regression added; rendered QA and deployment pending. No S12 or main changes.
 
 Preview main (independent preview repository only) 4340e4a → e192c0f80be493dc999e8f077421d59ec07e3614 README trigger, deploy [48272855993](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48272855993) in progress. Source main remains e3efc19. New static and browser checks not yet confirmed.
+
+C13-01 deploy [48272855993](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48272855993) completed success; build job 148194913020 verified exact c3dfad2/2c80f76 and 52/52 code tests per variant, 0 failures; artifact 16268123364. Isolated QA workflow reused on its existing qa/c12-05-decision-tree branch, commit [2f739b5](https://github.com/Ahmed77khaled/arena-2-preview/commit/2f739b59ce1bd4e444f71366cb78ff4d211c7661), tests exact new artifact and eight desktop/mobile cases (five trees, enlarged spans, clearance, vote registration, illustrative result and question). Run [48273106578](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48273106578) in progress at last check. No manual or physical-projector acceptance claimed.
 
 ## Outstanding / constraints
 
