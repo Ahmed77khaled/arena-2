@@ -252,3 +252,8 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | 2026-12-09 | [6c026ec](https://github.com/Ahmed77khaled/arena-2-preview/commit/6c026ecb6bab862421125a69528a845c4ec87797) | Pin supported Ubuntu runner for isolated S12 QA |
 
 | 2026-12-09 | [6337bc7](https://github.com/Ahmed77khaled/arena-2-preview/commit/6337bc79daee46aef69439e43f8ce3a1bc7e2811) | Isolate Arena motion retry and log navigation checkpoints |
+
+## C12-05 mobile correction
+
+| 2026-12-09 | [7ec9fd3](https://github.com/Ahmed77khaled/arena-2/commit/7ec9fd3aae8b0fd4257d6bbe1baf61d05bbcffa8) | ChatGPT mobile CSS |
+| 2026-12-09 | [598bab6](https://github.com/Ahmed77khaled/arena-2/commit/598bab6afc48bb6e7363e0c0010db0fe1f5d4759) | ChatGPT static regression test |
