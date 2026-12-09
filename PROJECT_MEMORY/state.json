@@ -10,11 +10,11 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "db83ae2e176874c748ff85afa5a89d914cc314ee"
+      "sha": "d4a5394a791d3b53f3671f05a6253a2c32ba4574"
     },
     "arena": {
       "branch": "arena/readability-review",
-      "sha": "3aca35530b90a57092d5fef8c15211ff044a16f4"
+      "sha": "cd77d8b49dae4ff876687a5086a8cc5d3c133fe2"
     },
     "preview": {
       "branch": "main",
@@ -66,7 +66,11 @@
     "id": "D1-F01",
     "description": "Mobile landscape S11 summary clearance and Arena wire registration",
     "requires_user_instruction": false,
-    "status": "authorized"
+    "status": "source_committed",
+    "chatgpt": "d4a5394a791d3b53f3671f05a6253a2c32ba4574",
+    "arena": "cd77d8b49dae4ff876687a5086a8cc5d3c133fe2",
+    "validation": "pending",
+    "next_action": "Deploy and measure mobile footer and route clearances"
   },
   "open_browser_qa": [
     {
