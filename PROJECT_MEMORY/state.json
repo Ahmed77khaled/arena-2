@@ -61,11 +61,11 @@
     "id": "C13-05",
     "description": "Clarify sequential-learning handoff; preserve question timing, geometry and voting; no S14 implementation",
     "requires_user_instruction": false,
-    "status": "deployed_browser_pending",
+    "status": "browser_retry",
     "chatgpt": "db83ae2e176874c748ff85afa5a89d914cc314ee",
     "arena": "3aca35530b90a57092d5fef8c15211ff044a16f4",
     "validation": "pending",
-    "next_action": "Verify final C13-05 browser QA; user-directed review before Phase D and S14",
+    "next_action": "Verify retry; D1 visual audit authorized",
     "deploy_run_id": 48279999282,
     "deploy_status": "success",
     "artifact_id": 16272160709,
@@ -81,7 +81,19 @@
     },
     "qa_commit": "fb0479ead38224b5c6b9df35331bda642bf60a70",
     "qa_run_id": 48280213696,
-    "qa_status": "queued"
+    "qa_status": "failure",
+    "qa_cases": {
+      "total": 8,
+      "passed": 7,
+      "failed": 1
+    },
+    "results_artifact_id": 16271761138,
+    "retry_qa_commit": "1cbb303f63fb6bf31f6aed738c4fdec864e2ca35",
+    "retry_qa_run_id": 48280826338,
+    "retry_qa_status": "in_progress",
+    "issues": [
+      "Arena animated decorative shine inflated scrollWidth; screenshot shows question contained; text range verification pending"
+    ]
   },
   "open_browser_qa": [
     {
@@ -95,7 +107,7 @@
       "scope": "pacing and alignment"
     }
   ],
-  "phase_d": "pending",
+  "phase_d": "review_authorized",
   "slide14": "not_started",
   "main_merge_authorized": false,
   "final_selection": "user_only",
