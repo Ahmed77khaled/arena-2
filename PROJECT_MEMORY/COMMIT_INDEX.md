@@ -415,3 +415,7 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | 2026-12-09 | [c69ac2d](https://github.com/Ahmed77khaled/arena-2-preview/commit/c69ac2d01c76495afd959ee38f9b4af3705691ac) | D2 retry deployment |
 
 | 2026-12-09 | [741c2cb](https://github.com/Ahmed77khaled/arena-2-preview/commit/741c2cb4e821a9f745df17c7191686ffc48bf2ee) | D2 rendered content/visual regression |
+
+| 2026-12-09 | [c586212](https://github.com/Ahmed77khaled/arena-2/commit/c586212171eab1a6108231517e2a11181d5b139c) | ChatGPT latest refinement head |
+| 2026-12-09 | [73e95c9](https://github.com/Ahmed77khaled/arena-2/commit/73e95c9005588b0b85a2f08579c9ce05476e7392) | Arena latest refinement head |
+| 2026-12-09 | [d8ac635](https://github.com/Ahmed77khaled/arena-2-preview/commit/d8ac63519ba76b01bdaefa64ecca3ed5db570d2a) | Latest refinement deploy trigger (failed) |
