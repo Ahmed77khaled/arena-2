@@ -10,11 +10,11 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "c3dfad22538f52b84861c3e244d85900f685544f"
+      "sha": "c6b5ccbf728688e81c73b9d501207d2e64cd14f5"
     },
     "arena": {
       "branch": "arena/readability-review",
-      "sha": "2c80f76f5d1eb661dc931d974e645d33c8048caf"
+      "sha": "da966bb64b5318fe500e77acd56cb1408af30702"
     },
     "preview": {
       "branch": "main",
@@ -67,7 +67,11 @@
     "id": "C13-02",
     "description": "Shorten S13 side explanation only; preserve concepts, layout, timing, votes and handoff",
     "requires_user_instruction": false,
-    "status": "authorized"
+    "status": "source_committed",
+    "chatgpt": "c6b5ccbf728688e81c73b9d501207d2e64cd14f5",
+    "arena": "da966bb64b5318fe500e77acd56cb1408af30702",
+    "validation": "pending",
+    "next_action": "Deploy and validate C13-02"
   },
   "open_browser_qa": [
     {
