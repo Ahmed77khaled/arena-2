@@ -65,22 +65,6 @@ const NOTES: ReadonlyArray<{ h: string; p: string; lit: number }> = [
     p: "Many trees, combined predictions.",
     lit: 1.7,
   },
-  {
-    h: "Bootstrap Sampling",
-    p: "Resample rows with replacement.",
-    lit: 3.2,
-  },
-  {
-    h: "Random Feature Selection",
-    p: "Random feature subset per split.",
-    lit: 3.45,
-  },
-  {
-    h: "Majority Voting",
-    p: "Most votes win here; probabilities may be averaged.",
-    lit: 5.95,
-  },
-  { h: "Role in X-IDS", p: "Comparison model.", lit: 7.65 },
 ];
 
 export function RandomForestSlide({ active }: { active: boolean }) {
