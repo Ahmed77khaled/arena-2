@@ -140,9 +140,9 @@
 .frame .xgb-slide .xgb-note li { font-size: 1.08cqw; line-height: 1.14; }
 .frame .xgb-slide .xgb-narration { top: 26.8%; height: 9.1%; }
 .frame .xgb-slide .xgb-cap { font-size: 1.55cqw; line-height: 1.18; }
-.frame .xgb-slide .xgb-score-card { padding: .36cqw .7cqw .42cqw; min-width: 5.5cqw; }
-.frame .xgb-slide .xgb-score-card span { font-size: 1.1cqw; }
-.frame .xgb-slide .xgb-score-card strong { font-size: 1.52cqw; }
+.frame .xgb-slide .xgb-contrib rect { rx: 10; }
+.frame .xgb-slide .xgb-contrib text { font-size: 14px; }
+.frame .xgb-slide .xgb-initial-score { font-size: 20px; }
 .frame .xgb-slide .xgb-prediction strong { font-size: 2.18cqw; }
 .frame .xgb-slide .xgb-demo-note { font-size: 1.12cqw; line-height: 1.15; margin-top: .38cqw; }
 .frame .xgb-slide .xgb-role { left: 25%; right: 25%; padding: .58cqw .8cqw; }

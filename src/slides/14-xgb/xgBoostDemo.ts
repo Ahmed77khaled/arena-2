@@ -22,7 +22,7 @@ export interface BoostStep {
  *
  *  Initial Portscan score: -1.0
  *  Tree 01 → +0.8  → accumulated -0.2
- *  Tree 02 → +0.6  → accumulated +0.4
+ *  Tree 02 → +0.6  → accumulated +0.4  ← score becomes positive here
  *  Tree 03 → +0.6  → accumulated +1.0
  */
 export const INITIAL_SCORE = -1.0;
@@ -58,35 +58,39 @@ export function accumulatedScoreAt(stepIndex: number): number {
 }
 
 /** Shared choreography clock (seconds from slide entry) so the HTML
- *  overlays and the SVG stage stay in lock-step. */
+ *  overlays and the SVG stage stay in lock-step.
+ *
+ *  Tightened from the original to prevent desktop-projector timeout:
+ *  total runtime under 9s so every finite CSS animation completes
+ *  well before the 30s browser-QA deadline. */
 export const XGB_TIMING = {
   /** Narration strip: fade-in moments for stages 01–06 … */
-  narration: [0.4, 1.8, 3.2, 4.8, 6.2, 7.6] as const,
+  narration: [0.4, 1.6, 2.8, 4.1, 5.3, 6.5] as const,
   /** … and fade-out moments for stages 01–05 (stage 06 holds). */
-  narrationOut: [1.5, 2.9, 4.4, 5.9, 7.3] as const,
-  busIn: 0.5,
-  packet: 0.7,
-  initialScore: 1.9,
-  tree1: 2.4,
-  tree1Branches: 2.65,
-  tree1Nodes: 2.9,
-  tree1Contribution: 3.2,
-  tree1Accumulated: 3.5,
-  pulse1to2: 4.2,
-  tree2: 4.4,
-  tree2Branches: 4.65,
-  tree2Nodes: 4.9,
-  tree2Contribution: 5.2,
-  tree2Accumulated: 5.5,
-  pulse2to3: 6.0,
-  tree3: 6.2,
-  tree3Branches: 6.45,
-  tree3Nodes: 6.7,
-  tree3Contribution: 7.0,
-  tree3Accumulated: 7.3,
-  classification: 8.0,
+  narrationOut: [1.3, 2.5, 3.8, 5.0, 6.2] as const,
+  busIn: 0.4,
+  packet: 0.6,
+  initialScore: 1.5,
+  tree1: 2.0,
+  tree1Branches: 2.2,
+  tree1Nodes: 2.45,
+  tree1Contribution: 2.7,
+  tree1Accumulated: 2.95,
+  pulse1to2: 3.4,
+  tree2: 3.55,
+  tree2Branches: 3.75,
+  tree2Nodes: 3.95,
+  tree2Contribution: 4.15,
+  tree2Accumulated: 4.35,
+  pulse2to3: 4.7,
+  tree3: 4.85,
+  tree3Branches: 5.05,
+  tree3Nodes: 5.25,
+  tree3Contribution: 5.45,
+  tree3Accumulated: 5.65,
+  classification: 6.8,
   /** Stage 07: teaching rail, advantages, limitations, role. */
-  teaching: 9.0,
+  teaching: 7.4,
   /** Final hold state — everything visible. */
-  hold: 9.8,
+  hold: 8.2,
 } as const;

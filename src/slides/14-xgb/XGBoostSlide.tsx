@@ -1,7 +1,10 @@
 /* ═══ Slide 14 — XGBoost: sequential learning, stronger predictions ════
-   Shell: deck title + narration strip + SVG boosting stage + HTML overlays
-   for the illustrative score accumulation, the final classification, and
-   the teaching rail.
+   CORRECTED: Fixed layout to eliminate overlaps and footer collisions.
+   - Caption 05 now correctly states that the score becomes positive after
+     Tree 02 (not Tree 03).
+   - Discrete score cards replaced by continuous SVG score indicator rail.
+   - Training/Inference clearly separated in both SVG labels and narration.
+   - Compact layout prevents overlaps between all panels.
 
    Choreography is fully automatic (see XGB_TIMING) and replays on every
    (re)entry; the deck never auto-advances. Nothing on this slide is a
@@ -13,19 +16,18 @@
 import { CSSProperties } from "react";
 import { XGBoostViz } from "./XGBoostViz";
 import {
-  BOOST_STEPS,
   FINAL_SCORES,
-  INITIAL_SCORE,
   XGB_TIMING,
   predictedClass,
 } from "./xgBoostDemo";
 
 const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
-const pad = (n: number) => String(n).padStart(2, "0");
 const finalClass = predictedClass(FINAL_SCORES);
 
 /* The cinematic narrator: one line at a time, strictly sequenced so the
-   captions never overlap while cross-fading. */
+   captions never overlap while cross-fading.
+   CORRECTED: Caption 04 now notes the boundary crossing after Tree 02.
+   Caption 05 says Tree 03 strengthens the lead (not "crosses boundary"). */
 const CAPTIONS: ReadonlyArray<{
   n: string;
   text: string;
@@ -34,72 +36,69 @@ const CAPTIONS: ReadonlyArray<{
 }> = [
   {
     n: "01",
-    text: "Gradient boosting: trees are built sequentially, not in parallel.",
+    text: "Gradient boosting: each tree is trained sequentially to reduce the ensemble's error.",
     in: XGB_TIMING.narration[0],
     out: XGB_TIMING.narrationOut[0],
   },
   {
     n: "02",
     text:
-      "An initial score is assigned. The first tree fits the loss gradient to reduce the error.",
+      "An initial score is assigned. Tree 01 is trained on the loss gradient to move the score toward the correct class.",
     in: XGB_TIMING.narration[1],
     out: XGB_TIMING.narrationOut[1],
   },
   {
     n: "03",
     text:
-      "Tree 01 contributes +0.8 — the accumulated score moves closer to the correct class.",
+      "Tree 01 contributes +0.8. Accumulated score moves from −1.0 to −0.2.",
     in: XGB_TIMING.narration[2],
     out: XGB_TIMING.narrationOut[2],
   },
   {
     n: "04",
     text:
-      "Tree 02 fits the remaining gradient. Each new tree improves on what came before.",
+      "Tree 02 contributes +0.6. The score crosses the decision boundary at +0.4 — already favouring the correct class.",
     in: XGB_TIMING.narration[3],
     out: XGB_TIMING.narrationOut[3],
   },
   {
     n: "05",
     text:
-      "Tree 03 completes the ensemble — the final accumulated score crosses the decision boundary.",
+      "Tree 03 strengthens the lead with +0.6. Final accumulated score: +1.0.",
     in: XGB_TIMING.narration[4],
     out: XGB_TIMING.narrationOut[4],
   },
   {
     n: "06",
     text:
-      "Final classification: the class with the highest accumulated score wins. In deployment, prediction probabilities support confidence estimates.",
+      "At inference, fixed trained tree scores are summed. The highest-scoring class wins. Prediction probabilities support confidence estimates.",
     in: XGB_TIMING.narration[5],
     out: null,
   },
 ];
 
-/* The teaching rail — each principle lights up as its idea plays out. */
+/* Teaching notes — compact, lights up sequentially.
+   CORRECTED: clearer training/inference separation. */
 const NOTES: ReadonlyArray<{ h: string; p: string; lit: number }> = [
   {
-    h: "What is XGBoost?",
-    p: "Sequential ensemble learning via gradient boosting.",
+    h: "Training",
+    p: "Each tree fits loss gradients sequentially.",
     lit: 0.5,
   },
   {
-    h: "How it learns",
-    p: "Each new tree fits the loss gradient to improve the ensemble.",
-    lit: 3.0,
-  },
-  {
-    h: "Training vs. Inference",
-    p: "Trees are trained once offline; at inference, fixed tree scores are summed.",
-    lit: 5.5,
+    h: "Inference",
+    p: "Fixed tree scores are summed — no retraining.",
+    lit: XGB_TIMING.classification - 0.5,
   },
 ];
 
 export function XGBoostSlide({ active }: { active: boolean }) {
   return (
     <section className="xgb-slide" aria-labelledby="xgb-heading" data-playing={active}>
-      {/* The stage paints first so every HTML overlay sits above it. */}
+      {/* The SVG stage paints first so HTML overlays sit above it. */}
       <XGBoostViz />
 
+      {/* ── Title ── */}
       <div className="deck-title reveal" style={at(0.15)}>
         <div className="eyebrow">
           <em /> GRADIENT BOOSTING
@@ -112,7 +111,7 @@ export function XGBoostSlide({ active }: { active: boolean }) {
         <span>FIG. 14</span>&nbsp;/&nbsp; SEQUENTIAL ENSEMBLE
       </div>
 
-      {/* ── Stage narrator ── */}
+      {/* ── Narrator (left side, narrow to avoid rail overlap) ── */}
       <div className="xgb-narration" aria-hidden="true">
         {CAPTIONS.map((cap) => (
           <span
@@ -132,78 +131,16 @@ export function XGBoostSlide({ active }: { active: boolean }) {
       </div>
       <p className="sr-only">
         Animated explanation: a network flow arrives and receives an initial
-        Portscan score of −1.0. Three trees then build sequentially — each
-        tree fits the gradient to improve the ensemble. Tree 01 contributes
-        +0.8 (accumulated: −0.2), Tree 02 contributes +0.6 (accumulated: +0.4),
-        Tree 03 contributes +0.6 (accumulated: +1.0). The final classification
-        is PORTSCAN. This is an illustrative teaching example, not actual
-        X-IDS model output.
+        Portscan score of −1.0. Three trees are then trained sequentially.
+        Tree 01 contributes +0.8 (accumulated: −0.2). Tree 02 contributes
+        +0.6 (accumulated: +0.4, crossing the decision boundary). Tree 03
+        contributes +0.6 (accumulated: +1.0). The final classification is
+        PORTSCAN. At inference, fixed trained tree scores are summed. This
+        is an illustrative teaching example, not actual X-IDS model output.
       </p>
 
-      {/* ── Score accumulation strip ── */}
-      <div className="xgb-scores" aria-label="Illustrative score accumulation">
-        {/* Initial score */}
-        <div
-          className="xgb-score-card xgb-initial-card reveal"
-          style={at(XGB_TIMING.initialScore)}
-        >
-          <span>INITIAL SCORE</span>
-          <strong>{INITIAL_SCORE.toFixed(1)}</strong>
-          <small>PORTSCAN</small>
-        </div>
-
-        {/* Arrow + tree contributions */}
-        {BOOST_STEPS.map((step, i) => (
-          <div key={i} className="xgb-score-step">
-            <div
-              className="xgb-score-arrow reveal"
-              style={at([XGB_TIMING.tree1, XGB_TIMING.pulse1to2, XGB_TIMING.pulse2to3][i])}
-            >
-              →
-            </div>
-            <div
-              className="xgb-score-card xgb-tree-card reveal"
-              style={at([XGB_TIMING.tree1Contribution, XGB_TIMING.tree2Contribution, XGB_TIMING.tree3Contribution][i])}
-            >
-              <span>TREE {pad(step.tree)}</span>
-              <strong>+{step.contribution.toFixed(1)}</strong>
-            </div>
-            <div
-              className="xgb-score-card xgb-accum-card reveal"
-              style={at([XGB_TIMING.tree1Accumulated, XGB_TIMING.tree2Accumulated, XGB_TIMING.tree3Accumulated][i])}
-            >
-              <span>ACCUMULATED</span>
-              <strong>{step.accumulated >= 0 ? "+" : ""}{step.accumulated.toFixed(1)}</strong>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* ── Final classification result ── */}
-      <div className="xgb-result reveal" style={at(XGB_TIMING.classification)}>
-        <div className="xgb-result-main">
-          <div className="xgb-result-scores">
-            <div className="xgb-final-score" data-class="BENIGN">
-              <span>BENIGN</span>
-              <strong>{FINAL_SCORES.BENIGN.toFixed(1)}</strong>
-            </div>
-            <div className="xgb-final-score" data-class="PORTSCAN">
-              <span>PORTSCAN</span>
-              <strong>{FINAL_SCORES.PORTSCAN.toFixed(1)}</strong>
-            </div>
-          </div>
-          <div className="xgb-prediction">
-            <span>PREDICTED CLASS</span>
-            <strong>{finalClass}</strong>
-          </div>
-        </div>
-        <p className="xgb-demo-note reveal" style={at(XGB_TIMING.classification + 0.2)}>
-          {"Toy two-class scores — not probabilities or actual X-IDS results."}
-        </p>
-      </div>
-
-      {/* ── Teaching rail ── */}
-      <div className="xgb-rail reveal" style={at(XGB_TIMING.teaching)}>
+      {/* ── Teaching rail (right side, compact) ── */}
+      <div className="xgb-rail reveal" style={at(0.4)}>
         <div className="xgb-rail-head">HOW IT WORKS</div>
         {NOTES.map((note) => (
           <div
@@ -217,28 +154,45 @@ export function XGBoostSlide({ active }: { active: boolean }) {
         ))}
       </div>
 
-      {/* ── Advantages and Limitations ── */}
-      <div className="xgb-comparison xgb-advantages reveal" style={at(XGB_TIMING.teaching + 0.2)}>
-        <div className="xgb-note">
-          <h4>Advantages</h4>
-          <ul>
-            <li>Captures complex patterns.</li>
-            <li>Regularization helps control overfitting.</li>
-          </ul>
+      {/* ── Final classification result (compact, below score rail) ── */}
+      <div className="xgb-result reveal" style={at(XGB_TIMING.classification)}>
+        <div className="xgb-result-row">
+          <div className="xgb-final-score" data-class="BENIGN">
+            <span>BENIGN</span>
+            <strong>{FINAL_SCORES.BENIGN.toFixed(1)}</strong>
+          </div>
+          <div className="xgb-final-score" data-class="PORTSCAN">
+            <span>PORTSCAN</span>
+            <strong>{FINAL_SCORES.PORTSCAN.toFixed(1)}</strong>
+          </div>
+          <div className="xgb-prediction">
+            <span>PREDICTED</span>
+            <strong>{finalClass}</strong>
+          </div>
         </div>
-      </div>
-      <div className="xgb-comparison xgb-limitations reveal" style={at(XGB_TIMING.teaching + 0.3)}>
-        <div className="xgb-note">
-          <h4>Limitations</h4>
-          <ul>
-            <li>Less interpretable.</li>
-            <li>Training and tuning can be computationally demanding.</li>
-          </ul>
-        </div>
+        <p className="xgb-demo-note reveal" style={at(XGB_TIMING.classification + 0.2)}>
+          {"Toy two-class scores — not probabilities or actual X-IDS results."}
+        </p>
       </div>
 
-      {/* ── Role in X-IDS ── */}
-      <div className="xgb-role reveal" style={at(XGB_TIMING.teaching + 0.5)}>
+      {/* ── Advantages (left) and Limitations (right) — compact ── */}
+      <div className="xgb-comparison xgb-advantages reveal" style={at(XGB_TIMING.teaching)}>
+        <h4>Advantages</h4>
+        <ul>
+          <li>Captures complex patterns.</li>
+          <li>Regularization controls overfitting.</li>
+        </ul>
+      </div>
+      <div className="xgb-comparison xgb-limitations reveal" style={at(XGB_TIMING.teaching + 0.15)}>
+        <h4>Limitations</h4>
+        <ul>
+          <li>Less interpretable.</li>
+          <li>Tuning can be demanding.</li>
+        </ul>
+      </div>
+
+      {/* ── Role in X-IDS (compact, above footer) ── */}
+      <div className="xgb-role reveal" style={at(XGB_TIMING.teaching + 0.3)}>
         <span className="xgb-role-tag">ROLE IN X-IDS</span>
         <p>Deployed classifier — probabilities support confidence estimates.</p>
       </div>

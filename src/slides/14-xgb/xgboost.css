@@ -1,7 +1,11 @@
 /* ═══ Slide 14 — XGBoost scoped styles ═════════════════════════════════
-   All selectors prefixed with .xgb-slide to prevent cascade leakage.
-   Follows the same animation patterns as the RF slide (slides.css).
-   Uses CSS custom properties for reveal timing (--at).
+   CORRECTED: Fixed all layout overlaps and footer collisions.
+   - Title at 4.5%, narration at 14% (narrow), rail at 14% right
+   - SVG handles score indicator (no HTML score cards)
+   - Result at 70%, advantages/limitations at 78%, role at 87%
+   - All elements clear the footer (~92%)
+   - Mobile landscape uses proper scaling without footer collision
+   - Reduced motion shows complete final state immediately
    ═══════════════════════════════════════════════════════════════════════ */
 
 /* ── Slide root ─────────────────────────────────────────────────────── */
@@ -13,7 +17,8 @@
   opacity: 0.25;
 }
 .xgb-slide .deck-title {
-  top: 11.5%;
+  top: 4.5%;
+  left: 4%;
 }
 
 /* ── SVG visualization layer ────────────────────────────────────────── */
@@ -30,7 +35,7 @@
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-aura {
-  animation: xgb-aura-in 1.4s ease 0.4s both;
+  animation: xgb-aura-in 1.2s ease 0.3s both;
 }
 @keyframes xgb-aura-in {
   from { opacity: 0; }
@@ -49,101 +54,78 @@
 }
 .xgb-bus {
   stroke: url(#xgb-route-glow);
-  stroke-width: 2.8;
+  stroke-width: 2.5;
   stroke-linecap: round;
 }
 .slide[data-active="true"] .xgb-bus {
-  animation: xgb-draw 0.8s ease var(--at) both;
-}
-.xgb-ground {
-  fill: none;
-  stroke: #1e3a56;
-  stroke-width: 1;
-  stroke-dasharray: 4 4;
-  opacity: 0;
-}
-.slide[data-active="true"] .xgb-ground {
-  animation: xgb-fade-in 0.6s ease var(--at) both;
+  animation: xgb-draw 0.7s ease var(--at) both;
 }
 
 /* Stem */
 .xgb-stem {
   stroke: #4bdcf5;
-  stroke-width: 2;
+  stroke-width: 1.8;
   stroke-linecap: round;
 }
 .slide[data-active="true"] .xgb-stem {
-  animation: xgb-draw 0.4s ease var(--at) both;
+  animation: xgb-draw 0.35s ease var(--at) both;
 }
 
 /* Pulse line between trees */
 .xgb-pulse-line {
   stroke: #f59e42;
-  stroke-width: 2;
+  stroke-width: 1.5;
   stroke-dasharray: 6 3;
-  opacity: 0.7;
+  opacity: 0.6;
 }
 .slide[data-active="true"] .xgb-pulse-line {
-  animation: xgb-draw 0.5s ease var(--at) both;
-}
-
-/* Pulse dot */
-.xgb-pulse-dot {
-  fill: #f59e42;
-  opacity: 0;
-}
-.slide[data-active="true"] .xgb-pulse-dot {
-  animation: xgb-pulse-travel 0.6s ease var(--at) both;
-}
-@keyframes xgb-pulse-travel {
-  0% { opacity: 1; offset-distance: 0%; }
-  100% { opacity: 0.4; offset-distance: 100%; }
+  animation: xgb-draw 0.4s ease var(--at) both;
 }
 
 /* Connector lines between stages */
 .xgb-connector {
   stroke: #2e6080;
-  stroke-width: 1.5;
+  stroke-width: 1.2;
   stroke-dasharray: 8 4;
 }
 .slide[data-active="true"] .xgb-connector {
-  animation: xgb-draw 0.6s ease var(--at) both;
+  animation: xgb-draw 0.5s ease var(--at) both;
 }
 
 /* Input packet */
 .xgb-input-packet {
   fill: #f59e42;
   opacity: 0;
-  filter: drop-shadow(0 0 4px #f59e42);
+  filter: drop-shadow(0 0 3px #f59e42);
 }
 .slide[data-active="true"] .xgb-input-packet {
-  animation: xgb-packet-travel 1.2s linear var(--at) both;
+  animation: xgb-packet-travel 1s linear var(--at) both;
 }
 @keyframes xgb-packet-travel {
   0% { opacity: 1; offset-distance: 0%; }
-  100% { opacity: 0.6; offset-distance: 30%; }
+  100% { opacity: 0.5; offset-distance: 25%; }
 }
 
 /* Flow label */
 .xgb-flow-label {
   fill: #4bdcf5;
-  font: 700 13px "Courier New", monospace;
-  letter-spacing: 0.08em;
+  font: 600 11px "Courier New", monospace;
+  letter-spacing: 0.06em;
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-flow-label {
-  animation: xgb-fade-in 0.5s ease var(--at, 0.5s) both;
+  animation: xgb-fade-in 0.4s ease var(--at, 0.4s) both;
 }
 
 /* Tree label */
 .xgb-tree-label {
   fill: #4bdcf5;
-  font: 700 12px "Courier New", monospace;
-  letter-spacing: 0.06em;
+  font: 600 11px "Courier New", monospace;
+  letter-spacing: 0.05em;
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-tree-label {
-  animation: xgb-fade-in 0.4s ease var(--at) both;
+  animation: xgb-fade-in 0.35s ease var(--at) both;
 }
 
 /* Sequential arrows */
@@ -152,7 +134,28 @@
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-arrow {
-  animation: xgb-fade-in 0.3s ease var(--at) both;
+  animation: xgb-fade-in 0.25s ease var(--at) both;
+}
+
+/* ── Section labels (TRAINING / INFERENCE) ─────────────────────────── */
+.xgb-section-label {
+  fill: #8ab4d0;
+  font: 600 11px "Courier New", monospace;
+  letter-spacing: 0.08em;
+  opacity: 0;
+}
+.slide[data-active="true"] .xgb-section-label {
+  animation: xgb-fade-in 0.4s ease var(--at) both;
+}
+
+.xgb-section-line {
+  stroke: #2e6080;
+  stroke-width: 0.8;
+  stroke-dasharray: 4 3;
+  opacity: 0;
+}
+.slide[data-active="true"] .xgb-section-line {
+  animation: xgb-fade-in 0.4s ease var(--at) both;
 }
 
 /* ── Tree elements ──────────────────────────────────────────────────── */
@@ -160,36 +163,36 @@
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-tree {
-  animation: xgb-fade-in 0.5s ease var(--at) both;
+  animation: xgb-fade-in 0.45s ease var(--at) both;
 }
 
 .xgb-branch {
   stroke: #4bdcf5;
-  stroke-width: 2.4;
+  stroke-width: 2;
   stroke-linecap: round;
 }
 .slide[data-active="true"] .xgb-branch {
-  animation: xgb-draw 0.45s ease var(--at) both;
+  animation: xgb-draw 0.4s ease var(--at) both;
 }
 
 .xgb-node {
   fill: #0b1c2e;
   stroke: #5fa8ff;
-  stroke-width: 2;
+  stroke-width: 1.8;
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-node {
-  animation: xgb-pop 0.3s ease var(--at) both;
+  animation: xgb-pop 0.25s ease var(--at) both;
 }
 
 .xgb-leaf {
   fill: #0b1c2e;
   stroke: #8299ff;
-  stroke-width: 1.5;
+  stroke-width: 1.2;
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-leaf {
-  animation: xgb-pop 0.3s ease var(--at) both;
+  animation: xgb-pop 0.25s ease var(--at) both;
 }
 
 /* Contribution badge */
@@ -199,31 +202,14 @@
 .xgb-contrib rect {
   fill: #1a3a2e;
   stroke: #59e6c7;
-  stroke-width: 1.5;
+  stroke-width: 1.2;
 }
 .xgb-contrib text {
   fill: #77e8cf;
-  font: 700 13px "Courier New", monospace;
+  font: 600 11px "Courier New", monospace;
 }
 .slide[data-active="true"] .xgb-contrib {
-  animation: xgb-pop-in 0.35s ease var(--at) both;
-}
-
-/* Accumulated score under tree */
-.xgb-accum {
-  opacity: 0;
-}
-.xgb-accum rect {
-  fill: #0f1e33;
-  stroke: #2e6080;
-  stroke-width: 1;
-}
-.xgb-accum-text {
-  fill: #8ab4d0;
-  font: 600 12px "Courier New", monospace;
-}
-.slide[data-active="true"] .xgb-accum {
-  animation: xgb-fade-in 0.4s ease var(--at) both;
+  animation: xgb-pop-in 0.3s ease var(--at) both;
 }
 
 /* Initial score box on SVG */
@@ -233,19 +219,100 @@
 .xgb-initial rect {
   fill: #1a2540;
   stroke: #f59e42;
-  stroke-width: 1.5;
+  stroke-width: 1.2;
 }
 .xgb-initial-label {
   fill: #f59e42;
-  font: 600 10px "Courier New", monospace;
-  letter-spacing: 0.06em;
+  font: 500 9px "Courier New", monospace;
+  letter-spacing: 0.05em;
 }
 .xgb-initial-score {
   fill: #ffe0a5;
-  font: 700 18px "Courier New", monospace;
+  font: 700 16px "Courier New", monospace;
 }
 .slide[data-active="true"] .xgb-initial {
-  animation: xgb-fade-in 0.5s ease var(--at) both;
+  animation: xgb-fade-in 0.4s ease var(--at) both;
+}
+
+/* ── Score indicator rail elements ─────────────────────────────────── */
+.xgb-rail-bar {
+  fill: #1e3a56;
+  opacity: 0;
+}
+.slide[data-active="true"] .xgb-rail-bar {
+  animation: xgb-fade-in 0.4s ease var(--at) both;
+}
+
+.xgb-zero-line {
+  stroke: #4bdcf5;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 2;
+  opacity: 0;
+}
+.slide[data-active="true"] .xgb-zero-line {
+  animation: xgb-fade-in 0.3s ease var(--at) both;
+}
+
+.xgb-zero-label {
+  fill: #4bdcf5;
+  font: 500 10px "Courier New", monospace;
+  opacity: 0;
+}
+.slide[data-active="true"] .xgb-zero-label {
+  animation: xgb-fade-in 0.3s ease var(--at) both;
+}
+
+.xgb-tick-mark {
+  opacity: 0;
+}
+.xgb-tick-mark line {
+  stroke: #5fa8ff;
+  stroke-width: 1.5;
+}
+.xgb-tick-label {
+  fill: #8ab4d0;
+  font: 600 10px "Courier New", monospace;
+}
+.slide[data-active="true"] .xgb-tick-mark {
+  animation: xgb-fade-in 0.3s ease var(--at) both;
+}
+
+/* Score markers */
+.xgb-score-marker {
+  fill: #f59e42;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px #f59e42);
+}
+.slide[data-active="true"] .xgb-score-marker {
+  animation: xgb-pop 0.3s ease var(--at) both;
+}
+
+/* Hide intermediate markers after final appears */
+.slide[data-active="true"] .xgb-marker-step {
+  animation: xgb-marker-seq 0.3s ease var(--at) both;
+}
+@keyframes xgb-marker-seq {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+/* Final marker stays bright */
+.xgb-marker-final {
+  fill: #ffe0a5;
+}
+
+/* Rail segments that light up */
+.xgb-rail-segment {
+  stroke: #59e6c7;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.8;
+}
+.slide[data-active="true"] .xgb-rail-segment {
+  animation: xgb-draw 0.4s ease var(--at) both;
 }
 
 /* ── Shared draw and fade keyframes ─────────────────────────────────── */
@@ -261,17 +328,17 @@
   to { opacity: 1; transform: scale(1); }
 }
 @keyframes xgb-pop-in {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ── Narration strip ────────────────────────────────────────────────── */
+/* ── Narration strip (left side, narrow) ───────────────────────────── */
 .xgb-narration {
   position: absolute;
-  top: 26%;
-  left: 18%;
-  width: 64%;
-  height: 9%;
+  top: 14%;
+  left: 4%;
+  width: 55%;
+  height: 8%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -282,35 +349,35 @@
   inset: 0;
   display: flex;
   align-items: center;
-  gap: 0.6cqw;
+  gap: 0.5cqw;
   color: #c9dfec;
-  font: 500 1.5cqw/1.18 Arial, sans-serif;
+  font: 500 1.35cqw/1.15 Arial, sans-serif;
   opacity: 0;
-  padding: 0 0.4cqw;
+  padding: 0 0.3cqw;
 }
 .xgb-cap b {
   flex-shrink: 0;
-  font: 700 0.82cqw/1 "Courier New", monospace;
+  font: 600 0.75cqw/1 "Courier New", monospace;
   color: #4bdcf5;
   background: #0b1c2e;
   border: 1px solid #2e6080;
-  border-radius: 0.3cqw;
-  padding: 0.15cqw 0.35cqw;
-  letter-spacing: 0.04em;
+  border-radius: 0.25cqw;
+  padding: 0.12cqw 0.3cqw;
+  letter-spacing: 0.03em;
 }
 .slide[data-active="true"] .xgb-cap {
-  animation: xgb-cap-seq 0.4s ease var(--xgb-cap-in) both;
+  animation: xgb-cap-seq 0.35s ease var(--xgb-cap-in) both;
 }
 .slide[data-active="true"] .xgb-cap:last-child {
   animation-fill-mode: both;
 }
 /* Cross-fade: each cap fades out when the next one fades in */
 .slide[data-active="true"] .xgb-cap:not(:last-child) {
-  animation: xgb-cap-seq 0.4s ease var(--xgb-cap-in) both,
-             xgb-cap-out 0.3s ease var(--xgb-cap-out) both;
+  animation: xgb-cap-seq 0.35s ease var(--xgb-cap-in) both,
+             xgb-cap-out 0.25s ease var(--xgb-cap-out) both;
 }
 @keyframes xgb-cap-seq {
-  from { opacity: 0; transform: translateY(4px); }
+  from { opacity: 0; transform: translateY(3px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes xgb-cap-out {
@@ -318,129 +385,93 @@
   to { opacity: 0; }
 }
 
-/* ── Score accumulation strip (HTML) ────────────────────────────────── */
-.xgb-scores {
+/* ── Teaching rail (right side, compact) ───────────────────────────── */
+.xgb-rail {
   position: absolute;
-  top: 63.5%;
-  left: 5%;
-  right: 5%;
+  top: 14%;
+  right: 3%;
+  width: 18%;
+  background: #0b1929;
+  border: 1px solid #2e6080;
+  border-radius: 0.4cqw;
+  padding: 0.4cqw 0.5cqw;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5cqw;
-  flex-wrap: nowrap;
-  pointer-events: none;
+  flex-direction: column;
+  opacity: 0;
+  box-sizing: border-box;
 }
-.xgb-score-step {
-  display: flex;
-  align-items: center;
-  gap: 0.3cqw;
-}
-.xgb-score-arrow {
+.xgb-rail-head {
+  font: 600 1cqw/1 "Courier New", monospace;
   color: #4bdcf5;
-  font: 700 1.4cqw/1 "Courier New", monospace;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #2e6080;
+  padding-bottom: 0.2cqw;
+  margin-bottom: 0.2cqw;
+}
+.xgb-note {
+  padding-left: 0.4cqw;
+  margin-bottom: 0.15cqw;
   opacity: 0;
 }
-.xgb-score-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0.3cqw 0.5cqw;
-  border-radius: 0.4cqw;
-  min-width: 5.5cqw;
+.xgb-note h4 {
+  font: 600 0.95cqw/1.1 Arial, sans-serif;
+  color: #4bdcf5;
+  margin: 0 0 0.05cqw;
 }
-.xgb-score-card span {
-  font: 600 0.7cqw/1 "Courier New", monospace;
-  color: #8ab4d0;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.xgb-note p {
+  font: 400 0.88cqw/1.12 Arial, sans-serif;
+  color: #c9dfec;
+  margin: 0;
 }
-.xgb-score-card strong {
-  font: 700 1.3cqw/1.1 "Courier New", monospace;
-  margin-top: 0.1cqw;
+.slide[data-active="true"] .xgb-rail {
+  animation: xgb-fade-in 0.4s ease var(--at, 0s) both;
 }
-.xgb-score-card small {
-  font: 500 0.65cqw/1 Arial, sans-serif;
-  color: #6b93ac;
-  margin-top: 0.05cqw;
+.slide[data-active="true"] .xgb-note {
+  animation: xgb-fade-in 0.35s ease var(--xgb-lit-at, 0s) both;
 }
 
-.xgb-initial-card {
-  background: #1a2540;
-  border: 1px solid #f59e42;
-}
-.xgb-initial-card strong {
-  color: #ffe0a5;
-}
-
-.xgb-tree-card {
-  background: #1a3a2e;
-  border: 1px solid #59e6c7;
-}
-.xgb-tree-card strong {
-  color: #77e8cf;
-}
-
-.xgb-accum-card {
-  background: #0f1e33;
-  border: 1px solid #2e6080;
-}
-.xgb-accum-card strong {
-  color: #8ab4d0;
-}
-
-.slide[data-active="true"] .xgb-score-card,
-.slide[data-active="true"] .xgb-score-arrow {
-  animation: xgb-pop-in 0.35s ease var(--at) both;
-}
-
-/* ── Final classification result ────────────────────────────────────── */
+/* ── Final classification result (compact, below score rail) ───────── */
 .xgb-result {
   position: absolute;
-  left: 5%;
-  right: 5%;
-  top: 73%;
+  left: 10%;
+  right: 10%;
+  top: 70%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.3cqw;
+  gap: 0.2cqw;
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-result {
-  animation: xgb-result-reveal 0.6s ease var(--at) both;
+  animation: xgb-result-reveal 0.5s ease var(--at) both;
 }
 @keyframes xgb-result-reveal {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-.xgb-result-main {
+.xgb-result-row {
   display: flex;
   align-items: center;
-  gap: 1.5cqw;
-}
-
-.xgb-result-scores {
-  display: flex;
-  gap: 0.8cqw;
+  gap: 1.2cqw;
 }
 .xgb-final-score {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 0.3cqw 0.6cqw;
-  border-radius: 0.4cqw;
+  padding: 0.25cqw 0.5cqw;
+  border-radius: 0.35cqw;
   background: #0f1e33;
   border: 1px solid #2e6080;
 }
 .xgb-final-score span {
-  font: 600 0.72cqw/1 "Courier New", monospace;
+  font: 500 0.65cqw/1 "Courier New", monospace;
   color: #8ab4d0;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
 }
 .xgb-final-score strong {
-  font: 700 1.5cqw/1.1 "Courier New", monospace;
-  margin-top: 0.1cqw;
+  font: 700 1.35cqw/1.1 "Courier New", monospace;
+  margin-top: 0.05cqw;
 }
 .xgb-final-score[data-class="BENIGN"] strong {
   color: #77e8cf;
@@ -453,177 +484,126 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 0.4cqw 0.8cqw;
-  border-radius: 0.5cqw;
+  padding: 0.3cqw 0.7cqw;
+  border-radius: 0.4cqw;
   background: #1a2540;
   border: 2px solid #f59e42;
-  box-shadow: 0 0 12px #f59e4233;
+  box-shadow: 0 0 10px #f59e4233;
 }
 .xgb-prediction span {
-  font: 600 0.68cqw/1 "Courier New", monospace;
+  font: 600 0.6cqw/1 "Courier New", monospace;
   color: #f59e42;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
 }
 .xgb-prediction strong {
-  font: 700 2cqw/1.1 "Courier New", monospace;
+  font: 700 1.8cqw/1.1 "Courier New", monospace;
   color: #ffe0a5;
-  margin-top: 0.1cqw;
+  margin-top: 0.05cqw;
 }
 
 .xgb-demo-note {
-  font: 400 0.85cqw/1.2 Arial, sans-serif;
+  font: 400 0.78cqw/1.15 Arial, sans-serif;
   color: #6b93ac;
   text-align: center;
   opacity: 0;
-  max-width: 60%;
 }
 .slide[data-active="true"] .xgb-demo-note {
-  animation: xgb-fade-in 0.5s ease var(--at) both;
-}
-
-/* ── Teaching rail ──────────────────────────────────────────────────── */
-.xgb-rail {
-  position: absolute;
-  left: 71%;
-  right: 3.5%;
-  top: 22.8%;
-  bottom: 21.5%;
-  background: #0b1929;
-  border: 1px solid #2e6080;
-  border-radius: 0.5cqw;
-  padding: 0.55cqw 0.6cqw;
-  display: flex;
-  flex-direction: column;
-  opacity: 0;
-  box-sizing: border-box;
-}
-.xgb-rail-head {
-  font: 700 1.17cqw/1.1 "Courier New", monospace;
-  color: #4bdcf5;
-  letter-spacing: 0.06em;
-  border-bottom: 1px solid #2e6080;
-  padding-bottom: 0.3cqw;
-  margin-bottom: 0.3cqw;
-}
-.xgb-note {
-  padding-left: 0.5cqw;
-  margin-bottom: 0.24cqw;
-  opacity: 0;
-}
-.xgb-note h4 {
-  font: 700 1.1cqw/1.12 Arial, sans-serif;
-  color: #4bdcf5;
-  margin: 0 0 0.1cqw;
-}
-.xgb-note p,
-.xgb-note li {
-  font: 500 1.08cqw/1.14 Arial, sans-serif;
-  color: #c9dfec;
-  margin: 0;
-}
-.xgb-note ul {
-  margin: 0;
-  padding-left: 1cqw;
-  list-style: disc;
-}
-.slide[data-active="true"] .xgb-rail {
-  animation: xgb-fade-in 0.5s ease var(--at, 0s) both;
-}
-.slide[data-active="true"] .xgb-note {
-  animation: xgb-fade-in 0.4s ease var(--xgb-lit-at, 0s) both;
-}
-
-/* ── Advantages and Limitations panels ──────────────────────────────── */
-.xgb-comparison {
-  position: absolute;
-  top: 50%;
-  padding: 0.4cqw 0.5cqw;
-  background: #0b1929;
-  border: 1px solid #2e6080;
-  border-radius: 0.4cqw;
-  opacity: 0;
-  width: 22%;
-  box-sizing: border-box;
-}
-.xgb-advantages {
-  left: 2%;
-}
-.xgb-limitations {
-  right: 2%;
-}
-.xgb-comparison h4 {
-  font: 700 1.15cqw/1.12 Arial, sans-serif;
-  color: #4bdcf5;
-  margin: 0 0 0.15cqw;
-}
-.xgb-comparison li {
-  font: 500 1.02cqw/1.2 Arial, sans-serif;
-  color: #c9dfec;
-  margin: 0 0 0.06cqw;
-}
-.xgb-comparison ul {
-  margin: 0;
-  padding-left: 1cqw;
-  list-style: disc;
-}
-.slide[data-active="true"] .xgb-comparison {
   animation: xgb-fade-in 0.4s ease var(--at) both;
 }
 
-/* ── Role in X-IDS strip ────────────────────────────────────────────── */
+/* ── Advantages and Limitations panels (compact, below result) ─────── */
+.xgb-comparison {
+  position: absolute;
+  top: 78%;
+  width: 20%;
+  padding: 0.3cqw 0.4cqw;
+  background: #0b1929;
+  border: 1px solid #2e6080;
+  border-radius: 0.35cqw;
+  opacity: 0;
+  box-sizing: border-box;
+}
+.xgb-advantages {
+  left: 4%;
+}
+.xgb-limitations {
+  right: 4%;
+}
+.xgb-comparison h4 {
+  font: 600 0.95cqw/1.1 Arial, sans-serif;
+  color: #4bdcf5;
+  margin: 0 0 0.1cqw;
+}
+.xgb-comparison li {
+  font: 400 0.85cqw/1.15 Arial, sans-serif;
+  color: #c9dfec;
+  margin: 0 0 0.04cqw;
+}
+.xgb-comparison ul {
+  margin: 0;
+  padding-left: 0.8cqw;
+  list-style: disc;
+}
+.slide[data-active="true"] .xgb-comparison {
+  animation: xgb-fade-in 0.35s ease var(--at) both;
+}
+
+/* ── Role in X-IDS strip (compact, above footer) ──────────────────── */
 .xgb-role {
   position: absolute;
-  left: 25%;
-  right: 25%;
-  bottom: 5%;
+  left: 28%;
+  right: 28%;
+  top: 87%;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.8cqw;
-  padding: 0.5cqw 1cqw;
+  gap: 0.6cqw;
+  padding: 0.35cqw 0.8cqw;
   background: #0b1929;
   border: 1px solid #f59e42;
-  border-radius: 0.5cqw;
+  border-radius: 0.4cqw;
   opacity: 0;
 }
 .xgb-role-tag {
-  font: 700 0.78cqw/1 "Courier New", monospace;
+  font: 600 0.7cqw/1 "Courier New", monospace;
   color: #f59e42;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   flex-shrink: 0;
 }
 .xgb-role p {
-  font: 500 1.1cqw/1.2 Arial, sans-serif;
+  font: 500 0.95cqw/1.15 Arial, sans-serif;
   color: #ffe0a5;
   margin: 0;
 }
 .slide[data-active="true"] .xgb-role {
-  animation: xgb-fade-in 0.5s ease var(--at) both;
+  animation: xgb-fade-in 0.4s ease var(--at) both;
 }
 
-/* ── Reduced motion: show complete final state immediately ──────────── */
+/* ── Reduced motion: show complete final state immediately ─────────── */
 @media (prefers-reduced-motion: reduce) {
   .xgb-slide .xgb-aura,
   .xgb-slide .xgb-tree,
   .xgb-slide .xgb-node,
   .xgb-slide .xgb-leaf,
   .xgb-slide .xgb-contrib,
-  .xgb-slide .xgb-accum,
   .xgb-slide .xgb-initial,
   .xgb-slide .xgb-flow-label,
   .xgb-slide .xgb-tree-label,
   .xgb-slide .xgb-arrow,
-  .xgb-slide .xgb-ground,
-  .xgb-slide .xgb-input-packet,
   .xgb-slide .xgb-bus,
   .xgb-slide .xgb-stem,
   .xgb-slide .xgb-branch,
   .xgb-slide .xgb-connector,
   .xgb-slide .xgb-pulse-line,
-  .xgb-slide .xgb-pulse-dot,
+  .xgb-slide .xgb-section-label,
+  .xgb-slide .xgb-section-line,
+  .xgb-slide .xgb-rail-bar,
+  .xgb-slide .xgb-zero-line,
+  .xgb-slide .xgb-zero-label,
+  .xgb-slide .xgb-tick-mark,
+  .xgb-slide .xgb-score-marker,
+  .xgb-slide .xgb-rail-segment,
   .xgb-slide .xgb-cap,
-  .xgb-slide .xgb-score-card,
-  .xgb-slide .xgb-score-arrow,
   .xgb-slide .xgb-result,
   .xgb-slide .xgb-demo-note,
   .xgb-slide .xgb-rail,
@@ -636,8 +616,7 @@
     stroke-dashoffset: 0 !important;
   }
   /* Hide transient elements in reduced motion */
-  .xgb-slide .xgb-input-packet,
-  .xgb-slide .xgb-pulse-dot {
+  .xgb-slide .xgb-input-packet {
     opacity: 0 !important;
   }
   /* Show only the last narration line */
@@ -647,85 +626,80 @@
   .xgb-slide .xgb-cap:last-child {
     opacity: 1 !important;
   }
+  /* Show all score markers at full opacity */
+  .xgb-slide .xgb-marker-step {
+    opacity: 0.5 !important;
+  }
+  .xgb-slide .xgb-marker-final {
+    opacity: 1 !important;
+  }
 }
 
-/* ── Phone landscape clearance ──────────────────────────────────────── */
+/* ── Mobile landscape clearance ─────────────────────────────────────── */
 @media (max-width: 950px) and (orientation: landscape) {
-  .xgb-cap { font-size: max(10px, 1.35cqw); }
-  .xgb-cap b { font-size: max(8px, 0.85cqw); }
-  .xgb-demo-note { font-size: max(8px, 1.02cqw); }
+  .xgb-cap { font-size: max(9px, 1.2cqw); }
+  .xgb-cap b { font-size: max(7px, 0.75cqw); }
+  .xgb-demo-note { font-size: max(7px, 0.9cqw); }
 
-  /* Scale the entire slide to fit phone-landscape without footer collision */
-  .xgb-slide {
-    transform: scale(0.92);
-    transform-origin: 50% 0;
-  }
-
-  /* Lift the score strip to clear footer */
-  .xgb-scores {
-    top: 61%;
-  }
-  .xgb-score-card {
-    min-width: 4.5cqw;
-    padding: 0.2cqw 0.35cqw;
-  }
-  .xgb-score-card span {
-    font-size: max(6px, 0.6cqw);
-  }
-  .xgb-score-card strong {
-    font-size: max(10px, 1.1cqw);
+  /* Narrow the narration to avoid rail overlap */
+  .xgb-narration {
+    width: 50%;
+    top: 15%;
+    height: 10%;
   }
 
-  /* Lift result above footer */
-  .xgb-result {
-    top: 70.5%;
-  }
-  .xgb-prediction strong {
-    font-size: max(14px, 1.7cqw);
-  }
-  .xgb-final-score strong {
-    font-size: max(11px, 1.2cqw);
-  }
-
-  /* Role strip clearance */
-  .xgb-role {
-    bottom: 4.5%;
-    left: 22%;
-    right: 22%;
-  }
-  .xgb-role p {
-    font-size: max(9px, 1cqw);
-  }
-  .xgb-role-tag {
-    font-size: max(7px, 0.7cqw);
-  }
-
-  /* Rail adjustments */
+  /* Compact the teaching rail */
   .xgb-rail {
-    top: 22.5%;
-    padding: 0.25cqw 0.35cqw 0.15cqw;
+    top: 15%;
+    right: 2%;
+    width: 20%;
+    padding: 0.3cqw 0.4cqw;
   }
   .xgb-rail-head {
-    font-size: max(8px, 0.85cqw);
-    margin-bottom: 0.1cqw;
-    padding-bottom: 0.1cqw;
+    font-size: max(7px, 0.9cqw);
   }
   .xgb-note h4 {
-    font-size: max(8px, 0.85cqw);
+    font-size: max(7px, 0.85cqw);
   }
-  .xgb-note p,
-  .xgb-note li {
-    font-size: max(7px, 0.78cqw);
+  .xgb-note p {
+    font-size: max(6px, 0.78cqw);
   }
 
-  /* Comparison panels */
+  /* Move result up slightly to clear footer */
+  .xgb-result {
+    top: 71%;
+  }
+  .xgb-prediction strong {
+    font-size: max(13px, 1.6cqw);
+  }
+  .xgb-final-score strong {
+    font-size: max(10px, 1.15cqw);
+  }
+
+  /* Move advantages/limitations up */
   .xgb-comparison {
-    width: 24%;
+    top: 79%;
+    width: 22%;
+    padding: 0.25cqw 0.35cqw;
   }
   .xgb-comparison h4 {
-    font-size: max(8px, 0.95cqw);
+    font-size: max(7px, 0.85cqw);
   }
   .xgb-comparison li {
-    font-size: max(7px, 0.82cqw);
+    font-size: max(6px, 0.75cqw);
+  }
+
+  /* Role strip well above footer */
+  .xgb-role {
+    top: 88%;
+    left: 25%;
+    right: 25%;
+    padding: 0.3cqw 0.6cqw;
+  }
+  .xgb-role p {
+    font-size: max(8px, 0.9cqw);
+  }
+  .xgb-role-tag {
+    font-size: max(6px, 0.65cqw);
   }
 }

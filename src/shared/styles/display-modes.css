@@ -105,7 +105,7 @@
 .frame[data-display-mode="cinematic"] .xgb-comparison {
   background: linear-gradient(150deg,#102438ed,#0b1c2ed9);
 }
-.frame[data-display-mode="cinematic"] .xgb-score-card,
+.frame[data-display-mode="cinematic"] .xgb-prediction,
 .frame[data-display-mode="cinematic"] .xgb-prediction,
 .frame[data-display-mode="cinematic"] .xgb-role {
   background: linear-gradient(160deg,#142944f5,#0b1c2ee6);
@@ -118,7 +118,7 @@
   background: var(--projector-panel);
   box-shadow: none;
 }
-.frame[data-display-mode="projector"] .xgb-score-card,
+.frame[data-display-mode="projector"] .xgb-prediction,
 .frame[data-display-mode="projector"] .xgb-prediction,
 .frame[data-display-mode="projector"] .xgb-role {
   background: var(--projector-panel);
@@ -134,10 +134,15 @@
 .frame[data-display-mode="projector"] .xgb-role-tag { color: var(--projector-gold); }
 .frame[data-display-mode="projector"] .xgb-prediction { border-color: var(--projector-gold); }
 .frame[data-display-mode="projector"] .xgb-prediction strong { color: var(--projector-gold); }
-.frame[data-display-mode="projector"] .xgb-initial-card { border-color: var(--projector-gold); }
-.frame[data-display-mode="projector"] .xgb-initial-card strong { color: var(--projector-gold); }
-.frame[data-display-mode="projector"] .xgb-tree-card { border-color: var(--projector-benign); }
-.frame[data-display-mode="projector"] .xgb-tree-card strong { color: var(--projector-benign); }
 .frame[data-display-mode="projector"] .xgb-final-score[data-class="PORTSCAN"] strong { color: var(--projector-gold); }
 .frame[data-display-mode="projector"] .xgb-final-score[data-class="BENIGN"] strong { color: var(--projector-benign); }
 .frame[data-display-mode="projector"] .xgb-demo-note { color: var(--projector-muted); }
+.frame[data-display-mode="projector"] .xgb-slide .xgb-initial rect { stroke: var(--projector-gold); }
+.frame[data-display-mode="projector"] .xgb-slide .xgb-initial-score { fill: var(--projector-gold); }
+.frame[data-display-mode="projector"] .xgb-slide .xgb-contrib rect { stroke: var(--projector-benign); }
+.frame[data-display-mode="projector"] .xgb-slide .xgb-contrib text { fill: var(--projector-benign); }
+.frame[data-display-mode="projector"] .xgb-slide .xgb-score-marker { fill: var(--projector-gold); }
+.frame[data-display-mode="projector"] .xgb-slide .xgb-rail-segment { stroke: var(--projector-benign); }
+.frame[data-display-mode="projector"] .xgb-slide .xgb-flow-label { fill: var(--projector-secondary); }
+.frame[data-display-mode="projector"] .xgb-slide .xgb-tree-label { fill: var(--projector-cyan); }
+.frame[data-display-mode="projector"] .xgb-slide .xgb-section-label { fill: var(--projector-muted); }

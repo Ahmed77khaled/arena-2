@@ -141,24 +141,24 @@
 .frame .xgb-slide .xgb-note p,
 .frame .xgb-slide .xgb-note li,
 .frame .xgb-slide .xgb-cap,
-.frame .xgb-slide .xgb-score-card span,
+.frame .xgb-slide .xgb-tick-label,
 .frame .xgb-slide .xgb-comparison li { color: var(--projector-secondary); }
 .frame .xgb-slide .xgb-rail,
 .frame .xgb-slide .xgb-comparison { background: var(--projector-panel); }
 .frame .xgb-slide .xgb-note h4,
 .frame .xgb-slide .xgb-rail-head { color: var(--projector-cyan); }
-.frame .xgb-slide .xgb-score-card,
+.frame .xgb-slide .xgb-prediction,
 .frame .xgb-slide .xgb-prediction { background: var(--projector-panel); }
 .frame .xgb-slide .xgb-role { background: var(--projector-panel); border-color: var(--projector-gold); }
 .frame .xgb-slide .xgb-role p,
 .frame .xgb-slide .xgb-role-tag,
 .frame .xgb-slide .xgb-prediction strong,
-.frame .xgb-slide .xgb-initial-card strong { color: var(--projector-gold); }
-.frame .xgb-slide .xgb-tree-card strong,
+.frame .xgb-slide .xgb-initial-score { fill: var(--projector-gold); }
+.frame .xgb-slide .xgb-contrib text,
 .frame .xgb-slide .xgb-final-score[data-class="BENIGN"] strong { color: var(--projector-benign); }
 .frame .xgb-slide .xgb-final-score[data-class="PORTSCAN"] strong { color: var(--projector-gold); }
-.frame .xgb-slide .xgb-initial-card { border-color: var(--projector-gold); }
-.frame .xgb-slide .xgb-tree-card { border-color: var(--projector-benign); }
+.frame .xgb-slide .xgb-initial rect { stroke: var(--projector-gold); }
+.frame .xgb-slide .xgb-contrib rect { stroke: var(--projector-benign); }
 .frame .xgb-slide .xgb-prediction { border-color: var(--projector-gold); }
 .frame .xgb-slide .xgb-flow-label { fill: var(--projector-secondary); }
 .frame .xgb-slide .xgb-tree-label { fill: var(--projector-cyan); }
