@@ -26,7 +26,7 @@
   "current_phase": "E",
   "last_task": {
     "id": "S14_SYNCHRONIZED_COMPOSITION",
-    "status": "committed_verification_pending",
+    "status": "deployed_browser_pending",
     "source_sha": "f2a09985fa02e4ec4808cf1e19804eb51da8cea3",
     "deploy_run_id": 48383061745,
     "qa_run_id": 48383009075
@@ -414,11 +414,17 @@
       "synchronized_revision": {
         "sha": "f2a09985fa02e4ec4808cf1e19804eb51da8cea3",
         "parent": "ec6c663b87fe76fb1c97b359f662579397f6567a",
-        "status": "committed_verification_pending",
+        "status": "deployed_browser_pending",
         "deploy_run": 48383061745,
         "qa_run": 48383009075,
         "qa_commit": "6ea23e51fbd07885625e35cb78b2d1ba3e3718d0",
-        "design": "synchronized trained tree illumination and centered inference rail; compact outer comparisons, centered PORTSCAN"
+        "design": "synchronized trained tree illumination and centered inference rail; compact outer comparisons, centered PORTSCAN",
+        "deploy_status": "success",
+        "code_tests": {
+          "passed": 68,
+          "total": 68
+        },
+        "deploy_artifact": 16324718418
       }
     },
     "arena": {
