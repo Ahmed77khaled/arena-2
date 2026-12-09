@@ -33,7 +33,7 @@
 .frame .arch-wire { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
 .frame .arch-arrow, .frame .arch-handoff-dot { opacity: 0; }
 .frame .arch-slide { --arch-handoff: 0s; }
-.frame[data-architecture-morph="true"][data-slide="architecture"] .arch-slide { --arch-handoff: 1.9s; }
+.frame[data-architecture-morph="true"][data-slide="architecture"] .arch-slide { --arch-handoff: 1.05s; }
 .frame .architecture-canvas[data-active="true"] .arch-flow-card,
 .frame .architecture-canvas[data-active="true"] .arch-flow-lane {
   animation-delay: calc(var(--at) + var(--arch-handoff));
@@ -53,7 +53,7 @@
   .frame[data-architecture-morph="true"][data-motion="transition"] .network-layer::after { animation: none; opacity: 0; }
   .frame[data-architecture-morph="true"][data-slide="architecture"] .architecture-canvas[data-active="true"] .arch-handoff-dot {
     transform-box: view-box; transform-origin: 0 0;
-    animation: arch-handoff-travel 1.55s cubic-bezier(.4,0,.2,1) var(--handoff-delay) both;
+    animation: arch-handoff-travel .95s cubic-bezier(.4,0,.2,1) var(--handoff-delay) both;
   }
   @keyframes arch-handoff-travel {
     0% { transform: var(--from); opacity: 0; }
