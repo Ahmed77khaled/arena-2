@@ -131,3 +131,14 @@ test('C13-03 separates equal-width comparison panels and translates the forest w
   assert.match(css, /\.rf-chips \{ top: 55%;/);
   assert.match(readFileSync(join(__dirname,'../src/slides/13-rf/RandomForestViz.tsx'),'utf8'), /const CHIP_Y = 497;/);
 });
+
+test('C13-04 reveals the complete result after the fifth meter segment, before the handoff', () => {
+  const slide=readFileSync(join(__dirname,'../src/slides/13-rf/RandomForestSlide.tsx'),'utf8');
+  const css=readFileSync(join(__dirname,'../src/shared/styles/slides.css'),'utf8');
+  const clock=readFileSync(join(__dirname,'../src/slides/13-rf/randomForestDemo.ts'),'utf8');
+  assert.match(clock, /result: 7\.12,/);
+  assert.ok(6.15+4*.13+.4<7.12 && 7.12+.5<7.7);
+  assert.ok(slide.includes('className="rf-result" style={{ "--rf-result-at"'));
+  assert.match(css, /animation: rf-result-reveal \.4s ease var\(--rf-result-at\) both;/);
+  assert.match(css, /@media \(prefers-reduced-motion: no-preference\)[\s\S]*rf-result-reveal/);
+});
