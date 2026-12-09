@@ -125,3 +125,5 @@ C13-03 [deploy 48277012217](https://github.com/Ahmed77khaled/arena-2-preview/act
 ## 2026-12-09 — C13-03 rail correction
 
 2026-12-09 C13-03 browser QA [48277228521](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48277228521) completed 4/8: all ChatGPT cases passed; all Arena cases failed only comparisonClearance (Limitations overlaps teaching rail). All other 14 checks passed each case; leaf-chip gap improved to 12.5 design units. Artifact 16269403148, desktop screenshot inspected confirming obscured role note. User authorized continuation; resolve C13-03 before C13-04. Arena parent 7921612 → bce88e6f9ab718a9dbc98eb502fe62083567765d: widen rail 17→19%, tighten its type/leading/padding only; retain all copy, card geometry, forest and animation. ChatGPT unchanged. Retry deploy/QA pending; no main changes.
+
+Preview correction trigger 9a0dd24 → 1464b05ce970b99893ea38f4ddafd3df84211e66; [retry deploy 48277957813](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48277957813) in progress; last verified live deployment is still C13-03 initial. Await new artifact before browser retry.
