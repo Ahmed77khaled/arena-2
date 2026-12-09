@@ -18,7 +18,7 @@
     },
     "preview": {
       "branch": "main",
-      "sha": "90353e9db381c3b5f19858feebe995af49e70392"
+      "sha": "37409a25bfc37a1c31c5d89c113d3bf106efa554"
     }
   },
   "planned_slides": 24,
@@ -72,8 +72,8 @@
     "arena": "d2b41bd22ed12f87c44aa063abb9ac130c2f57ac",
     "validation": "pending",
     "next_action": "Retry deployment and verify",
-    "deploy_run_id": 48274730752,
-    "deploy_status": "failure",
+    "deploy_run_id": 48275047097,
+    "deploy_status": "in_progress",
     "first_attempt": {
       "run_id": 48274730752,
       "chatgpt_pass": 52,
