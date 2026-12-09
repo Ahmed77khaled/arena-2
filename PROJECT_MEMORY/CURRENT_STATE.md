@@ -1,5 +1,9 @@
 # Current state — 2026-12-09
 
+## Pending Arena correction
+
+Arena reports local targeted correction `11ffeb5` atop `aed5415` (20/20 tests and successful build claimed). Reported moving support to 79%, one SMIL marker, expanded reduced-motion CSS and explicit non-probability disclaimer. Actual remote remains `aed5415`; neither `slide14-fixes.bundle` nor `slide14-fixes.patch` attached. Browser verification and import pending; percentages alone do not demonstrate clearance, and SMIL final state under reduced motion needs verification. No S15.
+
 ## Source-of-truth snapshot
 
 | Ref | Verified SHA |

@@ -25,17 +25,14 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "S14_ARENA_FINAL_IMPORT",
-    "status": "import_and_deploy_success_browser_acceptance_failed",
-    "source_sha": "aed5415a5102ebc6fe0a3fb209ef1ef725945e42",
-    "import_run_id": 48339016175,
-    "deploy_run_id": 48339180171,
-    "qa_run_id": 48339335153
+    "id": "S14_ARENA_TARGETED_CORRECTION_REPORT",
+    "status": "local_report_received_remote_unchanged",
+    "reported_short_sha": "11ffeb5"
   },
   "next_candidate": {
-    "id": "S14_ARENA_TARGETED_CORRECTION",
-    "description": "Review screenshots in artifact 16302369889, prepare scoped Arena correction for layout, continuously moving marker, score disclaimer and reduced motion; re-test and compare both with user before S15. No re-upload required for aed5415.",
-    "status": "awaiting_user_instruction",
+    "id": "S14_ARENA_TARGETED_CORRECTION_IMPORT",
+    "description": "Receive actual slide14-fixes.bundle and .patch, verify exact ancestry and diff from aed5415, then deploy and repeat six browser profiles including marker motion and reduced-motion final state; no S15 until visual acceptance.",
+    "status": "awaiting_file_upload",
     "requires_user_instruction": true
   },
   "open_browser_qa": [
@@ -572,6 +569,28 @@
           "passed": 81,
           "total": 81
         }
+      },
+      "targeted_correction": {
+        "reported_short_sha": "11ffeb5",
+        "base_sha": "aed5415a5102ebc6fe0a3fb209ef1ef725945e42",
+        "status": "local_report_received_artifacts_pending",
+        "reported_tests": {
+          "passed": 20,
+          "total": 20
+        },
+        "reported_build": "success",
+        "reported_changes": [
+          "support top 77% to 79%",
+          "single moving SMIL marker",
+          "expanded reduced-motion selectors",
+          "explicit non-probability disclaimer"
+        ],
+        "reported_artifacts": [
+          "slide14-fixes.patch",
+          "slide14-fixes.bundle"
+        ],
+        "artifacts_received": false,
+        "browser_qa": "unverified"
       }
     }
   },
