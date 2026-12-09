@@ -18,7 +18,7 @@
     },
     "preview": {
       "branch": "main",
-      "sha": "4d353259910ecbd5dbb53011aafdb50c2eb73164"
+      "sha": "4340e4a16cd76d3e5e6737e7db77e7fd647c247e"
     }
   },
   "planned_slides": 24,
@@ -80,7 +80,9 @@
     "mobile_fix": {
       "chatgpt": "598bab6afc48bb6e7363e0c0010db0fe1f5d4759",
       "arena": "279cc3842bb47b819bd3cd9becd0203fba5cd884",
-      "validation": "pending"
+      "validation": "pending",
+      "deploy_run_id": 48271440912,
+      "deploy_status": "in_progress"
     }
   },
   "open_browser_qa": [
