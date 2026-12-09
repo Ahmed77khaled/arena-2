@@ -1,6 +1,6 @@
 # X-IDS | Project Memory — START HERE
 
-**Latest verified checkpoint: 2026-12-09 — Phase C / C12-04.**
+**Latest verified checkpoint: 2026-12-09 — Phase C / C12-05 (browser QA passed).**
 
 This is the canonical handoff for the X-IDS presentation. Read this file first in every new chat or agent session. This branch is a documentation reference, NOT a working presentation branch. Its inherited source is historical; fetch the current working branches instead. Never merge this branch into production.
 
@@ -17,7 +17,7 @@ This is the canonical handoff for the X-IDS presentation. Read this file first i
 - Two independent previews, 13 implemented slides out of 24 planned.
 - C12-01 through C12-04: widened/centred tree, enlarged nodes, split and lowered comparison panels, two-line Decision Nodes label, redundant definition and baseline-role copy removed; latest build 50/50 code tests each; deployment succeeded.
 - Visual acceptance of C12-01 through C12-04 is still open. Do not mark them approved until checked.
-- **C12-05** browser QA: 6/8 unique cases passed after successful Arena motion retry. All desktop cases passed; two mobile overlaps remain. Mobile clearance correction authorized and committed in both source branches; deployed successfully (51/51 code tests each); browser regression pending; visual acceptance remains pending. Do not start S13 polish or S14 without approval.
+- **C12-05** complete: 8/8 browser cases passed, 51/51 code tests each, mobile overlap resolved in tested viewports. User authorized **C13-01** forest enlargement only; personal visual/projector acceptance remains open.
 - Two earlier browser QA runs failed; deployment success does not resolve them.
 - No changes to main, no final comparison or selection by the assistant.
 
