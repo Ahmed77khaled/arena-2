@@ -82,3 +82,16 @@
   line-height: 1.15;
   font-size: max(8px, 1.05cqw);
 }
+
+/* C12-05: mobile landscape only. Keep the closing question in a separate
+   lane between the left leaf caption and right classification, above footer. */
+@media (max-width: 950px) and (orientation: landscape) {
+  .frame .dt-slide .dt-question {
+    left: 30% !important;
+    width: 36% !important;
+    top: 78.5% !important;
+    box-sizing: border-box;
+    font: 700 1.95cqw/1.15 Arial, sans-serif;
+    padding: .35cqw .5cqw;
+  }
+}
