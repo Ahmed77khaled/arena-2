@@ -62,32 +62,26 @@ const CAPTIONS: ReadonlyArray<{
 const NOTES: ReadonlyArray<{ h: string; p: string; lit: number }> = [
   {
     h: "What is a Random Forest?",
-    p: "Many trees vote; one tree can be wrong.",
+    p: "Many trees, combined predictions.",
     lit: 1.7,
   },
   {
     h: "Bootstrap Sampling",
-    p: "Each tree trains on a resampled copy.",
+    p: "Resample rows with replacement.",
     lit: 3.2,
   },
   {
     h: "Random Feature Selection",
-    p: "Each split checks a few random features.",
+    p: "Random feature subset per split.",
     lit: 3.45,
   },
   {
     h: "Majority Voting",
-    p: "Most votes win here; some models average probabilities.",
+    p: "Most votes win here; probabilities may be averaged.",
     lit: 5.95,
   },
-  {
-    h: "Why It's More Stable",
-    p: "Steadier than a single decision tree.",
-    lit: 6.95,
-  },
-  { h: "Advantages", p: "Usually more stable; less overfitting.", lit: 7.35 },
-  { h: "Limitations", p: "Harder to explain; heavier to train.", lit: 7.5 },
-  { h: "Role in X-IDS", p: "Ensemble comparison model.", lit: 7.65 },
+  { h: "Advantages", p: "More stable; less overfitting, typically.", lit: 7.35 },
+  { h: "Limitations", p: "Less interpretable; more computation.", lit: 7.5 },
 ];
 
 export function RandomForestSlide({ active }: { active: boolean }) {
