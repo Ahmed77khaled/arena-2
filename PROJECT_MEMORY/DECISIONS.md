@@ -50,7 +50,9 @@ The status of each decision matters. A meeting idea is not permission to impleme
 
 | D-30 | D3: audit natural playback of first 13 slides on frozen versions, including reduced motion and teaching clocks; correct only confirmed defects, retain user-led navigation and distinct designs. | Implemented audit; corrected retry passed 6/6 |
 
-| D-31 | D4: audit forward/backward navigation, transition timing, keyboard/button/touch controls, display mode and fullscreen on frozen versions; correct confirmed defects only. | Authorized; audit queued |
+| D-31 | D4: audit forward/backward navigation, transition timing, keyboard/button/touch controls, display mode and fullscreen on frozen versions; correct confirmed defects only. | Implemented audit; passed 6/6, 744/744 assertions |
+
+| D-32 | D5: measure frozen preview asset/load cost, RAF cadence, long tasks and repeated-navigation memory stability; investigate evidence before optimizing, preserve approved designs and motion. | Authorized; audit in progress |
 
 ## Open decisions
 
