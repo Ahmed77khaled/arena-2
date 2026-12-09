@@ -25,9 +25,8 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "D48_QA_RETRY",
-    "status": "passed_evidence_reviewed",
-    "run": 48417540075
+    "id": "D48_INTEGRATION",
+    "status": "preflight_passed"
   },
   "next_candidate": {
     "id": "D48_INTEGRATION",
@@ -1162,6 +1161,15 @@
         "clipping": 0,
         "remaining_unverified": 6
       }
+    },
+    "integration": {
+      "status": "authorized_preflight_passed",
+      "from": "7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1",
+      "to": "ee323e11e26c862585f427cff639b6c5228de68e",
+      "method": "non-force fast-forward",
+      "ahead": 1,
+      "behind": 0,
+      "files": 4
     }
   }
 }
