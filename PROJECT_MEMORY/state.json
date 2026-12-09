@@ -25,13 +25,13 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "E4_A_CHATGPT_PREVIEW_PREFLIGHT",
-    "status": "completed_verified"
+    "id": "E4_A_CHATGPT_PREVIEW_PUBLICATION",
+    "status": "authorized_preflight_rechecked"
   },
   "next_candidate": {
     "id": "E4_A_CHATGPT_PREVIEW_PUBLICATION",
-    "status": "ready",
-    "description": "Build exact ChatGPT SHA only; reuse verified previous deployment's inactive subdirectories unchanged, compare hashes, publish and verify. No production main or Arena source changes."
+    "status": "authorized",
+    "description": "Commit scoped deployment workflow to preview repo main; build exact ChatGPT only, reuse frozen bytes and verify before publishing."
   },
   "open_browser_qa": [
     {
@@ -1045,6 +1045,14 @@
         },
         "method": "reuse frozen files; build only ChatGPT, verify SHA256 per file",
         "deployment_status": "not_started"
+      },
+      "publication": {
+        "status": "authorized",
+        "source": "7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1",
+        "baseline_artifact": 16328368424,
+        "baseline_sha256": "44c465c5efb1e07136ba1eeb9cb548f32c148dee8e628db6f7a1905574af90ad",
+        "inactive_file_count": 21,
+        "preview_parent": "f348e76f4cc2cbd2989d75ea2767a7e56bb6bb4a"
       }
     }
   },
