@@ -54,11 +54,12 @@ test('C12-02 increases root label and all four structural callouts while preserv
 });
 
 
-test('C12-03 places advantages and limitations in matched independent side columns', () => {
+test('S12 places the comparison cards in the requested lower independent side lanes', () => {
   const slide=read('DecisionTreeSlide.tsx');
   const cards=[...slide.matchAll(/className="dt-panel dt-comparison dt-(advantages|limitations) reveal" style=\{\{ \.\.\.at\(3\.0\), left: pctX\((\d+)\), top: pctY\((\d+)\), width: pctX\((\d+)\) \}\}/g)].map(([,kind,x,y,w])=>({kind,x:+x,y:+y,w:+w}));
-  assert.deepEqual(cards,[{kind:'advantages',x:72,y:285,w:256},{kind:'limitations',x:1112,y:285,w:256}]);
-  assert.equal(cards[0].x,1440-cards[1].x-cards[1].w);
+  assert.deepEqual(cards,[{kind:'advantages',x:40,y:418,w:256},{kind:'limitations',x:1142,y:392,w:256}]);
+  assert.equal(cards[0].w,cards[1].w);
+  assert.ok(cards[1].x+cards[1].w<1440);
   assert.ok(cards[0].x+cards[0].w < 445-26);
   assert.ok(cards[1].x > 995+26);
   const css=readFileSync(join(__dirname,'../src/shared/styles/projector-layout-d.css'),'utf8');
@@ -79,9 +80,10 @@ test('C12-03/04 keeps each heading with its own bullet list and removes secondar
 test('C12-04 keeps subtitle and decision callout in separate lanes and preserves the example', () => {
   const slide=read('DecisionTreeSlide.tsx');
   assert.match(slide,/One Tree\. One Decision\./);
-  assert.match(slide,/top: pctY\(440\), width: pctX\(240\), maxWidth: "none"/);
+  assert.match(slide,/top: pctY\(285\), width: pctX\(240\), maxWidth: "none"/);
   assert.match(slide,/<span className="dt-decision-name">Decision Nodes<\/span>\s*<span className="dt-decision-detail">Ask Yes\/No questions<\/span>/);
-  assert.equal((slide.match(/top: pctY\(285\), width: pctX\(256\)/g)||[]).length,2);
+  assert.match(slide,/left: pctX\(40\), top: pctY\(418\), width: pctX\(256\)/);
+  assert.match(slide,/left: pctX\(1142\), top: pctY\(392\), width: pctX\(256\)/);
   assert.match(slide,/left: pctX\(990\), top: pctY\(580\), width: pctX\(360\)/);
   assert.match(slide,/RST Flag Count &gt; 0\?/);
   assert.match(slide,/Bwd Packet Length Max &gt; threshold\?/);
@@ -121,7 +123,7 @@ test('C13-03 separates equal-width comparison panels and translates the forest w
   const css=readFileSync(join(__dirname,'../src/shared/styles/projector-layout-d.css'),'utf8').split('/* C13-03')[1];
   assert.match(slide, /className="rf-comparison rf-advantages reveal"/);
   assert.match(slide, /className="rf-comparison rf-limitations reveal"/);
-  assert.match(css, /\.rf-comparison\s*\{[^}]*top: 44%; width: 16%;/);
+  assert.match(css, /\.rf-comparison\s*\{[^}]*top: 59%; width: 16%;/);
   assert.match(css, /\.rf-advantages\s*\{ left: 2%;/);
   assert.match(css, /\.rf-limitations\s*\{ right: 2%;/);
   assert.match(css, /\.rf-votes \{ left: 18\.544444%;/);
@@ -188,5 +190,17 @@ test('D2 documentation-based corrections preserve reported counts and avoid unsu
   assert.ok(fx.includes('Excluded columns'));
   assert.ok(fx.includes('Attempted Category'));
   assert.ok(fx.includes('no model-based feature selection'));
-  assert.ok(source('02-team/teamDisplay.ts').includes('Aya Ahmed Mosleh'));
+  assert.ok(source('02-team/teamDisplay.ts').includes('Aya Mosleh'));
+});
+
+test('approved compact takeaways and one-second architecture handoff preserve model teaching content',()=>{
+  const source=p=>readFileSync(join(__dirname,'../src',p),'utf8');
+  assert.match(source('shared/hooks/motionTiming.ts'),/ARCHITECTURE_MORPH_MS = 1500/);
+  assert.match(source('shared/styles/architecture-morph.css'),/--arch-handoff: 1.05s/);
+  assert.match(source('shared/styles/architecture-morph.css'),/arch-handoff-travel .95s/);
+  assert.ok(source('slides/09-features/FeaturesSlide.tsx').includes('84 numeric inputs; no model-based feature selection. Exclusions help reduce leakage risk.'));
+  assert.ok(source('shared/styles/analytical-polish.css').includes('left: 10%; right: 10%; text-align: center'));
+  assert.ok(source('shared/styles/projector-layout-b.css').includes('left: 14%; right: 14%; box-sizing: border-box; text-align: center'));
+  assert.ok(source('slides/02-team/teamDisplay.ts').includes('Aya Mosleh'));
+  assert.ok(source('deck.ts').includes('Aya Ahmed Mosleh'));
 });
