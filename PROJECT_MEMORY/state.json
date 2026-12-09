@@ -68,7 +68,9 @@
       "ChatGPT mobile question/footer overlap 3.25px",
       "Arena mobile result/question overlap",
       "Arena motion navigation timeout; packet unverified"
-    ]
+    ],
+    "retry_run_id": 48269263699,
+    "retry_status": "in_progress"
   },
   "open_browser_qa": [
     {
