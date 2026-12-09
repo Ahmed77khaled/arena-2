@@ -28,11 +28,16 @@ export function RandomForestSlide({ active }: { active: boolean }) {
         <p>Random feature subset per split.</p>
         <h3>Majority Voting</h3>
         <p>Most votes win here.</p>
+        <span className="rf-role">Role in X-IDS: comparison model.</span>
+      </div>
+
+      <div className="rf-comparison rf-advantages reveal" style={at(2.8)}>
         <h3>Advantages</h3>
         <p>More stable; less overfitting, typically.</p>
+      </div>
+      <div className="rf-comparison rf-limitations reveal" style={at(2.8)}>
         <h3>Limitations</h3>
         <p>Less interpretable; more computation.</p>
-        <span className="rf-role">Role in X-IDS: comparison model.</span>
       </div>
 
       <div className="rf-votes" aria-label="Five illustrative tree predictions">
