@@ -5,8 +5,8 @@
 | Ref | Verified SHA |
 |---|---|
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
-| ChatGPT refined | `598bab6afc48bb6e7363e0c0010db0fe1f5d4759` |
-| Arena refined | `279cc3842bb47b819bd3cd9becd0203fba5cd884` |
+| ChatGPT refined | `c3dfad22538f52b84861c3e244d85900f685544f` |
+| Arena refined | `2c80f76f5d1eb661dc931d974e645d33c8048caf` |
 | Preview main | `4340e4a16cd76d3e5e6737e7db77e7fd647c247e` |
 
 These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48266402463](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48266402463), completed success; 50/50 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
@@ -29,7 +29,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | S10 Target Classes and Imbalance | Projector readability; no palette changes based solely on Dark Reader. |
 | S11 Machine Learning Approach | Phase B independent 80% training / 20% held-out testing routes, evaluation and model areas. |
 | S12 Decision Tree | C12-01 widened diagram; C12-02 enlarged nodes and labels; C12-03 split comparison columns; C12-04 implemented and deployed; visual review pending, C12-05 pending. |
-| S13 Random Forest | Implemented, variants differ; Phase C polish not started. |
+| S13 Random Forest | C13-01 canopy enlargement committed; independent variants retained. |
 | S14–S24 | Planned, do not start until first 13 reviewed and user approves. S14 intended XGBoost. |
 
 ## Execution queue
@@ -44,7 +44,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C12-03 — advantages left, limitations right | Implemented, 49/49 each, deployed; visual review pending |
 | C12-04 — reduce nonessential text | Implemented, 50/50 each, deployed; visual review pending |
 | C12-05 — preserve/check packet & closing handoff | 8/8 browser cases passed; 51/51 code tests each; personal visual acceptance open |
-| C13-01 — expand forest visual | Authorized; implementation starting |
+| C13-01 — expand forest visual | Both source branches committed; deployment and browser QA pending |
 | C13-02 — reduce side explanation | Pending |
 | C13-03 — align advantages/limitations layout | Pending |
 | C13-04 — preserve voting and animation | Pending |
@@ -85,6 +85,8 @@ Isolated QA branch 6337bc7 → [0ff1f54](https://github.com/Ahmed77khaled/arena-
 Deploy [48271440912](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48271440912) completed success (build 148190033293, deploy 148190435877). Verified build log exact ChatGPT 598bab6 and Arena 279cc38; 51/51 static/code tests each, 0 failed. Pages artifact 16267437695. Browser regression run 48271588832 in progress; not yet visually verified.
 
 C12-05 final regression [48271588832](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48271588832) succeeded 8/8, no errors or tested overlaps, both mobile cases question/footer clearance 4.42px and question/result horizontal clearance 19.08px; both motion cases reach final offset 100%, rate 1.5, result before question and S12↔S13 navigation passed. Artifact 16268415559. Exact deployed source 598bab6/279cc38, 51/51 code tests each. User authorized beginning C13-01 (expand forest visual only); S12 automated gate passed, personal visual/projector acceptance not inferred. No S13 text, vote timing, other slides or main changes authorized.
+
+C13-01 implemented in both independent sources. ChatGPT parent 598bab6 → 63a78b11edfbb89a13ff99adbecf7216c3329868 (RandomForestViz.tsx) → c3dfad22538f52b84861c3e244d85900f685544f (qa/testModelLayout.cjs). Each tree outer leaf span 104→140 (+34.6%), height 96→104, radii 10/8/6→12/10/8, vote-link moved below leaves; original centres, bus and vote row retained. Arena parent 279cc38 → 106a084ac036350bb9f39deb08ec6d50bb5ee760 (RandomForestViz.tsx) → 2c80f76f5d1eb661dc931d974e645d33c8048caf (qa/testModelLayout.cjs). Outer leaf span 92→128 (+39.1%), height unchanged to preserve narration and chip lanes; radii 9/6.5/5.5→12/9/7, ground y434→438, feature pips shifted 3 units, original leaf reveal offsets explicitly preserved. Both retain five column centres, 3 BENIGN/2 ATTACK illustrative votes, final question, narration/text, and timing. Static geometry regression added; rendered QA and deployment pending. No S12 or main changes.
 
 ## Outstanding / constraints
 
