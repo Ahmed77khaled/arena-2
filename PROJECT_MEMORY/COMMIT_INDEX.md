@@ -525,3 +525,5 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | Codex E4-A | 3afc73d | 7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1 | Verified +11 CSS lines across S08/S13; local QA reported, independent exact SHA QA pending |
 
 | Preview QA | 0854bdc | d63c860a29a445594af9eced48387ac05d85a07f | Exact Codex E4-A regression run 48406202908 in progress |
+
+| Preview QA | d63c860 | 48406202908 | Exact 7e1f8ca independent QA success; 70/70, 6/6; artifact 16336367778 |

@@ -25,14 +25,13 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "E4_A_EXACT_CODEX_QA",
-    "status": "independent_retry_running",
-    "run": 48406202908
+    "id": "E4_A_EVIDENCE_REVIEW_AND_ACTIVE_FOCUS",
+    "status": "evidence_reviewed_independent_regression_passed_arena_frozen"
   },
   "next_candidate": {
-    "id": "E4_A_EXACT_CODEX_QA_REVIEW_AND_ARENA_RETRY",
-    "status": "pending",
-    "description": "Review run 48406202908, recover Codex changed-slide evidence, send Arena correction brief; no integration/deploy/S15 until gates cleared."
+    "id": "E4_A_CHATGPT_INTEGRATION_REVIEW",
+    "status": "eligible_for_scoped_review",
+    "description": "ChatGPT only. Review exact candidate integration and deployment, user visual acceptance. Arena frozen; S15 not authorized."
   },
   "open_browser_qa": [
     {
@@ -787,7 +786,8 @@
         ],
         "reduced_title_opacity": 0,
         "correction_prompt": "PROJECT_MEMORY/ARENA_S14_SYNC_RETRY_PROMPT.md"
-      }
+      },
+      "active_workstream_status": "frozen_D47"
     }
   },
   "permanent_continuation_prompt": "PROJECT_MEMORY/CONTINUE_PROMPT.md",
@@ -878,7 +878,7 @@
   },
   "scientific_audit": {
     "decision": "D-45",
-    "status": "E4_A_codex_diff_verified_independent_exact_qa_pending",
+    "status": "E4_A_exact_candidate_qa_passed_evidence_reviewed",
     "scope": "S01–14 both variants, read-only",
     "source_refs": {
       "chatgpt": "fb0f51bcc912f77a03a976edcae85ec4720312e9",
@@ -905,7 +905,7 @@
       "not runtime retraining or browser QA",
       "raw dataset unavailable"
     ],
-    "next": "Independent exact Codex SHA browser QA; evidence recovery; no integration or Batch B yet",
+    "next": "ChatGPT scoped integration review and deployment verification; Batch B separate",
     "e2_report": "PROJECT_MEMORY/SCIENTIFIC_AUDIT_E2.md",
     "feature_mapping": {
       "count": 84,
@@ -951,7 +951,7 @@
         "S13"
       ],
       "scope": "ChatGPT only; isolated QA before integration",
-      "status": "codex_report_received_diff_verified_independent_exact_qa_pending",
+      "status": "evidence_reviewed_exact_independent_qa_passed_not_integrated",
       "branch": "chatgpt/e4-a-scientific-corrections",
       "sha": "3afc73d1cd7e5fd0808ba387a171c01181a92599",
       "files_verified": 5,
@@ -977,7 +977,7 @@
         }
       },
       "codex": {
-        "status": "reported_local_pass_diff_verified_evidence_pending",
+        "status": "local_evidence_reviewed",
         "branch": "codex/e4-a-browser-qa",
         "effort": "High",
         "model": "GPT-6.2 if available in Codex",
@@ -996,16 +996,37 @@
           "passed": 82,
           "total": 82
         },
-        "evidence": "local paths unavailable; independent exact SHA QA pending"
+        "evidence": "E4-A-browser-evidence.zip sha256 0ec66a260d55a8ddccae89d43861028dad18d801b3eae8dedff0903d1089e7d6, CRC clean, 54 captures reviewed as contact sheets, 24/24 local cases, no independent changed-slide rerun",
+        "min_footer_gap_px": 2.551483154296875
       },
       "exact_independent_retry": {
         "branch": "qa/e4-a-regression",
         "sha": "d63c860a29a445594af9eced48387ac05d85a07f",
         "source": "7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1",
         "run": 48406202908,
-        "status": "in_progress",
-        "scope": "build, requested static regression, six S14 browser profiles only"
+        "status": "success",
+        "scope": "build, requested static regression, six S14 browser profiles only",
+        "static": {
+          "passed": 70,
+          "total": 70
+        },
+        "browser": {
+          "passed": 6,
+          "total": 6,
+          "errors": 0
+        },
+        "artifact": 16336367778,
+        "min_mobile_footer_gap_px": 4.171875
       }
     }
+  },
+  "active_presentation_workstream": {
+    "decision": "D-47",
+    "active": "chatgpt",
+    "arena": "frozen_reversible_preserve_refs",
+    "arena_is_active_blocker": false,
+    "final_selection": "user_only",
+    "main_merge_authorized": false,
+    "s15_authorized": false
   }
 }

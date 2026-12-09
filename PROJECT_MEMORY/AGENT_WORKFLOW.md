@@ -46,3 +46,7 @@ Mandatory documentation gate: record every substantive project decision, authori
 ## Parallel workstreams and continuation consistency
 
 Maintain WORKSTREAMS.md as the short actionable index, reconcile README/current-state/state.json with live refs and tests, and label historical records as historical. Keep presentation and ML application separate. Track external handoffs and missing artifacts, primary-source evidence and design documentation separately. Store reusable technical briefs in the memory branch; user-facing local artifacts must have a durable retrievable reference or an explicit recovery request. Do not claim future agents have identical permissions or perfect recall; verify read/write access and current state on restart.
+
+## Active workstream override (D-47)
+
+D-47 — Active development focus: user raised the option of discontinuing parallel Arena work and delegated the choice of focus. Freeze Arena Refined as a reversible, non-destructive archival/reference variant; ChatGPT is the only active presentation development track. No more Arena correction prompts, code, QA or deployments unless user explicitly reopens that track. Keep its canonical, candidate, preview and evidence intact; no merge, deletion, production main change or final presentation acceptance inferred. This supersedes dual-variant execution/acceptance dependencies only for active work; S15 still needs user authorization.
