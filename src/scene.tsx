@@ -257,14 +257,6 @@ function Scene() {
           </div>
         </div>
         <header>
-          {(!onOpening || supervisionActive) && (
-            <div className="brand">
-              <Mark />
-              <b>X-IDS</b>
-              <i />
-              <span>RESEARCH SYSTEMS</span>
-            </div>
-          )}
           <div className="edition">
             TECHNICAL PRESENTATION <i />
             <b>
