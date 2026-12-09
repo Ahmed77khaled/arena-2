@@ -43,8 +43,8 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C12-02 — enlarge nodes and labels | Implemented, 47/47 each, deployed; visual review pending |
 | C12-03 — advantages left, limitations right | Implemented, 49/49 each, deployed; visual review pending |
 | C12-04 — reduce nonessential text | Implemented, 50/50 each, deployed; visual review pending |
-| C12-05 — preserve/check packet & closing handoff | Review complete for current cases: 6/8 passed after retry; mobile clearance correction and visual acceptance pending |
-| C13-01 — expand forest visual | Pending |
+| C12-05 — preserve/check packet & closing handoff | 8/8 browser cases passed; 51/51 code tests each; personal visual acceptance open |
+| C13-01 — expand forest visual | Authorized; implementation starting |
 | C13-02 — reduce side explanation | Pending |
 | C13-03 — align advantages/limitations layout | Pending |
 | C13-04 — preserve voting and animation | Pending |
@@ -83,6 +83,8 @@ Preview repository main (not presentation main) 4d353259910ecbd5dbb53011aafdb50c
 Isolated QA branch 6337bc7 → [0ff1f54](https://github.com/Ahmed77khaled/arena-2-preview/commit/0ff1f5498df83446ac1d7acf409403ebf545cd5f): exact new deployment run 48271440912 and new SHA checks; repeat all eight cases with settled navigation. [Regression run 48271588832](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48271588832) queued at last check. Prior 6/8 results remain historical; no new browser pass claimed.
 
 Deploy [48271440912](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48271440912) completed success (build 148190033293, deploy 148190435877). Verified build log exact ChatGPT 598bab6 and Arena 279cc38; 51/51 static/code tests each, 0 failed. Pages artifact 16267437695. Browser regression run 48271588832 in progress; not yet visually verified.
+
+C12-05 final regression [48271588832](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48271588832) succeeded 8/8, no errors or tested overlaps, both mobile cases question/footer clearance 4.42px and question/result horizontal clearance 19.08px; both motion cases reach final offset 100%, rate 1.5, result before question and S12↔S13 navigation passed. Artifact 16268415559. Exact deployed source 598bab6/279cc38, 51/51 code tests each. User authorized beginning C13-01 (expand forest visual only); S12 automated gate passed, personal visual/projector acceptance not inferred. No S13 text, vote timing, other slides or main changes authorized.
 
 ## Outstanding / constraints
 
