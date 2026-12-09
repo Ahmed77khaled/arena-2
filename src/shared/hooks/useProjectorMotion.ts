@@ -17,7 +17,15 @@ export function useProjectorMotion(frame: RefObject<HTMLDivElement | null>) {
         const target = animation.effect instanceof KeyframeEffect ? animation.effect.target : null;
         const teaching = "animationName" in animation && target instanceof Element &&
           !!target.closest(".intro-slide, .problem-slide, .traffic-stage");
-        const rate = presentationAnimationRate(root.dataset.slide, teaching, reduced.matches);
+        // Keep shared handoff travel, slide navigation and ambient background
+        // at their existing speed. Only stretch the explanatory build.
+        const roadmap = target instanceof Element && (
+          ("animationName" in animation && !!target.closest(".obj-slide, .arch-slide, .journey .jglow, .journey .jp") &&
+            !target.closest(".arch-handoff-dot")) ||
+          ("transitionProperty" in animation && !!target.closest(".journey .jline, .journey .jarrow") &&
+            ["opacity", "stroke-dashoffset"].includes(String(animation.transitionProperty)))
+        );
+        const rate = presentationAnimationRate(root.dataset.slide, teaching, reduced.matches, roadmap);
         if (animation.playbackRate !== rate) animation.playbackRate = rate;
       }
     };

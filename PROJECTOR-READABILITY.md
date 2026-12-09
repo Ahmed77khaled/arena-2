@@ -57,3 +57,6 @@ S06 keeps the same nine steps and icons, now as three numbered serpentine rows (
 
 ## Approved Phase B — analytical polish
 S09 separates 91 columns into X=84 numeric inputs, six excluded identifiers and one Label target. Nine original proportional arcs and counts remain; the shared 27-class node now sits in the Label card, not on the input donut, while its S10 destination stays unchanged. S11 uses three clearly labeled stages, orthogonal training and prediction buses, an independent held-out test route to evaluation, and counters within readable cards. Original data, split parameters, model names, baseline and closing question remain. S12–24 not changed. Verify visual fit and sequencing on actual built previews.
+
+## Approved micro-polish after Phase B
+S05/S06 in-slide explanatory build uses 1.35x instead of 1.5x (11.1% longer), with unchanged shared handoff, navigation and reduced-motion behavior. S04 hostile count is centered in its existing column and slightly larger, without changing the actual value or count-up. S09 mobile policy note is moved up to correct the footer clearance found in Phase B QA. No new redesigns or S12–24 changes.

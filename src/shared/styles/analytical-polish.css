@@ -66,3 +66,16 @@
  .frame .ml-canvas[data-active="true"] .ml-b-wire { animation:none!important;opacity:1;stroke-dashoffset:0; }
  .frame[data-slide="features"] .ffnode,.frame[data-slide="ml"] .ffnode { animation:none!important;opacity:1; }
 }
+
+/* Approved micro-polish: centre the attack count within its existing column.
+   No change to the benign statistic, panel geometry or count-up timing. */
+.frame .problem-slide .traffic-panel.hostile .panel-stat { align-items: stretch; text-align: center; }
+.frame .problem-slide .traffic-panel.hostile .stat-value { justify-content: center; }
+@media (min-width: 951px) {
+  .frame .problem-slide .traffic-panel.hostile .stat-value { font-size: 5.65cqw; }
+}
+@media (max-width: 950px) {
+  .frame .problem-slide .traffic-panel.hostile .stat-value { font-size: max(26px,5cqw); }
+  /* S09: leave breathing room above the mobile footer. Keep the desktop layout. */
+  .frame .fx-slide .fx-policy { top: 78.5%; padding: .35cqw .65cqw; font-size: 1.25cqw; }
+}
