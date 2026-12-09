@@ -486,3 +486,14 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | Preview QA | 1901f2c | 68acf6ddb5dc139f55870be2c2c6df8409e2e090 | Browser retry 48329937316 |
 
 | ChatGPT | ec6c663 | ec6c663 | Deploy retry 48329958691 success; browser 48329937316 6/6, artifacts 16297958478 and 16298128551 |
+
+
+## Final Arena S14 verified import and deployment
+
+| Arena | b7a68d0 | 14380548e88b1a636a83f1b650d27ef58d7e6489 | Original final revision chain 1/4 |
+| Arena | 1438054 | f691baebebb4d0efdbf2f0ccd4b2c09eb42abde4 | Original chain 2/4 |
+| Arena | f691bae | 88bf1919e8ee241cd1557b340a9e3b5a07f92c2a | Original chain 3/4 |
+| Arena | 88bf191 | aed5415a5102ebc6fe0a3fb209ef1ef725945e42 | Original final simplified revision 4/4 |
+| Import QA | isolated branch | 9e74b6ee84e1953875a86421d3a5875345e98342 | 48339016175 success; exact bundle verification, 24/24 |
+| Preview | 976554d | a7b7cdd625be51dc6b9098e29a1a32fada9d2ce6 | 48339180171 success; 67/67 + 82/82 |
+| Preview QA | 2c6133a | 8215b9606d0f9b348e5d51bc8ed6f89c36648a41 | 48339335153 completed; 88/88 code; 0/6 browser acceptance; artifact 16302369889 |
