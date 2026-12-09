@@ -40,7 +40,7 @@
   .xgb-training { top:26.5%; }
   .xgb-flow { top:38.5%; height:25.5%; }
   .xgb-comparison { padding:.4cqw .55cqw; }
-  .xgb-role { top:81.8%; }
+  .xgb-role { top:78.8%; }
 }
 @media (prefers-reduced-motion:reduce) {
   .slide[data-active="true"] .xgb-stage { opacity:1; transform:none; animation:none!important; }
