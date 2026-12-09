@@ -149,3 +149,15 @@ test('C13-05 distinguishes sequential boosting from independent forest voting', 
   assert.ok(!slide.includes('What if the next tree could learn from previous mistakes?'));
   assert.ok(slide.includes('className="rf-question reveal" style={at(RF_TIMING.question)}'));
 });
+
+test('D1-F01 keeps mobile ML summary clear and restores wire registration without changing the test route', () => {
+  const css=readFileSync(join(__dirname,'../src/shared/styles/analytical-polish.css'),'utf8').split('/* D1-F01:')[1];
+  const slide=readFileSync(join(__dirname,'../src/slides/11-ml/MLApproachSlide.tsx'),'utf8');
+  assert.match(css, /@media \(max-width: 950px\) and \(orientation: landscape\)/);
+  assert.match(css, /\.ml-b-flow \{ transform: none !important; \}/);
+  assert.match(css, /top: 79\.3%; bottom: 16\.3%;/);
+  assert.match(css, /grid-template-columns: minmax\(0, 1\.85fr\) minmax\(0, 1fr\)/);
+  assert.ok(slide.includes('M625 590H1242V506'));
+  assert.ok(slide.includes('Held out from training'));
+  assert.ok(slide.includes('Start with one balanced Decision Tree, then compare it with Random Forest and XGBoost.'));
+});
