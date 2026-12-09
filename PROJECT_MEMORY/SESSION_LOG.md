@@ -503,3 +503,6 @@ D49 exact candidate ac9f2acea188ac991251b8ed01e471d000960cbd QA run 48422322290 
 
 
 D49 integration authorized by user. Preflight verified canonical ee323e1, exact tested candidate ac9f2ac, ahead 1 behind 0, four expected files, QA 72/72 and 24/24. Non-force fast-forward only to canonical ChatGPT branch with expected old SHA; original main, frozen Arena and preview main protected. Verify refs and document before scoped preview publication.
+
+
+D49 integration completed verified: non-force fast-forward canonical ChatGPT from ee323e11e26c862585f427cff639b6c5228de68e to exact QA-passed ac9f2acea188ac991251b8ed01e471d000960cbd, expected old SHA guarded. Readback confirmed canonical and candidate identical; source main e3efc19, frozen Arena 11ffeb5, preview main 34737d9 unchanged. 72/72 static, 24/24 browser evidence reviewed before integration. No new source changes or merge commit. Next scoped publication authorized by user's continuation: use last successful Pages artifact 16342545616 (SHA256 3e7af02937fc4424b4c25ec3b00b1788453aa09244de1fe88000293d005b5c76), exact source ac9f2ac, 72 tests, preserve 21 inactive files byte-for-byte. Publication pending. No Codex.
