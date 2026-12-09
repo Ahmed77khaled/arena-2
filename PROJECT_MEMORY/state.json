@@ -25,74 +25,13 @@
   "implemented_slides": 13,
   "current_phase": "C",
   "last_task": {
-    "id": "C12-05",
-    "description": "Review S12 rendered clearance, packet and closing handoff before S13 polish",
-    "requires_user_instruction": false,
-    "status": "browser_passed",
-    "artifact_id": 16264153365,
-    "qa_branch": "qa/c12-05-decision-tree",
-    "qa_commit": "6337bc79daee46aef69439e43f8ce3a1bc7e2811",
-    "browser_result": "success",
-    "qa_run_id": 48268091864,
-    "first_run": {
-      "run_id": 48267888278,
-      "status": "failure",
-      "reason": "unsupported Ubuntu runner; browser tests skipped"
-    },
-    "qa_cases": {
-      "total": 8,
-      "passed": 8,
-      "failed": 0
-    },
-    "results_artifact_id": 16265888563,
-    "issues": [],
-    "retry_run_id": 48269263699,
-    "retry_status": "success",
-    "retry_artifact_id": 16267815162,
-    "retry_cases": {
-      "total": 1,
-      "passed": 1,
-      "failed": 0
-    },
-    "next_action": "Deploy both and retest",
-    "mobile_fix": {
-      "chatgpt": "598bab6afc48bb6e7363e0c0010db0fe1f5d4759",
-      "arena": "279cc3842bb47b819bd3cd9becd0203fba5cd884",
-      "validation": "passed",
-      "deploy_run_id": 48271440912,
-      "deploy_status": "success",
-      "qa_commit": "0ff1f5498df83446ac1d7acf409403ebf545cd5f",
-      "qa_run_id": 48271588832,
-      "qa_status": "success",
-      "artifact_id": 16267437695,
-      "code_tests": {
-        "chatgpt": {
-          "pass": 51,
-          "total": 51
-        },
-        "arena": {
-          "pass": 51,
-          "total": 51
-        }
-      },
-      "qa_cases": {
-        "total": 8,
-        "passed": 8,
-        "failed": 0
-      },
-      "results_artifact_id": 16268415559
-    },
-    "implementation": "done",
-    "visual_acceptance": "pending"
-  },
-  "next_candidate": {
     "id": "C13-01",
     "description": "Expand forest graphic in both variants; preserve content and animation",
     "requires_user_instruction": false,
-    "status": "browser_retry",
+    "status": "browser_passed",
     "chatgpt": "c3dfad22538f52b84861c3e244d85900f685544f",
     "arena": "2c80f76f5d1eb661dc931d974e645d33c8048caf",
-    "validation": "pending",
+    "validation": "passed",
     "next_action": "Verify corrected scale measurement, then authorized C13-02 side text reduction",
     "deploy_run_id": 48272855993,
     "deploy_status": "success",
@@ -112,16 +51,23 @@
     "qa_status": "failure",
     "qa_cases": {
       "total": 8,
-      "passed": 7,
-      "failed": 1
+      "passed": 8,
+      "failed": 0
     },
     "retry_commit": "93714f5ccdffdcf4f30dbad999c850f83a2cfc53",
     "retry_run_id": 48273973589,
-    "retry_status": "queued",
+    "retry_status": "success",
     "issues": [
-      "Arena landscape normalized span assertion ignored existing 0.92 slide scale",
       "Arena leaf/chip clearance very small; later layout review"
-    ]
+    ],
+    "results_artifact_id": 16269545077,
+    "visual_acceptance": "pending"
+  },
+  "next_candidate": {
+    "id": "C13-02",
+    "description": "Shorten S13 side explanation only; preserve concepts, layout, timing, votes and handoff",
+    "requires_user_instruction": false,
+    "status": "authorized"
   },
   "open_browser_qa": [
     {
