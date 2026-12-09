@@ -12,3 +12,5 @@ E4-A evidence recovered and reviewed: uploaded E4-A-browser-evidence.zip, 14,555
 Latest: preview publication preflight passed; exact previous Pages archive verified. Next build ChatGPT only and preserve 21 inactive files byte-for-byte; no publication yet.
 
 Scoped workflow committed to preview main; publication verification pending. No inactive rebuild.
+
+Latest deployment: CI SUCCESS 48413757594, exact 7e1f8ca, 70/70 tests, frozen 21/21. Direct live verification pending.

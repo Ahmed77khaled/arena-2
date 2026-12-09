@@ -26,13 +26,13 @@
   "current_phase": "E",
   "last_task": {
     "id": "E4_A_CHATGPT_PREVIEW_PUBLICATION",
-    "status": "workflow_committed_verified_ci_pending",
+    "status": "ci_deploy_success_live_verification_pending",
     "run": 48413757594
   },
   "next_candidate": {
-    "id": "E4_A_CHATGPT_PREVIEW_VERIFY",
+    "id": "E4_A_CHATGPT_PREVIEW_LIVE_VERIFY",
     "status": "pending",
-    "description": "Verify build/deployment and frozen hash checks, then live markers. No S15."
+    "description": "Check direct live source markers and assets, then user visual review. No S15."
   },
   "open_browser_qa": [
     {
@@ -879,7 +879,7 @@
   },
   "scientific_audit": {
     "decision": "D-45",
-    "status": "E4_A_integrated_preview_pending",
+    "status": "E4_A_ci_deployed_live_verification_pending",
     "scope": "S01–14 both variants, read-only",
     "source_refs": {
       "chatgpt": "fb0f51bcc912f77a03a976edcae85ec4720312e9",
@@ -952,7 +952,7 @@
         "S13"
       ],
       "scope": "ChatGPT only; isolated QA before integration",
-      "status": "integrated_exact_candidate_preview_pending",
+      "status": "integrated_ci_deployed_live_verification_pending",
       "branch": "chatgpt/e4-a-scientific-corrections",
       "sha": "3afc73d1cd7e5fd0808ba387a171c01181a92599",
       "files_verified": 5,
@@ -1026,7 +1026,7 @@
         "sha": "7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1",
         "method": "non-force fast-forward with expected SHA",
         "preview_deployed_sha": "fb0f51bcc912f77a03a976edcae85ec4720312e9",
-        "deployment_status": "pending"
+        "deployment_status": "ci_success_live_pending"
       },
       "preview_preflight": {
         "status": "passed",
@@ -1048,7 +1048,7 @@
         "deployment_status": "not_started"
       },
       "publication": {
-        "status": "workflow_committed_ci_pending",
+        "status": "ci_deploy_success",
         "source": "7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1",
         "baseline_artifact": 16328368424,
         "baseline_sha256": "44c465c5efb1e07136ba1eeb9cb548f32c148dee8e628db6f7a1905574af90ad",
@@ -1057,7 +1057,19 @@
         "preview_sha": "77ab3cded08b6fe5d2c1852efe232c8efbad1108",
         "workflow_blob": "cbb38b9f12cdd061ffaa643a62fe8d20a3760705",
         "run": 48413757594,
-        "run_status": "in_progress"
+        "run_status": "completed",
+        "conclusion": "success",
+        "build_job": 148696102286,
+        "deploy_job": 148696306244,
+        "static": {
+          "passed": 70,
+          "total": 70
+        },
+        "frozen_files_verified": 21,
+        "artifact": 16339701941,
+        "artifact_sha256": "c2e9f5062cf85cea20c8341a7834c2c9777f6f783850f449d86c83d331990649",
+        "artifact_expiry": "2026-12-10T21:51:26Z",
+        "live_verification": "pending"
       }
     }
   },
