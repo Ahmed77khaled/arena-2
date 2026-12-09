@@ -26,12 +26,12 @@
   "current_phase": "E",
   "last_task": {
     "id": "D49_QA",
-    "status": "browser_measurements_in_progress",
+    "status": "passed_evidence_reviewed",
     "run": 48422322290
   },
   "next_candidate": {
-    "id": "D49_QA_RESULT",
-    "status": "pending"
+    "id": "D49_INTEGRATION",
+    "status": "authorized"
   },
   "open_browser_qa": [
     {
@@ -1204,7 +1204,7 @@
     }
   },
   "visual_polish_D49": {
-    "status": "candidate_committed",
+    "status": "qa_passed_evidence_reviewed",
     "base": "ee323e11e26c862585f427cff639b6c5228de68e",
     "slides": [
       5,
@@ -1223,11 +1223,32 @@
       "branch": "qa/d49-micro-polish",
       "sha": "cbe82026f7d10f72416fdea1eb22134ca6562265",
       "run": 48422322290,
-      "status": "in_progress",
+      "status": "completed",
       "job": 148726618336,
       "build_static_step": "success",
       "browser_install": "success",
-      "browser_measurements": "in_progress"
+      "browser_measurements": "completed",
+      "conclusion": "success",
+      "static": {
+        "passed": 72,
+        "total": 72
+      },
+      "browser": {
+        "passed": 24,
+        "total": 24,
+        "errors": 0,
+        "branch_collisions": 0,
+        "clipping": 0
+      },
+      "artifact": 16343791424,
+      "artifact_bytes": 6498000,
+      "artifact_sha256": "04b842f3f7881e35b64bc8ad9d6a89dcf811438ee91cc03c51c427283c47c087",
+      "crc": "pass",
+      "screenshots_reviewed": 24,
+      "card_top_error_px": 0,
+      "max_feature_center_error_px": 0.0116,
+      "min_donut_legend_gap_px": 19.4852,
+      "min_objective_footer_gap_px": 9.0625
     }
   }
 }
