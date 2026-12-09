@@ -26,11 +26,12 @@
   "current_phase": "E",
   "last_task": {
     "id": "SUPERVISION_PORTRAIT_PREP",
-    "status": "authorized_preflight"
+    "status": "workflow_committed",
+    "run": 48430931575
   },
   "next_candidate": {
-    "id": "SUPERVISION_PORTRAIT_PREP",
-    "status": "authorized"
+    "id": "SUPERVISION_PORTRAIT_QA_RESULT",
+    "status": "pending"
   },
   "open_browser_qa": [
     {
@@ -1329,7 +1330,11 @@
       "format": "lossless WebP, oriented full resolution, no AI or baked crop",
       "candidate_branch": "chatgpt/supervision-portraits",
       "qa_branch": "qa/supervision-portrait-prep",
-      "expected_profiles": 6
+      "expected_profiles": 6,
+      "status": "in_progress",
+      "qa_sha": "6ef60f70b4a0746f2cfc8cfc4f3ea72fb333b692",
+      "run": 48430931575,
+      "expected_static": 76
     }
   }
 }
