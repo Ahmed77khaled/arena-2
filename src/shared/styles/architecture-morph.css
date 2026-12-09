@@ -1,10 +1,10 @@
 /* Phase A: intelligible pipeline reveal with a semantic shared-element handoff.
    S05's original objective cards and ring positions are preserved. */
 .frame[data-slide="architecture"] .journey-layer {
-  opacity: 0; visibility: hidden; transition: none;
+  display: none; opacity: 0; visibility: hidden; transition: none;
 }
 .frame[data-slide="architecture"] .traffic-layer {
-  opacity: 0; visibility: hidden; transition: none;
+  display: none; opacity: 0; visibility: hidden; transition: none;
 }
 .frame .arch-flow-wires, .frame .arch-flow-cards {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -26,7 +26,7 @@
 .frame .arch-flow-copy strong { font: 700 max(11px,1.65cqw)/1.12 Arial,sans-serif; text-wrap: balance; }
 .frame .arch-flow-card[data-zone="app"] .arch-flow-copy em { color: #c5a7ff; }
 .frame .arch-flow-lane { position: absolute; left: 6.53%; right: 6.53%; color: #a4caff; font: 700 max(8px,1.08cqw)/1.1 "Courier New",monospace; letter-spacing: .04em; }
-.frame .arch-flow-lane[data-lane="app"] { color: #c5a7ff; }
+.frame .arch-flow-lane[data-lane="app"] { color: #c5a7ff; text-align: right; }
 .frame .arch-flow-edge { color: #a4caff; }
 .frame .arch-flow-edge[data-zone="app"] { color: #c5a7ff; }
 .frame .arch-wire, .frame .arch-arrow { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
