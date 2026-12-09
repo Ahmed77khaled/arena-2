@@ -23,7 +23,7 @@
   },
   "planned_slides": 24,
   "implemented_slides": 13,
-  "current_phase": "D",
+  "current_phase": "E",
   "last_task": {
     "id": "D4",
     "description": "Navigation and transition audit on frozen first 13 slides",
@@ -54,9 +54,9 @@
     }
   },
   "next_candidate": {
-    "id": "USER_ACCEPTANCE",
-    "description": "User review of both independent first-13 variants; real-hardware Cinematic/projector rehearsal remains open; no S14 before approval",
-    "status": "awaiting_user",
+    "id": "S14_CONCEPT",
+    "description": "Agree XGBoost visual and animation concept from original PPTX and existing S13 handoff; no invented training details; then scoped implementation and QA in both variants",
+    "status": "planning_authorized_concept_pending",
     "requires_user_instruction": true
   },
   "open_browser_qa": [
@@ -85,8 +85,8 @@
       "exact_legacy_assertion_rerun": false
     }
   ],
-  "phase_d": "awaiting_user_acceptance_d5_hardware_warning_open",
-  "slide14": "not_started",
+  "phase_d": "qa_disposition_complete_hardware_warning_open",
+  "slide14": "planning_only_not_implemented",
   "main_merge_authorized": false,
   "final_selection": "user_only",
   "documentation_branch": "project-memory",
@@ -293,5 +293,18 @@
       }
     },
     "local_download_verification": "outer and inner CRC, SHA256 manifest and source marker verified"
-  }
+  },
+  "phase_e": "s14_planning",
+  "qa_branch_disposition": {
+    "reviewed": [
+      "qa/phase-d5-desktop-diagnosis",
+      "qa/phase-d5-network-cache",
+      "qa/phase-d6-backup-restore"
+    ],
+    "merge": false,
+    "source_changes": 0,
+    "reason": "QA-only files and no proven optimization",
+    "retained": true
+  },
+  "memory_policy": "Continuous updates after meaningful steps; no repeated long-term archive work per slide"
 }

@@ -30,7 +30,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | S11 Machine Learning Approach | Phase B independent 80% training / 20% held-out testing routes, evaluation and model areas. |
 | S12 Decision Tree | C12-01–05 implemented; targeted browser QA 8/8; personal approval pending. |
 | S13 Random Forest | C13-01–05 implemented; final targeted browser QA 8/8; personal approval pending. |
-| S14–S24 | Planned, do not start until first 13 reviewed and user approves. S14 intended XGBoost. |
+| S14–S24 | S14 XGBoost planning authorized; no code before concept/scope agreement. Remaining slides planned. |
 
 ## Execution queue
 
@@ -56,8 +56,8 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | D4 — navigation/transition audit | Passed 6/6, 744/744 assertions, 178 transitions; morph 991–999ms |
 | D5 — performance audit | [Projector baseline](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48302573651) passed 6/6, 78 samples. [Cinematic extension](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48305577975) measured 52/52. Ten desktop slide/profile warnings, zero mobile warnings. [Controlled repeats](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48306446558) reproduced entry jitter; neither CSS treatment reliably fixed it. [First vector experiment](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48307669315) had an Arena navigation timeout; [QA-only retry](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48308116001) failed at missing Pillow; all browser metrics and four image comparisons recovered locally. Neither SVG candidate improves entry cadence; no source edits. Measurement complete with hardware/Cinematic warning follow-up open |
 | D6 — backup | Source backup refs verified; separate static ZIPs restored byte-identically (9/9 each). [Editable source restore CI](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48309565698) passed 2/2, 61/61 and 62/62 tests; rebuilt assets and HTML byte-identical; both downloaded archives independently checksum verified |
-| First 13 approval (target ≥90% user satisfaction) | Not yet approved |
-| S14–S24 | Locked pending approval |
+| First 13 approval (target ≥90% user satisfaction) | User requests moving forward after QA branch review; personal visual and hardware acceptance not independently verified |
+| S14–S24 | Phase E planning authorized; S14 concept pending agreement; code not started |
 | Whole-deck review and rehearsal | Pending |
 
 C12-01 details: tree span 820→900 design units, height 360→370; symmetric root x=640, leaves x=190/540/740/1090 y=550, radii unchanged; related seed/callout coordinates aligned. Packet path derives from anchors, timing unchanged. Only DecisionTreeViz.tsx, DecisionTreeSlide.tsx, qa/testModelLayout.cjs changed in each working branch. Preview CI adds the two tests. No S13/S14/main changes.

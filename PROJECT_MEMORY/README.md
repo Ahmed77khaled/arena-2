@@ -1,6 +1,6 @@
 # X-IDS | Project Memory — START HERE
 
-**Latest verified checkpoint: 2026-12-09 — D5 measurements complete with desktop Cinematic warnings; D6 independent source + deployed backups and clean rebuild verified. Awaiting user acceptance; S14 locked.**
+**Latest verified checkpoint: 2026-12-09 — D5/D6 QA branches reviewed; no source changes appropriate. Phase E / S14 planning authorized; S14 code not started, hardware review open.**
 
 This is the canonical handoff for the X-IDS presentation. Read this file first in every new chat or agent session. This branch is a documentation reference, NOT a working presentation branch. Its inherited source is historical; fetch the current working branches instead. Never merge this branch into production.
 
