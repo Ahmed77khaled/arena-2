@@ -46,7 +46,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C12-05 — preserve/check packet & closing handoff | 8/8 browser cases passed; 51/51 code tests each; personal visual acceptance open |
 | C13-01 — expand forest visual | Deployed, 52/52 code tests each; browser QA 8/8 |
 | C13-02 — reduce side explanation | Deployed, 53/53 code tests each; browser QA 8/8 |
-| C13-03 — align advantages/limitations layout | 4/8 browser cases; Arena rail correction committed, retry pending |
+| C13-03 — align advantages/limitations layout | Arena rail correction deployed, browser retry in progress |
 | C13-04 — preserve voting and animation | Pending |
 | C13-05 — preserve XGBoost handoff | Pending |
 | D1–D6 — visual/content/motion/navigation/performance/backup | Pending |
@@ -117,6 +117,8 @@ C13-03 [deploy 48277012217](https://github.com/Ahmed77khaled/arena-2-preview/act
 2026-12-09 C13-03 browser QA [48277228521](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48277228521) completed 4/8: all ChatGPT cases passed; all Arena cases failed only comparisonClearance (Limitations overlaps teaching rail). All other 14 checks passed each case; leaf-chip gap improved to 12.5 design units. Artifact 16269403148, desktop screenshot inspected confirming obscured role note. User authorized continuation; resolve C13-03 before C13-04. Arena parent 7921612 → bce88e6f9ab718a9dbc98eb502fe62083567765d: widen rail 17→19%, tighten its type/leading/padding only; retain all copy, card geometry, forest and animation. ChatGPT unchanged. Retry deploy/QA pending; no main changes.
 
 Preview correction trigger 9a0dd24 → 1464b05ce970b99893ea38f4ddafd3df84211e66; [retry deploy 48277957813](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48277957813) in progress; last verified live deployment is still C13-03 initial. Await new artifact before browser retry.
+
+C13-03 rail correction deploy [48277957813](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48277957813) succeeded, exact d7c9e23/bce88e6 and 54/54 code tests per variant confirmed; artifact 16270528343. QA-only commit [1dd3697](https://github.com/Ahmed77khaled/arena-2-preview/commit/1dd3697c27f1935c9e4383122d5e5dee3906d5ac) points to new exact deployment, repeats all eight unmodified checks; [retry 48278155319](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48278155319) in progress. C13-04 motion review authorized but gated on this result, no motion source changes yet.
 
 ## Outstanding / constraints
 
