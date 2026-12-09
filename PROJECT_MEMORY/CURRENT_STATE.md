@@ -1,6 +1,10 @@
 # Current state — 2026-12-09
 
-## Pending Arena correction
+## Latest Arena correction import
+
+Received actual slide14-fixes.bundle (2058 bytes, SHA256 8599c0ed38be33b19e9069533f86a20b2d824c49a03da96b2220f7eda1df088e) and slide14-fixes.patch (7985 bytes, SHA256 e13a877cfa3e09ecb27b5f9f716d0a9c233b3ad2b391648f76f692ff73643a2c). Bundle head and patch header both 11ffeb515b207154a11bbc0770ce4f26fc38e267; parent aed5415. Exact import successful 48378922563, import workflow commit 4d960f5d2e69c03291b865dc0299a0fcbe4560d5. Earlier attempts 48378689776 stopped at a whitespace-only added line, 48378838673 workflow quoting error; narrowly allowed exact known whitespace and preserved original commit. Remote compare confirms one commit ahead, zero behind, four expected files only (+64/-33). QA harness updated to measure one actual moving marker's visible travel and final alignment (including reduced motion), distinguish title/SVG wrapper overlap from sampled painted title collisions, retain all other checks. QA commit 720a4efe9cfe922bfc480594d7bb9d9d4f1c1146 run 48379029766 in progress; preview 8fb25fa471d84436d93920cc8296b4b6a6579fdc deploy 48379124127 in progress. Existing verified live Arena remains aed5415 until deployment verified. Patch has potential SMIL clock/replay/reduced-state issues requiring runtime evidence; do not claim success yet. ChatGPT unchanged, S15 not started.
+
+## Historical pending Arena correction report
 
 Arena reports local targeted correction `11ffeb5` atop `aed5415` (20/20 tests and successful build claimed). Reported moving support to 79%, one SMIL marker, expanded reduced-motion CSS and explicit non-probability disclaimer. Actual remote remains `aed5415`; neither `slide14-fixes.bundle` nor `slide14-fixes.patch` attached. Browser verification and import pending; percentages alone do not demonstrate clearance, and SMIL final state under reduced motion needs verification. No S15.
 
@@ -10,8 +14,8 @@ Arena reports local targeted correction `11ffeb5` atop `aed5415` (20/20 tests an
 |---|---|
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
 | ChatGPT refined | `ec6c663b87fe76fb1c97b359f662579397f6567a` |
-| Arena refined | `aed5415a5102ebc6fe0a3fb209ef1ef725945e42` |
-| Preview main | `a7b7cdd625be51dc6b9098e29a1a32fada9d2ce6` |
+| Arena refined | `11ffeb515b207154a11bbc0770ce4f26fc38e267` |
+| Preview main | `8fb25fa471d84436d93920cc8296b4b6a6579fdc` |
 
 These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Frozen S01–S13 deploy: [48295787990](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48295787990), completed success; 61/61 ChatGPT and 62/62 Arena code tests. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Actual historical logs confirm S09 policyClear failure on both mobile landscape variants and Arena S11 dataNodeContained failure with -17px footer clearance. Latest 48295990940 passed related S09 footer/centering and revised S11 route/summary geometry; exact legacy assertions not rerun. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 

@@ -14,25 +14,28 @@
     },
     "arena": {
       "branch": "arena/readability-review",
-      "sha": "aed5415a5102ebc6fe0a3fb209ef1ef725945e42"
+      "sha": "11ffeb515b207154a11bbc0770ce4f26fc38e267"
     },
     "preview": {
       "branch": "main",
-      "sha": "a7b7cdd625be51dc6b9098e29a1a32fada9d2ce6"
+      "sha": "8fb25fa471d84436d93920cc8296b4b6a6579fdc"
     }
   },
   "planned_slides": 24,
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "S14_ARENA_TARGETED_CORRECTION_REPORT",
-    "status": "local_report_received_remote_unchanged",
-    "reported_short_sha": "11ffeb5"
+    "id": "S14_ARENA_TARGETED_CORRECTION_IMPORT",
+    "status": "exact_import_success_verification_pending",
+    "source_sha": "11ffeb515b207154a11bbc0770ce4f26fc38e267",
+    "import_run_id": 48378922563,
+    "deploy_run_id": 48379124127,
+    "qa_run_id": 48379029766
   },
   "next_candidate": {
-    "id": "S14_ARENA_TARGETED_CORRECTION_IMPORT",
-    "description": "Receive actual slide14-fixes.bundle and .patch, verify exact ancestry and diff from aed5415, then deploy and repeat six browser profiles including marker motion and reduced-motion final state; no S15 until visual acceptance.",
-    "status": "awaiting_file_upload",
+    "id": "S14_ARENA_CORRECTION_REVIEW",
+    "description": "Verify new deployment and six browser cases, review remaining issues and visual acceptance; no S15.",
+    "status": "verification_pending",
     "requires_user_instruction": true
   },
   "open_browser_qa": [
@@ -277,7 +280,7 @@
     },
     "local_download_verification": "outer and inner CRC, SHA256 manifest and source marker verified"
   },
-  "phase_e": "s14_both_deployed_arena_final_import_verified_browser_blockers_open",
+  "phase_e": "s14_arena_targeted_correction_imported_verification_pending",
   "qa_branch_disposition": {
     "reviewed": [
       "qa/phase-d5-desktop-diagnosis",
@@ -411,8 +414,8 @@
       }
     },
     "arena": {
-      "status": "final_import_deployed_browser_acceptance_failed",
-      "sha": "aed5415a5102ebc6fe0a3fb209ef1ef725945e42",
+      "status": "targeted_correction_imported_deploy_browser_pending",
+      "sha": "11ffeb515b207154a11bbc0770ce4f26fc38e267",
       "implemented_slides": 14,
       "prompt": "Final combined revision received and imported; targeted correction still needed",
       "local_report": {
@@ -573,7 +576,7 @@
       "targeted_correction": {
         "reported_short_sha": "11ffeb5",
         "base_sha": "aed5415a5102ebc6fe0a3fb209ef1ef725945e42",
-        "status": "local_report_received_artifacts_pending",
+        "status": "exact_import_success_deploy_browser_pending",
         "reported_tests": {
           "passed": 20,
           "total": 20
@@ -589,8 +592,16 @@
           "slide14-fixes.patch",
           "slide14-fixes.bundle"
         ],
-        "artifacts_received": false,
-        "browser_qa": "unverified"
+        "artifacts_received": true,
+        "browser_qa": "in_progress",
+        "verified_sha": "11ffeb515b207154a11bbc0770ce4f26fc38e267",
+        "bundle_sha256": "8599c0ed38be33b19e9069533f86a20b2d824c49a03da96b2220f7eda1df088e",
+        "patch_sha256": "e13a877cfa3e09ecb27b5f9f716d0a9c233b3ad2b391648f76f692ff73643a2c",
+        "import_run": 48378922563,
+        "import_commit": "4d960f5d2e69c03291b865dc0299a0fcbe4560d5",
+        "deploy_run": 48379124127,
+        "qa_run": 48379029766,
+        "qa_commit": "720a4efe9cfe922bfc480594d7bb9d9d4f1c1146"
       }
     }
   },

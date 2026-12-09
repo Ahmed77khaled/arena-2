@@ -497,3 +497,7 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | Import QA | isolated branch | 9e74b6ee84e1953875a86421d3a5875345e98342 | 48339016175 success; exact bundle verification, 24/24 |
 | Preview | 976554d | a7b7cdd625be51dc6b9098e29a1a32fada9d2ce6 | 48339180171 success; 67/67 + 82/82 |
 | Preview QA | 2c6133a | 8215b9606d0f9b348e5d51bc8ed6f89c36648a41 | 48339335153 completed; 88/88 code; 0/6 browser acceptance; artifact 16302369889 |
+
+| Arena | aed5415 | 11ffeb515b207154a11bbc0770ce4f26fc38e267 | Exact targeted correction imported; deploy 48379124127, QA 48379029766 pending |
+| Preview | a7b7cdd | 8fb25fa471d84436d93920cc8296b4b6a6579fdc | Targeted correction deployment |
+| Preview QA | 8215b96 | 720a4efe9cfe922bfc480594d7bb9d9d4f1c1146 | Moving-marker and reduced-motion checks |
