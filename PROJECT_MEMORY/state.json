@@ -25,66 +25,9 @@
   "implemented_slides": 13,
   "current_phase": "D",
   "last_task": {
-    "id": "D-user-refinement",
-    "description": "Short names, compact takeaways, faster architecture handoff and S12/S13 card repositioning",
-    "status": "browser_passed",
-    "requires_user_instruction": false,
-    "chatgpt": "ead8fcbf29a599b5f2c1d8f3bad4ed94b41b444f",
-    "arena": "adaf9a016c0552ea03cb32b00705e07dc8e2590e",
-    "deploy_run_id": 48293100054,
-    "deploy_status": "failure",
-    "code_tests": {
-      "chatgpt": {
-        "pass": 61,
-        "total": 61
-      },
-      "arena": {
-        "pass": 61,
-        "total": 61
-      }
-    },
-    "next_action": "Verify S05 correction browser retry; D3 motion review next",
-    "retry_deploy_run_id": 48294548420,
-    "retry_deploy_status": "success",
-    "artifact_id": 16277109184,
-    "qa_commit": "8608a24bdf97419799e7639568f6d7f5d3a82de8",
-    "qa_run_id": 48294770161,
-    "qa_status": "failure",
-    "qa_cases": {
-      "total": 6,
-      "passed": 6,
-      "failed": 0
-    },
-    "results_artifact_id": 16278959943,
-    "measured_handoff_ms": {
-      "chatgpt": 988.2,
-      "arena": 991.2
-    },
-    "issues": [],
-    "correction_deploy_run_id": 48295787990,
-    "correction_deploy_status": "success",
-    "correction_artifact_id": 16279229025,
-    "correction_code_tests": {
-      "chatgpt": {
-        "pass": 61,
-        "total": 61
-      },
-      "arena": {
-        "pass": 62,
-        "total": 62
-      }
-    },
-    "correction_qa_commit": "a579eb6005223cc026f3f96b70e7e9245e14c0a9",
-    "correction_qa_run_id": 48295990940,
-    "correction_qa_status": "success",
-    "validation": "passed",
-    "correction_results_artifact_id": 16279289445,
-    "screenshots": 78
-  },
-  "next_candidate": {
     "id": "D3",
     "description": "Automatic animation and reduced-motion audit across first 13 slides",
-    "status": "qa_retry",
+    "status": "browser_passed",
     "requires_user_instruction": false,
     "source_deploy_run_id": 48295787990,
     "source_artifact_id": 16279229025,
@@ -95,17 +38,44 @@
     "expected_slide_states": 78,
     "next_action": "Verify corrected opening gate and full six-case D3 retry before moving to D4",
     "results_artifact_id": 16282235712,
-    "completed_slide_states": 66,
+    "completed_slide_states": 78,
     "completed_in_slide_checks": {
-      "passed": 60,
-      "total": 60
+      "passed": 72,
+      "total": 72
     },
     "issues": [
       "Initial QA assumed first forward command leaves opening waiting; actual contract starts playback. Redundant Space advanced Arena reduced-motion case early."
     ],
     "retry_qa_commit": "1251ea84c84981c5f347836c4744d3177c3e0d67",
     "retry_qa_run_id": 48298190546,
-    "retry_qa_status": "in_progress"
+    "retry_qa_status": "success",
+    "retry_results_artifact_id": 16280358130,
+    "qa_cases": {
+      "passed": 6,
+      "total": 6,
+      "failed": 0
+    },
+    "opening_ms": {
+      "chatgpt_desktop": 6725,
+      "chatgpt_mobile": 6725,
+      "arena_desktop": 6704,
+      "arena_mobile": 6705,
+      "chatgpt_reduced": 72,
+      "arena_reduced": 82
+    }
+  },
+  "next_candidate": {
+    "id": "D4",
+    "description": "Navigation and transition audit on frozen first 13 slides",
+    "status": "evidence_in_progress",
+    "requires_user_instruction": false,
+    "source_deploy_run_id": 48295787990,
+    "source_artifact_id": 16279229025,
+    "qa_branch": "qa/phase-d4-navigation-audit",
+    "qa_commit": "40cf244c37cdfa6cad84cc9c8dc63f44dc00afe5",
+    "qa_run_id": 48301631068,
+    "qa_status": "queued",
+    "next_action": "Inspect D4 results; distinguish QA defects from presentation bugs; D5 after validation"
   },
   "open_browser_qa": [
     {
@@ -119,7 +89,7 @@
       "scope": "pacing and alignment"
     }
   ],
-  "phase_d": "d3_audit_in_progress",
+  "phase_d": "d4_audit_in_progress",
   "slide14": "not_started",
   "main_merge_authorized": false,
   "final_selection": "user_only",
