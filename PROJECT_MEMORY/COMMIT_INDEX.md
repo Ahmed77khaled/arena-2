@@ -480,3 +480,7 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | ChatGPT | 47642e3 | dfcf89413563204464afb97562dff7b2970dd098 | Audience-facing simplification |
 | Preview | 0c05f5e | b388c6bd1d372937dc7e86186928eb73704f5f1b | Deploy 48329081191 pending |
 | Preview QA | 5cd1954 | 1901f2cbca410d0286109a2001d71f9a399a9ebb | Browser 48329025848 pending |
+
+| ChatGPT | dfcf894 | ec6c663b87fe76fb1c97b359f662579397f6567a | Desktop training SVG clearance correction |
+| Preview | b388c6b | 976554d88d508c05d312a29dcd6f4d28b4cfc430 | Deploy retry 48329958691 |
+| Preview QA | 1901f2c | 68acf6ddb5dc139f55870be2c2c6df8409e2e090 | Browser retry 48329937316 |

@@ -5,9 +5,9 @@
 | Ref | Verified SHA |
 |---|---|
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
-| ChatGPT refined | `dfcf89413563204464afb97562dff7b2970dd098` |
+| ChatGPT refined | `ec6c663b87fe76fb1c97b359f662579397f6567a` |
 | Arena refined | `b7a68d087988cd500cf1492059cffdc31f5e290f` |
-| Preview main | `b388c6bd1d372937dc7e86186928eb73704f5f1b` |
+| Preview main | `976554d88d508c05d312a29dcd6f4d28b4cfc430` |
 
 These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Frozen S01–S13 deploy: [48295787990](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48295787990), completed success; 61/61 ChatGPT and 62/62 Arena code tests. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Actual historical logs confirm S09 policyClear failure on both mobile landscape variants and Arena S11 dataNodeContained failure with -17px footer clearance. Latest 48295990940 passed related S09 footer/centering and revised S11 route/summary geometry; exact legacy assertions not rerun. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 
@@ -34,6 +34,8 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | S15–S24 | Planned; not started. |
 
 ## Latest Phase E checkpoint
+
+Latest: ChatGPT audience simplification deploy 48329081191 succeeded (67/67 and 75/75); browser 48329025848 passed three mobile cases, failed three desktop SVG clearance checks. CSS-only fix ec6c663b87fe76fb1c97b359f662579397f6567a committed; deploy 48329958691 and browser 48329937316 retry pending. Arena reported local 88bf191 before audience simplification, no source artifacts received; request final incremental simplification and combined bundle/patch. Previous checkpoint paragraphs below are historical.
 
 Story revision 47642e3 deployed successfully (48327600375, 66/66 ChatGPT, 75/75 Arena); browser 48327555826 passed 6/6 with no recorded errors. User approved additional audience simplification: source dfcf89413563204464afb97562dff7b2970dd098, deploy 48329081191 and browser 48329025848 pending at check. Arena combined correction brief includes reduced copy. Earlier Arena QA results below remain unresolved.
 
