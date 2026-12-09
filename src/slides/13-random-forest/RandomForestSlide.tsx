@@ -32,6 +32,7 @@ export function RandomForestSlide({ active }: { active: boolean }) {
         <p>More stable; less overfitting, typically.</p>
         <h3>Limitations</h3>
         <p>Less interpretable; more computation.</p>
+        <span className="rf-role">Role in X-IDS: comparison model.</span>
       </div>
 
       <div className="rf-votes" aria-label="Five illustrative tree predictions">
