@@ -109,3 +109,7 @@ First C13-02 build [48274730752](https://github.com/Ahmed77khaled/arena-2-previe
 C13-02 retry preview 90353e9 → 37409a25bfc37a1c31c5d89c113d3bf106efa554; [48275047097](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48275047097) in progress. Latest successful deployment remains C13-01 until retry success confirmed.
 
 C13-02 corrected deployment [48275047097](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48275047097) succeeded; build 148202499689 confirms exact 2279ba9/d2b41bd, 53/53 code tests each, zero failures. Artifact 16268928495. Isolated QA commit [3550bd9](https://github.com/Ahmed77khaled/arena-2-preview/commit/3550bd909fb71b6de768c44aa40ec9a5acd59b88) repeats eight geometry/vote cases with new concise-copy assertion; [48275255027](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48275255027) in progress. C13-03 remains next, not implemented. Notion synced with first failure and correction; visual and projector acceptance pending.
+
+## 2026-12-09 — C13-02 verified; C13-03 authorized (Africa/Cairo)
+
+C13-02 browser QA [48275255027](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48275255027) passed 8/8 (all ten checks each, no errors); result artifact 16268784262. User authorized C13-03: split Advantages left and Limitations right and improve surrounding geometry/leaf-chip clearance. Preserve copy, diagram enlargement, votes, animation/handoff. No final visual acceptance or main merge inferred.
