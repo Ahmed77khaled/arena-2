@@ -25,13 +25,14 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "E4_A_EVIDENCE_REVIEW_AND_ACTIVE_FOCUS",
-    "status": "evidence_reviewed_independent_regression_passed_arena_frozen"
+    "id": "E4_A_CHATGPT_INTEGRATION",
+    "status": "authorized_preflight_passed",
+    "target": "7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1"
   },
   "next_candidate": {
-    "id": "E4_A_CHATGPT_INTEGRATION_REVIEW",
-    "status": "eligible_for_scoped_review",
-    "description": "ChatGPT only. Review exact candidate integration and deployment, user visual acceptance. Arena frozen; S15 not authorized."
+    "id": "E4_A_CHATGPT_INTEGRATION",
+    "status": "authorized",
+    "description": "Exact non-force fast-forward ChatGPT working ref only; verify readback then review preview publication."
   },
   "open_browser_qa": [
     {
