@@ -22,18 +22,16 @@ export function RandomForestSlide({ active }: { active: boolean }) {
       <RandomForestViz />
 
       <div className="rf-explainer reveal" style={at(2.8)}>
-        <p className="rf-definition">Ask many trees, then combine their answers.</p>
         <h3>Bootstrap Sampling</h3>
-        <p>Each tree learns from a resample; rows can repeat.</p>
+        <p>Resample rows with replacement.</p>
         <h3>Random Feature Selection</h3>
-        <p>Each split checks some randomly chosen features.</p>
+        <p>Random feature subset per split.</p>
         <h3>Majority Voting</h3>
-        <p>Most votes win in this example.</p>
+        <p>Most votes win here.</p>
         <h3>Advantages</h3>
-        <p>Usually more stable; less overfitting.</p>
+        <p>More stable; less overfitting, typically.</p>
         <h3>Limitations</h3>
-        <p>Harder to explain; more computation.</p>
-        <span className="rf-role">Role in X-IDS: comparison model.</span>
+        <p>Less interpretable; more computation.</p>
       </div>
 
       <div className="rf-votes" aria-label="Five illustrative tree predictions">
