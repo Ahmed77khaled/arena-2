@@ -116,7 +116,7 @@ export function FeaturesSlide({ active }: { active: boolean }) {
           <span>{s.name}</span><b><Count active={active} target={s.n} delay={1500+s.i*160} duration={700}/></b>
         </span></span>)}
       </div>
-      <p className="fx-policy reveal" style={at(3.05)}>All 84 prepared numeric inputs are used — no model-based feature selection. Excluding identifiers and label-related metadata helps reduce leakage risk.</p>
+      <p className="fx-policy reveal" style={at(3.05)}>84 numeric inputs; no model-based feature selection. Exclusions help reduce leakage risk.</p>
     </section>
   );
 }
