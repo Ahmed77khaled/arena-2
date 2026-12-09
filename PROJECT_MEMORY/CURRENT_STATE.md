@@ -5,9 +5,9 @@
 | Ref | Verified SHA |
 |---|---|
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
-| ChatGPT refined | `ef7e58a16285ca9cc72f5dc450111190b77c6305` |
+| ChatGPT refined | `6af166cb9a2532cf1c1b4c150e01669122d56b13` |
 | Arena refined | `b12f6aadf7d1459afcecac56da5e6ab545fb9cef` |
-| Preview main | `e79e0536c4930f9b688507490cb8f252da6b91e2` |
+| Preview main | `c69ac2d01c76495afd959ee38f9b4af3705691ac` |
 
 These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48288109768](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48288109768), completed success; 59/59 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 
