@@ -112,8 +112,8 @@ test('C13-01 enlarges the five tree canopies inside their original voting column
 
 test('C13-02 keeps concise Random Forest teaching concepts and illustrative handoff', () => {
   const slide=readFileSync(join(__dirname,'../src/slides/13-random-forest/RandomForestSlide.tsx'),'utf8');
-  for(const phrase of ['Bootstrap Sampling','Resample rows with replacement.','Random Feature Selection','Random feature subset per split.','Majority Voting','Most votes win here','Advantages','Limitations','Role in X-IDS','not actual X-IDS predictions','What if trees learned sequentially to reduce prediction errors?'])assert.ok(slide.includes(phrase),phrase);
-  assert.doesNotMatch(slide, /Why It's More Stable|Ask many trees, then combine their answers/);
+  for(const phrase of ['Advantages','Limitations','not actual X-IDS predictions','What if trees learned sequentially to reduce prediction errors?'])assert.ok(slide.includes(phrase),phrase);
+  assert.doesNotMatch(slide, /Why It's More Stable|Ask many trees, then combine their answers|Bootstrap Sampling|Random Feature Selection|Majority Voting|Resample rows with replacement\.|Random feature subset per split\.|Most votes win here|Role in X-IDS/);
 });
 
 test('C13-03 separates equal-width comparison panels and translates the forest with its votes', () => {
