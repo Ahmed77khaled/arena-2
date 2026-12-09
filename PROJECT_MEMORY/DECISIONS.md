@@ -69,3 +69,5 @@ Historical meeting discussion and user preferences were summarized, not copied v
 | D-34 | Do not port or merge the three isolated QA branches: no proven presentation optimization. Preserve test evidence. Prioritize continuous memory updates and targeted slide checks over repeated long-term archive work; full review after S24. | User requests Phase E continuation; S14 concept pending agreement. |
 
 | D-35 | ChatGPT implements its own variant; Arena agent independently implements Arena Refined from the user-forwarded prompt. Shared scientific scope and separate designs. | S14 approved; ChatGPT deployed; Arena pending. |
+
+| D-36 | Replace boxed S14 pipeline in ChatGPT with open sequential training trees, loss-gradient bridges and a separate animated inference score rail. Preserve toy-score disclaimer and existing shared behavior. Send revised independent creative brief to Arena. | Implemented, deployed, 6/6 browser QA; user accepts current ChatGPT appearance with room for aesthetic improvement. Arena pending. |

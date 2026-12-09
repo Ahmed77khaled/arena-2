@@ -5,11 +5,11 @@
 | Ref | Verified SHA |
 |---|---|
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
-| ChatGPT refined | `809a8230479977b60ab635e3182f49d8750f8de9` |
+| ChatGPT refined | `11aceb20120af71c74164f504d4924f5039b6d09` |
 | Arena refined | `adaf9a016c0552ea03cb32b00705e07dc8e2590e` |
-| Preview main | `1f1d307e43067212bd97b182021c4bc478c4c0c3` |
+| Preview main | `4f67e7df87e87e9f0059bac09c225ecde4e74ea8` |
 
-These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48295787990](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48295787990), completed success; 61/61 ChatGPT and 62/62 Arena code tests. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Actual historical logs confirm S09 policyClear failure on both mobile landscape variants and Arena S11 dataNodeContained failure with -17px footer clearance. Latest 48295990940 passed related S09 footer/centering and revised S11 route/summary geometry; exact legacy assertions not rerun. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
+These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Frozen S01–S13 deploy: [48295787990](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48295787990), completed success; 61/61 ChatGPT and 62/62 Arena code tests. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Actual historical logs confirm S09 policyClear failure on both mobile landscape variants and Arena S11 dataNodeContained failure with -17px footer clearance. Latest 48295990940 passed related S09 footer/centering and revised S11 route/summary geometry; exact legacy assertions not rerun. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 
 ## Presentation scope
 
@@ -30,11 +30,12 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | S11 Machine Learning Approach | Phase B independent 80% training / 20% held-out testing routes, evaluation and model areas. |
 | S12 Decision Tree | C12-01–05 implemented; targeted browser QA 8/8; personal approval pending. |
 | S13 Random Forest | C13-01–05 implemented; final targeted browser QA 8/8; personal approval pending. |
-| S14–S24 | S14 XGBoost planning authorized; no code before concept/scope agreement. Remaining slides planned. |
+| S14 XGBoost | ChatGPT progressive redesign deployed, 65/65 code tests, 6/6 browser cases; user accepts current appearance, Arena delegated/pending. |
+| S15–S24 | Planned; not started. |
 
 ## Latest Phase E checkpoint
 
-ChatGPT S14 deployed successfully in run 48311872373 (64/64 tests, unchanged Arena 62/62). Browser run 48312062833 passed 3/6; mobile role/footer collision measured -3.27px. Scoped fix committed; corrected deploy 48312538232 and retry 48312555811 pending. Arena S14 delegated to Arena agent. S15 not started.
+Previous mobile fix passed 6/6 (48312555811). User-approved progressive redesign now deployed: [48315282012](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48315282012), 65/65 ChatGPT and 62/62 unchanged Arena code tests. [Browser QA 48315235161](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48315235161) 6/6, no recorded errors or overflow; score marker alignment 0px at tested checkpoints, mobile footer gap 8.44px. User accepts current ChatGPT appearance with room for visual improvement. Arena S14 delegated via revised prompt, source unchanged. S15 not started. Physical projector remains open.
 
 ## Execution queue
 
@@ -61,7 +62,8 @@ ChatGPT S14 deployed successfully in run 48311872373 (64/64 tests, unchanged Are
 | D5 — performance audit | [Projector baseline](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48302573651) passed 6/6, 78 samples. [Cinematic extension](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48305577975) measured 52/52. Ten desktop slide/profile warnings, zero mobile warnings. [Controlled repeats](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48306446558) reproduced entry jitter; neither CSS treatment reliably fixed it. [First vector experiment](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48307669315) had an Arena navigation timeout; [QA-only retry](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48308116001) failed at missing Pillow; all browser metrics and four image comparisons recovered locally. Neither SVG candidate improves entry cadence; no source edits. Measurement complete with hardware/Cinematic warning follow-up open |
 | D6 — backup | Source backup refs verified; separate static ZIPs restored byte-identically (9/9 each). [Editable source restore CI](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48309565698) passed 2/2, 61/61 and 62/62 tests; rebuilt assets and HTML byte-identical; both downloaded archives independently checksum verified |
 | First 13 approval (target ≥90% user satisfaction) | User requests moving forward after QA branch review; personal visual and hardware acceptance not independently verified |
-| S14–S24 | Phase E planning authorized; S14 concept pending agreement; code not started |
+| S14 | ChatGPT verified and accepted for now; Arena implementation pending |
+| S15–S24 | Not started; await Arena S14 review and user direction |
 | Whole-deck review and rehearsal | Pending |
 
 C12-01 details: tree span 820→900 design units, height 360→370; symmetric root x=640, leaves x=190/540/740/1090 y=550, radii unchanged; related seed/callout coordinates aligned. Packet path derives from anchors, timing unchanged. Only DecisionTreeViz.tsx, DecisionTreeSlide.tsx, qa/testModelLayout.cjs changed in each working branch. Preview CI adds the two tests. No S13/S14/main changes.
