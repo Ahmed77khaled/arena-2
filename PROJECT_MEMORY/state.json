@@ -10,11 +10,11 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "598bab6afc48bb6e7363e0c0010db0fe1f5d4759"
+      "sha": "c3dfad22538f52b84861c3e244d85900f685544f"
     },
     "arena": {
       "branch": "arena/readability-review",
-      "sha": "279cc3842bb47b819bd3cd9becd0203fba5cd884"
+      "sha": "2c80f76f5d1eb661dc931d974e645d33c8048caf"
     },
     "preview": {
       "branch": "main",
@@ -89,7 +89,11 @@
     "id": "C13-01",
     "description": "Expand forest graphic in both variants; preserve content and animation",
     "requires_user_instruction": false,
-    "status": "authorized"
+    "status": "source_committed",
+    "chatgpt": "c3dfad22538f52b84861c3e244d85900f685544f",
+    "arena": "2c80f76f5d1eb661dc931d974e645d33c8048caf",
+    "validation": "pending",
+    "next_action": "Deploy and verify C13-01 only"
   },
   "open_browser_qa": [
     {
