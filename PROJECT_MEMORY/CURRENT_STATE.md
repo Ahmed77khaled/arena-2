@@ -5,9 +5,9 @@
 | Ref | Verified SHA |
 |---|---|
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
-| ChatGPT refined | `8ee2ab201f1385155ce4c759deea332a16641383` |
-| Arena refined | `9a2dfd073c0ed88ed05d08453f9d11e0a2efcb6e` |
-| Preview main | `3befe71d082980f8f350660b923fceb27c45d72c` |
+| ChatGPT refined | `e4312477bb49d3605fefc32ddd3adb49cf0d916a` |
+| Arena refined | `8f31c7defa73a7fb8c62f891f43788d2b7950ab5` |
+| Preview main | `b1767d590fc468b5d6d1d7ea1ac30afc0ba77fb4` |
 
 These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48285392490](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48285392490), completed success; 58/58 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 
@@ -49,8 +49,9 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C13-03 — align advantages/limitations layout | Corrected deployment; 54/54 code tests each; browser QA 8/8 |
 | C13-04 — preserve voting and animation | Deployed, 55/55 code tests each; temporal QA 8/8 |
 | C13-05 — preserve XGBoost handoff | Deployed; 56/56 code tests each; final browser QA 8/8 |
-| D1 — visual audit | 78/78 evidence captured; contact sheets and targeted full-size review complete; S11 mobile correction passed 6/6; S13 copy removal and D1-F02 deployed, 58/58 each; browser QA in progress |
-| D2–D6 — content/motion/navigation/performance/backup | Pending; follow D1 findings |
+| D1 — visual audit | 78/78 evidence captured; contact sheets and targeted full-size review complete; S11 mobile correction passed 6/6; S13 copy removal and D1-F02 passed 8/8; new wordmark/S13 layout changes committed |
+| D2 — scientific content | Audit findings recorded; verification limited by unavailable notebook; paused for user-directed visual revision |
+| D3–D6 — motion/navigation/performance/backup | Pending |
 | First 13 approval (target ≥90% user satisfaction) | Not yet approved |
 | S14–S24 | Locked pending approval |
 | Whole-deck review and rehearsal | Pending |
@@ -156,6 +157,8 @@ D1-F01 deployment [48282742111](https://github.com/Ahmed77khaled/arena-2-preview
 D1-F02 implemented: mobile landscape <=950px only, S10 SVG row labels 20 design px and ticks 18 design px (avoids double scaling container units), numeric counts min 8px /1.24cqw, footnote top 82.7%, centered width62%, compact readable text. All existing data, log bar geometry and timing unchanged. ChatGPT ae3ec39 → dd2c96669a16307f5441a39d1584c50eafd3997e (CSS) → 8ee2ab201f1385155ce4c759deea332a16641383 (test); Arena ad33f36 → 66fee399d37562fc1514db0c264a045142bf05df (CSS) → 9a2dfd073c0ed88ed05d08453f9d11e0a2efcb6e (test). Both scoped edits (S13 copy and S10 mobile typography) now ready for one preview deployment; measured text and footer clearance and S13 regressions pending.
 
 Combined scoped preview trigger a655685 → 3befe71d082980f8f350660b923fceb27c45d72c. [Deployment 48285392490](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48285392490) build 148238565678 succeeded with exact 8ee2ab2/9a2dfd0 and 58/58 code tests each. Pages artifact 16274346716; deploy job pending at last check. QA-only [e1ff026](https://github.com/Ahmed77khaled/arena-2-preview/commit/e1ff02611fb5ca03e19b40be75d03619d5cdad9d) adapts old static-copy assertions to user removal, handles absent ChatGPT rail, retains prior S13 geometry/vote/temporal/handoff checks, and adds S10 exact counts, ticks and measured mobile font/row/tick/note/footer clearance. [Browser QA 48285503777](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48285503777) in progress. No new changes to main or S14; D2 next after verification.
+
+2026-12-09: Prior combined S13 copy removal/S10 D1-F02 browser QA [48285503777](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48285503777) verified 8/8. D2 source audit of first 13 compared with original PPTX: raw daily totals 2,099,976; cleaned 2,084,722=raw-15,253-1; 84 grouped inputs; split 1,667,777+416,945=cleaned; BENIGN 314,095/416,945=75.33%. S08 original slide checkmark for label merging/resampling conflicts with notes explicitly denying those operations; S11 imputation fit relative to split unknown. S02 short display name differs from deck roster; S03 flow definition, S06 feature preparation terminology, S07 Enhanced dataset naming, S09 excluded-column terminology need review. Notebook unavailable, defer verification and scientific corrections; user redirects priority to visual revisions. Do not infer actual implementation from PPTX alone. User approved removal of recurring top-left wordmark from all slides and S13 major layout improvement in both variants. Removed shared .brand JSX; retained actual opening Mark and right-aligned existing edition. Recentered SVG/votes +38 design units together; side cards 13→16% width, top 62→44%, larger type/padding; ChatGPT tally/question centered, Arena narrator centered and remaining rail narrowed to16%; no returned deleted copy, vote/timing/geometry changes within SVG. ChatGPT parent 8ee2ab2 → e4fc21fdddd660d8ea578bb33fcbdbc3958145b6 (scene) → b151e4f5ca12c05300eec7609d81a76c3c79ea21 (header CSS) → 95adac86755fbc9e7212e5e8a2703e41f8ef2e25 (S13 CSS) → e4312477bb49d3605fefc32ddd3adb49cf0d916a (tests). Arena parent 9a2dfd0 → 61982c99c7413af2e9f3e79ad65773e364329f72 → f039079e34d24f34b296e3eb1065642070ea8c7d → edc333b6db3f3eb4a6aafeee56d8161533b322ff → 8f31c7defa73a7fb8c62f891f43788d2b7950ab5. Preview trigger 3befe71 → b1767d590fc468b5d6d1d7ea1ac30afc0ba77fb4, [deploy 48287722843](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48287722843) in progress. Main e3efc19 unchanged. S14 locked. D2 paused pending visual review; no other slide content changes.
 
 ## Outstanding / constraints
 
