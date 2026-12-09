@@ -18,7 +18,7 @@
     },
     "preview": {
       "branch": "main",
-      "sha": "a655685e9432583d5b1970108bf9469801d94354"
+      "sha": "3befe71d082980f8f350660b923fceb27c45d72c"
     }
   },
   "planned_slides": 24,
@@ -61,11 +61,27 @@
     "id": "S13-copy-removal+D1-F02",
     "description": "Remove requested static S13 sections; improve S10 mobile chart typography",
     "requires_user_instruction": false,
-    "status": "source_committed",
+    "status": "built_browser_pending",
     "chatgpt": "8ee2ab201f1385155ce4c759deea332a16641383",
     "arena": "9a2dfd073c0ed88ed05d08453f9d11e0a2efcb6e",
     "validation": "pending",
-    "next_action": "Deploy and verify both changes"
+    "next_action": "Confirm deploy and browser results; then D2 scientific content review",
+    "deploy_run_id": 48285392490,
+    "deploy_status": "in_progress",
+    "artifact_id": 16274346716,
+    "code_tests": {
+      "chatgpt": {
+        "pass": 58,
+        "total": 58
+      },
+      "arena": {
+        "pass": 58,
+        "total": 58
+      }
+    },
+    "qa_commit": "e1ff02611fb5ca03e19b40be75d03619d5cdad9d",
+    "qa_run_id": 48285503777,
+    "qa_status": "in_progress"
   },
   "open_browser_qa": [
     {
