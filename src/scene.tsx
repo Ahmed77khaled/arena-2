@@ -7,7 +7,7 @@ import { Mark } from "./shared/visuals/Mark";
 import { OpeningShieldSequence, PersistentNetworkBackground } from "./shared/visuals/World";
 import { OpeningSlide } from "./slides/01-opening/OpeningSlide";
 import { TeamSlide } from "./slides/02-team/TeamSlide";
-import { SupervisionBridge, measureTeamTargets, type TeamTarget } from "./slides/01-opening/SupervisionBridge";
+import { SupervisionBridge, measureTeamTargets, preloadSupervisionPortraits, type TeamTarget } from "./slides/01-opening/SupervisionBridge";
 import { SUPERVISION_TIMING } from "./slides/01-opening/supervisionTiming";
 import { IntroSlide } from "./slides/03-introduction/IntroSlide";
 import { ProblemSlide } from "./slides/04-problem/ProblemSlide";
@@ -137,6 +137,7 @@ function Scene() {
     touchStart = useRef<{ x: number; y: number } | null>(null),
     [notice, setNotice] = useState("");
   const [supervision, setSupervision] = useState<TeamTarget[] | null>(null);
+  useEffect(() => { preloadSupervisionPortraits(); }, []);
   const supervisionLock = useRef(false);
   const internalHandoff = useRef(false);
   const frameRef = useRef<HTMLDivElement>(null);

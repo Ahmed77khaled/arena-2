@@ -38,9 +38,18 @@ export function measureTeamTargets(frame: HTMLElement): TeamTarget[] {
 
 type Supervisor = { name: string; role: string; color: "gold" | "cyan"; portrait?: string };
 const supervisors: Supervisor[] = [
-  { name: "Dr. [Name]", role: "Project Supervisor", color: "gold" },
-  { name: "Eng. [Name]", role: "Teaching Assistant", color: "cyan" }
+  { name: "Dr. Lamiaa Menshawy", role: "Project Supervisor", color: "gold", portrait: new URL("./portraits/lamiaa-menshawy.webp", import.meta.url).href },
+  { name: "Eng. Aml Yasser", role: "Teaching Assistant", color: "cyan", portrait: new URL("./portraits/aml-yasser.webp", import.meta.url).href }
 ];
+// Decode during the opening, before the supervision bridge is mounted.
+export function preloadSupervisionPortraits() {
+  for (const person of supervisors) {
+    if (!person.portrait) continue;
+    const image = new Image();
+    image.src = person.portrait;
+    void image.decode().catch(() => {});
+  }
+}
 // Source points: two inside each portrait card; the middle one in the connection.
 const origins = [[392,360],[720,486],[1048,360],[392,570],[1048,570]] as const;
 
@@ -48,7 +57,7 @@ function SupervisionCard({person}: {person: Supervisor}) {
   return <article className="sup-card" data-color={person.color}>
     <div className="sup-card-content">
       <div className="sup-portrait">
-        {person.portrait ? <img src={person.portrait} alt="" draggable={false} /> :
+        {person.portrait ? <img src={person.portrait} alt="" draggable={false} loading="eager" decoding="async" /> :
           <svg viewBox="0 0 240 250" aria-hidden="true">
             <circle cx="120" cy="82" r="48" fill="currentColor" opacity=".28" />
             <path d="M18 250v-19c0-47 33-83 102-83s102 36 102 83v19Z" fill="currentColor" opacity=".24" />

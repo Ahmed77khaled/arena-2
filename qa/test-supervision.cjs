@@ -35,3 +35,15 @@ test('Projector Group A layout and handoff share geometry',()=>{
  assert.match(bridge,/node\.offsetParent/);
  assert.match(css,/width: 10\.05cqw/);
 });
+
+test('Confirmed supervisor portrait mapping and opening preload',()=>{
+ const bridge=read('slides/01-opening/SupervisionBridge.tsx');
+ assert.ok(bridge.includes('name: "Dr. Lamiaa Menshawy", role: "Project Supervisor", color: "gold", portrait: new URL("./portraits/lamiaa-menshawy.webp"'));
+ assert.ok(bridge.includes('name: "Eng. Aml Yasser", role: "Teaching Assistant", color: "cyan", portrait: new URL("./portraits/aml-yasser.webp"'));
+ assert.ok(read('scene.tsx').includes('useEffect(() => { preloadSupervisionPortraits(); }, []);'));
+ for (const file of ['lamiaa-menshawy.webp','aml-yasser.webp']){
+   const bytes=readFileSync(join(__dirname,'..','src','slides','01-opening','portraits',file));
+   assert.equal(bytes.subarray(0,4).toString(),'RIFF');
+   assert.equal(bytes.subarray(8,12).toString(),'WEBP');
+ }
+});
