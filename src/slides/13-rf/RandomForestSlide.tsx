@@ -80,8 +80,6 @@ const NOTES: ReadonlyArray<{ h: string; p: string; lit: number }> = [
     p: "Most votes win here; probabilities may be averaged.",
     lit: 5.95,
   },
-  { h: "Advantages", p: "More stable; less overfitting, typically.", lit: 7.35 },
-  { h: "Limitations", p: "Less interpretable; more computation.", lit: 7.5 },
   { h: "Role in X-IDS", p: "Comparison model.", lit: 7.65 },
 ];
 
@@ -192,6 +190,19 @@ export function RandomForestSlide({ active }: { active: boolean }) {
             <p>{note.p}</p>
           </div>
         ))}
+      </div>
+
+      <div className="rf-comparison rf-advantages reveal" style={at(0.4)}>
+        <div className="rf-note" style={{ "--rf-lit-at": "7.35s" } as CSSProperties}>
+          <h4>Advantages</h4>
+          <p>More stable; less overfitting, typically.</p>
+        </div>
+      </div>
+      <div className="rf-comparison rf-limitations reveal" style={at(0.4)}>
+        <div className="rf-note" style={{ "--rf-lit-at": "7.5s" } as CSSProperties}>
+          <h4>Limitations</h4>
+          <p>Less interpretable; more computation.</p>
+        </div>
       </div>
 
       {/* ── Stage 5: the cinematic hand-off to Slide 14 ── */}
