@@ -9,7 +9,7 @@
 | Arena refined | `279cc3842bb47b819bd3cd9becd0203fba5cd884` |
 | Preview main | `4340e4a16cd76d3e5e6737e7db77e7fd647c247e` |
 
-These are a snapshot, not a promise of latest state forever. Re-fetch before editing. Latest verified deploy: [48266402463](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48266402463), completed success; 50/50 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
+These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48266402463](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48266402463), completed success; 50/50 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 
 ## Presentation scope
 
@@ -81,6 +81,8 @@ Arena parent b789fa20fc30ae5aae19ce00c1c432d635c79bf9 → CSS 41066355ff373e4b83
 Preview repository main (not presentation main) 4d353259910ecbd5dbb53011aafdb50c2eb73164 → 4340e4a16cd76d3e5e6737e7db77e7fd647c247e README trigger; deploy [48271440912](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48271440912) in progress. Old 50/50 counts refer to prior C12-04 build only. New browser QA must verify new exact SHAs.
 
 Isolated QA branch 6337bc7 → [0ff1f54](https://github.com/Ahmed77khaled/arena-2-preview/commit/0ff1f5498df83446ac1d7acf409403ebf545cd5f): exact new deployment run 48271440912 and new SHA checks; repeat all eight cases with settled navigation. [Regression run 48271588832](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48271588832) queued at last check. Prior 6/8 results remain historical; no new browser pass claimed.
+
+Deploy [48271440912](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48271440912) completed success (build 148190033293, deploy 148190435877). Verified build log exact ChatGPT 598bab6 and Arena 279cc38; 51/51 static/code tests each, 0 failed. Pages artifact 16267437695. Browser regression run 48271588832 in progress; not yet visually verified.
 
 ## Outstanding / constraints
 
