@@ -384,3 +384,7 @@ E1 completed read-only main-content inventory S01–14 in both pinned variants a
 ## 2026-12-09 — E2 scientific validation and E3 proposal ready
 
 E2 read-only validation complete; E3 precise correction proposal prepared in SCIENTIFIC_AUDIT_E2.md. Resolved S09 evidence gap: backend and notebook feature order match, valid editorial grouping assigned all 84 unique inputs once, zero missing/duplicate, exact counts 3/14/14/6/4/8/8/16/11. No actual notebook grouping claimed. S08 corrected six-stage proposal cleans per file before selecting/combining 85 columns; S11 exact scaled/unscaled and encoding differences plus shared test set wording; S13 retain fictional votes with actual mean-probability clarification; S03/05/06/14 small wording proposals. Official sklearn/XGBoost documentation checked; exact installed versions not pinned. No runtime or source changes, S15 locked. Await user approval of E4 correction batch; Arena independent handoff still pending.
+
+## 2026-12-09 — E4-A approved
+
+User explicitly approves starting E4 batch A (S08, S09, S11, S13). Preserve layout/animation, exact numeric values, and all other slides. Implement ChatGPT variant only from fb0f51b, review actual source and update affected regression assertions; isolated QA before integration/deployment. Batch B remains subsequent review, Arena independent S14 handoff pending, no direct Arena edits or S15. Original ML read-only.

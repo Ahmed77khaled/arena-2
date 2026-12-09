@@ -89,3 +89,5 @@ Historical meeting discussion and user preferences were summarized, not copied v
 | D-44 | Review-first dashboard handoff approved. Preserve original X-IDS logo/theme; update old design against actual ML source, separate existing behavior from proposed enhancements, deliver a portable implementation reference and prompt for external colleague. Do not implement dashboard or modify ML/presentation source. | Approved; design documentation only. |
 
 | D-45 | Scientific audit of S01–14 before presenter notes, against actual pinned notebook and backend; classify supported, clarification, correction, and evidence gaps. Propose changes for approval, no automatic slide edits. | Approved; E1 read-only comparison begins. |
+
+| D-46 | E4 batch A scientific corrections approved: S08/09/11/13, preserve visuals and timing, test before integration. | User authorized start; batch B later. |
