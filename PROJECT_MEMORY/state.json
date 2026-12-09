@@ -25,13 +25,13 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "ARENA_S14_HANDOFF_FULL_SHA",
-    "status": "full_sha_recorded_actual_files_pending"
+    "id": "ARENA_S14_SYNC_IMPORT",
+    "status": "attachments_received_import_authorized"
   },
   "next_candidate": {
-    "id": "ARENA_S14_IMPORT_AND_E4_A_QA",
-    "status": "awaiting_external_artifacts",
-    "description": "User downloads three actual Arena viewer files and attaches here; verify exact full SHA and bundle before import/QA. Codex E4-A results pending."
+    "id": "ARENA_S14_SYNC_IMPORT",
+    "status": "authorized",
+    "description": "All three Arena S14 attachments received. Local byte sizes and SHA256: bundle 3724 bytes 78212d85becf0f1cf8a1e90c0fd0a3717da94677cafa7b0f0e5b9772e47d398a; patch 17894 bytes 2c43b87304c1875af5d677f5ffdfd2d5d5fc794dfa658eeb1b2cd933fce93ef1; report 6737 bytes d605585efe7e3faf39217ff52119f702d3baca403b45ead717cd85ed6c0f757e. Local git bundle list-heads matches full reported SHA 30915c590c30861779bd50fb56bb41b0f92562a6; bundle header requires exact 11ffeb515b207154a11bbc0770ce4f26fc38e267. Report explicitly says browser QA remains to run; removed X-IDS Deployed Model role text, review against approved brief. Scope: import original bundle into isolated candidate branch, verify hash, parent, four-file scope and build/static tests; no direct modification of Arena commit, no canonical fast-forward or preview deployment until independent browser QA and review. Codex E4-A parallel, no S15."
   },
   "open_browser_qa": [
     {
@@ -695,7 +695,7 @@
         ]
       },
       "synchronized_revision": {
-        "status": "full_sha_reported_viewer_download_pending_user_upload",
+        "status": "attachments_received_isolated_import_authorized",
         "base_sha": "11ffeb515b207154a11bbc0770ce4f26fc38e267",
         "reported_short_sha": "30915c5",
         "reported_build": "pass",
@@ -711,7 +711,7 @@
           "reduced-motion final position"
         ],
         "github_lookup_status": 422,
-        "artifacts_received": false,
+        "artifacts_received": true,
         "reported_artifacts": [
           "slide14-sync-composition.bundle",
           "slide14-sync-composition.patch",
@@ -724,7 +724,13 @@
           "patch": "18 KB",
           "report": "6.6 KB"
         },
-        "github_full_sha_lookup_status": 422
+        "github_full_sha_lookup_status": 422,
+        "bundle_sha256": "78212d85becf0f1cf8a1e90c0fd0a3717da94677cafa7b0f0e5b9772e47d398a",
+        "patch_sha256": "2c43b87304c1875af5d677f5ffdfd2d5d5fc794dfa658eeb1b2cd933fce93ef1",
+        "report_sha256": "d605585efe7e3faf39217ff52119f702d3baca403b45ead717cd85ed6c0f757e",
+        "bundle_head_verified": true,
+        "report_browser_qa": "not_run",
+        "candidate_branch": "qa/arena-s14-sync-candidate"
       }
     }
   },
