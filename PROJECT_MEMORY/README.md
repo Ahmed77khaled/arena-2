@@ -1,6 +1,6 @@
 # X-IDS | Project Memory — START HERE
 
-**Latest verified checkpoint: 2026-12-09 — Phase C / C13-04 (browser QA passed).**
+**Latest verified checkpoint: 2026-12-09 — Phase D / D1 visual audit started; Phase C browser QA passed.**
 
 This is the canonical handoff for the X-IDS presentation. Read this file first in every new chat or agent session. This branch is a documentation reference, NOT a working presentation branch. Its inherited source is historical; fetch the current working branches instead. Never merge this branch into production.
 
@@ -17,7 +17,7 @@ This is the canonical handoff for the X-IDS presentation. Read this file first i
 - Two independent previews, 13 implemented slides out of 24 planned.
 - C12-01 through C12-04: widened/centred tree, enlarged nodes, split and lowered comparison panels, two-line Decision Nodes label, redundant definition and baseline-role copy removed; latest build 50/50 code tests each; deployment succeeded.
 - Visual acceptance of C12-01 through C12-04 is still open. Do not mark them approved until checked.
-- **C12-05** complete: 8/8 browser cases passed, 51/51 code tests each, mobile overlap resolved in tested viewports. **C13-01** forest enlargement implemented in both source branches; deployed successfully (52/52 code tests each), browser QA 8/8 after scale correction. C13-02 text reduction deployed after restoring concise role; 53/53 code tests each, browser QA 8/8. C13-03 layout changes and Arena rail correction deployed; 54/54 code tests each, browser QA 8/8. C13-04 vote/result timing correction deployed; 55/55 code tests each, temporal browser QA 8/8. C13-05 sequential-learning handoff deployed; 56/56 code tests each, browser QA 7/8; decorative-shine measurement corrected, retry in progress. Phase D review authorized, D1 first. Personal visual/projector acceptance remains open.
+- **C12-05** complete: 8/8 browser cases passed, 51/51 code tests each, mobile overlap resolved in tested viewports. **C13-01** forest enlargement implemented in both source branches; deployed successfully (52/52 code tests each), browser QA 8/8 after scale correction. C13-02 text reduction deployed after restoring concise role; 53/53 code tests each, browser QA 8/8. C13-03 layout changes and Arena rail correction deployed; 54/54 code tests each, browser QA 8/8. C13-04 vote/result timing correction deployed; 55/55 code tests each, temporal browser QA 8/8. C13-05 sequential-learning handoff deployed; 56/56 code tests each, browser QA 8/8 after decorative-shine measurement correction. Phase D1 visual audit started. Personal visual/projector acceptance remains open.
 - Two earlier browser QA runs failed; deployment success does not resolve them.
 - No changes to main, no final comparison or selection by the assistant.
 
