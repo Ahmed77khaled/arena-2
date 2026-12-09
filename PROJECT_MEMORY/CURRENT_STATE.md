@@ -1,3 +1,7 @@
+## D49 scoped publication workflow committed
+
+D49 scoped publication workflow committed on preview main e2ca65a3f92df1efb31afebead84df29050c5107 (blob f58934baa966eb07b1765acb40598f767f5d4648), readback exact. Only six lines changed: active SHA and checkout, baseline artifact and digest, 72 test count, old root marker. All frozen inventory/hash and asset checks retained. Push run 48425755377 in_progress. CI outcome and direct live verification pending; no final publication claim. No Arena or source Main edits; Codex unused.
+
 ## D49 publication authorized
 
 D49 scoped publication preflight: last successful D48 Pages archive 16342545616 available, downloaded, expected SHA256 3e7af02937fc4424b4c25ec3b00b1788453aa09244de1fe88000293d005b5c76. Existing preview workflow blob 90a86cf verified. Authorized six-line refresh only: source env/checkout ac9f2ac, baseline artifact and digest, prior root ee323e1, expected static 72. Retain archive hash, root markers, 31-file inventory, all 21 frozen files byte-for-byte, asset checks and deploy gate. No source main or Arena changes; CI must succeed. Direct live verification and user review separate.
