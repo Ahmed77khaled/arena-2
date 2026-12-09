@@ -50,8 +50,14 @@
     "status": "in_progress",
     "artifact_id": 16264153365,
     "qa_branch": "qa/c12-05-decision-tree",
-    "qa_commit": "00d197f7e3d683adce7e1c05c24c76957a94df39",
-    "browser_result": "unverified"
+    "qa_commit": "6c026ecb6bab862421125a69528a845c4ec87797",
+    "browser_result": "in_progress",
+    "qa_run_id": 48268091864,
+    "first_run": {
+      "run_id": 48267888278,
+      "status": "failure",
+      "reason": "unsupported Ubuntu runner; browser tests skipped"
+    }
   },
   "open_browser_qa": [
     {
