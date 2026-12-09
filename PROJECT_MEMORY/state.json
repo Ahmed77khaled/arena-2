@@ -26,12 +26,12 @@
   "current_phase": "E",
   "last_task": {
     "id": "SUPERVISION_PORTRAIT_PREP",
-    "status": "workflow_committed",
+    "status": "conversion_passed_count_gate_retry_authorized",
     "run": 48430931575
   },
   "next_candidate": {
-    "id": "SUPERVISION_PORTRAIT_QA_RESULT",
-    "status": "pending"
+    "id": "SUPERVISION_PORTRAIT_QA_RETRY",
+    "status": "authorized"
   },
   "open_browser_qa": [
     {
@@ -1331,10 +1331,43 @@
       "candidate_branch": "chatgpt/supervision-portraits",
       "qa_branch": "qa/supervision-portrait-prep",
       "expected_profiles": 6,
-      "status": "in_progress",
+      "status": "count_gate_failed",
       "qa_sha": "6ef60f70b4a0746f2cfc8cfc4f3ea72fb333b692",
       "run": 48430931575,
-      "expected_static": 76
+      "expected_static": 77,
+      "first_run": {
+        "run": 48430931575,
+        "job": 148757039692,
+        "conclusion": "failure",
+        "conversion": "pixel_exact_pass",
+        "build": "pass",
+        "static": {
+          "passed": 77,
+          "total": 77,
+          "failed": 0
+        },
+        "gate": "expected 76 vs actual 77",
+        "artifact": 16345868460,
+        "artifact_sha256": "614ef5ae61df05eb97d59b42ad000d9acf57333df6b27e261a3f7769b41d4371"
+      },
+      "derivatives": [
+        {
+          "name": "Dr. Lamiaa Menshawy",
+          "file": "lamiaa-menshawy.webp",
+          "width": 1064,
+          "height": 1600,
+          "bytes": 520524,
+          "sha256": "e9319af6ae0128f6e794ad9a4aa38df0eb434f43402291952394748e0418d374"
+        },
+        {
+          "name": "Eng. Aml Yasser",
+          "file": "aml-yasser.webp",
+          "width": 1194,
+          "height": 1585,
+          "bytes": 307032,
+          "sha256": "a5c4eedd07d4d7d13ca131a1a96b7aa10fa4871ccd4bbd01470ae5447f33f0e3"
+        }
+      ]
     }
   }
 }
