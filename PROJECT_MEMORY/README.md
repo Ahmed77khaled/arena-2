@@ -26,7 +26,7 @@ User approves provisional scientific study notes and defense questions for stabl
 
 ## Parallel dashboard design handoff
 
-Original design ZIP received and inspected; review and update design documentation for external colleague, no dashboard implementation. See [WORKSTREAMS.md](WORKSTREAMS.md) for live task boundaries and handoff status.
+D-44 documentation handoff completed: XIDS_Dashboard_Reference_v2.zip. See [DASHBOARD_HANDOFF.md](DASHBOARD_HANDOFF.md) for durable scope, audit, contract, implementation brief and archive recovery; external colleague implements, no dashboard code changed. See [WORKSTREAMS.md](WORKSTREAMS.md) for live task boundaries and handoff status.
 
 ## Current checkpoint
 
