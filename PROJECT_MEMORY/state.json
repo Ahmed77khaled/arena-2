@@ -25,33 +25,14 @@
   "implemented_slides": 13,
   "current_phase": "C",
   "last_task": {
-    "id": "C12-04",
-    "implementation": "done",
-    "code_tests": {
-      "chatgpt": {
-        "pass": 50,
-        "total": 50
-      },
-      "arena": {
-        "pass": 50,
-        "total": 50
-      }
-    },
-    "deployment": {
-      "run_id": 48266402463,
-      "status": "success"
-    },
-    "visual_acceptance": "pending"
-  },
-  "next_candidate": {
     "id": "C12-05",
     "description": "Review S12 rendered clearance, packet and closing handoff before S13 polish",
     "requires_user_instruction": false,
-    "status": "mobile_fix_committed",
+    "status": "browser_passed",
     "artifact_id": 16264153365,
     "qa_branch": "qa/c12-05-decision-tree",
     "qa_commit": "6337bc79daee46aef69439e43f8ce3a1bc7e2811",
-    "browser_result": "partial_failure_mobile_only",
+    "browser_result": "success",
     "qa_run_id": 48268091864,
     "first_run": {
       "run_id": 48267888278,
@@ -60,14 +41,11 @@
     },
     "qa_cases": {
       "total": 8,
-      "passed": 6,
-      "failed": 2
+      "passed": 8,
+      "failed": 0
     },
     "results_artifact_id": 16265888563,
-    "issues": [
-      "ChatGPT mobile question/footer overlap 3.25px",
-      "Arena mobile result/question overlap"
-    ],
+    "issues": [],
     "retry_run_id": 48269263699,
     "retry_status": "success",
     "retry_artifact_id": 16267815162,
@@ -80,12 +58,12 @@
     "mobile_fix": {
       "chatgpt": "598bab6afc48bb6e7363e0c0010db0fe1f5d4759",
       "arena": "279cc3842bb47b819bd3cd9becd0203fba5cd884",
-      "validation": "pending",
+      "validation": "passed",
       "deploy_run_id": 48271440912,
       "deploy_status": "success",
       "qa_commit": "0ff1f5498df83446ac1d7acf409403ebf545cd5f",
       "qa_run_id": 48271588832,
-      "qa_status": "in_progress",
+      "qa_status": "success",
       "artifact_id": 16267437695,
       "code_tests": {
         "chatgpt": {
@@ -96,8 +74,22 @@
           "pass": 51,
           "total": 51
         }
-      }
-    }
+      },
+      "qa_cases": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0
+      },
+      "results_artifact_id": 16268415559
+    },
+    "implementation": "done",
+    "visual_acceptance": "pending"
+  },
+  "next_candidate": {
+    "id": "C13-01",
+    "description": "Expand forest graphic in both variants; preserve content and animation",
+    "requires_user_instruction": false,
+    "status": "authorized"
   },
   "open_browser_qa": [
     {
