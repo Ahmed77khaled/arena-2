@@ -1,3 +1,7 @@
+## D48 CI publication success
+
+2026-12-10 — D48 scoped preview publication CI SUCCESS, run 48420233880, build job 148719179691 and deploy job 148719379116 both completed successfully. Logs confirm 71/71 static, zero failures, baseline ZIP SHA256 OK, all 21 frozen paths and SHA256 unchanged, exact active root ee323e11e26c862585f427cff639b6c5228de68e. New Pages artifact 16342545616, 771265 bytes, SHA256 3e7af02937fc4424b4c25ec3b00b1788453aa09244de1fe88000293d005b5c76, expires 2026-12-10T22:26:44Z. No inactive builds; production main and Arena sources unchanged. Direct live HTTP verification and user visual acceptance pending, not implied by CI success. Next publication must refresh pinned baseline before expiry or arrange durable verified archive. No S15. Codex unused.
+
 ## D48 scoped publication workflow committed
 
 D48 scoped publication workflow committed on preview main 34737d98e19fab02106f43e50a631367ce3c613a (blob 90a86cf10af89df2681b97bf4da4d909ef724910), readback exact. Only six lines changed: active SHA and checkout, baseline artifact and digest, 71 test count, old root marker. All frozen inventory/hash and asset checks retained. Push run 48420233880 in_progress. Production main and Arena untouched. CI outcome and direct live verification pending; no final publication claim.
