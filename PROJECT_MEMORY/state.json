@@ -25,57 +25,46 @@
   "implemented_slides": 13,
   "current_phase": "D",
   "last_task": {
-    "id": "D3",
-    "description": "Automatic animation and reduced-motion audit across first 13 slides",
-    "status": "browser_passed",
-    "requires_user_instruction": false,
-    "source_deploy_run_id": 48295787990,
-    "source_artifact_id": 16279229025,
-    "qa_branch": "qa/phase-d3-motion-audit",
-    "qa_commit": "411bb3d6ccfe19afcb25964dd4d2b47219b9143f",
-    "qa_run_id": 48297128993,
-    "qa_status": "failure",
-    "expected_slide_states": 78,
-    "next_action": "Verify corrected opening gate and full six-case D3 retry before moving to D4",
-    "results_artifact_id": 16282235712,
-    "completed_slide_states": 78,
-    "completed_in_slide_checks": {
-      "passed": 72,
-      "total": 72
-    },
-    "issues": [
-      "Initial QA assumed first forward command leaves opening waiting; actual contract starts playback. Redundant Space advanced Arena reduced-motion case early."
-    ],
-    "retry_qa_commit": "1251ea84c84981c5f347836c4744d3177c3e0d67",
-    "retry_qa_run_id": 48298190546,
-    "retry_qa_status": "success",
-    "retry_results_artifact_id": 16280358130,
-    "qa_cases": {
-      "passed": 6,
-      "total": 6,
-      "failed": 0
-    },
-    "opening_ms": {
-      "chatgpt_desktop": 6725,
-      "chatgpt_mobile": 6725,
-      "arena_desktop": 6704,
-      "arena_mobile": 6705,
-      "chatgpt_reduced": 72,
-      "arena_reduced": 82
-    }
-  },
-  "next_candidate": {
     "id": "D4",
     "description": "Navigation and transition audit on frozen first 13 slides",
-    "status": "evidence_in_progress",
+    "status": "browser_passed",
     "requires_user_instruction": false,
     "source_deploy_run_id": 48295787990,
     "source_artifact_id": 16279229025,
     "qa_branch": "qa/phase-d4-navigation-audit",
     "qa_commit": "40cf244c37cdfa6cad84cc9c8dc63f44dc00afe5",
     "qa_run_id": 48301631068,
-    "qa_status": "queued",
-    "next_action": "Inspect D4 results; distinguish QA defects from presentation bugs; D5 after validation"
+    "qa_status": "success",
+    "next_action": "Inspect D4 results; distinguish QA defects from presentation bugs; D5 after validation",
+    "results_artifact_id": 16285110812,
+    "qa_cases": {
+      "passed": 6,
+      "total": 6,
+      "failed": 0
+    },
+    "assertions": {
+      "passed": 744,
+      "total": 744
+    },
+    "transitions": 178,
+    "morph_ms": {
+      "min": 990.6,
+      "max": 999.3,
+      "reduced": 0
+    }
+  },
+  "next_candidate": {
+    "id": "D5",
+    "description": "Performance baseline and repeated-navigation stability audit",
+    "status": "evidence_in_progress",
+    "requires_user_instruction": false,
+    "source_deploy_run_id": 48295787990,
+    "source_artifact_id": 16279229025,
+    "qa_branch": "qa/phase-d5-performance-audit",
+    "qa_commit": "de7afceae33fe5affac132a4c14068a1cb6f462e",
+    "qa_run_id": 48302573651,
+    "qa_status": "in_progress",
+    "next_action": "Inspect measured performance, investigate warnings, scope fixes only if confirmed; then D6"
   },
   "open_browser_qa": [
     {
@@ -89,7 +78,7 @@
       "scope": "pacing and alignment"
     }
   ],
-  "phase_d": "d4_audit_in_progress",
+  "phase_d": "d5_audit_in_progress",
   "slide14": "not_started",
   "main_merge_authorized": false,
   "final_selection": "user_only",
