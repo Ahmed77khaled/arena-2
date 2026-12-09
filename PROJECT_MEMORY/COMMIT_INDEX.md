@@ -273,3 +273,5 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | 2026-12-09 | [2c80f76](https://github.com/Ahmed77khaled/arena-2/commit/2c80f76f5d1eb661dc931d974e645d33c8048caf) | Arena geometry test |
 
 | 2026-12-09 | [e192c0f](https://github.com/Ahmed77khaled/arena-2-preview/commit/e192c0f80be493dc999e8f077421d59ec07e3614) | Trigger C13-01 preview deployment |
+
+| 2026-12-09 | [2f739b5](https://github.com/Ahmed77khaled/arena-2-preview/commit/2f739b59ce1bd4e444f71366cb78ff4d211c7661) | Isolated C13-01 browser geometry and vote checks |
