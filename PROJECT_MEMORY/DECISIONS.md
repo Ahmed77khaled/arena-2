@@ -22,12 +22,14 @@ The status of each decision matters. A meeting idea is not permission to impleme
 
 | D-16 | S12: separate Decision Nodes heading and Yes/No explanation, lower side panels, remove definition/baseline role, centre tree; retain node sizes, illustrative example and closing question. | Implemented C12-04; visual approval pending |
 
-| D-17 | C12-05 mobile landscape only: correct closing question clearance without changing desktop design, content or animation. | User authorized; validation pending |
+| D-17 | C12-05 mobile landscape only: correct closing question clearance without changing desktop design, content or animation. | Implemented; 8/8 browser cases passed |
+
+| D-18 | C13-01: enlarge each variant's own forest graphic; retain vote semantics, timing, text and handoff. | Authorized |
 
 ## Open decisions
 
 - S01 final corner text and any additional wow effect: do not assume approved.
-- S12 C12-01 through C12-04 implemented; visual approval remains open. C12-05 packet and closing handoff review is next; no S13 polish until authorized.
+- S12 C12-01 through C12-04 implemented; visual approval remains open. C12-05 automated review passed; C13-01 authorized only.
 - S13 exact side-text reduction and vote glow: decide in its own approved task.
 - Browser QA failure diagnosis, final projector results and backup checkpoint: verify rather than guess.
 - Final version selection: user only.
