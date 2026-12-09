@@ -85,7 +85,8 @@
  .xgb-training-viz { top:31%;height:36%; }
  .xgb-comparisons { top:68.3%; }
  .xgb-disclaimer { top:76.8%; }
- .xgb-role { top:80.3%; }
+ /* Size the role row to the label's line box for footer clearance. */
+ .xgb-role { top:80.3%; display:flex; justify-content:center; }
 }
 @media (prefers-reduced-motion:reduce) {
  .slide[data-active="true"] .xgb-stage { opacity:1;animation:none!important; }
