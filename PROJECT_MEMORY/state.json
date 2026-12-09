@@ -25,13 +25,14 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "ARENA_S14_SYNC_QA_REVIEW_AND_CODEX_E4_A_REVIEW",
-    "status": "reviewed_arena_failed_codex_diff_verified"
+    "id": "E4_A_EXACT_CODEX_QA",
+    "status": "independent_retry_running",
+    "run": 48406202908
   },
   "next_candidate": {
-    "id": "E4_A_EXACT_CODEX_QA_AND_ARENA_RETRY",
+    "id": "E4_A_EXACT_CODEX_QA_REVIEW_AND_ARENA_RETRY",
     "status": "pending",
-    "description": "Independently test exact 7e1f8ca and recover Codex evidence; Arena correction brief saved; no integration/deployment/S15 until gates cleared."
+    "description": "Review run 48406202908, recover Codex changed-slide evidence, send Arena correction brief; no integration/deploy/S15 until gates cleared."
   },
   "open_browser_qa": [
     {
@@ -996,6 +997,14 @@
           "total": 82
         },
         "evidence": "local paths unavailable; independent exact SHA QA pending"
+      },
+      "exact_independent_retry": {
+        "branch": "qa/e4-a-regression",
+        "sha": "d63c860a29a445594af9eced48387ac05d85a07f",
+        "source": "7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1",
+        "run": 48406202908,
+        "status": "in_progress",
+        "scope": "build, requested static regression, six S14 browser profiles only"
       }
     }
   }

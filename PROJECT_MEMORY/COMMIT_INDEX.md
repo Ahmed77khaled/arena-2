@@ -523,3 +523,5 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 
 | Arena isolated candidate | 11ffeb5 | 30915c590c30861779bd50fb56bb41b0f92562a6 | Independent 48401736584 failure, 88/88 static, 0/6 browser; artifact 16334221727 |
 | Codex E4-A | 3afc73d | 7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1 | Verified +11 CSS lines across S08/S13; local QA reported, independent exact SHA QA pending |
+
+| Preview QA | 0854bdc | d63c860a29a445594af9eced48387ac05d85a07f | Exact Codex E4-A regression run 48406202908 in progress |
