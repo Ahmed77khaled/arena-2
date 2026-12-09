@@ -7,7 +7,7 @@
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
 | ChatGPT refined | `d4a5394a791d3b53f3671f05a6253a2c32ba4574` |
 | Arena refined | `cd77d8b49dae4ff876687a5086a8cc5d3c133fe2` |
-| Preview main | `5b60b8ce87d2e3d2adb26f550760d4b26ac8df61` |
+| Preview main | `a655685e9432583d5b1970108bf9469801d94354` |
 
 These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48279999282](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48279999282), completed success; 56/56 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 
@@ -146,6 +146,8 @@ D1 [run 48281107154](https://github.com/Ahmed77khaled/arena-2-preview/actions/ru
 User approved D1-F01 only: S11 landscape mobile clearance in both variants. Actual sources have identical Phase B wire coordinates; Arena legacy mobile CSS translates .ml-flow by -20px without translating new .ml-b-box cards, explaining test-route/model misregistration. Restore SVG/card registration only on Arena mobile, and make summary copy wider/compact above footer in both. No scientific content or timing changes; desktop unchanged. Other D1/D2 findings remain separate.
 
 D1-F01 implemented in both variants: mobile landscape <=950px only, reset obsolete .ml-b-flow translation to restore SVG/card alignment, summary top 80.25→79.3%, left/right column ratio 1.55→1.85, reduce gap and use minimum 9/8px title/body with tighter leading and compact question. Same existing summary and independent held-out path M625 590H1242V506; no TSX, desktop or animation changes. ChatGPT parent db83ae2 → 7cb86f24c581eeda7d89050594fd2de55fbc3599 (CSS) → d4a5394a791d3b53f3671f05a6253a2c32ba4574 (test); Arena parent 3aca355 → 016905271c86ba5a7b1ec2b7d8cd8a7490095d78 (CSS) → cd77d8b49dae4ff876687a5086a8cc5d3c133fe2 (test). Build and measured browser clearance pending.
+
+D1-F01 preview trigger 5b60b8c → a655685e9432583d5b1970108bf9469801d94354; [deployment 48282742111](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48282742111) queued. Previous verified live version is C13-05 until deployment confirmed.
 
 ## Outstanding / constraints
 
