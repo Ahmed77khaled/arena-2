@@ -37,7 +37,7 @@ const WIDGET_H = 20;
 const WIDGET_W = 32;
 const ROOT_Y = 350;
 const GROUND_Y = 438;
-const CHIP_Y = 485; // conduit start, just under the HTML vote chips
+const CHIP_Y = 497; // conduit start, just under the HTML vote chips
 const PANEL_Y = 530; // conduit landing on the tally panel's top edge
 
 /** Meter segment centres — mirrors the .rf-tally `1fr 16cqw` grid at 1440px:
