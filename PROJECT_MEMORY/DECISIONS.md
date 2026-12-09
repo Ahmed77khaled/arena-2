@@ -52,7 +52,9 @@ The status of each decision matters. A meeting idea is not permission to impleme
 
 | D-31 | D4: audit forward/backward navigation, transition timing, keyboard/button/touch controls, display mode and fullscreen on frozen versions; correct confirmed defects only. | Implemented audit; passed 6/6, 744/744 assertions |
 
-| D-32 | D5: measure frozen preview asset/load cost, RAF cadence, long tasks and repeated-navigation memory stability; investigate evidence before optimizing, preserve approved designs and motion. | Authorized; audit in progress |
+| D-32 | D5: measure frozen preview asset/load cost, RAF cadence, long tasks and repeated-navigation memory stability; investigate evidence before optimizing, preserve approved designs and motion. | Projector 6/6 passed. Cinematic coverage authorized and started |
+
+| D-33 | At the frozen S01–S13 checkpoint, complete Desktop and Mobile checks in both display modes, then make an independent restorable backup for each variant and stop for user acceptance. | Authorized. Real hardware, personal approval and S14 are separate. |
 
 ## Open decisions
 

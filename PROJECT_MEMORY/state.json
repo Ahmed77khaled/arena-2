@@ -54,33 +54,10 @@
     }
   },
   "next_candidate": {
-    "id": "D5",
-    "description": "Performance baseline and repeated-navigation stability audit",
-    "status": "evidence_in_progress",
-    "requires_user_instruction": false,
-    "source_deploy_run_id": 48295787990,
-    "source_artifact_id": 16279229025,
-    "qa_branch": "qa/phase-d5-performance-audit",
-    "qa_commit": "de7afceae33fe5affac132a4c14068a1cb6f462e",
-    "qa_run_id": 48302573651,
-    "qa_status": "in_progress",
-    "next_action": "Read completed D5 metrics and investigate warnings before D6",
-    "preliminary_build_kb": {
-      "chatgpt": {
-        "js": 286.12,
-        "css": 126.37,
-        "js_gzip": 91.2,
-        "css_gzip": 25.69
-      },
-      "arena": {
-        "js": 287.03,
-        "css": 130.28,
-        "js_gzip": 91.61,
-        "css_gzip": 26.28
-      },
-      "portraits_each": 111.82
-    },
-    "historical_qa_diagnosis": "recorded; related current checks passed; exact legacy assertions not rerun"
+    "id": "D6",
+    "description": "Two independent restorable archives of the frozen variants",
+    "status": "authorized_after_d5",
+    "requires_user_instruction": false
   },
   "open_browser_qa": [
     {
@@ -108,7 +85,7 @@
       "exact_legacy_assertion_rerun": false
     }
   ],
-  "phase_d": "d5_audit_in_progress",
+  "phase_d": "d5_cinematic_in_progress",
   "slide14": "not_started",
   "main_merge_authorized": false,
   "final_selection": "user_only",
@@ -166,5 +143,48 @@
       "S11 imputation fit relative to split unverified"
     ],
     "numerical_consistency": "passed arithmetic; raw data/training not verified"
+  },
+  "d5_audit": {
+    "id": "D5",
+    "description": "Performance baseline and repeated-navigation stability audit",
+    "status": "cinematic_in_progress",
+    "requires_user_instruction": false,
+    "source_deploy_run_id": 48295787990,
+    "source_artifact_id": 16279229025,
+    "qa_branch": "qa/phase-d5-performance-audit",
+    "qa_commit": "de7afceae33fe5affac132a4c14068a1cb6f462e",
+    "qa_run_id": 48302573651,
+    "qa_status": "success",
+    "next_action": "Read Cinematic metrics, then independently back up and restore both variants.",
+    "preliminary_build_kb": {
+      "chatgpt": {
+        "js": 286.12,
+        "css": 126.37,
+        "js_gzip": 91.2,
+        "css_gzip": 25.69
+      },
+      "arena": {
+        "js": 287.03,
+        "css": 130.28,
+        "js_gzip": 91.61,
+        "css_gzip": 26.28
+      },
+      "portraits_each": 111.82
+    },
+    "historical_qa_diagnosis": "recorded; related current checks passed; exact legacy assertions not rerun",
+    "results_artifact_id": 16283703348,
+    "projector": {
+      "cases": 6,
+      "slide_samples": 78,
+      "errors": 0,
+      "warnings": 0,
+      "results_file": "evidence/d5-projector.json"
+    },
+    "cinematic": {
+      "branch": "qa/phase-d5-cinematic-audit",
+      "commit": "e456badccbb84e69b46c7971c4d5c9bbd4d2378a",
+      "run_id": 48305577975,
+      "status": "in_progress"
+    }
   }
 }

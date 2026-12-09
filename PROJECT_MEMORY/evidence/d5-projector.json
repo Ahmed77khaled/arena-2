@@ -1,0 +1,87 @@
+{
+  "run_id": 48302573651,
+  "commit": "de7afceae33fe5affac132a4c14068a1cb6f462e",
+  "artifact_id": 16283703348,
+  "mode": "projector",
+  "method": "One Chromium page per case. 3 reverse/forward cycles. Mobile is an 844×390 landscape viewport with 2× CPU throttling. Timing is loopback, not public network or physical projector.",
+  "cases": [
+    {
+      "profile": "chatgpt-1440-810-cpu1-motion",
+      "slides": 13,
+      "load_ms": 54.9,
+      "p95_max_ms": 33.4,
+      "lowest_slide_raf_hz": 48.4,
+      "long_tasks": 0,
+      "post_gc_heap_delta_bytes": 209852,
+      "post_gc_node_delta": 0,
+      "post_gc_listener_delta": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": "chatgpt-844-390-cpu2-motion",
+      "slides": 13,
+      "load_ms": 88.2,
+      "p95_max_ms": 33.3,
+      "lowest_slide_raf_hz": 53.1,
+      "long_tasks": 9,
+      "post_gc_heap_delta_bytes": 210388,
+      "post_gc_node_delta": 0,
+      "post_gc_listener_delta": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": "chatgpt-1440-810-cpu1-reduced",
+      "slides": 13,
+      "load_ms": 34.7,
+      "p95_max_ms": 16.8,
+      "lowest_slide_raf_hz": 60.3,
+      "long_tasks": 0,
+      "post_gc_heap_delta_bytes": 69148,
+      "post_gc_node_delta": 0,
+      "post_gc_listener_delta": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": "arena-1440-810-cpu1-motion",
+      "slides": 13,
+      "load_ms": 36.8,
+      "p95_max_ms": 33.4,
+      "lowest_slide_raf_hz": 49,
+      "long_tasks": 0,
+      "post_gc_heap_delta_bytes": 222200,
+      "post_gc_node_delta": 0,
+      "post_gc_listener_delta": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": "arena-844-390-cpu2-motion",
+      "slides": 13,
+      "load_ms": 63.9,
+      "p95_max_ms": 16.8,
+      "lowest_slide_raf_hz": 55.2,
+      "long_tasks": 8,
+      "post_gc_heap_delta_bytes": 218328,
+      "post_gc_node_delta": 0,
+      "post_gc_listener_delta": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": "arena-1440-810-cpu1-reduced",
+      "slides": 13,
+      "load_ms": 39.8,
+      "p95_max_ms": 16.8,
+      "lowest_slide_raf_hz": 60.3,
+      "long_tasks": 0,
+      "post_gc_heap_delta_bytes": 79676,
+      "post_gc_node_delta": 0,
+      "post_gc_listener_delta": 0,
+      "warnings": [],
+      "errors": []
+    }
+  ]
+}

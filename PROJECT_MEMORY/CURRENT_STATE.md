@@ -54,7 +54,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | Latest user refinement — S02/S05/S06/S09/S12/S13 | Final retry 6/6, 78 captures; handoff 988/991ms; 61/61 ChatGPT, 62/62 Arena |
 | D3 — motion audit | Corrected retry passed 6/6, 78/78 states, 72/72 in-slide checks |
 | D4 — navigation/transition audit | Passed 6/6, 744/744 assertions, 178 transitions; morph 991–999ms |
-| D5 — performance audit | Six sequential browser cases running; frozen asset inventory step passed; build sizes recorded, live performance metrics pending |
+| D5 — performance audit | [Projector baseline](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48302573651) passed 6/6, 78 samples. [Cinematic extension](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48305577975) on two sizes per variant is in progress |
 | D6 — backup | Pending |
 | First 13 approval (target ≥90% user satisfaction) | Not yet approved |
 | S14–S24 | Locked pending approval |
@@ -168,7 +168,7 @@ Combined scoped preview trigger a655685 → 3befe71d082980f8f350660b923fceb27c45
 
 ## Outstanding / constraints
 
-- Browser failures above; no false green claims. Inspect actual run logs/artifacts if accessible, then perform viewport tests and report exact result.
+- Exact historical S09/S11 assertions are tracked in state.json. Current replacement regression passed. See the dated entries for scope.
 - Projector and real hardware check, accessibility/reduced motion, mobile landscape, and presenter rehearsal remain open.
 - Compare/select versions belongs to the user, not the assistant.
 - Notion is the human-facing checklist; this GitHub branch is the portable handoff. Keep them aligned where access is available.

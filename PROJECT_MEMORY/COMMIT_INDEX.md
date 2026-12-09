@@ -438,3 +438,9 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | 2026-12-09 | [40cf244](https://github.com/Ahmed77khaled/arena-2-preview/commit/40cf244c37cdfa6cad84cc9c8dc63f44dc00afe5) | D4 frozen navigation/transition audit |
 
 | 2026-12-09 | [de7afce](https://github.com/Ahmed77khaled/arena-2-preview/commit/de7afceae33fe5affac132a4c14068a1cb6f462e) | D5 frozen performance baseline |
+
+## D5 mode coverage — 2026-12-09
+
+| Repository/ref | Parent | Commit | Evidence |
+|---|---|---|---|
+| Preview QA, Cinematic | `de7afceae33fe5affac132a4c14068a1cb6f462e` | [e456bad](https://github.com/Ahmed77khaled/arena-2-preview/commit/e456badccbb84e69b46c7971c4d5c9bbd4d2378a) | [Cinematic matrix](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48305577975) on the same [deployment](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48295787990) as the [completed Projector audit](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48302573651). |
