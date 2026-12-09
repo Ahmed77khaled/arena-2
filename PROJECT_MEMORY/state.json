@@ -10,15 +10,15 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "e4312477bb49d3605fefc32ddd3adb49cf0d916a"
+      "sha": "2d168021289eb4ecc45bb39ceb2853fd14fd452b"
     },
     "arena": {
       "branch": "arena/readability-review",
-      "sha": "8f31c7defa73a7fb8c62f891f43788d2b7950ab5"
+      "sha": "d11fbd6729accbe895f197c22825c0b2e63740bc"
     },
     "preview": {
       "branch": "main",
-      "sha": "b1767d590fc468b5d6d1d7ea1ac30afc0ba77fb4"
+      "sha": "dbc392317eb1aee156b5fd55bd1288416d7edc6e"
     }
   },
   "planned_slides": 24,
@@ -60,12 +60,14 @@
     "description": "Remove shared wordmark from all slides; rebalance S13 in both variants",
     "status": "source_committed",
     "requires_user_instruction": false,
-    "chatgpt": "e4312477bb49d3605fefc32ddd3adb49cf0d916a",
-    "arena": "8f31c7defa73a7fb8c62f891f43788d2b7950ab5",
+    "chatgpt": "2d168021289eb4ecc45bb39ceb2853fd14fd452b",
+    "arena": "d11fbd6729accbe895f197c22825c0b2e63740bc",
     "deploy_run_id": 48287722843,
-    "deploy_status": "in_progress",
+    "deploy_status": "failure",
     "validation": "pending",
-    "next_action": "Confirm deployment and browser QA then user review"
+    "next_action": "Confirm deployment and browser QA then user review",
+    "retry_deploy_run_id": 48288109768,
+    "retry_deploy_status": "in_progress"
   },
   "open_browser_qa": [
     {
