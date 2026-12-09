@@ -17,7 +17,7 @@ This is the canonical handoff for the X-IDS presentation. Read this file first i
 - Two independent previews, 13 implemented slides out of 24 planned.
 - C12-01 through C12-04: widened/centred tree, enlarged nodes, split and lowered comparison panels, two-line Decision Nodes label, redundant definition and baseline-role copy removed; latest build 50/50 code tests each; deployment succeeded.
 - Visual acceptance of C12-01 through C12-04 is still open. Do not mark them approved until checked.
-- Next proposed step after user review/permission: **C12-05**, visually check packet and closing handoff on S12 only; do not start S13 polish or S14 without approval.
+- **C12-05** authorized and started: exact artifact verified, isolated browser QA workflow prepared; actual browser results/visual approval pending. Do not start S13 polish or S14 without approval.
 - Two earlier browser QA runs failed; deployment success does not resolve them.
 - No changes to main, no final comparison or selection by the assistant.
 
