@@ -67,13 +67,27 @@
     "id": "C13-03",
     "description": "Split comparison panels left/right and improve diagram clearances",
     "requires_user_instruction": false,
-    "status": "source_committed",
+    "status": "deployed_browser_pending",
     "chatgpt": "d7c9e2383550d91520301249d03f6c5738743e9b",
     "arena": "7921612dad51823453a86afbbbfb899aae019ca6",
     "validation": "pending",
-    "next_action": "Deploy and verify C13-03",
+    "next_action": "Verify C13-03 browser results before C13-04",
     "deploy_run_id": 48277012217,
-    "deploy_status": "in_progress"
+    "deploy_status": "success",
+    "artifact_id": 16269522866,
+    "code_tests": {
+      "chatgpt": {
+        "pass": 54,
+        "total": 54
+      },
+      "arena": {
+        "pass": 54,
+        "total": 54
+      }
+    },
+    "qa_commit": "480e30dcb77f63b65299174003a26c4247fb54f3",
+    "qa_run_id": 48277228521,
+    "qa_status": "in_progress"
   },
   "open_browser_qa": [
     {
