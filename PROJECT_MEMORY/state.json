@@ -84,16 +84,28 @@
   "next_candidate": {
     "id": "D3",
     "description": "Automatic animation and reduced-motion audit across first 13 slides",
-    "status": "evidence_in_progress",
+    "status": "qa_retry",
     "requires_user_instruction": false,
     "source_deploy_run_id": 48295787990,
     "source_artifact_id": 16279229025,
     "qa_branch": "qa/phase-d3-motion-audit",
     "qa_commit": "411bb3d6ccfe19afcb25964dd4d2b47219b9143f",
     "qa_run_id": 48297128993,
-    "qa_status": "in_progress",
+    "qa_status": "failure",
     "expected_slide_states": 78,
-    "next_action": "Inspect completed D3 results, distinguish instrumentation from actual timing defects, record findings and scope corrections"
+    "next_action": "Verify corrected opening gate and full six-case D3 retry before moving to D4",
+    "results_artifact_id": 16282235712,
+    "completed_slide_states": 66,
+    "completed_in_slide_checks": {
+      "passed": 60,
+      "total": 60
+    },
+    "issues": [
+      "Initial QA assumed first forward command leaves opening waiting; actual contract starts playback. Redundant Space advanced Arena reduced-motion case early."
+    ],
+    "retry_qa_commit": "1251ea84c84981c5f347836c4744d3177c3e0d67",
+    "retry_qa_run_id": 48298190546,
+    "retry_qa_status": "in_progress"
   },
   "open_browser_qa": [
     {
