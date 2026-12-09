@@ -124,10 +124,10 @@ test('C13-03 separates equal-width comparison panels and translates the forest w
   const css=readFileSync(join(__dirname,'../src/shared/styles/projector-layout-d.css'),'utf8').split('/* C13-03')[1];
   assert.match(slide, /className="rf-comparison rf-advantages reveal"/);
   assert.match(slide, /className="rf-comparison rf-limitations reveal"/);
-  assert.match(css, /\.rf-comparison\s*\{[^}]*top: 62%; width: 13%;/);
+  assert.match(css, /\.rf-comparison\s*\{[^}]*top: 44%; width: 16%;/);
   assert.match(css, /\.rf-advantages\s*\{ left: 2%;/);
   assert.match(css, /\.rf-limitations\s*\{ right: 2%;/);
-  assert.match(css, /\.rf-chips, \.frame \.rf-slide \.rf-tally \{ left: 16\.244444%;/);
+  assert.match(css, /\.rf-chips, \.frame \.rf-slide \.rf-tally \{ left: 18\.883333%;/);
   assert.match(css, /\.rf-chips \{ top: 55%;/);
   assert.match(readFileSync(join(__dirname,'../src/slides/13-rf/RandomForestViz.tsx'),'utf8'), /const CHIP_Y = 497;/);
 });
@@ -172,4 +172,13 @@ test('D1-F02 keeps the mobile logarithmic chart readable without changing data',
   assert.ok(slide.includes('Math.log10(n) - Math.log10(0.1)'));
   assert.ok(slide.includes('314_095'));
   assert.ok(slide.includes('10 example classes shown, not the full set of 27. Each axis step is ×10.'));
+});
+
+test('shared deck wordmark removed while opening identity remains', () => {
+  const scene=readFileSync(join(__dirname,'../src/scene.tsx'),'utf8');
+  const identity=readFileSync(join(__dirname,'../src/shared/styles/identity.css'),'utf8');
+  assert.ok(!scene.includes('RESEARCH SYSTEMS'));
+  assert.ok(!scene.includes('className="brand"'));
+  assert.ok(scene.includes('<Mark />'));
+  assert.match(identity, /header\s*\{\s*top: 5\.6%;\s*justify-content: flex-end;/);
 });
