@@ -43,7 +43,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C12-02 — enlarge nodes and labels | Implemented, 47/47 each, deployed; visual review pending |
 | C12-03 — advantages left, limitations right | Implemented, 49/49 each, deployed; visual review pending |
 | C12-04 — reduce nonessential text | Implemented, 50/50 each, deployed; visual review pending |
-| C12-05 — preserve/check packet & closing handoff | In progress: 5/8 browser cases passed; mobile overlap in both variants; Arena motion retry pending |
+| C12-05 — preserve/check packet & closing handoff | Review complete for current cases: 6/8 passed after retry; mobile clearance correction and visual acceptance pending |
 | C13-01 — expand forest visual | Pending |
 | C13-02 — reduce side explanation | Pending |
 | C13-03 — align advantages/limitations layout | Pending |
@@ -71,6 +71,8 @@ C12-05 QA attempt 1 [48267888278](https://github.com/Ahmed77khaled/arena-2-previ
 C12-05 browser run [48268091864](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48268091864) completed failure: 5/8 cases passed, 3 failed. ChatGPT 1440×810 motion passed: packet visible, 99.8113% sampled progression, exact route M720 180 L995 340 L1170 550, playbackRate 1.5, result before question, final opacity 1; handoff/back passed. Both desktop static cases per variant passed at 1440×810 projector and 1280×720 cinematic. At 844×390 ChatGPT question intersects deck bar by 3.25px; Arena result/question intersect ~8.66px horizontally and ~3.92px vertically. Arena motion timed out (18s) during navigation; no packet measurements from that case. Report and screenshots: [artifact 16265888563](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48268091864/artifacts/16265888563). No physical projector or manual screenshot review claimed. Isolated Arena motion retry [6337bc7](https://github.com/Ahmed77khaled/arena-2-preview/commit/6337bc79daee46aef69439e43f8ce3a1bc7e2811) adds transition settling, navigation target/current logging and failure capture; retains exact artifact and checks. No presentation or main edits. Mobile layout corrections require a scoped approval; no Random Forest work.
 
 Arena-only retry run [48269263699](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48269263699) started; exact artifact verification and browser install passed, S12 QA in progress at last check. Notion checklist updated with the 5/8 results, two mobile overlaps and retry link.
+
+Arena-only retry [48269263699](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48269263699) succeeded (1/1, all 11 assertions true; no browser errors). Packet visible, sampled progress 99.6089%, final offset 100%, exact route M720 180 L995 340 L1170 550, rate 1.5, result before question, final result/question visible, zero tested overlaps, navigation S12→S13→S12 passed. [Screenshots/report artifact 16267815162](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48269263699/artifacts/16267815162). Latest result per unique case across original and retry: 6/8 passed (all six desktop cases), 2/8 failed (mobile overlaps). The original Arena navigation timeout did not reproduce with settled transitions; no presentation code changed, so do not claim a product fix. Notion updated. Remaining: scoped approval for mobile-only clearance correction, retest those cases, user visual acceptance and physical projector check. S13 polish remains unauthorized.
 
 ## Outstanding / constraints
 
