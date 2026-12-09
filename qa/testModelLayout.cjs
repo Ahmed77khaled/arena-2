@@ -115,7 +115,7 @@ test('C13-01 enlarges the five tree canopies inside their original voting column
 
 test('C13-02 keeps concise Random Forest teaching concepts and illustrative handoff', () => {
   const slide=readFileSync(join(__dirname,'../src/slides/13-rf/RandomForestSlide.tsx'),'utf8');
-  for(const phrase of ['Bootstrap Sampling','Resample rows with replacement.','Random Feature Selection','Random feature subset per split.','Majority Voting','Most votes win here','Advantages','Limitations','Role in X-IDS','not actual X-IDS predictions','What if the next tree could learn from previous mistakes?'])assert.ok(slide.includes(phrase),phrase);
+  for(const phrase of ['Bootstrap Sampling','Resample rows with replacement.','Random Feature Selection','Random feature subset per split.','Majority Voting','Most votes win here','Advantages','Limitations','Role in X-IDS','not actual X-IDS predictions','What if trees learned sequentially to reduce prediction errors?'])assert.ok(slide.includes(phrase),phrase);
   assert.doesNotMatch(slide, /Why It's More Stable|Ask many trees, then combine their answers/);
 });
 
@@ -141,4 +141,11 @@ test('C13-04 reveals the complete result after the fifth meter segment, before t
   assert.ok(slide.includes('className="rf-result" style={{ "--rf-result-at"'));
   assert.match(css, /animation: rf-result-reveal \.4s ease var\(--rf-result-at\) both;/);
   assert.match(css, /@media \(prefers-reduced-motion: no-preference\)[\s\S]*rf-result-reveal/);
+});
+
+test('C13-05 distinguishes sequential boosting from independent forest voting', () => {
+  const slide=readFileSync(join(__dirname,'../src/slides/13-rf/RandomForestSlide.tsx'),'utf8');
+  assert.ok(slide.includes('What if trees learned sequentially to reduce prediction errors?'));
+  assert.ok(!slide.includes('What if the next tree could learn from previous mistakes?'));
+  assert.ok(slide.includes('className="rf-question reveal" style={at(RF_TIMING.question)}'));
 });
