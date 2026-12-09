@@ -95,3 +95,13 @@
   .frame[data-slide="ml"] .ml-slide .ml-baseline { font: 500 max(8px, 1.12cqw)/1.12 Arial,sans-serif; }
   .frame[data-slide="ml"] .ml-slide .ml-question { box-sizing: border-box; padding: .24cqw .4cqw; font: 700 max(9px, 1.3cqw)/1.1 Arial,sans-serif; }
 }
+
+/* D1-F02: SVG labels use design-space pixels, not container units that
+   are scaled a second time by the viewBox. Leave the log chart geometry intact. */
+@media (max-width: 950px) and (orientation: landscape) {
+  .frame .im-slide .im-rowlb { font: 600 20px Arial,sans-serif; letter-spacing: 0; }
+  .frame .im-slide .im-rowlb-benign, .frame .im-slide .im-rowlb-rare { font-weight: 700; }
+  .frame .im-slide .im-tick { font: 600 18px Arial,sans-serif; letter-spacing: 0; }
+  .frame .im-slide .im-count { font: 700 max(8px, 1.24cqw)/1.1 Arial,sans-serif; letter-spacing: 0; }
+  .frame .im-slide .im-cnote { left: 35%; width: 62%; top: 82.7%; font: 500 max(8px, 1.12cqw)/1.05 Arial,sans-serif; text-align: center; }
+}
