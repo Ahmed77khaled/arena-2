@@ -158,7 +158,7 @@ export function RandomForestSlide({ active }: { active: boolean }) {
               />
             ))}
           </div>
-          <div className="rf-result">
+          <div className="rf-result" style={{ "--rf-result-at": `${RF_TIMING.result}s` } as CSSProperties}>
             <span>FINAL CLASS</span>
             <strong
               style={
