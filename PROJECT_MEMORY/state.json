@@ -664,5 +664,21 @@
       "effort": "High",
       "scope": "S14 mobile role/footer clearance + local browser visual QA"
     }
+  },
+  "documentation_gate": {
+    "decision": "D-42",
+    "required": true,
+    "scope_before_execution": true,
+    "record_each_meaningful_step": true,
+    "include_failures_and_pending": true,
+    "verify_readback": true,
+    "sync_notion": true,
+    "stop_further_changes_if_recording_fails": true,
+    "applies_to": [
+      "ChatGPT",
+      "Codex",
+      "Arena"
+    ],
+    "privacy": "public-safe technical records only"
   }
 }
