@@ -103,9 +103,11 @@
 .frame .rf-slide .rf-chips, .frame .rf-slide .rf-tally { left: 16.244444%; }
 .frame .rf-slide .rf-chips { top: 55%; }
 .frame .rf-slide .rf-chip { padding: .16cqw .7cqw; }
-.frame .rf-slide .rf-rail { left: 81%; right: 2%; width: auto; top: 22%; bottom: auto; box-sizing: border-box; padding: .55cqw .6cqw; }
-.frame .rf-slide .rf-rail .rf-note h4 { font-size: 1.12cqw; }
-.frame .rf-slide .rf-rail .rf-note p { font: 500 1.15cqw/1.14 Arial,sans-serif; }
+.frame .rf-slide .rf-rail { left: 79%; right: 2%; width: auto; top: 22%; bottom: auto; box-sizing: border-box; padding: .4cqw .5cqw; }
+.frame .rf-slide .rf-rail .rf-rail-head { margin-bottom: .2cqw; padding-bottom: .2cqw; }
+.frame .rf-slide .rf-rail .rf-note { margin: 0 0 .2cqw; padding-left: .4cqw; }
+.frame .rf-slide .rf-rail .rf-note h4 { font: 700 1.04cqw/1.08 "Courier New",monospace; letter-spacing: 0; margin: 0 0 .08cqw; }
+.frame .rf-slide .rf-rail .rf-note p { font: 500 1.08cqw/1.08 Arial,sans-serif; margin: 0; padding: 0; }
 .frame .rf-slide .rf-comparison {
   position: absolute; top: 62%; width: 13%; box-sizing: border-box;
   padding: .65cqw .6cqw; border: 1px solid #52698a; border-radius: .45cqw;
@@ -120,6 +122,6 @@
   .frame .rf-slide .rf-comparison { padding: .35cqw; }
   .frame .rf-slide .rf-comparison h4 { font-size: max(9px, 1.3cqw); }
   .frame .rf-slide .rf-comparison p { font-size: max(8px, 1.2cqw); }
-  .frame .rf-slide .rf-rail .rf-note h4 { font-size: max(8px, 1.12cqw); }
-  .frame .rf-slide .rf-rail .rf-note p { font-size: max(7px, 1.15cqw); }
+  .frame .rf-slide .rf-rail .rf-note h4 { font-size: max(8px, 1.04cqw); }
+  .frame .rf-slide .rf-rail .rf-note p { font-size: max(7px, 1.08cqw); }
 }
