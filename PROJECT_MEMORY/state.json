@@ -25,13 +25,13 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "E1_SCIENTIFIC_CONTENT_AUDIT",
-    "status": "first_pass_complete"
+    "id": "E2_SCIENTIFIC_VALIDATION_E3_PROPOSAL",
+    "status": "complete_proposals_ready"
   },
   "next_candidate": {
-    "id": "E2_SCIENTIFIC_VALIDATION",
-    "status": "authorized_read_only",
-    "description": "Validate feature mapping and exact proposed copy; no source edits pending user approval. Independent Arena handoff still pending."
+    "id": "E4_SCIENTIFIC_CORRECTIONS",
+    "status": "requires_user_approval",
+    "description": "Review proposed copy in SCIENTIFIC_AUDIT_E2.md and implement approved scope only. Arena independent revision pending; S15 locked."
   },
   "open_browser_qa": [
     {
@@ -788,7 +788,7 @@
   },
   "scientific_audit": {
     "decision": "D-45",
-    "status": "E1_first_pass_complete",
+    "status": "E2_complete_E3_proposals_ready_E4_approval_pending",
     "scope": "S01–14 both variants, read-only",
     "source_refs": {
       "chatgpt": "fb0f51bcc912f77a03a976edcae85ec4720312e9",
@@ -815,6 +815,41 @@
       "not runtime retraining or browser QA",
       "raw dataset unavailable"
     ],
-    "next": "E2 verify feature taxonomy and exact proposed corrections; seek approval before source edits"
+    "next": "Await approval of proposed corrections; only ChatGPT source implementation, Arena separate handoff",
+    "e2_report": "PROJECT_MEMORY/SCIENTIFIC_AUDIT_E2.md",
+    "feature_mapping": {
+      "count": 84,
+      "unique": 84,
+      "missing": 0,
+      "duplicates": 0,
+      "notebook_backend_order_match": true,
+      "group_counts": [
+        3,
+        14,
+        14,
+        6,
+        4,
+        8,
+        8,
+        16,
+        11
+      ],
+      "editorial": true
+    },
+    "proposed_batches": {
+      "A": [
+        "S08",
+        "S09",
+        "S11",
+        "S13"
+      ],
+      "B": [
+        "S03",
+        "S05",
+        "S06",
+        "S14"
+      ]
+    },
+    "source_edits": false
   }
 }
