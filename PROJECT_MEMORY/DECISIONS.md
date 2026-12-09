@@ -26,7 +26,7 @@ The status of each decision matters. A meeting idea is not permission to impleme
 
 | D-18 | C13-01: enlarge each variant's own forest graphic; retain vote semantics, timing, text and handoff. | Implemented; 8/8 browser cases passed |
 
-| D-19 | C13-02: concise side teaching copy, retaining bootstrap, random feature selection, majority-vote illustration and comparison headings; retain a concise X-IDS role, remove redundant definition/stability prose where appropriate. Keep timing and layout unchanged. | Implemented; browser QA 8/8 |
+| D-19 | C13-02: concise side teaching copy, retaining bootstrap, random feature selection, majority-vote illustration and comparison headings; retain a concise X-IDS role, remove redundant definition/stability prose where appropriate. Keep timing and layout unchanged. | Historical; superseded by D-25 for static copy |
 
 | D-20 | C13-03: Advantages left, Limitations right; preserve teaching content and vote geometry while improving clearance. | Implemented; browser QA 8/8 |
 
@@ -36,7 +36,11 @@ The status of each decision matters. A meeting idea is not permission to impleme
 
 | D-23 | Phase D starts with read-only visual audit of all 13 slides in both variants, using frozen deployment evidence; review one scope at a time, no personal approval or S14/main changes inferred. | Authorized; D1 in progress |
 
-| D-24 | D1-F01: correct S11 mobile summary clearance and Arena SVG/card alignment; preserve scientific content, desktop and timing. | Authorized |
+| D-24 | D1-F01: correct S11 mobile summary clearance and Arena SVG/card alignment; preserve scientific content, desktop and timing. | Implemented; browser QA 6/6 |
+
+| D-25 | Remove the four user-listed static S13 teaching sections and their descriptions in both variants. Retain separate comparison cards, diagram, voting, disclaimer, handoff, and distinct Arena narration. | Implemented in source; QA pending |
+
+| D-26 | D1-F02: improve S10 landscape mobile chart labels, counts and footnote clearance without changing values, logarithmic scale or desktop. | Authorized |
 
 ## Open decisions
 
