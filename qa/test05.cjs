@@ -168,7 +168,7 @@ const comma = (n) => n.toLocaleString("en-US");
   check("ArrowRight → 07 dataset", s.slide === "dataset", s.slide);
   check("Deck bar 07 DATASET OVERVIEW", s.num === "07" && s.seq === "DATASET OVERVIEW",
     `${s.num} ${s.seq}`);
-  check("Progress current index 6, 12 built (13-slide deck)", s.current === 6 && s.built === 12,
+  check("Progress current index 6, 14 built (14-slide deck)", s.current === 6 && s.built === 14,
     `idx=${s.current} built=${s.built}`);
 
   const ds0 = await page.evaluate(() => {

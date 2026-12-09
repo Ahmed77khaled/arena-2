@@ -11,14 +11,14 @@ const slides = [
   ['07-dataset', 'DatasetSlide'], ['08-preprocessing', 'PreprocessingSlide'],
   ['09-features', 'FeaturesSlide'], ['10-imbalance', 'ImbalanceSlide'],
   ['11-ml', 'MLApproachSlide'], ['12-dt', 'DecisionTreeSlide'],
-  ['13-rf', 'RandomForestSlide'],
+  ['13-rf', 'RandomForestSlide'], ['14-xgb', 'XGBoostSlide'],
 ];
 const styles = [
   'identity.css', 'presentation.css', 'slides.css',
   'opening-wait.css', 'opening-identity.css', 'opening-typography.css',
 ].map(name => 'shared/styles/' + name);
 
-test('each of the 13 implemented Arena slides has a nonempty component in its own folder', () => {
+test('each of the 14 implemented Arena slides has a nonempty component in its own folder', () => {
   for (const [folder, component] of slides) {
     const dir = join(root, 'slides', folder);
     assert.ok(existsSync(dir) && statSync(dir).isDirectory(), 'Missing folder: ' + folder);
@@ -48,6 +48,9 @@ test('Arena shared styles are loaded in cascade order, without duplicates or emp
   for (const marker of ['Slide 02', 'Slide 03', 'Slide 04', 'Slide 05', 'Slide 06', 'Slide 07', 'Slide 08', 'Slide 09', 'Slide 10', 'slides 01–13']) {
     assert.ok(css.includes(marker), 'Missing shared CSS section: ' + marker);
   }
+  /* Slide 14 uses its own scoped stylesheet rather than appending to slides.css */
+  const xgbCss = read('slides/14-xgb/xgboost.css');
+  assert.match(xgbCss, /\.xgb-slide/, 'XGBoost scoped CSS must exist');
 });
 
 test('opening and shared presentation styles remain in their intended files', () => {

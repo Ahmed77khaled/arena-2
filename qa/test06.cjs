@@ -78,7 +78,7 @@ async function slideState(page) {
         ["built", "current"].includes(li.dataset.state)).length : 0,
     };
   });
-  check("Deck: planned 24, thirteen built slides", mount.planned === 24 && mount.built === 13, JSON.stringify(mount));
+  check("Deck: planned 24, fourteen built slides", mount.planned === 24 && mount.built === 14, JSON.stringify(mount));
 
   // Forward walk: opening → … → features (09)
   for (let i = 0; i < 8; i++) { await page.keyboard.press("ArrowRight"); await sleep(950); }

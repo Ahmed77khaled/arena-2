@@ -138,8 +138,8 @@ const overlap = (a, b) => a && b && a.t < b.b - 1 && b.t < a.b - 1 && a.l < b.r 
     };
   });
   check(
-    "mount: deck 13/24, opening active",
-    mount.planned === 24 && mount.built === 13 && mount.active === "opening",
+    "mount: deck 14/24, opening active",
+    mount.planned === 24 && mount.built === 14 && mount.active === "opening",
     JSON.stringify(mount)
   );
 

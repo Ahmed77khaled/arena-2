@@ -20,6 +20,7 @@ import { ImbalanceSlide } from "./slides/10-imbalance/ImbalanceSlide";
 import { MLApproachSlide } from "./slides/11-ml/MLApproachSlide";
 import { DecisionTreeSlide } from "./slides/12-dt/DecisionTreeSlide";
 import { RandomForestSlide } from "./slides/13-rf/RandomForestSlide";
+import { XGBoostSlide } from "./slides/14-xgb/XGBoostSlide";
 import { FeatureFlow } from "./shared/components/FeatureFlow";
 import { SlideCanvas } from "./shared/components/SlideCanvas";
 import { DeckBar } from "./shared/components/DeckBar";
@@ -49,6 +50,7 @@ import "./shared/styles/intro-scan-once.css";
 import "./shared/styles/architecture-morph.css";
 import "./shared/styles/preprocessing-connectors.css";
 import "./shared/styles/analytical-polish.css";
+import "./slides/14-xgb/xgboost.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -295,6 +297,18 @@ function Scene() {
           <RandomForestSlide active={deck.slide.id === "rf"} />
           <DeckBar
             position={12}
+            navigate={deck.navigate}
+            fullscreen={fullscreen}
+          />
+        </SlideCanvas>
+
+        <SlideCanvas
+          active={deck.slide.id === "xgb"}
+          className="xgb-canvas"
+        >
+          <XGBoostSlide active={deck.slide.id === "xgb"} />
+          <DeckBar
+            position={13}
             navigate={deck.navigate}
             fullscreen={fullscreen}
           />

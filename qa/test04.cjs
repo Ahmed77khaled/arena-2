@@ -482,7 +482,7 @@ const matrixXY = (t) => {
   await sleep(900);
   s = await slideState();
   check("Home → first slide (opening)", s.slide === "opening", s.slide);
-  await goTo(page, 10); // Slide 11 (ml) — the deck now continues to 13
+  await goTo(page, 10); // Slide 11 (ml) — the deck now continues to 14
   await sleep(6500); // entrance animations end ≈ 4.2s
   s = await slideState();
   check("→ last implemented slide (11, ml)", s.slide === "ml", s.slide);

@@ -128,3 +128,38 @@
 
 .frame .rf-slide .rf-narration { left: 18.883333%; width: 62.2%; }
 .frame .rf-slide .rf-tally { box-sizing: border-box; }
+
+/* ── Slide 14 — XGBoost projector layout ───────────────────────────── */
+.frame .xgb-slide .deck-title { left: 4.8%; top: 12%; }
+.frame .xgb-slide .deck-subtitle { font: 500 1.65cqw/1.2 Arial,sans-serif; }
+.frame .xgb-slide .xgb-rail { box-sizing: border-box; left: 70.8%; right: 3.5%; width: auto; top: 22.8%; bottom: 21.5%; padding: .55cqw .6cqw; }
+.frame .xgb-slide .xgb-rail-head { font-size: 1.17cqw; margin-bottom: .3cqw; padding-bottom: .3cqw; }
+.frame .xgb-slide .xgb-note { margin-bottom: .24cqw; padding-left: .5cqw; }
+.frame .xgb-slide .xgb-note h4 { font-size: 1.1cqw; line-height: 1.12; margin-bottom: .12cqw; }
+.frame .xgb-slide .xgb-note p,
+.frame .xgb-slide .xgb-note li { font-size: 1.08cqw; line-height: 1.14; }
+.frame .xgb-slide .xgb-narration { top: 26.8%; height: 9.1%; }
+.frame .xgb-slide .xgb-cap { font-size: 1.55cqw; line-height: 1.18; }
+.frame .xgb-slide .xgb-score-card { padding: .36cqw .7cqw .42cqw; min-width: 5.5cqw; }
+.frame .xgb-slide .xgb-score-card span { font-size: 1.1cqw; }
+.frame .xgb-slide .xgb-score-card strong { font-size: 1.52cqw; }
+.frame .xgb-slide .xgb-prediction strong { font-size: 2.18cqw; }
+.frame .xgb-slide .xgb-demo-note { font-size: 1.12cqw; line-height: 1.15; margin-top: .38cqw; }
+.frame .xgb-slide .xgb-role { left: 25%; right: 25%; padding: .58cqw .8cqw; }
+.frame .xgb-slide .xgb-role p { font-size: 1.3cqw; line-height: 1.15; }
+.frame .xgb-slide .xgb-role-tag { font-size: 0.95cqw; }
+.frame .xgb-slide .xgb-comparison { width: 22%; padding: .4cqw .5cqw; }
+.frame .xgb-slide .xgb-comparison h4 { font: 700 1.15cqw/1.12 Arial,sans-serif; }
+.frame .xgb-slide .xgb-comparison li { font: 500 1.02cqw/1.2 Arial,sans-serif; }
+
+/* Projector diagram stroke widths */
+.frame .xgb-viz .xgb-bus { stroke-width: 3.4; }
+.frame .xgb-viz .xgb-stem { stroke-width: 2.5; }
+.frame .xgb-viz .xgb-branch { stroke-width: 3.1; }
+.frame .xgb-viz .xgb-node { stroke-width: 2.6; }
+.frame .xgb-viz .xgb-leaf { stroke-width: 2.2; }
+.frame .xgb-viz .xgb-flow-label { font-size: 17px; letter-spacing: 0; }
+.frame .xgb-viz .xgb-tree-label { font-size: 15px; }
+.frame .xgb-viz .xgb-contrib text { font-size: 16px; }
+.frame .xgb-viz .xgb-accum-text { font-size: 14px; }
+.frame .xgb-viz .xgb-initial-score { font-size: 22px; }

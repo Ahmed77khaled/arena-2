@@ -6,7 +6,7 @@
 
    Adapted for the 13-slide review deck (Slides 12–13 landed after Phase 07):
    navigation now targets Slide 11 explicitly instead of pressing End, the
-   roadmap expects 13 built slides, and Chrome's automatic favicon.ico 404 is
+   roadmap expects 14 built slides, and Chrome's automatic favicon.ico 404 is
    no longer treated as an application error. */
 
 const puppeteer = require("/tmp/pwtest/node_modules/puppeteer-core");
@@ -60,7 +60,7 @@ const LAUNCH = {
     };
   });
   check("Roadmap: planned 24 slides", mount.planned === 24, JSON.stringify(mount));
-  check("Roadmap: 13 implemented slides", mount.built === 13, JSON.stringify(mount));
+  check("Roadmap: 14 implemented slides", mount.built === 14, JSON.stringify(mount));
 
   // ══ 2. Home / End navigation ════════════════════════════════════════
   await page.keyboard.press("Home");
