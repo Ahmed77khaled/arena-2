@@ -32,12 +32,14 @@ The status of each decision matters. A meeting idea is not permission to impleme
 
 | D-21 | C13-04: reveal final class and count together after all five tally segments finish; preserve layout, variant identity, question and reduced-motion final state. | Implemented; temporal QA 8/8 |
 
-| D-22 | C13-05: use a concise question about sequential learning reducing prediction errors to introduce boosting; preserve closing timing and layout; no S14 implementation. | Authorized |
+| D-22 | C13-05: use a concise question about sequential learning reducing prediction errors to introduce boosting; preserve closing timing and layout; no S14 implementation. | Implemented; browser QA 8/8 |
+
+| D-23 | Phase D starts with read-only visual audit of all 13 slides in both variants, using frozen deployment evidence; review one scope at a time, no personal approval or S14/main changes inferred. | Authorized; D1 in progress |
 
 ## Open decisions
 
 - S01 final corner text and any additional wow effect: do not assume approved.
-- S12 C12-01 through C12-04 implemented; visual approval remains open. C12-05 automated review passed; C13-01 browser QA passed; C13-02 browser QA passed; C13-03 browser QA passed; C13-04 temporal QA passed; C13-05 handoff authorized only.
+- S12 C12-01 through C12-04 implemented; visual approval remains open. C12-05 automated review passed; C13-01 browser QA passed; C13-02 browser QA passed; C13-03 browser QA passed; C13-04 temporal QA passed; C13-05 browser QA passed; D1 visual audit started.
 - S13 exact side-text reduction and vote glow: decide in its own approved task.
 - Browser QA failure diagnosis, final projector results and backup checkpoint: verify rather than guess.
 - Final version selection: user only.
