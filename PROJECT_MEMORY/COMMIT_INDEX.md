@@ -234,3 +234,11 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | 2026-12-09 | [60c9a35](https://github.com/Ahmed77khaled/arena-2/commit/60c9a358dbd89bcc375bf15e3daea5b412c37da2) | feat(phase-c): separate Decision Tree advantages and limitations (C12-03) — ChatGPT |
 | 2026-12-09 | [a01d574](https://github.com/Ahmed77khaled/arena-2/commit/a01d574cf32a5bab2b65f58c30796bc06bc2333b) | feat(phase-c): separate Decision Tree advantages and limitations (C12-03) — Arena |
 | 2026-12-09 | [f76a788](https://github.com/Ahmed77khaled/arena-2-preview/commit/f76a788777b820c0ebeb0d237d963080bc8d7954) | deploy: publish C12-03 split comparison columns |
+
+## Subsequent commits — C12-04 (2026-12-09)
+
+| Date (UTC) | Commit | Subject |
+|---|---|---|
+| 2026-12-09 | [c09ac18](https://github.com/Ahmed77khaled/arena-2/commit/c09ac186552c93931eb0dfda7b8c61d1cb0a00a4) | C12-04 user feedback — ChatGPT |
+| 2026-12-09 | [b789fa2](https://github.com/Ahmed77khaled/arena-2/commit/b789fa20fc30ae5aae19ce00c1c432d635c79bf9) | C12-04 user feedback — Arena |
+| 2026-12-09 | [4d35325](https://github.com/Ahmed77khaled/arena-2-preview/commit/4d353259910ecbd5dbb53011aafdb50c2eb73164) | Publish C12-04 layout and text update |
