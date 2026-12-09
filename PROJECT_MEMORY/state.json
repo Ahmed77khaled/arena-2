@@ -89,11 +89,11 @@
     "id": "C13-01",
     "description": "Expand forest graphic in both variants; preserve content and animation",
     "requires_user_instruction": false,
-    "status": "deployed_browser_pending",
+    "status": "browser_retry",
     "chatgpt": "c3dfad22538f52b84861c3e244d85900f685544f",
     "arena": "2c80f76f5d1eb661dc931d974e645d33c8048caf",
     "validation": "pending",
-    "next_action": "Deploy and verify C13-01 only",
+    "next_action": "Verify corrected scale measurement, then authorized C13-02 side text reduction",
     "deploy_run_id": 48272855993,
     "deploy_status": "success",
     "artifact_id": 16268123364,
@@ -109,7 +109,19 @@
     },
     "qa_commit": "2f739b59ce1bd4e444f71366cb78ff4d211c7661",
     "qa_run_id": 48273106578,
-    "qa_status": "in_progress"
+    "qa_status": "failure",
+    "qa_cases": {
+      "total": 8,
+      "passed": 7,
+      "failed": 1
+    },
+    "retry_commit": "93714f5ccdffdcf4f30dbad999c850f83a2cfc53",
+    "retry_run_id": 48273973589,
+    "retry_status": "queued",
+    "issues": [
+      "Arena landscape normalized span assertion ignored existing 0.92 slide scale",
+      "Arena leaf/chip clearance very small; later layout review"
+    ]
   },
   "open_browser_qa": [
     {
