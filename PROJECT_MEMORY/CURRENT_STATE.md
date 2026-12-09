@@ -54,7 +54,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | Latest user refinement — S02/S05/S06/S09/S12/S13 | Final retry 6/6, 78 captures; handoff 988/991ms; 61/61 ChatGPT, 62/62 Arena |
 | D3 — motion audit | Corrected retry passed 6/6, 78/78 states, 72/72 in-slide checks |
 | D4 — navigation/transition audit | Passed 6/6, 744/744 assertions, 178 transitions; morph 991–999ms |
-| D5 — performance audit | [Projector baseline](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48302573651) passed 6/6, 78 samples. [Cinematic extension](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48305577975) on two sizes per variant is in progress |
+| D5 — performance audit | [Projector baseline](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48302573651) passed 6/6, 78 samples. [Cinematic extension](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48305577975) measured 52/52. Ten desktop slide/profile warnings, zero mobile warnings. [Controlled investigation](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48306446558) |
 | D6 — backup | Pending |
 | First 13 approval (target ≥90% user satisfaction) | Not yet approved |
 | S14–S24 | Locked pending approval |

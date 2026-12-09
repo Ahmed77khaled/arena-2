@@ -444,3 +444,5 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | Repository/ref | Parent | Commit | Evidence |
 |---|---|---|---|
 | Preview QA, Cinematic | `de7afceae33fe5affac132a4c14068a1cb6f462e` | [e456bad](https://github.com/Ahmed77khaled/arena-2-preview/commit/e456badccbb84e69b46c7971c4d5c9bbd4d2378a) | [Cinematic matrix](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48305577975) on the same [deployment](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48295787990) as the [completed Projector audit](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48302573651). |
+
+| Preview QA, desktop frame diagnosis | `e456badccbb84e69b46c7971c4d5c9bbd4d2378a` | [15fef70](https://github.com/Ahmed77khaled/arena-2-preview/commit/15fef70a2ab1f5dfaaf9940a131219e0f3d3e94a) | [Same-run diagnosis](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48306446558) |

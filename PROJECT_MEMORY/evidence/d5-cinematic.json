@@ -1,0 +1,553 @@
+{
+  "run_id": 48305577975,
+  "commit": "e456badccbb84e69b46c7971c4d5c9bbd4d2378a",
+  "source_deploy_run": 48295787990,
+  "artifacts": [
+    {
+      "id": 16285966822,
+      "name": "phase-d5-cinematic-chatgpt-desktop",
+      "sha256": "sha256:108054ab658e83c64ab1955f605dc1b702084433d9762c11d2afb898bb5c9663"
+    },
+    {
+      "id": 16285517238,
+      "name": "phase-d5-cinematic-arena-desktop",
+      "sha256": "sha256:77e9c58a0d4eb22252fc43b9ed46b85fec374e01b045c809a2a007ad7d6456c5"
+    },
+    {
+      "id": 16284769344,
+      "name": "phase-d5-cinematic-arena-mobile",
+      "sha256": "sha256:367ec05d163e6f146a1ce83f7598dae67b26824157838c303ae67d4cd61226aa"
+    },
+    {
+      "id": 16284509473,
+      "name": "phase-d5-cinematic-chatgpt-mobile",
+      "sha256": "sha256:031f0c701fea45d5f965a31a173f18caa632713d2d53888312d64a3ae5138503"
+    }
+  ],
+  "thresholds": {
+    "p95_ms": 35,
+    "fraction_over_50ms": 0.05
+  },
+  "cases": [
+    {
+      "profile": "chatgpt-1440-810-cpu1-cinematic",
+      "slides": 13,
+      "load_ms": 47.3,
+      "p95_max_ms": 50,
+      "lowest_slide_raf_hz": 32.8,
+      "long_tasks": 0,
+      "post_gc_heap_delta_bytes": 217028,
+      "post_gc_node_delta": 0,
+      "post_gc_listener_delta": 0,
+      "warnings": [
+        "team: frame cadence warning",
+        "dataset: frame cadence warning",
+        "features: frame cadence warning",
+        "imbalance: frame cadence warning"
+      ],
+      "errors": [],
+      "cpu": {
+        "scope": "live Chromium process tree during first slide traversal",
+        "wallSeconds": 73.40851764599999,
+        "cpuSeconds": 114.13000000000001,
+        "oneCorePercent": 155.47242153883613
+      },
+      "mode": "cinematic",
+      "by_slide": [
+        {
+          "id": "opening",
+          "raf_hz": 57.2,
+          "p95_ms": 16.8,
+          "frames": 412,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        },
+        {
+          "id": "team",
+          "raf_hz": 32.77,
+          "p95_ms": 50,
+          "frames": 148,
+          "gaps_over_50ms": 2,
+          "long_tasks": 0
+        },
+        {
+          "id": "intro",
+          "raf_hz": 42.77,
+          "p95_ms": 33.4,
+          "frames": 236,
+          "gaps_over_50ms": 3,
+          "long_tasks": 0
+        },
+        {
+          "id": "problem",
+          "raf_hz": 40.9,
+          "p95_ms": 33.4,
+          "frames": 206,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        },
+        {
+          "id": "objectives",
+          "raf_hz": 37.19,
+          "p95_ms": 33.5,
+          "frames": 157,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        },
+        {
+          "id": "architecture",
+          "raf_hz": 59.25,
+          "p95_ms": 16.8,
+          "frames": 386,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        },
+        {
+          "id": "dataset",
+          "raf_hz": 37.8,
+          "p95_ms": 50,
+          "frames": 133,
+          "gaps_over_50ms": 4,
+          "long_tasks": 0
+        },
+        {
+          "id": "preprocessing",
+          "raf_hz": 35.51,
+          "p95_ms": 33.4,
+          "frames": 214,
+          "gaps_over_50ms": 1,
+          "long_tasks": 0
+        },
+        {
+          "id": "features",
+          "raf_hz": 36.24,
+          "p95_ms": 50,
+          "frames": 120,
+          "gaps_over_50ms": 5,
+          "long_tasks": 0
+        },
+        {
+          "id": "imbalance",
+          "raf_hz": 38.74,
+          "p95_ms": 50,
+          "frames": 164,
+          "gaps_over_50ms": 2,
+          "long_tasks": 0
+        },
+        {
+          "id": "ml",
+          "raf_hz": 41.41,
+          "p95_ms": 33.4,
+          "frames": 183,
+          "gaps_over_50ms": 2,
+          "long_tasks": 0
+        },
+        {
+          "id": "dt",
+          "raf_hz": 41.08,
+          "p95_ms": 33.4,
+          "frames": 297,
+          "gaps_over_50ms": 6,
+          "long_tasks": 0
+        },
+        {
+          "id": "rf",
+          "raf_hz": 40.17,
+          "p95_ms": 33.4,
+          "frames": 262,
+          "gaps_over_50ms": 2,
+          "long_tasks": 0
+        }
+      ],
+      "job_id": 148308995106
+    },
+    {
+      "profile": "chatgpt-844-390-cpu2-cinematic",
+      "slides": 13,
+      "load_ms": 95.7,
+      "p95_max_ms": 33.4,
+      "lowest_slide_raf_hz": 52,
+      "long_tasks": 10,
+      "post_gc_heap_delta_bytes": 209728,
+      "post_gc_node_delta": 0,
+      "post_gc_listener_delta": 0,
+      "warnings": [],
+      "errors": [],
+      "cpu": {
+        "scope": "live Chromium process tree during first slide traversal",
+        "wallSeconds": 74.124363348,
+        "cpuSeconds": 136.7,
+        "oneCorePercent": 184.41979644158167
+      },
+      "mode": "cinematic",
+      "by_slide": [
+        {
+          "id": "opening",
+          "raf_hz": 51.98,
+          "p95_ms": 16.8,
+          "frames": 375,
+          "gaps_over_50ms": 9,
+          "long_tasks": 10
+        },
+        {
+          "id": "team",
+          "raf_hz": 52.9,
+          "p95_ms": 33.4,
+          "frames": 239,
+          "gaps_over_50ms": 2,
+          "long_tasks": 0
+        },
+        {
+          "id": "intro",
+          "raf_hz": 58.55,
+          "p95_ms": 16.7,
+          "frames": 323,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        },
+        {
+          "id": "problem",
+          "raf_hz": 60.08,
+          "p95_ms": 16.7,
+          "frames": 301,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        },
+        {
+          "id": "objectives",
+          "raf_hz": 59.67,
+          "p95_ms": 16.7,
+          "frames": 252,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        },
+        {
+          "id": "architecture",
+          "raf_hz": 60.04,
+          "p95_ms": 16.7,
+          "frames": 391,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        },
+        {
+          "id": "dataset",
+          "raf_hz": 58.6,
+          "p95_ms": 16.7,
+          "frames": 206,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        },
+        {
+          "id": "preprocessing",
+          "raf_hz": 59.05,
+          "p95_ms": 16.8,
+          "frames": 355,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        },
+        {
+          "id": "features",
+          "raf_hz": 58.1,
+          "p95_ms": 16.8,
+          "frames": 192,
+          "gaps_over_50ms": 1,
+          "long_tasks": 0
+        },
+        {
+          "id": "imbalance",
+          "raf_hz": 58.49,
+          "p95_ms": 16.8,
+          "frames": 246,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        },
+        {
+          "id": "ml",
+          "raf_hz": 59.3,
+          "p95_ms": 16.8,
+          "frames": 262,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        },
+        {
+          "id": "dt",
+          "raf_hz": 59.63,
+          "p95_ms": 16.7,
+          "frames": 430,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        },
+        {
+          "id": "rf",
+          "raf_hz": 59.77,
+          "p95_ms": 16.7,
+          "frames": 389,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        }
+      ],
+      "job_id": 148308995663
+    },
+    {
+      "profile": "arena-844-390-cpu2-cinematic",
+      "slides": 13,
+      "load_ms": 89.8,
+      "p95_max_ms": 16.8,
+      "lowest_slide_raf_hz": 54.3,
+      "long_tasks": 10,
+      "post_gc_heap_delta_bytes": 224108,
+      "post_gc_node_delta": 0,
+      "post_gc_listener_delta": 0,
+      "warnings": [],
+      "errors": [],
+      "cpu": {
+        "scope": "live Chromium process tree during first slide traversal",
+        "wallSeconds": 69.385413959,
+        "cpuSeconds": 112.85999999999999,
+        "oneCorePercent": 162.65666450687922
+      },
+      "mode": "cinematic",
+      "by_slide": [
+        {
+          "id": "opening",
+          "raf_hz": 54.27,
+          "p95_ms": 16.8,
+          "frames": 391,
+          "gaps_over_50ms": 9,
+          "long_tasks": 10
+        },
+        {
+          "id": "team",
+          "raf_hz": 59.65,
+          "p95_ms": 16.7,
+          "frames": 269,
+          "gaps_over_50ms": 1,
+          "long_tasks": 0
+        },
+        {
+          "id": "intro",
+          "raf_hz": 59.44,
+          "p95_ms": 16.7,
+          "frames": 328,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        },
+        {
+          "id": "problem",
+          "raf_hz": 59.8,
+          "p95_ms": 16.8,
+          "frames": 300,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        },
+        {
+          "id": "objectives",
+          "raf_hz": 59.91,
+          "p95_ms": 16.8,
+          "frames": 252,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        },
+        {
+          "id": "architecture",
+          "raf_hz": 56.73,
+          "p95_ms": 16.7,
+          "frames": 369,
+          "gaps_over_50ms": 2,
+          "long_tasks": 0
+        },
+        {
+          "id": "dataset",
+          "raf_hz": 59.96,
+          "p95_ms": 16.7,
+          "frames": 211,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        },
+        {
+          "id": "preprocessing",
+          "raf_hz": 60.15,
+          "p95_ms": 16.7,
+          "frames": 362,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        },
+        {
+          "id": "features",
+          "raf_hz": 59.93,
+          "p95_ms": 16.7,
+          "frames": 199,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        },
+        {
+          "id": "imbalance",
+          "raf_hz": 60,
+          "p95_ms": 16.7,
+          "frames": 253,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        },
+        {
+          "id": "ml",
+          "raf_hz": 59.58,
+          "p95_ms": 16.8,
+          "frames": 263,
+          "gaps_over_50ms": 1,
+          "long_tasks": 0
+        },
+        {
+          "id": "dt",
+          "raf_hz": 59.98,
+          "p95_ms": 16.8,
+          "frames": 432,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        },
+        {
+          "id": "rf",
+          "raf_hz": 60.06,
+          "p95_ms": 16.7,
+          "frames": 391,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        }
+      ],
+      "job_id": 148308995800
+    },
+    {
+      "profile": "arena-1440-810-cpu1-cinematic",
+      "slides": 13,
+      "load_ms": 74.8,
+      "p95_max_ms": 50.1,
+      "lowest_slide_raf_hz": 29.2,
+      "long_tasks": 2,
+      "post_gc_heap_delta_bytes": 225408,
+      "post_gc_node_delta": 0,
+      "post_gc_listener_delta": 0,
+      "warnings": [
+        "team: frame cadence warning",
+        "intro: frame cadence warning",
+        "objectives: frame cadence warning",
+        "dataset: frame cadence warning",
+        "features: frame cadence warning",
+        "imbalance: frame cadence warning"
+      ],
+      "errors": [],
+      "cpu": {
+        "scope": "live Chromium process tree during first slide traversal",
+        "wallSeconds": 69.10530289799999,
+        "cpuSeconds": 123.10000000000001,
+        "oneCorePercent": 178.13394173482843
+      },
+      "mode": "cinematic",
+      "by_slide": [
+        {
+          "id": "opening",
+          "raf_hz": 57.04,
+          "p95_ms": 16.8,
+          "frames": 411,
+          "gaps_over_50ms": 1,
+          "long_tasks": 2
+        },
+        {
+          "id": "team",
+          "raf_hz": 29.2,
+          "p95_ms": 50.1,
+          "frames": 132,
+          "gaps_over_50ms": 10,
+          "long_tasks": 0
+        },
+        {
+          "id": "intro",
+          "raf_hz": 34.23,
+          "p95_ms": 49.9,
+          "frames": 189,
+          "gaps_over_50ms": 3,
+          "long_tasks": 0
+        },
+        {
+          "id": "problem",
+          "raf_hz": 36.83,
+          "p95_ms": 33.4,
+          "frames": 185,
+          "gaps_over_50ms": 2,
+          "long_tasks": 0
+        },
+        {
+          "id": "objectives",
+          "raf_hz": 33,
+          "p95_ms": 50,
+          "frames": 139,
+          "gaps_over_50ms": 2,
+          "long_tasks": 0
+        },
+        {
+          "id": "architecture",
+          "raf_hz": 57.31,
+          "p95_ms": 16.8,
+          "frames": 373,
+          "gaps_over_50ms": 0,
+          "long_tasks": 0
+        },
+        {
+          "id": "dataset",
+          "raf_hz": 35.17,
+          "p95_ms": 50,
+          "frames": 124,
+          "gaps_over_50ms": 4,
+          "long_tasks": 0
+        },
+        {
+          "id": "preprocessing",
+          "raf_hz": 36.18,
+          "p95_ms": 33.4,
+          "frames": 218,
+          "gaps_over_50ms": 1,
+          "long_tasks": 0
+        },
+        {
+          "id": "features",
+          "raf_hz": 35.05,
+          "p95_ms": 50,
+          "frames": 117,
+          "gaps_over_50ms": 6,
+          "long_tasks": 0
+        },
+        {
+          "id": "imbalance",
+          "raf_hz": 36.58,
+          "p95_ms": 50,
+          "frames": 155,
+          "gaps_over_50ms": 4,
+          "long_tasks": 0
+        },
+        {
+          "id": "ml",
+          "raf_hz": 37.54,
+          "p95_ms": 33.4,
+          "frames": 166,
+          "gaps_over_50ms": 3,
+          "long_tasks": 0
+        },
+        {
+          "id": "dt",
+          "raf_hz": 38.09,
+          "p95_ms": 33.4,
+          "frames": 275,
+          "gaps_over_50ms": 4,
+          "long_tasks": 0
+        },
+        {
+          "id": "rf",
+          "raf_hz": 36.74,
+          "p95_ms": 33.5,
+          "frames": 240,
+          "gaps_over_50ms": 3,
+          "long_tasks": 0
+        }
+      ],
+      "job_id": 148308995802
+    }
+  ]
+}

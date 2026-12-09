@@ -85,7 +85,7 @@
       "exact_legacy_assertion_rerun": false
     }
   ],
-  "phase_d": "d5_cinematic_in_progress",
+  "phase_d": "d5_desktop_investigation",
   "slide14": "not_started",
   "main_merge_authorized": false,
   "final_selection": "user_only",
@@ -147,7 +147,7 @@
   "d5_audit": {
     "id": "D5",
     "description": "Performance baseline and repeated-navigation stability audit",
-    "status": "cinematic_in_progress",
+    "status": "desktop_warnings_under_investigation",
     "requires_user_instruction": false,
     "source_deploy_run_id": 48295787990,
     "source_artifact_id": 16279229025,
@@ -184,7 +184,17 @@
       "branch": "qa/phase-d5-cinematic-audit",
       "commit": "e456badccbb84e69b46c7971c4d5c9bbd4d2378a",
       "run_id": 48305577975,
-      "status": "in_progress"
+      "status": "completed_with_desktop_warnings",
+      "cases": 4,
+      "slide_samples": 52,
+      "desktop_warning_count": 10,
+      "mobile_warning_count": 0,
+      "results_file": "evidence/d5-cinematic.json",
+      "diagnosis": {
+        "commit": "15fef70a2ab1f5dfaaf9940a131219e0f3d3e94a",
+        "run_id": 48306446558,
+        "status": "in_progress"
+      }
     }
   }
 }
