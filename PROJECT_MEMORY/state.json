@@ -25,13 +25,13 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "VISUAL_POLISH_S09_S11_S12",
-    "status": "candidate_committed_qa_pending"
+    "id": "D48_BROWSER_QA",
+    "status": "workflow_committed",
+    "run": 48416611316
   },
   "next_candidate": {
-    "id": "D48_BROWSER_QA",
-    "status": "authorized",
-    "description": "Independent exact candidate build/static and six-profile changed-slide geometry."
+    "id": "D48_BROWSER_QA_RESULT",
+    "status": "pending"
   },
   "open_browser_qa": [
     {
@@ -1092,6 +1092,12 @@
     "codex": "temporarily unavailable user-reported until 01:10 Cairo",
     "sha": "ee323e11e26c862585f427cff639b6c5228de68e",
     "branch": "chatgpt/d48-visual-polish",
-    "files": 4
+    "files": 4,
+    "qa": {
+      "branch": "qa/d48-visual-polish",
+      "sha": "60453041970a9f57690f8acbe525864cad6051cc",
+      "status": "in_progress",
+      "run": 48416611316
+    }
   }
 }

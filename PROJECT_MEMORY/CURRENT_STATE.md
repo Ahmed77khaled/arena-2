@@ -1,3 +1,7 @@
+## D48 independent QA launched
+
+D48 QA-only branch qa/d48-visual-polish in preview repo created at 60453041970a9f57690f8acbe525864cad6051cc. Pins source ee323e1; build plus static regression, Chromium 18 changed-slide cases across six profiles; checks actual SVG branch/card collision sampling, chart/heading and policy geometry, computed train/test widths, clipping, and browser errors; captures screenshots and report. Run 48416611316 status in_progress. No deployment, canonical integration or success claim. Notion candidate checkpoint repaired and verified before execution.
+
 ## D48 candidate committed
 
 D48 isolated candidate ee323e11e26c862585f427cff639b6c5228de68e (parent 7e1f8ca) created on chatgpt/d48-visual-polish; GitHub comparison verifies exactly four files. S09 donut center x980→956, legend left 82.3→81.7%, heading top 28→25.5%, fit-content centered policy. S11 actual test wire 2.5→5 to match train 5. S12 left panel (40,418)→(24,386), right (1142,392)→(1158,350); widths, tree and timing unchanged. Updated exact historical position/policy tests to approved revision and added one source assertion. No tests run yet. Next independent Chromium 6 profiles × 3 slides, actual geometry, equal computed widths, no clipping, final states and 71 static tests; no canonical integration until passing.

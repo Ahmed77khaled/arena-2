@@ -1,5 +1,8 @@
 # X-IDS | Project Memory — START HERE
 
+**Latest D48 checkpoint:** D48 QA-only branch qa/d48-visual-polish in preview repo created at 60453041970a9f57690f8acbe525864cad6051cc. Pins source ee323e1; build plus static regression, Chromium 18 changed-slide cases across six profiles; checks actual SVG branch/card collision sampling, chart/heading and policy geometry, computed train/test widths, clipping, and browser errors; captures screenshots and report. Run 48416611316 status in_progress. No deployment, canonical integration or success claim. Notion candidate checkpoint repaired and verified before execution.
+
+
 **LATEST CHECKPOINT — ChatGPT E4-A deployment succeeded in CI; direct live verification pending.** 2026-12-09 — Scoped preview deployment CI completed SUCCESS: run 48413757594, build job 148696102286 and deploy job 148696306244 both success. Logs confirm exact ChatGPT 7e1f8ca checkout, build and 70/70 static tests (0 failures), previous archive SHA256 OK, 21/21 frozen files path+SHA256 verified, no inactive rebuild, all source markers and active JS/CSS entry checks passed. Published assembled Pages artifact 16339701941, 774341 bytes, SHA256 c2e9f5062cf85cea20c8341a7834c2c9777f6f783850f449d86c83d331990649, expiry 2026-12-10T21:51:26Z. CI deployment success confirmed; separate direct live HTTP verification and user visual review still pending. Preview workflow pins old artifact; next release must update baseline before expiry or establish durable storage. No Arena source or production main changes, no S15.
 
 
