@@ -429,21 +429,10 @@
   animation-delay: var(--at, 0s);
 }
 
-.xgb-marker-step {
-  fill: #f59e42;
-}
-.slide[data-active="true"] .xgb-marker-step {
-  animation: xgb-marker-seq 0.25s ease forwards;
+/* Single continuously moving marker - uses CSS custom properties */
+.xgb-moving-marker {
+  animation: xgb-marker-travel 2s ease-in-out forwards;
   animation-delay: var(--at, 0s);
-}
-@keyframes xgb-marker-seq {
-  0% { opacity: 0; }
-  50% { opacity: 1; }
-  100% { opacity: 0.3; }
-}
-
-.xgb-marker-final {
-  fill: #ffe0a5;
 }
 
 .xgb-rail-segment {
@@ -584,7 +573,7 @@
 /* ─── Support Bar ─────────────────────────────────────────────────── */
 .xgb-support {
   position: absolute;
-  top: 77%;
+  top: 79%;
   left: 15%;
   right: 15%;
   display: flex;
@@ -638,29 +627,55 @@
     transition: none !important;
   }
   
-  .xgb-slide .xgb-msg,
-  .xgb-slide .xgb-result,
-  .xgb-slide .xgb-support,
-  .xgb-slide .xgb-demo-note,
+  /* Show all elements in their final state */
+  .xgb-slide .xgb-aura,
+  .xgb-slide .xgb-scene01,
+  .xgb-slide .xgb-scene02,
+  .xgb-slide .xgb-scene04,
+  .xgb-slide .xgb-scene05,
+  .xgb-slide .xgb-scene-label,
   .xgb-slide .xgb-error-cell rect,
   .xgb-slide .xgb-error-mark,
+  .xgb-slide .xgb-error-summary,
+  .xgb-slide .xgb-gradient-arrow,
+  .xgb-slide .xgb-gradient-label,
+  .xgb-slide .xgb-stem,
+  .xgb-slide .xgb-pulse-line,
+  .xgb-slide .xgb-connector,
+  .xgb-slide .xgb-arrow,
   .xgb-slide .xgb-tree,
   .xgb-slide .xgb-branch,
   .xgb-slide .xgb-node,
   .xgb-slide .xgb-leaf,
+  .xgb-slide .xgb-tree-label,
   .xgb-slide .xgb-contrib,
+  .xgb-slide .xgb-model-ready,
+  .xgb-slide .xgb-new-flow,
+  .xgb-slide .xgb-flow-path,
   .xgb-slide .xgb-rail-bar,
   .xgb-slide .xgb-zero-line,
+  .xgb-slide .xgb-zero-label,
+  .xgb-slide .xgb-tick-mark,
   .xgb-slide .xgb-score-marker,
-  .xgb-slide .xgb-model-ready,
-  .xgb-slide .xgb-classification {
+  .xgb-slide .xgb-rail-segment,
+  .xgb-slide .xgb-classification,
+  .xgb-slide .xgb-msg,
+  .xgb-slide .xgb-result,
+  .xgb-slide .xgb-support,
+  .xgb-slide .xgb-demo-note {
     opacity: 1 !important;
     transform: none !important;
     stroke-dashoffset: 0 !important;
   }
   
+  /* Show only the last message */
   .xgb-slide .xgb-msg:not(:last-child) {
     opacity: 0 !important;
+  }
+  
+  /* Position the moving marker at its final location */
+  .xgb-slide .xgb-score-marker[xgb-final] {
+    cx: attr(cx);
   }
 }
 
@@ -712,7 +727,7 @@
   }
 
   .xgb-support {
-    top: 78%;
+    top: 80%;
     left: 8%;
     right: 8%;
     gap: 1.5cqw;

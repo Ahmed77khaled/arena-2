@@ -376,11 +376,27 @@ export function XGBoostViz() {
           );
         })}
 
-        {/* Animated score markers */}
-        <circle className="xgb-score-marker" cx={INITIAL_TICK_X} cy={RAIL_Y} r={6} style={at(t.markerInitial)} />
-        <circle className="xgb-score-marker xgb-marker-step" cx={TICK_XS[0]} cy={RAIL_Y} r={6} style={at(t.markerStep1)} />
-        <circle className="xgb-score-marker xgb-marker-step" cx={TICK_XS[1]} cy={RAIL_Y} r={6} style={at(t.markerStep2)} />
-        <circle className="xgb-score-marker xgb-marker-final" cx={TICK_XS[2]} cy={RAIL_Y} r={7} style={at(t.markerStep3)} />
+        {/* Single continuously moving score marker */}
+        <circle className="xgb-score-marker xgb-moving-marker" cx={INITIAL_TICK_X} cy={RAIL_Y} r={6} style={at(t.markerInitial)}>
+          <animate
+            attributeName="cx"
+            values={`${INITIAL_TICK_X};${TICK_XS[0]};${TICK_XS[1]};${TICK_XS[2]}`}
+            keyTimes="0;0.33;0.67;1"
+            dur="2s"
+            begin={`${t.markerInitial}s`}
+            fill="freeze"
+            calcMode="spline"
+            keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1"
+          />
+          <animate
+            attributeName="fill"
+            values="#f59e42;#f59e42;#f59e42;#ffe0a5"
+            keyTimes="0;0.33;0.67;1"
+            dur="2s"
+            begin={`${t.markerInitial}s`}
+            fill="freeze"
+          />
+        </circle>
 
         {/* Rail segments */}
         <line className="xgb-rail-segment" x1={INITIAL_TICK_X} y1={RAIL_Y} x2={TICK_XS[0]} y2={RAIL_Y} pathLength={1} style={at(t.markerStep1)} />

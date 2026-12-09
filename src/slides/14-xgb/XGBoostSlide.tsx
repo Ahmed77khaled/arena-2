@@ -81,8 +81,8 @@ export function XGBoostSlide({ active }: { active: boolean }) {
         XGBoost learns from errors. An initial model misclassifies some samples.
         Loss gradients guide sequential tree training. Tree 01: +0.8 (score: −0.2).
         Tree 02: +0.6 (score: +0.4). Tree 03: +0.6 (score: +1.0). At inference,
-        fixed tree scores are summed. Predicted class: PORTSCAN. Toy example —
-        not actual X-IDS results.
+        fixed tree scores are summed. Predicted class: PORTSCAN. Toy scores — not
+        probabilities or actual X-IDS results.
       </p>
 
       {/* Final classification — compact, integrated with SVG */}
@@ -102,7 +102,7 @@ export function XGBoostSlide({ active }: { active: boolean }) {
           </div>
         </div>
         <p className="xgb-demo-note reveal" style={at(XGB_TIMING.classification + 0.2)}>
-          Toy scores — not actual X-IDS results.
+          Toy scores — not probabilities or actual X-IDS results.
         </p>
       </div>
 

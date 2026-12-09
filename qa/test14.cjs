@@ -29,7 +29,7 @@ test('Slide 14 has simplified supporting text', () => {
 
 // Test 3: Disclaimer present
 test('Slide 14 has scientific disclaimer', () => {
-  assert.match(slideContent, /Toy scores.*not actual X-IDS results/);
+  assert.match(slideContent, /Toy scores.*not probabilities or actual X-IDS results/);
 });
 
 // Test 4: Illustrative scores preserved
@@ -110,8 +110,8 @@ test('Slide 14 has reduced motion support', () => {
 
 // Test 14: Footer clearance
 test('Slide 14 maintains footer clearance', () => {
-  // Support bar should be at 77%, footer at 92%
-  assert.match(cssContent, /\.xgb-support\s*{[^}]*top:\s*77%/);
+  // Support bar should be at 79%, footer at 92%
+  assert.match(cssContent, /\.xgb-support\s*{[^}]*top:\s*79%/);
 });
 
 // Test 15: No overlaps - layout zones
