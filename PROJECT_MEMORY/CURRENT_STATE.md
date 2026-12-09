@@ -46,8 +46,8 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C12-05 — preserve/check packet & closing handoff | 8/8 browser cases passed; 51/51 code tests each; personal visual acceptance open |
 | C13-01 — expand forest visual | Deployed, 52/52 code tests each; browser QA 8/8 |
 | C13-02 — reduce side explanation | Deployed, 53/53 code tests each; browser QA 8/8 |
-| C13-03 — align advantages/limitations layout | Arena rail correction deployed, browser retry in progress |
-| C13-04 — preserve voting and animation | Pending |
+| C13-03 — align advantages/limitations layout | Corrected deployment; 54/54 code tests each; browser QA 8/8 |
+| C13-04 — preserve voting and animation | Authorized; motion review starting |
 | C13-05 — preserve XGBoost handoff | Pending |
 | D1–D6 — visual/content/motion/navigation/performance/backup | Pending |
 | First 13 approval (target ≥90% user satisfaction) | Not yet approved |
@@ -119,6 +119,8 @@ C13-03 [deploy 48277012217](https://github.com/Ahmed77khaled/arena-2-preview/act
 Preview correction trigger 9a0dd24 → 1464b05ce970b99893ea38f4ddafd3df84211e66; [retry deploy 48277957813](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48277957813) in progress; last verified live deployment is still C13-03 initial. Await new artifact before browser retry.
 
 C13-03 rail correction deploy [48277957813](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48277957813) succeeded, exact d7c9e23/bce88e6 and 54/54 code tests per variant confirmed; artifact 16270528343. QA-only commit [1dd3697](https://github.com/Ahmed77khaled/arena-2-preview/commit/1dd3697c27f1935c9e4383122d5e5dee3906d5ac) points to new exact deployment, repeats all eight unmodified checks; [retry 48278155319](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48278155319) in progress. C13-04 motion review authorized but gated on this result, no motion source changes yet.
+
+C13-03 final retry [48278155319](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48278155319) passed 8/8, all 15 checks per case, no errors. Artifact 16271070918. Arena rail/card clearance 85.36px at 1440x810, 31.94px at 844x390; no comparison overlaps. Source heads d7c9e23/bce88e6, preview 1464b05, original main e3efc19 unchanged. User authorized C13-04 motion review, preserve independent designs, geometry and result semantics. Personal visual/projector acceptance remains pending.
 
 ## Outstanding / constraints
 
