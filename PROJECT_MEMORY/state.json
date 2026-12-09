@@ -10,11 +10,11 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "d7c9e2383550d91520301249d03f6c5738743e9b"
+      "sha": "7f661e8b1c4be99ea23e1c9d24ce28b4be95699a"
     },
     "arena": {
       "branch": "arena/readability-review",
-      "sha": "bce88e6f9ab718a9dbc98eb502fe62083567765d"
+      "sha": "645f690fd1c4d68734a7a25987e40b1503c7118f"
     },
     "preview": {
       "branch": "main",
@@ -79,7 +79,11 @@
     "id": "C13-04",
     "description": "Verify and improve vote animation sequence while preserving geometry, labels and result",
     "requires_user_instruction": false,
-    "status": "authorized"
+    "status": "source_committed",
+    "chatgpt": "7f661e8b1c4be99ea23e1c9d24ce28b4be95699a",
+    "arena": "645f690fd1c4d68734a7a25987e40b1503c7118f",
+    "validation": "pending",
+    "next_action": "Deploy C13-04 and test real temporal sequence"
   },
   "open_browser_qa": [
     {
