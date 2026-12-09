@@ -260,3 +260,5 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 
 | 2026-12-09 | [4106635](https://github.com/Ahmed77khaled/arena-2/commit/41066355ff373e4b8357f2e250aa10202e6cb3ea) | Arena mobile CSS |
 | 2026-12-09 | [279cc38](https://github.com/Ahmed77khaled/arena-2/commit/279cc3842bb47b819bd3cd9becd0203fba5cd884) | Arena static regression test |
+
+| 2026-12-09 | [4340e4a](https://github.com/Ahmed77khaled/arena-2-preview/commit/4340e4a16cd76d3e5e6737e7db77e7fd647c247e) | Preview rebuild trigger |
