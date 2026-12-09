@@ -82,7 +82,10 @@
       "arena": "279cc3842bb47b819bd3cd9becd0203fba5cd884",
       "validation": "pending",
       "deploy_run_id": 48271440912,
-      "deploy_status": "in_progress"
+      "deploy_status": "in_progress",
+      "qa_commit": "0ff1f5498df83446ac1d7acf409403ebf545cd5f",
+      "qa_run_id": 48271588832,
+      "qa_status": "queued"
     }
   },
   "open_browser_qa": [
