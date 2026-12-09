@@ -9,7 +9,7 @@
 | Arena refined | `645f690fd1c4d68734a7a25987e40b1503c7118f` |
 | Preview main | `07de6261088bc747394f579ace701d0f364e97b5` |
 
-These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48266402463](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48266402463), completed success; 50/50 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
+These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48278976573](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48278976573), completed success; 55/55 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 
 ## Presentation scope
 
@@ -47,7 +47,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C13-01 — expand forest visual | Deployed, 52/52 code tests each; browser QA 8/8 |
 | C13-02 — reduce side explanation | Deployed, 53/53 code tests each; browser QA 8/8 |
 | C13-03 — align advantages/limitations layout | Corrected deployment; 54/54 code tests each; browser QA 8/8 |
-| C13-04 — preserve voting and animation | Source committed; deployment and temporal QA pending |
+| C13-04 — preserve voting and animation | Deployed, 55/55 code tests each; temporal QA in progress |
 | C13-05 — preserve XGBoost handoff | Pending |
 | D1–D6 — visual/content/motion/navigation/performance/backup | Pending |
 | First 13 approval (target ≥90% user satisfaction) | Not yet approved |
@@ -125,6 +125,8 @@ C13-03 final retry [48278155319](https://github.com/Ahmed77khaled/arena-2-previe
 C13-04 implemented after C13-03 browser gate 8/8. Inspection found final class/count could reveal before the five tally segments finish. ChatGPT parent d7c9e23 → 77397a2da1b705bec0e71b3a52f9ed2769a0ed7b (result clock) → d53fe31cd8794b49985ea9a4014fc269e56805c0 (CSS) → 7f661e8b1c4be99ea23e1c9d24ce28b4be95699a (test). Arena parent bce88e6 → fe7e24ac1e1ffb180a364b03732052a1ebaa5cea (result clock) → 0ebd32d657981e4491343e150a659a3c73d0c03f (result 6.9→7.12 logical seconds) → 761fe9cc58b7b4bb8a9397091e27799d8dc5c333 (CSS) → 645f690fd1c4d68734a7a25987e40b1503c7118f (test). Both hide uncounted meter segments and reveal complete result after last fill (ChatGPT 7.34→7.4; Arena 7.07→7.12), before unchanged question (8.2/7.7). No geometry, vote labels, question wording or other slide changes. New animations limited to no-preference; reduced motion retains final state. Source committed; build and temporal browser QA pending.
 
 C13-04 preview trigger 1464b05 → 07de6261088bc747394f579ace701d0f364e97b5; [deployment 48278976573](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48278976573) in progress. Latest successful deployment still C13-03 until checked.
+
+C13-04 [deployment 48278976573](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48278976573) succeeded, exact source heads 7f661e8/645f690 and 55/55 code tests each verified in build 148216142627; artifact 16270123178. QA commit [ed23469](https://github.com/Ahmed77khaled/arena-2-preview/commit/ed23469b4673881d60076e32623b512a82ffd54a) adds real frame sampling of staggered votes, meter completion, result reveal, result-before-question, plus final visibility in reduced motion; retains previous geometry/content checks across eight cases. [Browser QA 48279199667](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48279199667) in progress. C13-05 not started; visual/projector approval pending.
 
 ## Outstanding / constraints
 
