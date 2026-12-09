@@ -520,3 +520,6 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | Arena isolated import | 4d960f5 | e1b61cd2aca064f8c3c6c505cd732c185187690d | Exact 30915c5 bundle import run 48401080104, candidate only |
 
 | Arena isolated browser QA | 720a4ef | fa0d3eea9a0960c90002d1de79b9bb6066558eb1 | Run 48401736584 exact sync candidate |
+
+| Arena isolated candidate | 11ffeb5 | 30915c590c30861779bd50fb56bb41b0f92562a6 | Independent 48401736584 failure, 88/88 static, 0/6 browser; artifact 16334221727 |
+| Codex E4-A | 3afc73d | 7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1 | Verified +11 CSS lines across S08/S13; local QA reported, independent exact SHA QA pending |

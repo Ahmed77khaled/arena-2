@@ -25,14 +25,13 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "ARENA_S14_SYNC_QA",
-    "status": "independent_qa_running",
-    "run": 48401736584
+    "id": "ARENA_S14_SYNC_QA_REVIEW_AND_CODEX_E4_A_REVIEW",
+    "status": "reviewed_arena_failed_codex_diff_verified"
   },
   "next_candidate": {
-    "id": "ARENA_S14_SYNC_QA_REVIEW",
-    "status": "verification_pending",
-    "description": "Review independent run 48401736584 logs/artifact and actual six profiles; only integrate if verified and approved. Codex E4-A separate, no S15."
+    "id": "E4_A_EXACT_CODEX_QA_AND_ARENA_RETRY",
+    "status": "pending",
+    "description": "Independently test exact 7e1f8ca and recover Codex evidence; Arena correction brief saved; no integration/deployment/S15 until gates cleared."
   },
   "open_browser_qa": [
     {
@@ -763,7 +762,30 @@
           "status": "in_progress",
           "profiles": 6,
           "scope": "expanded static and browser; exact candidate; centering, sync, classification timing, replay, reduced motion, layout"
-        }
+        },
+        "qa_status": "failure",
+        "qa_run": 48401736584,
+        "qa_artifact": 16334221727,
+        "code_tests": {
+          "passed": 88,
+          "total": 88
+        },
+        "qa_cases": {
+          "passed": 0,
+          "total": 6,
+          "errors": 0
+        },
+        "mobile_footer_gap_px": -12.4375,
+        "result_center_error_px": [
+          8.953125,
+          14.9765625
+        ],
+        "support_early_ms": [
+          549,
+          583
+        ],
+        "reduced_title_opacity": 0,
+        "correction_prompt": "PROJECT_MEMORY/ARENA_S14_SYNC_RETRY_PROMPT.md"
       }
     }
   },
@@ -855,7 +877,7 @@
   },
   "scientific_audit": {
     "decision": "D-45",
-    "status": "E4_A_committed_qa_pending",
+    "status": "E4_A_codex_diff_verified_independent_exact_qa_pending",
     "scope": "S01–14 both variants, read-only",
     "source_refs": {
       "chatgpt": "fb0f51bcc912f77a03a976edcae85ec4720312e9",
@@ -882,7 +904,7 @@
       "not runtime retraining or browser QA",
       "raw dataset unavailable"
     ],
-    "next": "Await approval of proposed corrections; only ChatGPT source implementation, Arena separate handoff",
+    "next": "Independent exact Codex SHA browser QA; evidence recovery; no integration or Batch B yet",
     "e2_report": "PROJECT_MEMORY/SCIENTIFIC_AUDIT_E2.md",
     "feature_mapping": {
       "count": 84,
@@ -928,7 +950,7 @@
         "S13"
       ],
       "scope": "ChatGPT only; isolated QA before integration",
-      "status": "independent_qa_partial_codex_pending",
+      "status": "codex_report_received_diff_verified_independent_exact_qa_pending",
       "branch": "chatgpt/e4-a-scientific-corrections",
       "sha": "3afc73d1cd7e5fd0808ba387a171c01181a92599",
       "files_verified": 5,
@@ -954,12 +976,26 @@
         }
       },
       "codex": {
-        "status": "user_confirmed_prompt_sent_results_pending",
+        "status": "reported_local_pass_diff_verified_evidence_pending",
         "branch": "codex/e4-a-browser-qa",
         "effort": "High",
         "model": "GPT-6.2 if available in Codex",
         "prompt": "PROJECT_MEMORY/CODEX_E4_A_QA_PROMPT.md",
-        "scope": "S08/09/11/13 six profiles each, 24 cases"
+        "scope": "S08/09/11/13 six profiles each, 24 cases",
+        "sha": "7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1",
+        "reported_browser": {
+          "passed": 24,
+          "total": 24
+        },
+        "reported_s14": {
+          "passed": 6,
+          "total": 6
+        },
+        "reported_static": {
+          "passed": 82,
+          "total": 82
+        },
+        "evidence": "local paths unavailable; independent exact SHA QA pending"
       }
     }
   }
