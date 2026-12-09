@@ -33,9 +33,9 @@
     "qa_run_id": 48315235161
   },
   "next_candidate": {
-    "id": "S14_ARENA_REVIEW",
-    "description": "Receive and verify independent Arena S14 implementation; then user-directed S15 continuation",
-    "status": "awaiting_arena_handoff",
+    "id": "S14_ARENA_SOURCE",
+    "description": "Obtain exact pushed Arena commit or patch/bundle, inspect implementation against revised brief, then build/deploy and targeted browser QA before S15",
+    "status": "awaiting_source",
     "requires_user_instruction": true
   },
   "open_browser_qa": [
@@ -65,7 +65,7 @@
     }
   ],
   "phase_d": "qa_disposition_complete_hardware_warning_open",
-  "slide14": "chatgpt_verified_accepted_arena_pending",
+  "slide14": "chatgpt_verified_accepted_arena_local_report_unverified",
   "main_merge_authorized": false,
   "final_selection": "user_only",
   "documentation_branch": "project-memory",
@@ -273,7 +273,7 @@
     },
     "local_download_verification": "outer and inner CRC, SHA256 manifest and source marker verified"
   },
-  "phase_e": "s14_chatgpt_verified_accepted_arena_pending",
+  "phase_e": "s14_chatgpt_accepted_arena_local_handoff_unpushed",
   "qa_branch_disposition": {
     "reviewed": [
       "qa/phase-d5-desktop-diagnosis",
@@ -331,10 +331,26 @@
       "design": "Progressive Error Correction + Animated Prediction Indicator"
     },
     "arena": {
-      "status": "delegated_to_arena_agent",
+      "status": "local_handoff_reported_source_unavailable",
       "sha": "adaf9a016c0552ea03cb32b00705e07dc8e2590e",
       "implemented_slides": 13,
-      "prompt": "Revised progressive correction brief delivered; implementation not yet received"
+      "prompt": "Revised progressive correction brief delivered; implementation not yet received",
+      "local_report": {
+        "short_sha": "883b53a",
+        "claimed_branch": "arena/readability-review",
+        "claimed_changed_files": 16,
+        "claimed_static_tests": {
+          "passed": 17,
+          "total": 17
+        },
+        "claimed_build": "success",
+        "reported_runtime_failures": 5,
+        "browser_qa": "not_run",
+        "github_commit_lookup": 422,
+        "handoff_file_lookup": 404,
+        "design_conformance": "not_verified",
+        "source_available": false
+      }
     }
   }
 }
