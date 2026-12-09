@@ -105,3 +105,6 @@
   .frame .im-slide .im-count { font: 700 max(8px, 1.24cqw)/1.1 Arial,sans-serif; letter-spacing: 0; }
   .frame .im-slide .im-cnote { left: 35%; width: 62%; top: 82.7%; font: 500 max(8px, 1.12cqw)/1.05 Arial,sans-serif; text-align: center; }
 }
+
+/* User visual revision: compact, centered S09 takeaway. */
+.frame .fx-slide .fx-policy { left: 10%; right: 10%; text-align: center; box-sizing: border-box; padding: .5cqw .8cqw; }
