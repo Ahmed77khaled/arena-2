@@ -99,29 +99,32 @@
 
 /* C13-03 — move the SVG and both voting overlays together; maintain the
    1440-unit coordinate registration and both original display modes. */
-.frame .rf-slide .rf-viz { left: 9.444444%; right: auto; }
-.frame .rf-slide .rf-chips, .frame .rf-slide .rf-tally { left: 16.244444%; }
+.frame .rf-slide .rf-viz { left: 12.083333%; right: auto; }
+.frame .rf-slide .rf-chips, .frame .rf-slide .rf-tally { left: 18.883333%; }
 .frame .rf-slide .rf-chips { top: 55%; }
 .frame .rf-slide .rf-chip { padding: .16cqw .7cqw; }
-.frame .rf-slide .rf-rail { left: 79%; right: 2%; width: auto; top: 22%; bottom: auto; box-sizing: border-box; padding: .4cqw .5cqw; }
+.frame .rf-slide .rf-rail { left: 82%; right: 2%; width: auto; top: 22%; bottom: auto; box-sizing: border-box; padding: .4cqw .5cqw; }
 .frame .rf-slide .rf-rail .rf-rail-head { margin-bottom: .2cqw; padding-bottom: .2cqw; }
 .frame .rf-slide .rf-rail .rf-note { margin: 0 0 .2cqw; padding-left: .4cqw; }
 .frame .rf-slide .rf-rail .rf-note h4 { font: 700 1.04cqw/1.08 "Courier New",monospace; letter-spacing: 0; margin: 0 0 .08cqw; }
 .frame .rf-slide .rf-rail .rf-note p { font: 500 1.08cqw/1.08 Arial,sans-serif; margin: 0; padding: 0; }
 .frame .rf-slide .rf-comparison {
-  position: absolute; top: 62%; width: 13%; box-sizing: border-box;
-  padding: .65cqw .6cqw; border: 1px solid #52698a; border-radius: .45cqw;
+  position: absolute; top: 44%; width: 16%; box-sizing: border-box;
+  padding: .9cqw .85cqw; border: 1px solid #52698a; border-radius: .45cqw;
   background: var(--projector-panel, #102438ed); color: #d4e4ef;
 }
 .frame .rf-slide .rf-advantages { left: 2%; }
 .frame .rf-slide .rf-limitations { right: 2%; }
 .frame .rf-slide .rf-comparison .rf-note { margin: 0; padding-left: .35cqw; }
-.frame .rf-slide .rf-comparison h4 { font: 700 1.3cqw/1.1 Arial,sans-serif; margin: 0 0 .3cqw; }
-.frame .rf-slide .rf-comparison p { font: 500 1.2cqw/1.2 Arial,sans-serif; margin: 0; }
+.frame .rf-slide .rf-comparison h4 { font: 700 1.48cqw/1.12 Arial,sans-serif; margin: 0 0 .3cqw; }
+.frame .rf-slide .rf-comparison p { font: 500 1.32cqw/1.22 Arial,sans-serif; margin: 0; }
 @media (max-width: 950px) and (orientation: landscape) {
   .frame .rf-slide .rf-comparison { padding: .35cqw; }
-  .frame .rf-slide .rf-comparison h4 { font-size: max(9px, 1.3cqw); }
-  .frame .rf-slide .rf-comparison p { font-size: max(8px, 1.2cqw); }
+  .frame .rf-slide .rf-comparison h4 { font-size: max(10px, 1.48cqw); }
+  .frame .rf-slide .rf-comparison p { font-size: max(9px, 1.32cqw); }
   .frame .rf-slide .rf-rail .rf-note h4 { font-size: max(8px, 1.04cqw); }
   .frame .rf-slide .rf-rail .rf-note p { font-size: max(7px, 1.08cqw); }
 }
+
+.frame .rf-slide .rf-narration { left: 18.883333%; width: 62.2%; }
+.frame .rf-slide .rf-tally { box-sizing: border-box; }
