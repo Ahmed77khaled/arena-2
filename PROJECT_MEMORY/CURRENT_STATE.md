@@ -1,3 +1,9 @@
+## Latest checkpoint — E4-A integration complete; preview pending
+
+2026-12-09 — E4-A integration step completed. ChatGPT working branch fast-forwarded without force from fb0f51bcc912f77a03a976edcae85ec4720312e9 to exact QA-passed 7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1, with expected old SHA. Independently read back GitHub refs: ChatGPT at target; Arena canonical 11ffeb515b207154a11bbc0770ce4f26fc38e267, production main e3efc1913f73d83e19ec174ec329634b2df2e7b9 and preview main f348e76f4cc2cbd2989d75ea2767a7e56bb6bb4a unchanged. No new code changes; existing exact-candidate QA remains applicable (local 24/24 changed slides, 82/82 expanded static; independent 70/70 static and 6/6 S14 browser). No new browser runs or deployment in this step. Live preview still last deployed fb0f51b. Next step: review and execute scoped preview publication without altering frozen variant sources or inadvertently publishing newer unrelated branch changes; existing preview workflow builds multiple independent variants. No S15 or Batch B authorization inferred.
+
+Earlier preflight and checkpoints below are historical.
+
 ## E4-A integration authorization
 
 2026-12-09 — User confirms D-47 and asks to proceed step by step. Authorized next step E4-A integration into ChatGPT working branch only. Rechecked exact refs and comparison: target 7e1f8ca is two commits ahead, zero behind fb0f51b, seven files limited to S08/09/11/13 and qa/test09.cjs (+43/-16). Preserve exact candidate via non-force fast-forward with expected old SHA. Main, Arena, preview and all other branches untouched during this step. Separate preview publication review follows; existing shared deploy workflow rebuilds all preview variants, so preserve frozen variants and do not imply their sources changed. No S15 or Batch B.

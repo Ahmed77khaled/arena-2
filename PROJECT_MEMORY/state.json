@@ -10,7 +10,7 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "fb0f51bcc912f77a03a976edcae85ec4720312e9"
+      "sha": "7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1"
     },
     "arena": {
       "branch": "arena/readability-review",
@@ -26,13 +26,13 @@
   "current_phase": "E",
   "last_task": {
     "id": "E4_A_CHATGPT_INTEGRATION",
-    "status": "authorized_preflight_passed",
+    "status": "completed_verified",
     "target": "7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1"
   },
   "next_candidate": {
-    "id": "E4_A_CHATGPT_INTEGRATION",
-    "status": "authorized",
-    "description": "Exact non-force fast-forward ChatGPT working ref only; verify readback then review preview publication."
+    "id": "E4_A_CHATGPT_PREVIEW_PUBLICATION",
+    "status": "pending",
+    "description": "Review shared preview workflow; publish ChatGPT exact integrated SHA while preserving frozen and unrelated variants; verify deployment, then user visual review."
   },
   "open_browser_qa": [
     {
@@ -879,7 +879,7 @@
   },
   "scientific_audit": {
     "decision": "D-45",
-    "status": "E4_A_exact_candidate_qa_passed_evidence_reviewed",
+    "status": "E4_A_integrated_preview_pending",
     "scope": "S01–14 both variants, read-only",
     "source_refs": {
       "chatgpt": "fb0f51bcc912f77a03a976edcae85ec4720312e9",
@@ -906,7 +906,7 @@
       "not runtime retraining or browser QA",
       "raw dataset unavailable"
     ],
-    "next": "ChatGPT scoped integration review and deployment verification; Batch B separate",
+    "next": "Scoped preview publication and deployment verification; Batch B separate",
     "e2_report": "PROJECT_MEMORY/SCIENTIFIC_AUDIT_E2.md",
     "feature_mapping": {
       "count": 84,
@@ -952,7 +952,7 @@
         "S13"
       ],
       "scope": "ChatGPT only; isolated QA before integration",
-      "status": "evidence_reviewed_exact_independent_qa_passed_not_integrated",
+      "status": "integrated_exact_candidate_preview_pending",
       "branch": "chatgpt/e4-a-scientific-corrections",
       "sha": "3afc73d1cd7e5fd0808ba387a171c01181a92599",
       "files_verified": 5,
@@ -1018,6 +1018,15 @@
         },
         "artifact": 16336367778,
         "min_mobile_footer_gap_px": 4.171875
+      },
+      "integration": {
+        "status": "verified",
+        "branch": "chatgpt/phase-08-decision-tree-polish",
+        "old_sha": "fb0f51bcc912f77a03a976edcae85ec4720312e9",
+        "sha": "7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1",
+        "method": "non-force fast-forward with expected SHA",
+        "preview_deployed_sha": "fb0f51bcc912f77a03a976edcae85ec4720312e9",
+        "deployment_status": "pending"
       }
     }
   },
