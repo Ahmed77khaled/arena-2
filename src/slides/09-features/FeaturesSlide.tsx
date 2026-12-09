@@ -61,24 +61,6 @@ const SEGS = GROUPS.map((g, i) => {
   };
 });
 
-/* 91 column ticks: 84 numeric + 6 excluded + 1 target — they stream in
-   from the left and separate into the three lanes. */
-const LANE_CY = [246, 290, 334];
-type Tick = { x: number; cy: number; fill: string; td: number; dx: number; dy: number };
-const TICKS: Tick[] = [];
-for (let i = 0; i < 84; i++) {
-  const x = 100 + i * 3;
-  TICKS.push({ x, cy: LANE_CY[0], fill: "#4bdcf5", td: 0.5 + i * 0.006, dx: -40 - x, dy: 290 - LANE_CY[0] });
-}
-for (let j = 0; j < 6; j++) {
-  const x = 100 + j * 9;
-  TICKS.push({ x, cy: LANE_CY[1], fill: "#5d7686", td: 0.5 + (84 + j) * 0.006, dx: -40 - x, dy: 290 - LANE_CY[1] });
-}
-TICKS.push({ x: 100, cy: LANE_CY[2], fill: "#b48cff", td: 0.5 + 90 * 0.006, dx: -140, dy: 0 });
-
-/* Inputs converging from lane 1 into the donut. */
-const FLY_PATH = "M360 248Q620 300 800 400";
-
 function Count({
   active,
   target,
@@ -97,165 +79,44 @@ function Count({
 export function FeaturesSlide({ active }: { active: boolean }) {
   return (
     <section className="fx-slide" aria-labelledby="fx-heading">
-      <div className="deck-title reveal" style={at(0.15)}>
-        <div className="eyebrow">
-          <em /> MODEL INPUTS
-        </div>
+      <div className="deck-title reveal" style={at(.15)}>
+        <div className="eyebrow"><em /> MODEL INPUTS</div>
         <h2 id="fx-heading">Features (X) and Target (y)</h2>
       </div>
-
-      <div className="slide-figure reveal" style={at(0.3)}>
-        <span>FIG. 09</span> &nbsp;/&nbsp; FEATURE SPACE
+      <div className="slide-figure reveal" style={at(.3)}><span>FIG. 09</span> &nbsp;/&nbsp; FEATURE SPACE</div>
+      <div className="fx-split-head reveal" style={at(.45)}>
+        <strong>91</strong> COLUMNS AFTER CLEANING
+        <span>84 + 6 + 1</span>
       </div>
-
+      <div className="fx-panel-x fx-panel reveal" style={at(.7)}>
+        <strong className="fx-panel-number"><Count active={active} target={84} delay={700} duration={700}/></strong>
+        <div><h3>Numeric features (X)</h3><p>Traffic clues: packet size, speed and behaviour.</p></div>
+        <span className="fx-x-to-chart" aria-hidden="true">→</span>
+      </div>
+      <div className="fx-panel-excluded fx-panel reveal" style={at(1.05)}>
+        <div className="fx-panel-ex-heading"><strong><Count active={active} target={6} delay={1050} duration={700}/></strong><h3>Excluded identifiers</h3></div>
+        <ul aria-label="Excluded identifier columns">{EXCLUDED.map((name)=><li key={name}>{name}</li>)}</ul>
+        <p>Learn behaviour, not device identities.</p>
+      </div>
+      <div className="fx-panel-target fx-panel reveal" style={at(1.5)}>
+        <strong className="fx-panel-number"><Count active={active} target={1} delay={1500} duration={700}/></strong>
+        <div><h3>Target (y) · Label</h3><p>One class per flow</p></div>
+        {/* The shared 27-class node is parked at (610,575), outside the feature chart. */}
+      </div>
+      <div className="fx-group-heading reveal" style={at(.95)}>84 NUMERIC FEATURES · 9 GROUPS</div>
       <svg className="fx-viz" viewBox="0 0 1440 810" aria-hidden="true">
-        {TICKS.map((t, i) => (
-          <rect
-            key={i}
-            className="fx-tick"
-            x={t.x}
-            y={t.cy - 7}
-            width={2}
-            height={14}
-            rx={1}
-            fill={t.fill}
-            style={
-              {
-                "--dx": `${t.dx}px`,
-                "--dy": `${t.dy}px`,
-                "--td": `${t.td}s`,
-              } as CSSProperties
-            }
-          />
-        ))}
-        {[0, 1, 2].map((k) => (
-          <circle
-            key={k}
-            className="fx-fly"
-            r="4"
-            fill="#8ef0ff"
-            style={
-              {
-                offsetPath: `path("${FLY_PATH}")`,
-                "--fd": `${1.8 + k * 0.25}s`,
-              } as CSSProperties
-            }
-          />
-        ))}
-        {SEGS.map((s) => (
-          <path
-            key={s.name}
-            className="fx-seg"
-            d={s.d}
-            pathLength={1}
-            stroke={s.color}
-            style={{ "--sd": `${1.5 + s.i * 0.16}s` } as CSSProperties}
-          />
-        ))}
+        {SEGS.map(s=><path key={s.name} className="fx-seg" d={s.d} pathLength={1} stroke={s.color} style={{"--sd":`${1.5+s.i*.16}s`} as CSSProperties}/>)}
       </svg>
-
-      {/* Three-lane separation: 84 numeric / 6 excluded / 1 Label target. */}
-      <span
-        className="fx-lane fx-lane-x"
-        style={{ ...at(0.95), left: pctX(362), top: pctY(LANE_CY[0] - 9) }}
-      >
-        <b>
-          <Count active={active} target={84} delay={950} duration={700} />
-        </b>{" "}
-        NUMERIC INPUTS (X)
-      </span>
-      <span
-        className="fx-lane fx-lane-mute"
-        style={{ ...at(1.05), left: pctX(158), top: pctY(LANE_CY[1] - 9) }}
-      >
-        <b>
-          <Count active={active} target={6} delay={1050} duration={700} />
-        </b>{" "}
-        EXCLUDED IDENTIFIERS
-      </span>
-      <span
-        className="fx-lane fx-lane-y"
-        style={{ ...at(1.15), left: pctX(114), top: pctY(LANE_CY[2] - 9) }}
-      >
-        <b>
-          <Count active={active} target={1} delay={1150} duration={700} />
-        </b>{" "}
-        TARGET · Label
-      </span>
-
-      <div className="fx-ex-head reveal" style={at(1.35)}>
-        EXCLUDED COLUMNS
+      <div className="fx-center" style={{left:pctX(CX),top:pctY(CY)}}>
+        <span className="reveal" style={at(1.6)}><strong><Count active={active} target={84} delay={1500} duration={900}/></strong><span>FEATURES</span></span>
       </div>
-      <ul className="fx-ex" aria-label="Excluded identifier columns">
-        {EXCLUDED.map((name, i) => (
-          <li
-            key={name}
-            className="fx-chip reveal"
-            style={{
-              ...at(1.45 + i * 0.07),
-              left: pctX(i % 2 === 0 ? 98 : 318),
-              top: pctY(392 + Math.floor(i / 2) * 38),
-            }}
-          >
-            {name}
-          </li>
-        ))}
-      </ul>
-
-      <p className="fx-note reveal" style={at(2.0)}>
-        Learn traffic behaviour, not device identities.
-      </p>
-
-      <p className="fx-take reveal" style={at(2.35)}>
-        Features = clues, such as packet size and traffic speed.
-      </p>
-
-      <p className="fx-constraint reveal" style={at(2.7)}>
-        No model-based feature selection was applied. All 84 prepared numeric inputs are used. Removing identifiers helps prevent data leakage.
-      </p>
-
-      {/* Donut centre + the nine proportional group labels. */}
-      <div
-        className="fx-center"
-        style={{ left: pctX(CX), top: pctY(CY) }}
-      >
-        <span className="reveal" style={at(1.6)}>
-          <strong>
-            <Count active={active} target={84} delay={1500} duration={900} />
-          </strong>
-          <span>FEATURES</span>
-        </span>
-      </div>
-
       <div className="fx-legend" aria-label="Feature groups">
-      {SEGS.map((s) => (
-        <span
-          key={s.name}
-          className="fx-gpos"
-          data-side={s.side}
-          style={
-            s.side === "left"
-              ? { right: pctX(1440 - (s.lx - 6)), top: pctY(s.ly - 7) }
-              : s.side === "right"
-                ? { left: pctX(s.lx + 6), top: pctY(s.ly - 7) }
-                : { left: pctX(s.lx - 75), top: pctY(s.ly - 7) }
-          }
-        >
-          <span className="reveal" style={at(1.5 + s.i * 0.16)}>
-            <i className="fx-legend-swatch" aria-hidden="true" style={{ "--fx-swatch": s.color } as CSSProperties} />
-            <span>{s.name}</span>{" "}
-            <b>
-              <Count
-                active={active}
-                target={s.n}
-                delay={1500 + s.i * 160}
-                duration={700}
-              />
-            </b>
-          </span>
-        </span>
-      ))}
+        {SEGS.map(s=><span key={s.name} className="fx-gpos"><span className="reveal" style={at(1.5+s.i*.16)}>
+          <i className="fx-legend-swatch" aria-hidden="true" style={{"--fx-swatch":s.color} as CSSProperties}/>
+          <span>{s.name}</span><b><Count active={active} target={s.n} delay={1500+s.i*160} duration={700}/></b>
+        </span></span>)}
       </div>
+      <p className="fx-policy reveal" style={at(3.05)}>All 84 prepared numeric inputs are used — no model-based feature selection. Removing identifiers helps prevent data leakage.</p>
     </section>
   );
 }

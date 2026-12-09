@@ -57,3 +57,6 @@ Only direct navigation between Objectives and Architecture uses a 2.8 logical-se
 
 ## Approved redesign Phase A — S06 and S08
 S06 keeps the nine steps and icons in three numbered serpentine rows with noncrossing edges and sequential reveals. Five S05 markers map semantically to Dataset, Feature Selection, Training, Prediction Results and React Frontend; old animated layers are hidden on S06. S05 design unchanged. S08 replaces the background line with five independent connectors tied to the destination step reveal; row-count sequence unchanged. Reduced-motion final states static. Browser visual/motion QA required.
+
+## Approved Phase B — analytical polish
+S09 separates 84 numeric inputs, six excluded identifiers and one Label target. Nine original proportional arcs and counts remain; the 27-class shared node sits in the Label card, not on the feature donut. S10 destination unchanged. S11 three labeled stages with independent held-out test route to evaluation, exact counts and split parameters, model names and closing copy retained. S12–24 untouched. Browser visual and motion QA required.

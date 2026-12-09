@@ -1,147 +1,67 @@
-/* ═══ Slide 11 — Machine Learning Approach ════════════════════════════
-   Shell: deck title + figure caption + SVG pipeline + HTML overlays for the
-   model cards, count-up numbers, takeaway, baseline note and the cinematic
-   question. Choreography is fully automatic; the slide stays readable after. */
-
-import { CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { useCountUp } from "../../shared/hooks/useCountUp";
-import { MLTrainingFlow } from "./MLTrainingFlow";
 import { ModelSymbol, ModelKind } from "../../shared/components/ModelSymbol";
-
-const pctX = (x: number) => `${((x / 1440) * 100).toFixed(4)}%`;
-const pctY = (y: number) => `${((y / 810) * 100).toFixed(4)}%`;
-const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
-/* Round before formatting so the counter animates through whole numbers only
-   (no fractional flicker), while landing exactly on the target value. */
-const comma = (n: number) => Math.round(n).toLocaleString("en-US");
-
-type ModelDef = {
-  kind: ModelKind;
-  title: string;
-  sub: string;
-  color: string;
-  y: number;
-};
-
-/* Cards sit below the deck-title band (top >= ~220) so the Decision Tree
-   card never collides with the "Machine Learning Approach" heading. */
-const MODELS: ModelDef[] = [
-  { kind: "dt", title: "DECISION TREE", sub: "class_weight = 'balanced'", color: "#4bdcf5", y: 220 },
-  { kind: "rf", title: "RANDOM FOREST", sub: "ensemble of trees", color: "#6b8af0", y: 332 },
-  { kind: "xgb", title: "XGBOOST", sub: "boosted sequence", color: "#b48cff", y: 444 },
+const at=(s:number)=>({"--at":`${s}s`}) as CSSProperties;
+const comma=(n:number)=>Math.round(n).toLocaleString("en-US");
+const models: {kind:ModelKind; title:string; sub:string; color:string}[]=[
+ {kind:"dt",title:"Decision Tree",sub:"class_weight = 'balanced'",color:"#8aebff"},
+ {kind:"rf",title:"Random Forest",sub:"Ensemble of trees",color:"#9cb4ff"},
+ {kind:"xgb",title:"XGBoost",sub:"Boosted sequence",color:"#d2baff"},
 ];
-
-const CARD_X = 680;
-const CARD_W = 210;
-const CARD_H = 92;
-
-export function MLApproachSlide({ active }: { active: boolean }) {
-  const flowsRef = useCountUp(active, 2084722, 0, 1000, 1000, comma);
-  const trainRef = useCountUp(active, 1667777, 0, 2300, 900, comma);
-  const testRef = useCountUp(active, 416945, 0, 2600, 900, comma);
-
-  return (
-    <section className="ml-slide" aria-labelledby="ml-heading">
-      <div className="deck-title reveal" style={at(0.15)}>
-        <div className="eyebrow">
-          <em /> MODELING STRATEGY
-        </div>
-        <h2 id="ml-heading">Machine Learning Approach</h2>
-        <p className="deck-subtitle">Learn on 80% of the data. Test on the other 20%.</p>
-      </div>
-
-      <div className="slide-figure reveal" style={at(0.3)}>
-        <span>FIG. 11</span>&nbsp;/&nbsp; SUPERVISED LEARNING PIPELINE
-      </div>
-
-      <MLTrainingFlow />
-
-      {/* ── Model cards (HTML overlays over the SVG bus) ── */}
-      {MODELS.map((m, i) => (
-        <div
-          key={m.kind}
-          className="ml-card reveal"
-          style={{
-            ...at(3.0 + i * 0.3),
-            left: pctX(CARD_X),
-            top: pctY(m.y),
-            width: `${(CARD_W / 1440) * 100}%`,
-            height: `${(CARD_H / 810) * 100}%`,
-            borderColor: m.color,
-          }}
-        >
-          <span
-            className="ml-card-sym ml-sym-g"
-            style={{ "--md": `${3.1 + i * 0.3}s` } as CSSProperties}
-          >
-            <ModelSymbol kind={m.kind} />
-          </span>
-          <span className="ml-card-txt">
-            <strong style={{ color: m.color }}>{m.title}</strong>
-            <em className="ml-mono">{m.sub}</em>
-          </span>
-        </div>
-      ))}
-
-      {/* ── Decision-Tree attention glow (cinematic question anchor) ── */}
-      <div
-        className="ml-card-glow reveal"
-        style={{
-          ...at(5.2),
-          left: pctX(CARD_X - 6),
-          top: pctY(220 - 6),
-          width: `${((CARD_W + 12) / 1440) * 100}%`,
-          height: `${((CARD_H + 12) / 810) * 100}%`,
-        }}
-      />
-
-      {/* ── Central dataset counter (Stage A) ── */}
-      <div className="ml-core-count" style={{ left: pctX(255), top: pctY(395) }}>
-        <span className="ml-count-main reveal" style={at(0.5)} ref={flowsRef}>
-          2,084,722
-        </span>
-        <span className="ml-count-cap reveal" style={at(0.5)}>
-          FLOWS
-        </span>
-      </div>
-
-      {/* ── Feature / class chips (Stage A) ── */}
-      <div className="ml-chip reveal" style={{ ...at(1.4), left: pctX(150), top: pctY(488) }}>
-        <strong>84</strong> NUMERIC FEATURES
-      </div>
-      <div className="ml-classlabel reveal" style={{ ...at(1.6), left: pctX(460), top: pctY(488) }}>
-        <strong>27</strong> ENCODED CLASSES
-      </div>
-      <div className="ml-classsub reveal" style={{ ...at(1.8), left: pctX(460), top: pctY(520) }}>
-        labels 0–26
-      </div>
-
-      {/* ── Split counters (Stage B) ── */}
-      <div className="ml-split-count ml-train" style={{ left: pctX(505), top: pctY(356) }}>
-        <span className="reveal" style={at(2.3)} ref={trainRef}>
-          1,667,777
-        </span>
-      </div>
-      <div className="ml-split-count ml-test" style={{ left: pctX(490), top: pctY(620) }}>
-        <span className="reveal" style={at(2.5)} ref={testRef}>
-          416,945
-        </span>
-      </div>
-
-      {/* All closing copy belongs in one aligned band below the test stream. */}
-      <div className="ml-summary-band">
-        <div className="ml-summary-copy">
-          <p className="ml-take reveal" style={at(4.8)}>
-            Same Data Split. Fair Model Comparison.
-          </p>
-          <p className="ml-baseline reveal" style={at(4.2)}>
-            Start with one balanced Decision Tree, then compare it with Random Forest and XGBoost.
-          </p>
-        </div>
-        <div className="ml-question reveal" style={at(5.3)}>
-          How does a machine make a decision?
-        </div>
-      </div>
-    </section>
-  );
+const pos=(x:number,y:number,w:number,h:number)=>({left:`${x/14.4}%`,top:`${y/8.1}%`,width:`${w/14.4}%`,height:`${h/8.1}%`});
+/* Ports match the card edges. Training and held-out testing do not intersect.
+   The test branch terminates at evaluation, never at a model card. */
+const WIRES=[
+ {d:"M337 425H365V348H385",kind:"train",at:1.25,arrow:true},
+ {d:"M365 425V590H385",kind:"test",at:1.45,arrow:true},
+ {d:"M625 348H660V313M660 348V509",kind:"train",at:2.15,arrow:false},
+ ...[313,411,509].map((y,i)=>({d:`M660 ${y}H709`,kind:"train",at:2.45+i*.25,arrow:true})),
+ ...[313,411,509].map((y,i)=>({d:`M1000 ${y}H1055`,kind:"prediction",at:3.4+i*.25,arrow:false})),
+ {d:"M1055 313V509M1055 425H1114",kind:"prediction",at:4.1,arrow:true},
+ {d:"M625 590H1242V506",kind:"test",at:4.25,arrow:true},
+];
+export function MLApproachSlide({active}:{active:boolean}){
+ const flows=useCountUp(active,2084722,0,700,1000,comma);
+ const train=useCountUp(active,1667777,0,1650,900,comma);
+ const test=useCountUp(active,416945,0,1850,900,comma);
+ return <section className="ml-slide" aria-labelledby="ml-heading">
+   <div className="deck-title reveal" style={at(.15)}>
+     <div className="eyebrow"><em/> MODELING STRATEGY</div>
+     <h2 id="ml-heading">Machine Learning Approach</h2>
+     <p className="deck-subtitle">Learn on 80% of the data. Test on the other 20%.</p>
+   </div>
+   <div className="slide-figure reveal" style={at(.3)}><span>FIG. 11</span>&nbsp;/&nbsp; SUPERVISED LEARNING PIPELINE</div>
+   <div className="ml-stage-heading reveal" style={{...at(.45),left:"5%"}}>01 · PREPARE &amp; SPLIT</div>
+   <div className="ml-stage-heading reveal" style={{...at(2.15),left:"49.65%"}}>02 · TRAIN MODELS</div>
+   <div className="ml-stage-heading reveal" style={{...at(3.9),left:"77.78%"}}>03 · EVALUATE</div>
+   <svg className="ml-flow ml-b-flow" viewBox="0 0 1440 810" aria-hidden="true">
+     <defs>{(["train","test","prediction"] as const).map(k=><marker key={k} id={`ml-b-arrow-${k}`} markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L6 3L0 6" fill="none" stroke={k==="test"?"#c5a7ff":k==="train"?"#8aebff":"#9cb4ff"} strokeWidth="1.6"/></marker>)}</defs>
+     {WIRES.map((w,i)=><path key={i} className="ml-b-wire" data-kind={w.kind} d={w.d} pathLength={1} style={at(w.at)} markerEnd={w.arrow?`url(#ml-b-arrow-${w.kind})`:undefined}/>)}
+   </svg>
+   <div className="ml-b-box ml-b-dataset reveal" style={{...pos(72,340,265,170),...at(.55)}}>
+     <h3>Cleaned dataset</h3><strong ref={flows}>2,084,722</strong><p>FLOWS</p>
+     <div className="ml-b-features"><b>84</b> numeric inputs<br/><span>labels 0–26</span></div>
+   </div>
+   <div className="ml-b-box ml-b-split reveal" data-kind="train" style={{...pos(390,300,235,96),...at(1.55)}}>
+     <h3>80% TRAIN</h3><strong ref={train}>1,667,777</strong><p>Learn patterns</p>
+   </div>
+   <div className="ml-b-split-info reveal" style={{...pos(390,420,235,105),...at(1.9)}}>
+     <strong>Stratified split</strong><span>random_state = 42</span><span>stratify = y</span>
+   </div>
+   <div className="ml-b-box ml-b-split reveal" data-kind="test" style={{...pos(390,550,235,80),...at(1.75)}}>
+     <h3>20% TEST</h3><strong ref={test}>416,945</strong><p>Held out from training</p>
+   </div>
+   {models.map((m,i)=><div key={m.kind} className="ml-b-box ml-b-model reveal" style={{...pos(715,272+i*98,285,82),...at(2.65+i*.25),"--model-color":m.color} as CSSProperties}>
+     <span className="ml-b-symbol" style={{"--md":`${2.8+i*.25}s`} as CSSProperties}><ModelSymbol kind={m.kind}/></span>
+     <span><strong>{m.title}</strong><small>{m.sub}</small></span>
+   </div>)}
+   <div className="ml-b-box ml-b-eval reveal" style={{...pos(1120,350,245,150),...at(4.5)}}>
+     <h3>Evaluation</h3><strong>Compare models</strong><p>Predictions vs. true test labels</p>
+   </div>
+   <div className="ml-b-test-label reveal" style={{...at(4.3),left:"50.5%",top:"74.4%"}}>SAME HELD-OUT TEST SET</div>
+   <div className="ml-summary-band">
+     <div className="ml-summary-copy"><p className="ml-take reveal" style={at(4.9)}>Same Data Split. Fair Model Comparison.</p><p className="ml-baseline reveal" style={at(5.05)}>Start with one balanced Decision Tree, then compare it with Random Forest and XGBoost.</p></div>
+     <div className="ml-question reveal" style={at(5.3)}>How does a machine make a decision?</div>
+   </div>
+ </section>;
 }
