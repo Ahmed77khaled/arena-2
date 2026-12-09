@@ -9,7 +9,7 @@
 | Arena refined | `3aca35530b90a57092d5fef8c15211ff044a16f4` |
 | Preview main | `5b60b8ce87d2e3d2adb26f550760d4b26ac8df61` |
 
-These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48278976573](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48278976573), completed success; 55/55 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
+These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48279999282](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48279999282), completed success; 56/56 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 
 ## Presentation scope
 
@@ -48,7 +48,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C13-02 — reduce side explanation | Deployed, 53/53 code tests each; browser QA 8/8 |
 | C13-03 — align advantages/limitations layout | Corrected deployment; 54/54 code tests each; browser QA 8/8 |
 | C13-04 — preserve voting and animation | Deployed, 55/55 code tests each; temporal QA 8/8 |
-| C13-05 — preserve XGBoost handoff | Source committed; deployment and QA pending |
+| C13-05 — preserve XGBoost handoff | Deployed; 56/56 code tests each; final browser QA queued |
 | D1–D6 — visual/content/motion/navigation/performance/backup | Pending |
 | First 13 approval (target ≥90% user satisfaction) | Not yet approved |
 | S14–S24 | Locked pending approval |
@@ -133,6 +133,8 @@ C13-04 temporal browser QA [48279199667](https://github.com/Ahmed77khaled/arena-
 C13-05 implemented in both sources: closing question now 'What if trees learned sequentially to reduce prediction errors?' (rather than implying the next independent Random Forest tree learns from earlier mistakes). Same question placement/reveal timing, existing Arena NEXT · XGBOOST cue, votes, geometry and all other slides unchanged. ChatGPT parent 7f661e8 → 7cecd73ce9fb7af79cfee32666748b5c864f1772 (copy) → 5d4d4487a59c204bf32cd1cffd120250b2407046 (test09 expected phrase) → db83ae2e176874c748ff85afa5a89d914cc314ee (model-layout tests). Arena parent 645f690 → eb56c9d981b77ecb941b75a24fdb6c203b72c2df (copy) → 482e5a59125f304b2983e3dc775774c74a7f0310 (test09) → 3aca35530b90a57092d5fef8c15211ff044a16f4 (model-layout tests). Existing exact wording checks revised, additional regression asserts new question and unchanged clock; build/browser QA pending. No implementation of Slide 14 or production main changes.
 
 C13-05 preview trigger 07de626 → 5b60b8ce87d2e3d2adb26f550760d4b26ac8df61; [deployment 48279999282](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48279999282) in progress. Latest successful deployment remains C13-04 until verified.
+
+C13-05 [deployment 48279999282](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48279999282) succeeded; build 148219731140 verified exact source heads db83ae2/3aca355 and 56/56 code tests each; artifact 16272160709. QA-only commit [fb0479e](https://github.com/Ahmed77khaled/arena-2-preview/commit/fb0479ead38224b5c6b9df35331bda642bf60a70) retains all eight viewport/motion cases, asserts exact sequential-learning question and text fit; [run 48280213696](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48280213696) queued at last verification. Final C13 browser gate, personal visual/projector approval and D1–D6 review remain pending. S14–24 locked, original main unchanged.
 
 ## Outstanding / constraints
 
