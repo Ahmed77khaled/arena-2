@@ -5,9 +5,9 @@
 | Ref | Verified SHA |
 |---|---|
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
-| ChatGPT refined | `ead8fcbf29a599b5f2c1d8f3bad4ed94b41b444f` |
+| ChatGPT refined | `51cba42ee271f1c14beae74d901fdd4070f25cad` |
 | Arena refined | `adaf9a016c0552ea03cb32b00705e07dc8e2590e` |
-| Preview main | `52eaddfe515c6b691c5172f11f211985d2b9a037` |
+| Preview main | `489590e517694f7eceab052698ea5d5c96d74963` |
 
 These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48295787990](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48295787990), completed success; 61/61 ChatGPT and 62/62 Arena code tests. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Actual historical logs confirm S09 policyClear failure on both mobile landscape variants and Arena S11 dataNodeContained failure with -17px footer clearance. Latest 48295990940 passed related S09 footer/centering and revised S11 route/summary geometry; exact legacy assertions not rerun. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 
@@ -31,6 +31,10 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | S12 Decision Tree | C12-01–05 implemented; targeted browser QA 8/8; personal approval pending. |
 | S13 Random Forest | C13-01–05 implemented; final targeted browser QA 8/8; personal approval pending. |
 | S14–S24 | S14 XGBoost planning authorized; no code before concept/scope agreement. Remaining slides planned. |
+
+## Latest Phase E checkpoint
+
+ChatGPT S14 deployed successfully in run 48311872373 (64/64 tests, unchanged Arena 62/62). Browser run 48312062833 in progress. Arena S14 delegated to Arena agent. S15 not started.
 
 ## Execution queue
 

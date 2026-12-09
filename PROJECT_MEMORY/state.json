@@ -10,7 +10,7 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "ead8fcbf29a599b5f2c1d8f3bad4ed94b41b444f"
+      "sha": "51cba42ee271f1c14beae74d901fdd4070f25cad"
     },
     "arena": {
       "branch": "arena/readability-review",
@@ -18,11 +18,11 @@
     },
     "preview": {
       "branch": "main",
-      "sha": "52eaddfe515c6b691c5172f11f211985d2b9a037"
+      "sha": "489590e517694f7eceab052698ea5d5c96d74963"
     }
   },
   "planned_slides": 24,
-  "implemented_slides": 13,
+  "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
     "id": "D4",
@@ -54,9 +54,9 @@
     }
   },
   "next_candidate": {
-    "id": "S14_CONCEPT",
-    "description": "Agree XGBoost visual and animation concept from original PPTX and existing S13 handoff; no invented training details; then scoped implementation and QA in both variants",
-    "status": "planning_authorized_concept_pending",
+    "id": "S14_REVIEW",
+    "description": "Verify ChatGPT browser results and Arena independent implementation; user review before S15",
+    "status": "pending",
     "requires_user_instruction": true
   },
   "open_browser_qa": [
@@ -86,7 +86,7 @@
     }
   ],
   "phase_d": "qa_disposition_complete_hardware_warning_open",
-  "slide14": "planning_only_not_implemented",
+  "slide14": "chatgpt_deployed_arena_pending",
   "main_merge_authorized": false,
   "final_selection": "user_only",
   "documentation_branch": "project-memory",
@@ -294,7 +294,7 @@
     },
     "local_download_verification": "outer and inner CRC, SHA256 manifest and source marker verified"
   },
-  "phase_e": "s14_planning",
+  "phase_e": "s14_chatgpt_deployed_arena_delegated",
   "qa_branch_disposition": {
     "reviewed": [
       "qa/phase-d5-desktop-diagnosis",
@@ -306,5 +306,28 @@
     "reason": "QA-only files and no proven optimization",
     "retained": true
   },
-  "memory_policy": "Continuous updates after meaningful steps; no repeated long-term archive work per slide"
+  "memory_policy": "Continuous updates after meaningful steps; no repeated long-term archive work per slide",
+  "implemented_slides_by_variant": {
+    "chatgpt": 14,
+    "arena": 13
+  },
+  "s14": {
+    "chatgpt": {
+      "status": "deployed_browser_pending",
+      "sha": "51cba42ee271f1c14beae74d901fdd4070f25cad",
+      "code_tests": {
+        "passed": 64,
+        "total": 64
+      },
+      "deploy_run": 48311872373,
+      "deploy_artifact": 16290555866,
+      "qa_run": 48312062833,
+      "qa_status": "in_progress"
+    },
+    "arena": {
+      "status": "delegated_to_arena_agent",
+      "sha": "adaf9a016c0552ea03cb32b00705e07dc8e2590e",
+      "implemented_slides": 13
+    }
+  }
 }

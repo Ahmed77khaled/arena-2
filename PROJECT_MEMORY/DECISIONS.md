@@ -67,3 +67,5 @@ The status of each decision matters. A meeting idea is not permission to impleme
 Historical meeting discussion and user preferences were summarized, not copied verbatim. Later source changes take precedence for actual implementation; user approval takes precedence for intended scope.
 
 | D-34 | Do not port or merge the three isolated QA branches: no proven presentation optimization. Preserve test evidence. Prioritize continuous memory updates and targeted slide checks over repeated long-term archive work; full review after S24. | User requests Phase E continuation; S14 concept pending agreement. |
+
+| D-35 | ChatGPT implements its own variant; Arena agent independently implements Arena Refined from the user-forwarded prompt. Shared scientific scope and separate designs. | S14 approved; ChatGPT deployed; Arena pending. |
