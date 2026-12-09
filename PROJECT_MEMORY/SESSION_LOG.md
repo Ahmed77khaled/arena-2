@@ -101,3 +101,5 @@ C13-01 corrected browser QA [48273973589](https://github.com/Ahmed77khaled/arena
 ### C13-02 implementation
 
 C13-02 source implemented. ChatGPT parent c3dfad2 → 9a8351afa375f4f443b5df162636e64677cd8371 (RandomForestSlide.tsx) → c6b5ccbf728688e81c73b9d501207d2e64cd14f5 (static test). Removed repeated definition and X-IDS role, shortened five topic descriptions. Arena parent 2c80f76 → 2be692fac2ca749b548878f04839b453ba6b445a (RandomForestSlide.tsx) → da966bb64b5318fe500e77acd56cb1408af30702 (static test). Removed duplicated stability and role notes (8→6), shortened retained notes, kept probability-averaging caveat and original reveal offsets for retained notes. Both preserve bootstrap with replacement, random subset per split, illustrative majority vote, advantages/limitations and existing closing question. Narration, geometry, CSS, vote timing/data, other slides and main unchanged. New static tests and browser validation pending.
+
+Preview main e192c0f → 90353e9db381c3b5f19858feebe995af49e70392 README trigger; C13-02 deploy [48274730752](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48274730752) in progress. Production main untouched.
