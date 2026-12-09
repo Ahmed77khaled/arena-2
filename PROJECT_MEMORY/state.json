@@ -25,13 +25,13 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "E4_A_QA_AND_ARENA_HANDOFF",
-    "status": "arena_report_artifacts_pending_codex_running_regression_partial"
+    "id": "ARENA_S14_HANDOFF_FULL_SHA",
+    "status": "full_sha_recorded_actual_files_pending"
   },
   "next_candidate": {
     "id": "ARENA_S14_IMPORT_AND_E4_A_QA",
     "status": "awaiting_external_artifacts",
-    "description": "Obtain exact Arena bundle/patch/report, verify/import/test; review Codex QA on return; rerun unchanged E4-A regression to check timeout. No merge/deploy before verification."
+    "description": "User downloads three actual Arena viewer files and attaches here; verify exact full SHA and bundle before import/QA. Codex E4-A results pending."
   },
   "open_browser_qa": [
     {
@@ -695,7 +695,7 @@
         ]
       },
       "synchronized_revision": {
-        "status": "report_received_artifacts_pending",
+        "status": "full_sha_reported_viewer_download_pending_user_upload",
         "base_sha": "11ffeb515b207154a11bbc0770ce4f26fc38e267",
         "reported_short_sha": "30915c5",
         "reported_build": "pass",
@@ -717,7 +717,14 @@
           "slide14-sync-composition.patch",
           "SLIDE14-SYNC-IMPLEMENTATION.md"
         ],
-        "independent_browser": "not_run"
+        "independent_browser": "not_run",
+        "reported_full_sha": "30915c590c30861779bd50fb56bb41b0f92562a6",
+        "reported_sizes": {
+          "bundle": "3.7 KB",
+          "patch": "18 KB",
+          "report": "6.6 KB"
+        },
+        "github_full_sha_lookup_status": 422
       }
     }
   },
