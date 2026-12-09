@@ -6,8 +6,11 @@ export const logicalSeconds = (start: number, elapsedMs: number) =>
 
 /** Only in-slide teaching animation in S03/S04 runs at this calmer rate. */
 export const TEACHING_MOTION_RATE = 0.75;
-export function presentationAnimationRate(slide: string | undefined, teachingAnimation: boolean, reduced: boolean) {
+/** A modest 10% slower clock for the explanatory S05/S06 build only. */
+export const ROADMAP_MOTION_RATE = 1.35;
+export function presentationAnimationRate(slide: string | undefined, teachingAnimation: boolean, reduced: boolean, roadmapAnimation = false) {
   if (reduced) return 1;
+  if (roadmapAnimation && (slide === "objectives" || slide === "architecture")) return ROADMAP_MOTION_RATE;
   return teachingAnimation && (slide === "intro" || slide === "problem") ? TEACHING_MOTION_RATE : MOTION_RATE;
 }
 
