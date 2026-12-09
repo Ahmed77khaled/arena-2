@@ -25,14 +25,13 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "E4_A_CHATGPT_INTEGRATION",
-    "status": "completed_verified",
-    "target": "7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1"
+    "id": "E4_A_CHATGPT_PREVIEW_PREFLIGHT",
+    "status": "completed_verified"
   },
   "next_candidate": {
     "id": "E4_A_CHATGPT_PREVIEW_PUBLICATION",
-    "status": "pending",
-    "description": "Review shared preview workflow; publish ChatGPT exact integrated SHA while preserving frozen and unrelated variants; verify deployment, then user visual review."
+    "status": "ready",
+    "description": "Build exact ChatGPT SHA only; reuse verified previous deployment's inactive subdirectories unchanged, compare hashes, publish and verify. No production main or Arena source changes."
   },
   "open_browser_qa": [
     {
@@ -1027,6 +1026,25 @@
         "method": "non-force fast-forward with expected SHA",
         "preview_deployed_sha": "fb0f51bcc912f77a03a976edcae85ec4720312e9",
         "deployment_status": "pending"
+      },
+      "preview_preflight": {
+        "status": "passed",
+        "prior_run": 48392671462,
+        "prior_artifact": 16328368424,
+        "artifact_sha256": "44c465c5efb1e07136ba1eeb9cb548f32c148dee8e628db6f7a1905574af90ad",
+        "artifact_expiry": "2026-12-10T20:01:35Z",
+        "archive_files": 31,
+        "inactive_files": 21,
+        "root_files": 10,
+        "prior_sources": {
+          "chatgpt": "fb0f51bcc912f77a03a976edcae85ec4720312e9",
+          "arena": "85fba0a9ca2815d3487b6dadaf8cfd8a03289fbb",
+          "instinct": "a3a2d8bafd712da1fb2d7804fed87ec78c4b4400",
+          "readability": "c42afa802610e2231268c9d589b2d641af17b665",
+          "arena_refined": "11ffeb515b207154a11bbc0770ce4f26fc38e267"
+        },
+        "method": "reuse frozen files; build only ChatGPT, verify SHA256 per file",
+        "deployment_status": "not_started"
       }
     }
   },
