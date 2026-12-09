@@ -9,7 +9,7 @@
 | Arena refined | `9a2dfd073c0ed88ed05d08453f9d11e0a2efcb6e` |
 | Preview main | `3befe71d082980f8f350660b923fceb27c45d72c` |
 
-These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48282742111](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48282742111), completed success; 57/57 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
+These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48285392490](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48285392490), completed success; 58/58 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 
 ## Presentation scope
 
@@ -49,7 +49,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C13-03 — align advantages/limitations layout | Corrected deployment; 54/54 code tests each; browser QA 8/8 |
 | C13-04 — preserve voting and animation | Deployed, 55/55 code tests each; temporal QA 8/8 |
 | C13-05 — preserve XGBoost handoff | Deployed; 56/56 code tests each; final browser QA 8/8 |
-| D1 — visual audit | 78/78 evidence captured; contact sheets and targeted full-size review complete; S11 mobile correction passed 6/6; S13 copy removal and D1-F02 built, 58/58 each; deploy/QA in progress |
+| D1 — visual audit | 78/78 evidence captured; contact sheets and targeted full-size review complete; S11 mobile correction passed 6/6; S13 copy removal and D1-F02 deployed, 58/58 each; browser QA in progress |
 | D2–D6 — content/motion/navigation/performance/backup | Pending; follow D1 findings |
 | First 13 approval (target ≥90% user satisfaction) | Not yet approved |
 | S14–S24 | Locked pending approval |
