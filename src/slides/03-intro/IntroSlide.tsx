@@ -9,7 +9,7 @@ const points = [
     id: "01",
     tone: "traffic",
     title: "Network Traffic",
-    body: "Every login, call or download between devices is one network flow.",
+    body: "A network flow groups related packets between endpoints over time.",
     reveal: 1.1,
   },
   {
@@ -23,7 +23,7 @@ const points = [
     id: "03",
     tone: "automate",
     title: "Why Automate",
-    body: "Millions of flows pass daily. Machine learning learns normal, flags the rest.",
+    body: "Machine learning learns patterns from labelled flows to classify traffic.",
     reveal: 3.8,
   },
 ];
