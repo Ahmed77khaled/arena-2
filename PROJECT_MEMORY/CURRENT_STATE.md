@@ -47,8 +47,8 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C13-01 — expand forest visual | Deployed, 52/52 code tests each; browser QA 8/8 |
 | C13-02 — reduce side explanation | Deployed, 53/53 code tests each; browser QA 8/8 |
 | C13-03 — align advantages/limitations layout | Corrected deployment; 54/54 code tests each; browser QA 8/8 |
-| C13-04 — preserve voting and animation | Deployed, 55/55 code tests each; temporal QA in progress |
-| C13-05 — preserve XGBoost handoff | Pending |
+| C13-04 — preserve voting and animation | Deployed, 55/55 code tests each; temporal QA 8/8 |
+| C13-05 — preserve XGBoost handoff | Authorized; scientific wording review |
 | D1–D6 — visual/content/motion/navigation/performance/backup | Pending |
 | First 13 approval (target ≥90% user satisfaction) | Not yet approved |
 | S14–S24 | Locked pending approval |
@@ -127,6 +127,8 @@ C13-04 implemented after C13-03 browser gate 8/8. Inspection found final class/c
 C13-04 preview trigger 1464b05 → 07de6261088bc747394f579ace701d0f364e97b5; [deployment 48278976573](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48278976573) in progress. Latest successful deployment still C13-03 until checked.
 
 C13-04 [deployment 48278976573](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48278976573) succeeded, exact source heads 7f661e8/645f690 and 55/55 code tests each verified in build 148216142627; artifact 16270123178. QA commit [ed23469](https://github.com/Ahmed77khaled/arena-2-preview/commit/ed23469b4673881d60076e32623b512a82ffd54a) adds real frame sampling of staggered votes, meter completion, result reveal, result-before-question, plus final visibility in reduced motion; retains previous geometry/content checks across eight cases. [Browser QA 48279199667](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48279199667) in progress. C13-05 not started; visual/projector approval pending.
+
+C13-04 temporal browser QA [48279199667](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48279199667) passed 8/8, zero errors; both motion cases prove five staggered votes, meter completion before result start, full result before question, playback rate 1.5. Measured meterFull→resultStart gaps 93.1ms ChatGPT and 123.3ms Arena; resultFull→questionStart 322.4ms and 169.7ms. Artifact 16271527261. Source heads 7f661e8/645f690, original main e3efc19 unchanged. User authorized C13-05 handoff only: clarify that boosting learns sequentially to reduce prediction errors, retain a question, timing and layout, do not implement S14.
 
 ## Outstanding / constraints
 
