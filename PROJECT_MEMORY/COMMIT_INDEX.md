@@ -388,3 +388,7 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | 2026-12-09 | [edc333b](https://github.com/Ahmed77khaled/arena-2/commit/edc333b6db3f3eb4a6aafeee56d8161533b322ff) | Arena S13 layout |
 | 2026-12-09 | [8f31c7d](https://github.com/Ahmed77khaled/arena-2/commit/8f31c7defa73a7fb8c62f891f43788d2b7950ab5) | Arena guards |
 | 2026-12-09 | [b1767d5](https://github.com/Ahmed77khaled/arena-2-preview/commit/b1767d590fc468b5d6d1d7ea1ac30afc0ba77fb4) | Preview trigger |
+
+| 2026-12-09 | [2d16802](https://github.com/Ahmed77khaled/arena-2/commit/2d168021289eb4ecc45bb39ceb2853fd14fd452b) | ChatGPT revised historical brand guard |
+| 2026-12-09 | [d11fbd6](https://github.com/Ahmed77khaled/arena-2/commit/d11fbd6729accbe895f197c22825c0b2e63740bc) | Arena revised historical brand guard |
+| 2026-12-09 | [dbc3923](https://github.com/Ahmed77khaled/arena-2-preview/commit/dbc392317eb1aee156b5fd55bd1288416d7edc6e) | Retry deployment |
