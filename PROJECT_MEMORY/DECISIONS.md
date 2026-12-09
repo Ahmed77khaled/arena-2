@@ -95,3 +95,5 @@ Historical meeting discussion and user preferences were summarized, not copied v
 | D-47 | Active development focus: user raised the option of discontinuing parallel Arena work and delegated the choice of focus. Freeze Arena Refined as a reversible, non-destructive archival/reference variant; ChatGPT is the only active presentation development track. No more Arena correction prompts, code, QA or deployments unless user explicitly reopens that track. Keep its canonical, candidate, preview and evidence intact; no merge, deletion, production main change or final presentation acceptance inferred. This supersedes dual-variant execution/acceptance dependencies only for active work; S15 still needs user authorization. | Active reversible freeze; no final selection or Main authorization inferred. |
 
 | D-48 | S09 chart/heading/policy, S11 equal wire widths, S12 branch clearance; ChatGPT only. | User approved; scoped QA before integration. |
+
+| D-49 | S12 same-level cards; S09 tiny left shift with shared center; S05 fit-content takeaway. | User requested; isolated candidate and QA before integration. |
