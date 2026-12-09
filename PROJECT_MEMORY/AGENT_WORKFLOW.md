@@ -42,3 +42,7 @@ When a task benefits materially from a local coding agent (interactive browser t
 ## Mandatory documentation gate (D-42)
 
 Mandatory documentation gate: record every substantive project decision, authorized task, agent prompt/handoff, implementation, test outcome (including failures), deployment, and pending blocker in Project Memory. Record task scope before execution and actual evidence immediately after each meaningful step, before beginning the next task or claiming completion. Verify memory commit/read-back and sync Notion. If recording fails, stop further project changes, report the blocker and reconcile the records before continuing. Do not publish private material or secrets. This applies to ChatGPT, Codex and Arena handoffs; external agents' reported work is not verified until reviewed.
+
+## Parallel workstreams and continuation consistency
+
+Maintain WORKSTREAMS.md as the short actionable index, reconcile README/current-state/state.json with live refs and tests, and label historical records as historical. Keep presentation and ML application separate. Track external handoffs and missing artifacts, primary-source evidence and design documentation separately. Store reusable technical briefs in the memory branch; user-facing local artifacts must have a durable retrievable reference or an explicit recovery request. Do not claim future agents have identical permissions or perfect recall; verify read/write access and current state on restart.

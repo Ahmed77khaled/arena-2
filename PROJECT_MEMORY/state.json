@@ -25,15 +25,14 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "S14_CODEX_FAST_FORWARD_DEPLOY",
-    "status": "integrated_deploy_queued",
-    "source_sha": "fb0f51bcc912f77a03a976edcae85ec4720312e9",
+    "id": "CONTINUATION_RECONCILE_AND_DASHBOARD_REVIEW",
+    "status": "checkpoint_verified_design_review_in_progress",
     "deploy_run_id": 48392671462
   },
   "next_candidate": {
-    "id": "S14_VERIFY_CODEX_DEPLOY",
-    "status": "verification_pending",
-    "description": "Verify exact new preview deployment, await independent Arena revision; compare visually before S15. Parallel presenter preparation can use primary evidence."
+    "id": "DASHBOARD_DESIGN_HANDOFF",
+    "status": "authorized",
+    "description": "Produce updated design documentation for external dashboard developer; no application code. Presentation waiting independent Arena revision and user visual review; presenter notes may proceed separately."
   },
   "open_browser_qa": [
     {
@@ -296,7 +295,7 @@
   },
   "s14": {
     "chatgpt": {
-      "status": "synchronized_codex_integrated_browser_passed_deploy_pending",
+      "status": "synchronized_codex_integrated_deployed_browser_passed_visual_review_pending",
       "sha": "11aceb20120af71c74164f504d4924f5039b6d09",
       "code_tests": {
         "passed": 65,
@@ -397,17 +396,17 @@
         }
       },
       "latest_verified": {
-        "sha": "ec6c663b87fe76fb1c97b359f662579397f6567a",
+        "sha": "fb0f51bcc912f77a03a976edcae85ec4720312e9",
         "code_tests": {
-          "passed": 67,
-          "total": 67
+          "passed": 68,
+          "total": 68
         },
-        "qa_run": 48329937316,
+        "qa_run": 48391756213,
         "qa_cases": {
           "passed": 6,
           "total": 6
         },
-        "deploy_run": 48339180171
+        "deploy_run": 48392671462
       },
       "synchronized_revision": {
         "sha": "f2a09985fa02e4ec4808cf1e19804eb51da8cea3",
@@ -438,7 +437,7 @@
           "sha": "fb0f51bcc912f77a03a976edcae85ec4720312e9",
           "parent": "f2a09985fa02e4ec4808cf1e19804eb51da8cea3",
           "branch": "codex/s14-sync-qa",
-          "status": "integrated_deploy_pending",
+          "status": "integrated_deployed_browser_passed",
           "reported_build": "pass",
           "reported_browser": {
             "passed": 6,
@@ -476,7 +475,12 @@
           "qa_artifact": 16328759758,
           "integrated_sha": "fb0f51bcc912f77a03a976edcae85ec4720312e9",
           "deploy_run": 48392671462,
-          "deploy_status": "queued"
+          "deploy_status": "success",
+          "deploy_artifact": 16328368424,
+          "deploy_code_tests": {
+            "passed": 68,
+            "total": 68
+          }
         }
       }
     },
@@ -747,11 +751,18 @@
     "scope": "No source edits or S15; do not conflict with active Codex/Arena S14 tasks"
   },
   "system_design_review": {
-    "status": "proposed_awaiting_existing_zip",
+    "status": "zip_received_audited_update_authorized",
     "purpose": "Update system design for external colleague implementing an interactive dashboard",
     "approach": "Review existing design first, compare against primary ML source, preserve useful content and revise/rebuild only where justified",
     "source_sha": "b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2",
     "scope": "Design documentation and implementation handoff only; no dashboard coding, no original ML or presentation changes",
-    "zip_received": false
+    "zip_received": true,
+    "archive_name": "XIDS_Dashboard_Reference.zip",
+    "archive_sha256": "e7507bd93f15060c91ed25915f06a254567e6aa10287658cd155ddf068eee20b",
+    "archive_files": [
+      "DESIGN-SYSTEM.md",
+      "xids-theme.css",
+      "xids-mark.svg"
+    ]
   }
 }
