@@ -25,16 +25,15 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "S14_SYNCHRONIZED_COMPOSITION",
-    "status": "deployed_browser_pending",
-    "source_sha": "f2a09985fa02e4ec4808cf1e19804eb51da8cea3",
-    "deploy_run_id": 48383061745,
+    "id": "S14_CODEX_QA_DELEGATION",
+    "status": "prompt_ready_awaiting_user_handoff",
+    "base_sha": "f2a09985fa02e4ec4808cf1e19804eb51da8cea3",
     "qa_run_id": 48383009075
   },
   "next_candidate": {
-    "id": "S14_SYNCHRONIZED_REVIEW",
-    "description": "Verify new ChatGPT browser and deploy, receive independent Arena synchronized revision addressing motion and reduced final, visually compare both before S15",
-    "status": "pending",
+    "id": "S14_CODEX_MOBILE_QA_REVIEW",
+    "description": "Review Codex scoped correction from f2a0998 and browser evidence, integrate ChatGPT only after verification; Arena independent revision pending; no S15",
+    "status": "awaiting_codex_handoff",
     "requires_user_instruction": true
   },
   "open_browser_qa": [
@@ -279,7 +278,7 @@
     },
     "local_download_verification": "outer and inner CRC, SHA256 manifest and source marker verified"
   },
-  "phase_e": "s14_synchronized_composition_committed",
+  "phase_e": "s14_chatgpt_sync_mobile_qa_codex_delegated",
   "qa_branch_disposition": {
     "reviewed": [
       "qa/phase-d5-desktop-diagnosis",
@@ -414,7 +413,7 @@
       "synchronized_revision": {
         "sha": "f2a09985fa02e4ec4808cf1e19804eb51da8cea3",
         "parent": "ec6c663b87fe76fb1c97b359f662579397f6567a",
-        "status": "deployed_browser_pending",
+        "status": "deployed_browser_partial_mobile_footer_fix_pending",
         "deploy_run": 48383061745,
         "qa_run": 48383009075,
         "qa_commit": "6ea23e51fbd07885625e35cb78b2d1ba3e3718d0",
@@ -424,7 +423,18 @@
           "passed": 68,
           "total": 68
         },
-        "deploy_artifact": 16324718418
+        "deploy_artifact": 16324718418,
+        "qa_status": "failure",
+        "qa_cases": {
+          "passed": 3,
+          "total": 6,
+          "desktop_passed": 3,
+          "mobile_failed": 3,
+          "recorded_errors": 0,
+          "animated_sync_passed": 4
+        },
+        "qa_artifact": 16325681153,
+        "mobile_footer_gap_px": -3.078125
       }
     },
     "arena": {
@@ -644,5 +654,15 @@
       }
     }
   },
-  "permanent_continuation_prompt": "PROJECT_MEMORY/CONTINUE_PROMPT.md"
+  "permanent_continuation_prompt": "PROJECT_MEMORY/CONTINUE_PROMPT.md",
+  "codex_workflow": {
+    "status": "user_requested_selective_delegation",
+    "coordinator": "ChatGPT",
+    "first_task": {
+      "branch": "codex/s14-sync-qa",
+      "model": "GPT-6.2 Sol if available",
+      "effort": "High",
+      "scope": "S14 mobile role/footer clearance + local browser visual QA"
+    }
+  }
 }

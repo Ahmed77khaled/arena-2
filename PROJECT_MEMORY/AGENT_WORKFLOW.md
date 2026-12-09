@@ -34,3 +34,7 @@ This file defines the process for all future sessions that are given the Project
 ## Recovery
 
 If the memory branch is stale, inspect the real Git history and deployment, append a reconciliation entry, and update the state. The repository's commit history is evidence of code changes, not evidence of private conversations or approval. Never assume another chat can see this current conversation. Use the stable README URL. Do not place secrets, raw personal chat or private access links in public GitHub files.
+
+## Selective Codex delegation (D-41)
+
+When a task benefits materially from a local coding agent (interactive browser testing, animation debugging, multi-file engineering, regressions or profiling), identify it to the user and provide a self-contained copyable prompt. Include repository, exact base SHA/branch, scope and untouched files/branches, measured problem, required tests, deliverables and recommended model + reasoning effort based on current availability and task complexity. Prefer efficient models and Medium for routine edits, High for nontrivial debugging; reserve stronger models/Extra High for genuinely difficult tasks. Do not assume account access. Use isolated branches and avoid concurrent edits to the same files. Review exact commits and evidence before integration/deploy. ChatGPT remains coordinator, Arena independent, no automatic migration; log delegation and results in project memory and Notion. No production changes or next slide without approval.
