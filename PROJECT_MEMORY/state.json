@@ -18,7 +18,7 @@
     },
     "preview": {
       "branch": "main",
-      "sha": "37409a25bfc37a1c31c5d89c113d3bf106efa554"
+      "sha": "9a0dd24d774e506719411e6cb17dac7c2eb5d9db"
     }
   },
   "planned_slides": 24,
@@ -71,7 +71,9 @@
     "chatgpt": "d7c9e2383550d91520301249d03f6c5738743e9b",
     "arena": "7921612dad51823453a86afbbbfb899aae019ca6",
     "validation": "pending",
-    "next_action": "Deploy and verify C13-03"
+    "next_action": "Deploy and verify C13-03",
+    "deploy_run_id": 48277012217,
+    "deploy_status": "in_progress"
   },
   "open_browser_qa": [
     {
