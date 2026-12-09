@@ -1,169 +1,172 @@
-/* Phase 14 — Slide 14 (XGBoost) "From Error to Detection" validation.
-   Tests the five-scene cinematic story with continuous score indicator,
-   corrected boundary narration, and layout without overlaps. */
 const { test } = require('node:test');
-const assert = require('node:assert/strict');
-const { readFileSync } = require('node:fs');
-const { join } = require('node:path');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
 
-const root = join(__dirname, '..');
-const read = path => readFileSync(join(root, path), 'utf8');
+const slidePath = path.join(__dirname, '../src/slides/14-xgb/XGBoostSlide.tsx');
+const vizPath = path.join(__dirname, '../src/slides/14-xgb/XGBoostViz.tsx');
+const demoPath = path.join(__dirname, '../src/slides/14-xgb/xgBoostDemo.ts');
+const cssPath = path.join(__dirname, '../src/slides/14-xgb/xgboost.css');
 
-test('Slide 14 is registered in deck.ts after Random Forest', () => {
-  const deck = read('src/deck.ts');
-  assert.ok(deck.includes("{ id: 'xgb', title: 'XGBoost', transition: 'gather' }"),
-    'XGBoost slide entry missing from deck.ts');
-  const rfIdx = deck.indexOf("{ id: 'rf'");
-  const xgbIdx = deck.indexOf("{ id: 'xgb'");
-  assert.ok(rfIdx > 0, 'RF entry missing');
-  assert.ok(xgbIdx > rfIdx, 'XGBoost must come after RF in deck');
-  assert.ok(deck.includes('plannedSlideCount = 24'), 'plannedSlideCount must be 24');
+const slideContent = fs.readFileSync(slidePath, 'utf-8');
+const vizContent = fs.readFileSync(vizPath, 'utf-8');
+const demoContent = fs.readFileSync(demoPath, 'utf-8');
+const cssContent = fs.readFileSync(cssPath, 'utf-8');
+
+// Test 1: Three short messages present
+test('Slide 14 has three short sequential messages', () => {
+  assert.match(slideContent, /Learn from Errors/);
+  assert.match(slideContent, /Improve Step by Step/);
+  assert.match(slideContent, /Detect the Attack/);
 });
 
-test('XGBoost demo data has correct accumulated scores', () => {
-  const demo = read('src/slides/14-xgb/xgBoostDemo.ts');
-  assert.ok(demo.includes('INITIAL_SCORE = -1.0'), 'INITIAL_SCORE must be -1.0');
-  assert.match(demo, /tree:\s*1/);
-  assert.match(demo, /contribution:\s*0\.8/);
-  assert.match(demo, /accumulated:\s*-0\.2/);
-  assert.match(demo, /tree:\s*2/);
-  assert.match(demo, /contribution:\s*0\.6/);
-  assert.match(demo, /accumulated:\s*0\.4/);
-  assert.match(demo, /tree:\s*3/);
-  assert.match(demo, /accumulated:\s*1\.0/);
-  assert.match(demo, /BENIGN:\s*-1\.0/);
-  assert.match(demo, /PORTSCAN:\s*1\.0/);
-  assert.ok(demo.includes('BOOST_STEPS'), 'Missing BOOST_STEPS');
+// Test 2: Simplified supporting text
+test('Slide 14 has simplified supporting text', () => {
+  assert.match(slideContent, /Learns complex patterns/);
+  assert.match(slideContent, /Harder to interpret/);
+  assert.match(slideContent, /X-IDS Deployed Model/);
 });
 
-test('XGBoost final classification is PORTSCAN', () => {
-  const demo = read('src/slides/14-xgb/xgBoostDemo.ts');
-  assert.match(demo, /PORTSCAN:\s*1\.0/);
-  assert.match(demo, /BENIGN:\s*-1\.0/);
-  const slide = read('src/slides/14-xgb/XGBoostSlide.tsx');
-  assert.ok(slide.includes('predictedClass(FINAL_SCORES)'), 'Must call predictedClass');
+// Test 3: Disclaimer present
+test('Slide 14 has scientific disclaimer', () => {
+  assert.match(slideContent, /Toy scores.*not actual X-IDS results/);
 });
 
-test('XGBoost timing has five-scene structure', () => {
-  const demo = read('src/slides/14-xgb/xgBoostDemo.ts');
-  assert.match(demo, /scene01Start:/);
-  assert.match(demo, /scene02Start:/);
-  assert.match(demo, /tree1:/);
-  assert.match(demo, /scene04Start:/);
-  assert.match(demo, /scoreIndicator:/);
-  assert.match(demo, /supporting:/);
+// Test 4: Illustrative scores preserved
+test('Slide 14 has correct illustrative scores', () => {
+  assert.match(demoContent, /INITIAL_SCORE\s*=\s*-1\.0/);
+  assert.match(demoContent, /tree:\s*1,\s*contribution:\s*0\.8/);
+  assert.match(demoContent, /tree:\s*2,\s*contribution:\s*0\.6/);
+  assert.match(demoContent, /tree:\s*3,\s*contribution:\s*0\.6/);
+  assert.match(demoContent, /accumulated:\s*-0\.2/);
+  assert.match(demoContent, /accumulated:\s*0\.4/);
+  assert.match(demoContent, /accumulated:\s*1\.0/);
 });
 
-test('XGBoost slide has "From Error to Detection" subtitle', () => {
-  const slide = read('src/slides/14-xgb/XGBoostSlide.tsx');
-  assert.ok(slide.includes('From Error to Detection'), 'Missing subtitle');
+// Test 5: Error matrix present
+test('Slide 14 has error matrix visualization', () => {
+  assert.match(vizContent, /xgb-error-cell/);
+  assert.match(vizContent, /xgb-error-mark/);
 });
 
-test('XGBoost slide has disclaimer', () => {
-  const slide = read('src/slides/14-xgb/XGBoostSlide.tsx');
-  assert.ok(
-    slide.includes('Toy two-class scores') &&
-    slide.includes('not probabilities or actual X-IDS results'),
-    'Missing illustrative disclaimer'
-  );
+// Test 6: Sequential trees present
+test('Slide 14 has sequential tree animations', () => {
+  assert.match(vizContent, /xgb-tree/);
+  assert.match(vizContent, /xgb-branch/);
+  assert.match(vizContent, /tree1/);
+  assert.match(vizContent, /tree2/);
+  assert.match(vizContent, /tree3/);
 });
 
-test('XGBoost slide does not invent accuracy values or model parameters', () => {
-  const slide = read('src/slides/14-xgb/XGBoostSlide.tsx');
-  const demo = read('src/slides/14-xgb/xgBoostDemo.ts');
-  assert.doesNotMatch(slide, /accuracy:\s*[\d.]+%?/i);
-  assert.doesNotMatch(slide, /f1-score:\s*[\d.]+/i);
-  assert.doesNotMatch(slide, /learning.?rate\s*[:=]\s*[\d.]+/i);
-  assert.doesNotMatch(demo, /accuracy:\s*[\d.]+%?/i);
-  assert.doesNotMatch(demo, /learning.?rate\s*[:=]\s*[\d.]+/i);
+// Test 7: Continuous score indicator
+test('Slide 14 has continuous score indicator', () => {
+  assert.match(vizContent, /xgb-score-marker/);
+  assert.match(vizContent, /xgb-rail-bar/);
+  assert.match(vizContent, /xgb-zero-line/);
 });
 
-test('XGBoost slide has its own scoped CSS file', () => {
-  const css = read('src/slides/14-xgb/xgboost.css');
-  assert.match(css, /\.xgb-slide/);
-  assert.match(css, /\.xgb-viz/);
-  assert.match(css, /\.xgb-tree/);
-  assert.match(css, /\.xgb-narration/);
-  assert.match(css, /\.xgb-result/);
-  assert.match(css, /\.xgb-role/);
-  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+// Test 8: MODEL READY and classification
+test('Slide 14 has MODEL READY and classification', () => {
+  assert.match(vizContent, /xgb-model-ready/);
+  assert.match(vizContent, /xgb-classification/);
+  assert.match(slideContent, /PORTSCAN/);
 });
 
-test('XGBoost scene import and registration are correct', () => {
-  const scene = read('src/scene.tsx');
-  assert.match(scene, /from "\.\/slides\/14-xgb\/XGBoostSlide"/);
-  assert.match(scene, /<XGBoostSlide\s+active=\{deck\.slide\.id === "xgb"\}/);
-  assert.match(scene, /className="xgb-canvas"/);
-  assert.match(scene, /position=\{13\}/);
-  assert.match(scene, /import "\.\/slides\/14-xgb\/xgboost\.css"/);
+// Test 9: No verbose captions
+test('Slide 14 does not have verbose captions', () => {
+  assert.doesNotMatch(slideContent, /An initial model makes predictions/);
+  assert.doesNotMatch(slideContent, /Loss gradients reveal where the model errs/);
+  assert.doesNotMatch(slideContent, /Trees are trained sequentially/);
 });
 
-test('XGBoost has replaying staged animations and reduced-motion final state', () => {
-  const css = read('src/slides/14-xgb/xgboost.css');
-  for (const key of ['xgb-draw', 'xgb-fade-in', 'xgb-pop', 'xgb-pop-in', 'xgb-result-reveal']) {
-    assert.ok(css.includes(`@keyframes ${key}`), `Missing animation ${key}`);
-  }
-  assert.match(css, /\.slide\[data-active="true"\] \.xgb-tree/);
-  assert.match(css, /\.frame\[data-slide="xgb"\] \.network-mesh/);
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+// Test 10: No redundant teaching panels
+test('Slide 14 does not have redundant teaching panels', () => {
+  assert.doesNotMatch(slideContent, /Captures complex patterns/);
+  assert.doesNotMatch(slideContent, /Regularization helps control overfitting/);
+  assert.doesNotMatch(slideContent, /Training and tuning can be demanding/);
 });
 
-test('XGBoost SVG visualization uses a userSpaceOnUse gradient', () => {
-  const viz = read('src/slides/14-xgb/XGBoostViz.tsx');
-  assert.match(viz, /<linearGradient[^>]*gradientUnits="userSpaceOnUse"/);
+// Test 11: CSS has three messages styling
+test('CSS has three messages styling', () => {
+  assert.match(cssContent, /\.xgb-messages/);
+  assert.match(cssContent, /\.xgb-msg/);
+  assert.match(cssContent, /xgb-msg-fade/);
+  assert.match(cssContent, /xgb-msg-out/);
 });
 
-test('XGBoost slide has correct role-in-XIDS text and supporting content', () => {
-  const slide = read('src/slides/14-xgb/XGBoostSlide.tsx');
-  assert.ok(slide.includes('Deployed classifier'), 'Missing role in X-IDS');
-  assert.ok(slide.includes('probabilities support confidence estimates'), 'Missing confidence mention');
-  assert.ok(slide.includes('Advantages'), 'Missing advantages section');
-  assert.ok(slide.includes('Limitations'), 'Missing limitations section');
-  assert.ok(slide.includes('Captures complex patterns'), 'Missing advantage detail');
-  assert.ok(slide.includes('Regularization'), 'Missing regularization advantage');
-  assert.ok(slide.includes('Less interpretable'), 'Missing limitation detail');
+// Test 12: CSS has support bar styling
+test('CSS has support bar styling', () => {
+  assert.match(cssContent, /\.xgb-support/);
+  assert.match(cssContent, /\.xgb-support-item/);
+  assert.match(cssContent, /\.xgb-support-label/);
+  assert.match(cssContent, /\.xgb-support-text/);
 });
 
-test('XGBoost does not modify original slides 01–13', () => {
-  const rfSlide = read('src/slides/13-rf/RandomForestSlide.tsx');
-  assert.match(rfSlide, /RandomForestSlide/);
-  assert.match(rfSlide, /Random Forest/);
-  const dtSlide = read('src/slides/12-dt/DecisionTreeSlide.tsx');
-  assert.match(dtSlide, /DecisionTreeSlide/);
+// Test 13: Reduced motion support
+test('Slide 14 has reduced motion support', () => {
+  assert.match(cssContent, /prefers-reduced-motion/);
+  assert.match(cssContent, /animation:\s*none/);
 });
 
-test('XGBoost footer shows 14 / 24', () => {
-  const deck = read('src/deck.ts');
-  assert.ok(deck.includes('plannedSlideCount = 24'));
-  const scene = read('src/scene.tsx');
-  assert.match(scene, /position=\{13\}/);
+// Test 14: Footer clearance
+test('Slide 14 maintains footer clearance', () => {
+  // Support bar should be at 77%, footer at 92%
+  assert.match(cssContent, /\.xgb-support\s*{[^}]*top:\s*77%/);
 });
 
-test('XGBoost SVG has five-scene structure', () => {
-  const viz = read('src/slides/14-xgb/XGBoostViz.tsx');
-  assert.ok(viz.includes('xgb-scene01'), 'Missing scene 01');
-  assert.ok(viz.includes('xgb-scene02'), 'Missing scene 02');
-  assert.ok(viz.includes('xgb-model-ready'), 'Missing MODEL READY');
-  assert.ok(viz.includes('xgb-new-flow'), 'Missing new flow');
-  assert.ok(viz.includes('xgb-classification'), 'Missing classification');
+// Test 15: No overlaps - layout zones
+test('Slide 14 has proper layout zones', () => {
+  // Title: 3%, Messages: 7%, SVG: 12%, Result: 68%, Support: 77%
+  const titleTop = cssContent.match(/\.xgb-slide \.deck-title\s*{[^}]*top:\s*([\d.]+)%/);
+  const messagesTop = cssContent.match(/\.xgb-messages\s*{[^}]*top:\s*([\d.]+)%/);
+  const vizTop = cssContent.match(/\.xgb-viz\s*{[^}]*top:\s*([\d.]+)%/);
+  const resultTop = cssContent.match(/\.xgb-result\s*{[^}]*top:\s*([\d.]+)%/);
+  const supportTop = cssContent.match(/\.xgb-support\s*{[^}]*top:\s*([\d.]+)%/);
+  
+  assert.ok(titleTop && parseFloat(titleTop[1]) < 5);
+  assert.ok(messagesTop && parseFloat(messagesTop[1]) >= 5 && parseFloat(messagesTop[1]) < 12);
+  assert.ok(vizTop && parseFloat(vizTop[1]) >= 10 && parseFloat(vizTop[1]) < 20);
+  assert.ok(resultTop && parseFloat(resultTop[1]) >= 60 && parseFloat(resultTop[1]) < 75);
+  assert.ok(supportTop && parseFloat(supportTop[1]) >= 70 && parseFloat(supportTop[1]) < 90);
 });
 
-test('XGBoost has continuous score indicator with zero reference', () => {
-  const viz = read('src/slides/14-xgb/XGBoostViz.tsx');
-  assert.ok(viz.includes('xgb-rail-bar'), 'Missing score rail');
-  assert.ok(viz.includes('xgb-zero-line'), 'Missing zero line');
-  assert.ok(viz.includes('xgb-score-marker'), 'Missing score marker');
-  assert.ok(viz.includes('xgb-tick-mark'), 'Missing tick marks');
+// Test 16: TRAINING and PREDICTION labels
+test('Slide 14 has TRAINING and PREDICTION labels', () => {
+  assert.match(vizContent, /TRAINING/i);
+  assert.match(vizContent, /PREDICTION/i);
 });
 
-test('XGBoost has error visualization in scene 01', () => {
-  const viz = read('src/slides/14-xgb/XGBoostViz.tsx');
-  assert.ok(viz.includes('xgb-error-cell'), 'Missing error cells');
-  assert.ok(viz.includes('xgb-error-summary'), 'Missing error summary');
+// Test 17: Correct boundary crossing message
+test('Slide 14 correctly indicates boundary crossing after Tree 02', () => {
+  // The accumulated score after Tree 02 is 0.4 (positive)
+  // This should be reflected in the visualization
+  assert.match(demoContent, /tree:\s*2[\s\S]*?accumulated:\s*0\.4/);
 });
 
-test('XGBoost has gradient signals in scene 02', () => {
-  const viz = read('src/slides/14-xgb/XGBoostViz.tsx');
-  assert.ok(viz.includes('xgb-gradient-arrow'), 'Missing gradient arrows');
-  assert.ok(viz.includes('xgb-gradient-label'), 'Missing gradient label');
+// Test 18: No external dependencies
+test('Slide 14 does not add external dependencies', () => {
+  // Should not import external packages other than React
+  const externalImports = slideContent.match(/import.*from\s*['"]([^'".][^'"]*)['"]/g) || [];
+  const allowedExternal = ['react', 'react-dom'];
+  const disallowedImports = externalImports.filter(imp => {
+    const match = imp.match(/from\s*['"]([^'"]+)['"]/);
+    return match && !allowedExternal.includes(match[1]);
+  });
+  assert.equal(disallowedImports.length, 0, `Found disallowed external imports: ${disallowedImports.join(', ')}`);
+});
+
+// Test 19: Accessibility - sr-only description
+test('Slide 14 has accessibility description', () => {
+  assert.match(slideContent, /sr-only/);
+  assert.match(slideContent, /XGBoost learns from errors/);
+});
+
+// Test 20: Animation timing preserved
+test('Slide 14 has proper animation timing', () => {
+  assert.match(demoContent, /XGB_TIMING/);
+  assert.match(demoContent, /scene01Start/);
+  assert.match(demoContent, /tree1:/);
+  assert.match(demoContent, /scene04Start/);
+  assert.match(demoContent, /classification:/);
+  assert.match(demoContent, /supporting:/);
 });

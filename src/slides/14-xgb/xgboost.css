@@ -1,40 +1,99 @@
-/* ═══ Slide 14 — XGBoost "From Error to Detection" ═══════════════════
-   Complete layout rewrite: five-scene cinematic story with large central
-   visualization. No overlaps, footer clearance on all viewports.
+/* ═══ Slide 14 — XGBoost "From Error to Detection" — Final Refinement ═══
+   Minimal text, animation-driven storytelling. Large central visualization
+   occupies most of the slide. Three short messages guide the audience.
    
-   Layout zones (1440×810 design space):
-   - Title: 4-5% top, left-aligned
-   - Narration: 8-12% top, center-aligned, narrow (60% width)
-   - SVG visualization: 18-70% (large, central)
-   - Classification result: integrated in SVG at 60-65%
-   - Advantages: 75-82%, left 25%
-   - Limitations: 75-82%, right 25%
-   - Role strip: 85-90%, center 50%
-   - Footer: ~92-100%
+   Layout (1440×810 design space):
+   - Title: 3-6% (compact, top-left)
+   - Messages: 7-10% (top-center, minimal)
+   - SVG visualization: 12-68% (large, central, enlarged)
+   - Classification result: 68-73% (integrated in SVG)
+   - Support bar: 77-82% (single-line items, bottom)
+   - Footer: 92-100%
    
-   All elements have clear vertical separation.
-   ═══════════════════════════════════════════════════════════════════════ */
+   No overlaps, footer clearance on all viewports.
+   ═════════════════════════════════════════════════════════════════════════ */
 
-/* ── Slide root ─────────────────────────────────────────────────── */
 .xgb-slide {
   position: absolute;
   inset: 0;
 }
-.frame[data-slide="xgb"] .network-mesh {
-  opacity: 0.22;
-}
+
+/* Dim network background slightly for focus */
+.frame[data-slide="xgb"] .network-mesh { opacity: 0.22; }
+
+/* ─── Title ─────────────────────────────────────────────────────────── */
 .xgb-slide .deck-title {
-  top: 4%;
-  left: 4%;
+  top: 3%;
+  left: 3%;
+  max-width: 30%;
+}
+.xgb-slide .deck-title h2 {
+  font-size: 3.6cqw;
+  line-height: 1;
+  margin: 0.2cqw 0 0 0;
+}
+.xgb-slide .deck-title .eyebrow {
+  font-size: 0.95cqw;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  opacity: 0.85;
 }
 
-/* ── SVG visualization layer ────────────────────────────────────── */
+/* ─── Three Messages Strip ─────────────────────────────────────────── */
+.xgb-messages {
+  position: absolute;
+  top: 7%;
+  left: 25%;
+  right: 25%;
+  height: 3.5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.xgb-msg {
+  position: absolute;
+  font-family: 'Courier New', monospace;
+  font-size: 1.7cqw;
+  font-weight: 600;
+  color: #4a9eff;
+  text-align: center;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  text-shadow: 0 0 12px rgba(74, 158, 255, 0.5);
+}
+
+.slide[data-active="true"] .xgb-msg {
+  animation: xgb-msg-fade 0.6s ease-out forwards;
+  animation-delay: var(--xgb-msg-in, 0s);
+}
+
+.slide[data-active="true"] .xgb-msg:not(:last-child) {
+  animation: xgb-msg-fade 0.6s ease-out forwards,
+             xgb-msg-out 0.4s ease-in forwards;
+  animation-delay: var(--xgb-msg-in, 0s), var(--xgb-msg-out, 999s);
+}
+
+@keyframes xgb-msg-fade {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes xgb-msg-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* ─── SVG Visualization ─────────────────────────────────────────────── */
 .xgb-viz {
   position: absolute;
-  inset: 0;
+  top: 12%;
+  left: 0;
   width: 100%;
-  height: 100%;
-  pointer-events: none;
+  height: 56%;
 }
 
 /* Background aura */
@@ -42,44 +101,67 @@
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-aura {
-  animation: xgb-aura-in 1s ease 0.2s both;
-}
-@keyframes xgb-aura-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  animation: xgb-fade 1.2s ease 0.3s forwards;
 }
 
-/* ── Scene 01: Error Matrix ─────────────────────────────────────── */
-.xgb-scene01 {
+/* ─── Scene containers ─────────────────────────────────────────────── */
+.xgb-scene01,
+.xgb-scene02,
+.xgb-scene04,
+.xgb-scene05 {
   opacity: 0;
 }
+
 .slide[data-active="true"] .xgb-scene01 {
-  animation: xgb-fade-in 0.5s ease var(--at) both;
+  animation: xgb-fade 0.5s ease forwards;
+  animation-delay: var(--at, 0s);
+}
+.slide[data-active="true"] .xgb-scene02 {
+  animation: xgb-fade 0.5s ease forwards;
+  animation-delay: var(--at, 0s);
+}
+.slide[data-active="true"] .xgb-scene04 {
+  animation: xgb-fade 0.5s ease forwards;
+  animation-delay: var(--at, 0s);
+}
+.slide[data-active="true"] .xgb-scene05 {
+  animation: xgb-fade 0.5s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
+/* ─── Scene labels ─────────────────────────────────────────────────── */
 .xgb-scene-label {
-  fill: #8ab4d0;
-  font: 600 10px "Courier New", monospace;
-  letter-spacing: 0.06em;
+  fill: #4a9eff;
+  font: 600 11px "Courier New", monospace;
+  letter-spacing: 0.08em;
+  opacity: 0;
+}
+.slide[data-active="true"] .xgb-scene-label {
+  animation: xgb-fade 0.4s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
+/* ─── Error Matrix (Scene 01) ──────────────────────────────────────── */
 .xgb-error-cell rect {
   opacity: 0;
+  stroke-width: 1.5;
 }
-.slide[data-active="true"] .xgb-error-cell rect {
-  animation: xgb-fade-in 0.3s ease var(--at) both;
-}
-
 .xgb-error-cell .xgb-error {
   fill: #3a1a1a;
   stroke: #f59e42;
-  stroke-width: 1.5;
 }
-
 .xgb-error-cell .xgb-correct {
   fill: #1a3a2e;
   stroke: #59e6c7;
   stroke-width: 1;
+}
+.slide[data-active="true"] .xgb-error-cell rect {
+  animation: xgb-cell-appear 0.3s ease forwards;
+  animation-delay: var(--at, 0s);
+}
+@keyframes xgb-cell-appear {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 .xgb-error-mark {
@@ -88,7 +170,8 @@
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-error-mark {
-  animation: xgb-pop 0.3s ease var(--at) both;
+  animation: xgb-fade 0.3s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
 .xgb-error-summary {
@@ -97,27 +180,22 @@
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-error-summary {
-  animation: xgb-fade-in 0.4s ease var(--at) both;
+  animation: xgb-fade 0.4s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
-/* ── Scene 02: Gradient Signals ─────────────────────────────────── */
-.xgb-scene02 {
-  opacity: 0;
-}
-.slide[data-active="true"] .xgb-scene02 {
-  animation: xgb-fade-in 0.4s ease var(--at) both;
-}
-
+/* ─── Gradient Signals (Scene 02) ─────────────────────────────────── */
 .xgb-gradient-arrow {
   fill: none;
   stroke: #f59e42;
-  stroke-width: 2;
+  stroke-width: 2.5;
   stroke-dasharray: 6 4;
-  stroke-dashoffset: 1;
+  stroke-dashoffset: 100;
   opacity: 0.7;
 }
 .slide[data-active="true"] .xgb-gradient-arrow {
-  animation: xgb-draw 0.5s ease var(--at) both;
+  animation: xgb-draw 0.6s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
 .xgb-gradient-label {
@@ -127,10 +205,11 @@
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-gradient-label {
-  animation: xgb-fade-in 0.3s ease var(--at) both;
+  animation: xgb-fade 0.3s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
-/* ── Tree elements ──────────────────────────────────────────────── */
+/* ─── Tree Elements (Scene 03) ────────────────────────────────────── */
 .xgb-stem {
   stroke: #4bdcf5;
   stroke-width: 1.5;
@@ -139,7 +218,8 @@
   stroke-dashoffset: 1;
 }
 .slide[data-active="true"] .xgb-stem {
-  animation: xgb-draw 0.3s ease var(--at) both;
+  animation: xgb-draw-path 0.3s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
 .xgb-pulse-line {
@@ -150,7 +230,8 @@
   stroke-dashoffset: 1;
 }
 .slide[data-active="true"] .xgb-pulse-line {
-  animation: xgb-draw 0.4s ease var(--at) both;
+  animation: xgb-draw-path 0.4s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
 .xgb-connector {
@@ -160,7 +241,8 @@
   stroke-dashoffset: 1;
 }
 .slide[data-active="true"] .xgb-connector {
-  animation: xgb-draw 0.4s ease var(--at) both;
+  animation: xgb-draw-path 0.4s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
 .xgb-arrow {
@@ -168,14 +250,16 @@
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-arrow {
-  animation: xgb-fade-in 0.2s ease var(--at) both;
+  animation: xgb-fade 0.2s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
 .xgb-tree {
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-tree {
-  animation: xgb-fade-in 0.4s ease var(--at) both;
+  animation: xgb-fade 0.4s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
 .xgb-branch {
@@ -186,7 +270,8 @@
   stroke-dashoffset: 1;
 }
 .slide[data-active="true"] .xgb-branch {
-  animation: xgb-draw 0.35s ease var(--at) both;
+  animation: xgb-draw-path 0.35s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
 .xgb-node {
@@ -196,7 +281,8 @@
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-node {
-  animation: xgb-pop 0.2s ease var(--at) both;
+  animation: xgb-pop 0.2s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
 .xgb-leaf {
@@ -206,7 +292,8 @@
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-leaf {
-  animation: xgb-pop 0.2s ease var(--at) both;
+  animation: xgb-pop 0.2s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
 .xgb-tree-label {
@@ -216,7 +303,8 @@
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-tree-label {
-  animation: xgb-fade-in 0.3s ease var(--at) both;
+  animation: xgb-fade 0.3s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
 .xgb-contrib {
@@ -232,17 +320,11 @@
   font: 600 10px "Courier New", monospace;
 }
 .slide[data-active="true"] .xgb-contrib {
-  animation: xgb-pop-in 0.25s ease var(--at) both;
+  animation: xgb-pop-in 0.25s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
-/* ── Scene 04: MODEL READY ──────────────────────────────────────── */
-.xgb-scene04 {
-  opacity: 0;
-}
-.slide[data-active="true"] .xgb-scene04 {
-  animation: xgb-fade-in 0.4s ease var(--at) both;
-}
-
+/* ─── MODEL READY (Scene 04) ──────────────────────────────────────── */
 .xgb-model-ready {
   opacity: 0;
 }
@@ -257,7 +339,8 @@
   letter-spacing: 0.08em;
 }
 .slide[data-active="true"] .xgb-model-ready {
-  animation: xgb-pop-in 0.4s ease var(--at) both;
+  animation: xgb-pop-in 0.4s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
 .xgb-new-flow {
@@ -268,7 +351,8 @@
   filter: drop-shadow(0 0 4px #f59e42);
 }
 .slide[data-active="true"] .xgb-new-flow {
-  animation: xgb-fade-in 0.3s ease var(--at) both;
+  animation: xgb-fade 0.3s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
 .xgb-flow-label {
@@ -284,23 +368,18 @@
   stroke-dashoffset: 1;
 }
 .slide[data-active="true"] .xgb-flow-path {
-  animation: xgb-draw 0.4s ease var(--at) both;
+  animation: xgb-draw-path 0.4s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
-/* ── Scene 05: Score Indicator ──────────────────────────────────── */
-.xgb-scene05 {
-  opacity: 0;
-}
-.slide[data-active="true"] .xgb-scene05 {
-  animation: xgb-fade-in 0.4s ease var(--at) both;
-}
-
+/* ─── Score Indicator (Scene 05) ──────────────────────────────────── */
 .xgb-rail-bar {
   fill: #1e3a56;
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-rail-bar {
-  animation: xgb-fade-in 0.3s ease var(--at) both;
+  animation: xgb-fade 0.3s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
 .xgb-zero-line {
@@ -310,7 +389,8 @@
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-zero-line {
-  animation: xgb-fade-in 0.25s ease var(--at) both;
+  animation: xgb-fade 0.25s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
 .xgb-zero-label {
@@ -319,7 +399,8 @@
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-zero-label {
-  animation: xgb-fade-in 0.25s ease var(--at) both;
+  animation: xgb-fade 0.25s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
 .xgb-tick-mark {
@@ -334,7 +415,8 @@
   font: 600 9px "Courier New", monospace;
 }
 .slide[data-active="true"] .xgb-tick-mark {
-  animation: xgb-fade-in 0.25s ease var(--at) both;
+  animation: xgb-fade 0.25s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
 .xgb-score-marker {
@@ -343,14 +425,16 @@
   filter: drop-shadow(0 0 3px #f59e42);
 }
 .slide[data-active="true"] .xgb-score-marker {
-  animation: xgb-pop 0.25s ease var(--at) both;
+  animation: xgb-pop 0.25s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
 .xgb-marker-step {
   fill: #f59e42;
 }
 .slide[data-active="true"] .xgb-marker-step {
-  animation: xgb-marker-seq 0.25s ease var(--at) both;
+  animation: xgb-marker-seq 0.25s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 @keyframes xgb-marker-seq {
   0% { opacity: 0; }
@@ -371,7 +455,8 @@
   opacity: 0.7;
 }
 .slide[data-active="true"] .xgb-rail-segment {
-  animation: xgb-draw 0.35s ease var(--at) both;
+  animation: xgb-draw-path 0.35s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
 /* Classification result */
@@ -391,18 +476,19 @@
   font: 700 16px "Courier New", monospace;
 }
 .slide[data-active="true"] .xgb-classification {
-  animation: xgb-classification-reveal 0.5s ease var(--at) both;
+  animation: xgb-classification-reveal 0.5s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 @keyframes xgb-classification-reveal {
   from { opacity: 0; transform: scale(0.8); }
   to { opacity: 1; transform: scale(1); }
 }
 
-/* ── Shared keyframes ───────────────────────────────────────────── */
-@keyframes xgb-draw {
+/* ─── Shared Keyframes ────────────────────────────────────────────── */
+@keyframes xgb-draw-path {
   to { stroke-dashoffset: 0; }
 }
-@keyframes xgb-fade-in {
+@keyframes xgb-fade {
   from { opacity: 0; }
   to { opacity: 1; }
 }
@@ -415,59 +501,7 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ── Narration strip (top-center, narrow) ───────────────────────── */
-.xgb-narration {
-  position: absolute;
-  top: 8%;
-  left: 20%;
-  width: 60%;
-  height: 6%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  pointer-events: none;
-}
-.xgb-cap {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4cqw;
-  color: #c9dfec;
-  font: 500 1.2cqw/1.12 Arial, sans-serif;
-  opacity: 0;
-  text-align: center;
-}
-.xgb-cap b {
-  flex-shrink: 0;
-  font: 600 0.7cqw/1 "Courier New", monospace;
-  color: #4bdcf5;
-  background: #0b1c2e;
-  border: 1px solid #2e6080;
-  border-radius: 0.2cqw;
-  padding: 0.1cqw 0.25cqw;
-}
-.slide[data-active="true"] .xgb-cap {
-  animation: xgb-cap-seq 0.3s ease var(--xgb-cap-in) both;
-}
-.slide[data-active="true"] .xgb-cap:last-child {
-  animation-fill-mode: both;
-}
-.slide[data-active="true"] .xgb-cap:not(:last-child) {
-  animation: xgb-cap-seq 0.3s ease var(--xgb-cap-in) both,
-             xgb-cap-out 0.2s ease var(--xgb-cap-out) both;
-}
-@keyframes xgb-cap-seq {
-  from { opacity: 0; transform: translateY(2px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes xgb-cap-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-
-/* ── Final classification result (compact) ──────────────────────── */
+/* ─── Classification Result (HTML overlay) ────────────────────────── */
 .xgb-result {
   position: absolute;
   left: 15%;
@@ -480,7 +514,8 @@
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-result {
-  animation: xgb-result-reveal 0.4s ease var(--at) both;
+  animation: xgb-result-reveal 0.4s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 @keyframes xgb-result-reveal {
   from { opacity: 0; transform: translateY(4px); }
@@ -542,110 +577,125 @@
   opacity: 0;
 }
 .slide[data-active="true"] .xgb-demo-note {
-  animation: xgb-fade-in 0.3s ease var(--at) both;
+  animation: xgb-fade 0.3s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
-/* ── Advantages and Limitations (bottom, no overlap) ────────────── */
-.xgb-comparison {
+/* ─── Support Bar ─────────────────────────────────────────────────── */
+.xgb-support {
   position: absolute;
-  top: 75%;
-  width: 22%;
-  padding: 0.25cqw 0.35cqw;
-  background: #0b1929;
-  border: 1px solid #2e6080;
-  border-radius: 0.3cqw;
+  top: 77%;
+  left: 15%;
+  right: 15%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5cqw;
+  padding: 0.6cqw 1.5cqw;
+  background: rgba(10, 14, 39, 0.6);
+  border: 1px solid rgba(74, 158, 255, 0.2);
+  border-radius: 0.4cqw;
   opacity: 0;
-  box-sizing: border-box;
+  pointer-events: none;
 }
-.xgb-advantages {
-  left: 5%;
-}
-.xgb-limitations {
-  right: 5%;
-}
-.xgb-comparison h4 {
-  font: 600 0.85cqw/1.05 Arial, sans-serif;
-  color: #4bdcf5;
-  margin: 0 0 0.08cqw;
-}
-.xgb-comparison li {
-  font: 400 0.75cqw/1.12 Arial, sans-serif;
-  color: #c9dfec;
-  margin: 0 0 0.03cqw;
-}
-.xgb-comparison ul {
-  margin: 0;
-  padding-left: 0.7cqw;
-  list-style: disc;
-}
-.slide[data-active="true"] .xgb-comparison {
-  animation: xgb-fade-in 0.3s ease var(--at) both;
+.slide[data-active="true"] .xgb-support {
+  animation: xgb-fade 0.5s ease forwards;
+  animation-delay: var(--at, 0s);
 }
 
-/* ── Role in X-IDS (bottom-center, above footer) ────────────────── */
-.xgb-role {
-  position: absolute;
-  left: 30%;
-  right: 30%;
-  top: 85%;
+.xgb-support-item {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5cqw;
-  padding: 0.3cqw 0.7cqw;
-  background: #0b1929;
-  border: 1px solid #f59e42;
-  border-radius: 0.35cqw;
-  opacity: 0;
-}
-.xgb-role-tag {
-  font: 600 0.65cqw/1 "Courier New", monospace;
-  color: #f59e42;
-  letter-spacing: 0.04em;
-  flex-shrink: 0;
-}
-.xgb-role p {
-  font: 500 0.85cqw/1.12 Arial, sans-serif;
-  color: #ffe0a5;
-  margin: 0;
-}
-.slide[data-active="true"] .xgb-role {
-  animation: xgb-fade-in 0.35s ease var(--at) both;
+  gap: 0.4cqw;
+  font-family: 'Courier New', monospace;
+  font-size: 1cqw;
 }
 
-/* ── Reduced motion: complete final state ───────────────────────── */
+.xgb-support-label {
+  font-weight: 600;
+  color: #4a9eff;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.9cqw;
+}
+
+.xgb-support-text {
+  color: #ccc;
+  font-weight: 500;
+  font-family: Arial, sans-serif;
+}
+
+.xgb-support-role .xgb-support-text {
+  color: #ffa500;
+  font-weight: 700;
+  font-size: 1.1cqw;
+}
+
+/* ─── Reduced Motion ─────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .xgb-slide * {
     animation: none !important;
+    transition: none !important;
+  }
+  
+  .xgb-slide .xgb-msg,
+  .xgb-slide .xgb-result,
+  .xgb-slide .xgb-support,
+  .xgb-slide .xgb-demo-note,
+  .xgb-slide .xgb-error-cell rect,
+  .xgb-slide .xgb-error-mark,
+  .xgb-slide .xgb-tree,
+  .xgb-slide .xgb-branch,
+  .xgb-slide .xgb-node,
+  .xgb-slide .xgb-leaf,
+  .xgb-slide .xgb-contrib,
+  .xgb-slide .xgb-rail-bar,
+  .xgb-slide .xgb-zero-line,
+  .xgb-slide .xgb-score-marker,
+  .xgb-slide .xgb-model-ready,
+  .xgb-slide .xgb-classification {
     opacity: 1 !important;
     transform: none !important;
     stroke-dashoffset: 0 !important;
   }
-  .xgb-slide .xgb-new-flow circle,
-  .xgb-slide .xgb-flow-path,
-  .xgb-slide .xgb-marker-step {
+  
+  .xgb-slide .xgb-msg:not(:last-child) {
     opacity: 0 !important;
-  }
-  .xgb-slide .xgb-cap {
-    opacity: 0 !important;
-  }
-  .xgb-slide .xgb-cap:last-child {
-    opacity: 1 !important;
   }
 }
 
-/* ── Mobile landscape (844×390) ─────────────────────────────────── */
+/* ─── Responsive ─────────────────────────────────────────────────── */
+@media (max-aspect-ratio: 16/9) {
+  .xgb-slide .deck-title {
+    max-width: 38%;
+  }
+  
+  .xgb-messages {
+    left: 18%;
+    right: 18%;
+  }
+  
+  .xgb-support {
+    left: 8%;
+    right: 8%;
+    gap: 1.8cqw;
+    padding: 0.5cqw 1cqw;
+  }
+  
+  .xgb-support-item {
+    font-size: 0.95cqw;
+  }
+}
+
+/* ─── Mobile Landscape ───────────────────────────────────────────── */
 @media (max-width: 950px) and (orientation: landscape) {
-  .xgb-narration {
-    width: 70%;
+  .xgb-messages {
     left: 15%;
-    top: 9%;
+    right: 15%;
+    top: 8%;
   }
-  .xgb-cap {
-    font-size: max(9px, 1.1cqw);
-  }
-  .xgb-cap b {
-    font-size: max(7px, 0.65cqw);
+  .xgb-msg {
+    font-size: max(11px, 1.5cqw);
   }
 
   .xgb-result {
@@ -661,28 +711,17 @@
     font-size: max(7px, 0.85cqw);
   }
 
-  .xgb-comparison {
-    top: 76%;
-    width: 24%;
-    padding: 0.2cqw 0.3cqw;
+  .xgb-support {
+    top: 78%;
+    left: 8%;
+    right: 8%;
+    gap: 1.5cqw;
+    padding: 0.5cqw 0.8cqw;
   }
-  .xgb-comparison h4 {
-    font-size: max(7px, 0.8cqw);
+  .xgb-support-item {
+    font-size: max(8px, 0.95cqw);
   }
-  .xgb-comparison li {
-    font-size: max(6px, 0.7cqw);
-  }
-
-  .xgb-role {
-    top: 86%;
-    left: 25%;
-    right: 25%;
-    padding: 0.25cqw 0.5cqw;
-  }
-  .xgb-role p {
-    font-size: max(7px, 0.8cqw);
-  }
-  .xgb-role-tag {
-    font-size: max(6px, 0.6cqw);
+  .xgb-support-label {
+    font-size: max(7px, 0.85cqw);
   }
 }
