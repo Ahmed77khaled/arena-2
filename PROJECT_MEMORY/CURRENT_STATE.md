@@ -52,7 +52,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | D1 — visual audit | 78/78 evidence captured; contact sheets and targeted full-size review complete; S11 mobile correction passed 6/6; S13 copy removal and D1-F02 passed 8/8; wordmark/S13 layout verified 8/8; personal approval remains separate |
 | D2 — scientific content | Document-supported corrections deployed, 60/60 each; browser QA 6/6, 78 captures; notebook-dependent verification open |
 | Latest user refinement — S02/S05/S06/S09/S12/S13 | Final retry 6/6, 78 captures; handoff 988/991ms; 61/61 ChatGPT, 62/62 Arena |
-| D3 — motion audit | Live evidence collection started, six cases, 78 slide states expected |
+| D3 — motion audit | 60/60 completed in-slide checks passed; first run failed opening test assumption, corrected QA retry in progress |
 | D4–D6 — navigation/performance/backup | Pending |
 | First 13 approval (target ≥90% user satisfaction) | Not yet approved |
 | S14–S24 | Locked pending approval |
