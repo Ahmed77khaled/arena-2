@@ -388,3 +388,7 @@ E2 read-only validation complete; E3 precise correction proposal prepared in SCI
 ## 2026-12-09 — E4-A approved
 
 User explicitly approves starting E4 batch A (S08, S09, S11, S13). Preserve layout/animation, exact numeric values, and all other slides. Implement ChatGPT variant only from fb0f51b, review actual source and update affected regression assertions; isolated QA before integration/deployment. Batch B remains subsequent review, Arena independent S14 handoff pending, no direct Arena edits or S15. Original ML read-only.
+
+## 2026-12-09 — E4-A scoped source implementation
+
+E4-A scoped implementation committed on chatgpt/e4-a-scientific-corrections at 3afc73d1cd7e5fd0808ba387a171c01181a92599, parent fb0f51b. All five file contents read-back verified. S08 clean per CSV then select/merge 85 columns, source total label, unchanged removal counts/timing; S09 source columns label and editorial grouping comment, identical donut proportions; S11 model-specific input/label handling and shared stratified test wording; S13 illustrative vote with probability aggregation explanation, accessible disclaimer. Two new static tests appended to qa/test09.cjs, not executed yet. No CSS or timing edits, no main/ChatGPT canonical branch/preview/Arena/ML modifications. Layout for longer labels not yet browser verified. Next: isolated Codex local build and browser QA; no integration until independently checked. Batch B remains pending, S15 locked.

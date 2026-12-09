@@ -26,12 +26,13 @@
   "current_phase": "E",
   "last_task": {
     "id": "E4_A_SCIENTIFIC_CORRECTIONS",
-    "status": "authorized_in_progress"
+    "status": "committed_qa_pending",
+    "source_sha": "3afc73d1cd7e5fd0808ba387a171c01181a92599"
   },
   "next_candidate": {
-    "id": "E4_A_IMPLEMENT_AND_QA",
+    "id": "E4_A_QA",
     "status": "authorized",
-    "description": "User explicitly approves starting E4 batch A (S08, S09, S11, S13). Preserve layout/animation, exact numeric values, and all other slides. Implement ChatGPT variant only from fb0f51b, review actual source and update affected regression assertions; isolated QA before integration/deployment. Batch B remains subsequent review, Arena independent S14 handoff pending, no direct Arena edits or S15. Original ML read-only."
+    "description": "Run isolated QA on exact E4-A commit; verify build, regression and desktop/mobile text fit and animation. Codex local browser suitable. Integrate only after independent review. No batch B/S15/Arena edits."
   },
   "open_browser_qa": [
     {
@@ -788,14 +789,14 @@
   },
   "scientific_audit": {
     "decision": "D-45",
-    "status": "E4_A_authorized_in_progress",
+    "status": "E4_A_committed_qa_pending",
     "scope": "S01–14 both variants, read-only",
     "source_refs": {
       "chatgpt": "fb0f51bcc912f77a03a976edcae85ec4720312e9",
       "arena": "11ffeb515b207154a11bbc0770ce4f26fc38e267",
       "ml": "b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2"
     },
-    "no_source_edits": true,
+    "no_source_edits": false,
     "requires_approval_before_corrections": true,
     "report": "PROJECT_MEMORY/SCIENTIFIC_AUDIT_E1.md",
     "slide_counts": {
@@ -850,7 +851,7 @@
         "S14"
       ]
     },
-    "source_edits": false,
+    "source_edits": true,
     "batch_A": {
       "approved": true,
       "base": "fb0f51bcc912f77a03a976edcae85ec4720312e9",
@@ -861,7 +862,13 @@
         "S13"
       ],
       "scope": "ChatGPT only; isolated QA before integration",
-      "status": "authorized"
+      "status": "committed_qa_pending",
+      "branch": "chatgpt/e4-a-scientific-corrections",
+      "sha": "3afc73d1cd7e5fd0808ba387a171c01181a92599",
+      "files_verified": 5,
+      "new_static_tests": 2,
+      "build_status": "not_run",
+      "browser_status": "not_run"
     }
   }
 }
