@@ -53,8 +53,9 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | D2 — scientific content | Document-supported corrections deployed, 60/60 each; browser QA 6/6, 78 captures; notebook-dependent verification open |
 | Latest user refinement — S02/S05/S06/S09/S12/S13 | Final retry 6/6, 78 captures; handoff 988/991ms; 61/61 ChatGPT, 62/62 Arena |
 | D3 — motion audit | Corrected retry passed 6/6, 78/78 states, 72/72 in-slide checks |
-| D4 — navigation/transition audit | Started; six cases queued |
-| D5–D6 — performance/backup | Pending |
+| D4 — navigation/transition audit | Passed 6/6, 744/744 assertions, 178 transitions; morph 991–999ms |
+| D5 — performance audit | Started; six sequential browser cases, metrics pending |
+| D6 — backup | Pending |
 | First 13 approval (target ≥90% user satisfaction) | Not yet approved |
 | S14–S24 | Locked pending approval |
 | Whole-deck review and rehearsal | Pending |
