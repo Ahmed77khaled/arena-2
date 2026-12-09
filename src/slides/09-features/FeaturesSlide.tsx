@@ -22,7 +22,7 @@ const GROUPS: { name: string; n: number }[] = [
 const EXCLUDED = ["id", "Flow ID", "Src IP", "Dst IP", "Timestamp", "Attempted Category"];
 
 /* Donut geometry (1440×810 frame). */
-const CX = 980;
+const CX = 956;
 const CY = 430;
 const R = 165;
 const LABEL_R = 212;

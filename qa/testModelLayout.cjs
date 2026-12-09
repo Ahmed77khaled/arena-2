@@ -57,7 +57,7 @@ test('C12-02 increases root label and all four structural callouts while preserv
 test('S12 places the comparison cards in the requested lower independent side lanes', () => {
   const slide=read('DecisionTreeSlide.tsx');
   const cards=[...slide.matchAll(/className="dt-panel dt-comparison dt-(advantages|limitations) reveal" style=\{\{ \.\.\.at\(3\.0\), left: pctX\((\d+)\), top: pctY\((\d+)\), width: pctX\((\d+)\) \}\}/g)].map(([,kind,x,y,w])=>({kind,x:+x,y:+y,w:+w}));
-  assert.deepEqual(cards,[{kind:'advantages',x:40,y:418,w:256},{kind:'limitations',x:1142,y:392,w:256}]);
+  assert.deepEqual(cards,[{kind:'advantages',x:24,y:386,w:256},{kind:'limitations',x:1158,y:350,w:256}]);
   assert.equal(cards[0].w,cards[1].w);
   assert.ok(cards[1].x+cards[1].w<1440);
   assert.ok(cards[0].x+cards[0].w < 445-26);
@@ -82,8 +82,8 @@ test('C12-04 keeps subtitle and decision callout in separate lanes and preserves
   assert.match(slide,/One Tree\. One Decision\./);
   assert.match(slide,/top: pctY\(285\), width: pctX\(240\), maxWidth: "none"/);
   assert.match(slide,/<span className="dt-decision-name">Decision Nodes<\/span>\s*<span className="dt-decision-detail">Ask Yes\/No questions<\/span>/);
-  assert.match(slide,/left: pctX\(40\), top: pctY\(418\), width: pctX\(256\)/);
-  assert.match(slide,/left: pctX\(1142\), top: pctY\(392\), width: pctX\(256\)/);
+  assert.match(slide,/left: pctX\(24\), top: pctY\(386\), width: pctX\(256\)/);
+  assert.match(slide,/left: pctX\(1158\), top: pctY\(350\), width: pctX\(256\)/);
   assert.match(slide,/left: pctX\(990\), top: pctY\(580\), width: pctX\(360\)/);
   assert.match(slide,/RST Flag Count &gt; 0\?/);
   assert.match(slide,/Bwd Packet Length Max &gt; threshold\?/);
@@ -199,8 +199,23 @@ test('approved compact takeaways and one-second architecture handoff preserve mo
   assert.match(source('shared/styles/architecture-morph.css'),/--arch-handoff: 1.05s/);
   assert.match(source('shared/styles/architecture-morph.css'),/arch-handoff-travel .95s/);
   assert.ok(source('slides/09-features/FeaturesSlide.tsx').includes('84 numeric inputs; no model-based feature selection. Exclusions help reduce leakage risk.'));
-  assert.ok(source('shared/styles/analytical-polish.css').includes('left: 10%; right: 10%; text-align: center'));
+  assert.ok(source('shared/styles/analytical-polish.css').includes('width: fit-content; max-width: 90.4%; margin-inline: auto; text-align: center'));
   assert.ok(source('shared/styles/projector-layout-b.css').includes('left: 14%; right: 14%; box-sizing: border-box; text-align: center'));
   assert.ok(source('slides/02-team/teamDisplay.ts').includes('Aya Mosleh'));
   assert.ok(source('deck.ts').includes('Aya Ahmed Mosleh'));
+});
+
+test('D48 preserves the 84-feature chart and matches the held-out wire thickness', () => {
+  const source=p=>readFileSync(join(__dirname,'../src',p),'utf8');
+  const fx=source('slides/09-features/FeaturesSlide.tsx');
+  const css=source('shared/styles/analytical-polish.css');
+  const ml=source('slides/11-ml-approach/MLApproachSlide.tsx');
+  assert.match(fx,/const CX = 956;/);
+  assert.match(fx,/const R = 165;/);
+  assert.ok(fx.includes('84 NUMERIC FEATURES · 9 GROUPS'));
+  assert.match(css,/\.fx-group-heading \{[^}]*top:25\.5%/);
+  const width=kind=>Number(css.match(new RegExp('ml-b-wire\\[data-kind="'+kind+'"\\] \\{[^}]*stroke-width:([\\d.]+)'))?.[1]);
+  assert.equal(width('train'),5);
+  assert.equal(width('test'),width('train'));
+  assert.ok(ml.includes('80% TRAIN')&&ml.includes('20% TEST')&&ml.includes('M625 590H1242V506'));
 });

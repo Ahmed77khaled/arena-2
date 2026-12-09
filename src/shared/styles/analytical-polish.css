@@ -16,8 +16,8 @@
 .frame .fx-panel-excluded p { font-size:1.16cqw; }
 .frame .fx-panel-target { top:65.3%; height:11.4%; border-color:#937acb; border-left-color:#c5a7ff; display:flex; align-items:center; gap:.95cqw; padding-right:6cqw; }
 .frame .fx-panel-target .fx-panel-number { color:#deceff; }
-.frame .fx-group-heading { position:absolute; left:52%; right:3.1%; top:28%; font:700 1.12cqw/1.1 "Courier New",monospace; letter-spacing:.025em; color:#a1f0ff; }
-.frame .fx-slide .fx-legend { display:grid; position:absolute; left:82.3%; right:3.1%; top:32%; grid-template-rows:repeat(9,2.7cqw); align-items:center; }
+.frame .fx-group-heading { position:absolute; left:52%; right:3.1%; top:25.5%; font:700 1.12cqw/1.1 "Courier New",monospace; letter-spacing:.025em; color:#a1f0ff; }
+.frame .fx-slide .fx-legend { display:grid; position:absolute; left:81.7%; right:3.7%; top:32%; grid-template-rows:repeat(9,2.7cqw); align-items:center; }
 .frame .fx-slide .fx-legend .fx-gpos { position:static; transform:none; text-align:left; width:auto; white-space:normal; font:500 1.18cqw/1.1 Arial,sans-serif; }
 .frame .fx-slide .fx-legend .fx-gpos > span { display:grid; grid-template-columns:.75cqw minmax(0,1fr) auto; align-items:center; gap:.38cqw; }
 .frame .fx-slide .fx-legend .fx-gpos b { text-align:right; font-size:1.24cqw; margin:0; color:#a1f0ff; }
@@ -58,7 +58,7 @@
 .frame .ml-b-test-label { position:absolute; color:#deceff; font:700 1.05cqw/1 "Courier New",monospace; }
 .frame .ml-b-wire { stroke:#9cb4ff; stroke-width:3; fill:none; stroke-linejoin:round; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; opacity:0; }
 .frame .ml-b-wire[data-kind="train"] { stroke:#8aebff; stroke-width:5; }
-.frame .ml-b-wire[data-kind="test"] { stroke:#c5a7ff; stroke-width:2.5; }
+.frame .ml-b-wire[data-kind="test"] { stroke:#c5a7ff; stroke-width:5; }
 .frame .ml-canvas[data-active="true"] .ml-b-wire { animation:ml-b-wire-in .55s ease var(--at) both; }
 @keyframes ml-b-wire-in { from{stroke-dashoffset:1;opacity:0} to{stroke-dashoffset:0;opacity:1} }
 .frame .ml-slide .ml-summary-band { left:4.8%;right:4.8%;top:80.25%;bottom:13.1%;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:1.1cqw; }
@@ -107,4 +107,4 @@
 }
 
 /* User visual revision: compact, centered S09 takeaway. */
-.frame .fx-slide .fx-policy { left: 10%; right: 10%; text-align: center; box-sizing: border-box; padding: .5cqw .8cqw; }
+.frame .fx-slide .fx-policy { left: 0; right: 0; width: fit-content; max-width: 90.4%; margin-inline: auto; text-align: center; box-sizing: border-box; padding: .4cqw .65cqw; }

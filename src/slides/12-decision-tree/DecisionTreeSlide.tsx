@@ -50,15 +50,15 @@ export function DecisionTreeSlide({ active }: { active: boolean }) {
         Leaf Nodes — final class.
       </div>
 
-      {/* User revision: Decision Nodes above Advantages; Limitations shifted down and outward. */}
-      <div className="dt-panel dt-comparison dt-advantages reveal" style={{ ...at(3.0), left: pctX(40), top: pctY(418), width: pctX(256) }}>
+      {/* User revision: Decision Nodes above Advantages; D48 shifts both panels up/outward to clear the outer branches. */}
+      <div className="dt-panel dt-comparison dt-advantages reveal" style={{ ...at(3.0), left: pctX(24), top: pctY(386), width: pctX(256) }}>
         <h4>Advantages</h4>
         <ul>
           <li>Easy to follow.</li>
           <li>Shows why it chose a class.</li>
         </ul>
       </div>
-      <div className="dt-panel dt-comparison dt-limitations reveal" style={{ ...at(3.0), left: pctX(1142), top: pctY(392), width: pctX(256) }}>
+      <div className="dt-panel dt-comparison dt-limitations reveal" style={{ ...at(3.0), left: pctX(1158), top: pctY(350), width: pctX(256) }}>
         <h4>Limitations</h4>
         <ul>
           <li>Can memorise training data (overfit).</li>
