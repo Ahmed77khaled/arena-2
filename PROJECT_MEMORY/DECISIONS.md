@@ -38,9 +38,11 @@ The status of each decision matters. A meeting idea is not permission to impleme
 
 | D-24 | D1-F01: correct S11 mobile summary clearance and Arena SVG/card alignment; preserve scientific content, desktop and timing. | Implemented; browser QA 6/6 |
 
-| D-25 | Remove the four user-listed static S13 teaching sections and their descriptions in both variants. Retain separate comparison cards, diagram, voting, disclaimer, handoff, and distinct Arena narration. | Implemented in source; QA pending |
+| D-25 | Remove the four user-listed static S13 teaching sections and their descriptions in both variants. Retain separate comparison cards, diagram, voting, disclaimer, handoff, and distinct Arena narration. | Implemented; browser QA 8/8 |
 
-| D-26 | D1-F02: improve S10 landscape mobile chart labels, counts and footnote clearance without changing values, logarithmic scale or desktop. | Authorized |
+| D-26 | D1-F02: improve S10 landscape mobile chart labels, counts and footnote clearance without changing values, logarithmic scale or desktop. | Implemented; browser QA 8/8 |
+
+| D-27 | Defer notebook-dependent D2 verification; original PPTX is documentation, not proof of training code. User prioritizes removing shared top-left wordmark and rebalancing S13 after static text removal. Keep opening identity, remaining copy and animation; both variants separate. | Source committed; QA pending |
 
 ## Open decisions
 
