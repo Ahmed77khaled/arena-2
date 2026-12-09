@@ -68,10 +68,9 @@ export function XGBoostSlide({ active }: { active: boolean }) {
           </div>
         </div>
         <div className="xgb-result xgb-stage" style={at(9.05)}>
-          <span className="xgb-kicker">FINAL CLASS</span>
+          <span className="xgb-kicker">FINAL CLASS · HIGHEST SCORE</span>
           <strong className="xgb-class">{EXAMPLE_CLASS}</strong>
           <span className="xgb-result-score">BENIGN {signedScore(FINAL_SCORES.BENIGN)} · PORTSCAN {signedScore(FINAL_SCORES.PORTSCAN)}</span>
-          <small>Highest class score</small>
         </div>
       </div>
       <div className="xgb-disclaimer xgb-stage" style={at(5.4)}>Toy two-class scores · not probabilities or actual X-IDS results.</div>
