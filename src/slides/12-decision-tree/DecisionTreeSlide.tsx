@@ -50,8 +50,8 @@ export function DecisionTreeSlide({ active }: { active: boolean }) {
         Leaf Nodes — final class.
       </div>
 
-      {/* User revision: Decision Nodes above Advantages; D48 shifts both panels up/outward to clear the outer branches. */}
-      <div className="dt-panel dt-comparison dt-advantages reveal" style={{ ...at(3.0), left: pctX(24), top: pctY(386), width: pctX(256) }}>
+      {/* User revision: Decision Nodes above Advantages; D49 aligns both panels on one horizontal level, keeping the D48 outward clearance. */}
+      <div className="dt-panel dt-comparison dt-advantages reveal" style={{ ...at(3.0), left: pctX(26), top: pctY(350), width: pctX(256) }}>
         <h4>Advantages</h4>
         <ul>
           <li>Easy to follow.</li>
