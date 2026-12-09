@@ -1,0 +1,63 @@
+name: Supervision exact candidate browser QA
+on:
+  push:
+    branches: [qa/supervision-portrait-browser]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: qa-source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: cfadd446d3fa7d2184c69b84c19c36680eb07d91
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact candidate and portrait bytes
+        run: |
+          test "$(git -C candidate rev-parse HEAD)" = "cfadd446d3fa7d2184c69b84c19c36680eb07d91"
+          mkdir -p evidence
+          printf '%s\n' 'cfadd446d3fa7d2184c69b84c19c36680eb07d91' > evidence/candidate-sha.txt
+          cd candidate/src/slides/01-opening/portraits
+          echo 'e9319af6ae0128f6e794ad9a4aa38df0eb434f43402291952394748e0418d374  lamiaa-menshawy.webp' | sha256sum -c
+          echo 'a5c4eedd07d4d7d13ca131a1a96b7aa10fa4871ccd4bbd01470ae5447f33f0e3  aml-yasser.webp' | sha256sum -c
+          cd ../../../../..
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('evidence/portrait-report.json')
+          p.write_text(json.dumps([{'name':'Dr. Lamiaa Menshawy','file':'lamiaa-menshawy.webp','width':1064,'height':1600},{'name':'Eng. Aml Yasser','file':'aml-yasser.webp','width':1194,'height':1585}],indent=2))
+          PY
+      - name: Build and static regression
+        working-directory: candidate
+        run: |
+          npm ci
+          npm run build
+          node --test qa/test08.cjs qa/test09.cjs qa/testTouch.cjs qa/testStructure.cjs qa/testOpeningGate.cjs qa/testModelLayout.cjs qa/test-supervision.cjs | tee ../evidence/static.log
+          grep -qx '# pass 77' ../evidence/static.log
+          grep -qx '# fail 0' ../evidence/static.log
+      - name: Install compatible browser
+        working-directory: candidate
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Measure supervision and team handoff
+        working-directory: candidate
+        run: |
+          cp ../qa-source/qa/supervision-portraits.mjs .supervision-qa.mjs
+          npm run preview -- --host 127.0.0.1 --port 8765 > ../evidence/server.log 2>&1 &
+          for i in {1..60}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node .supervision-qa.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: supervision-exact-browser-evidence
+          path: evidence/
