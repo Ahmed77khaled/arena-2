@@ -512,3 +512,6 @@ D49 scoped publication preflight: last successful D48 Pages archive 16342545616 
 
 
 D49 scoped publication workflow committed on preview main e2ca65a3f92df1efb31afebead84df29050c5107 (blob f58934baa966eb07b1765acb40598f767f5d4648), readback exact. Only six lines changed: active SHA and checkout, baseline artifact and digest, 72 test count, old root marker. All frozen inventory/hash and asset checks retained. Push run 48425755377 in_progress. CI outcome and direct live verification pending; no final publication claim. No Arena or source Main edits; Codex unused.
+
+
+D49 scoped preview publication CI SUCCESS, run 48425755377; build job 148738804865 and deploy job 148739046405. Logs confirm 72/72 static, zero failures, previous ZIP digest OK, 21/21 frozen files unchanged by path and SHA256, exact active root ac9f2acea188ac991251b8ed01e471d000960cbd. New Pages artifact 16345655266, 773967 bytes, SHA256 9fdb2f90cdf252203011599ccdd61fb3927905e1345dc8a1c7ee1f9e458da13e, expires 2026-12-10T22:58:39Z. No inactive builds or source main/Arena edits; independent live HTTP verification and user visual acceptance remain pending. Refresh baseline before next publication, or arrange durable verified frozen archive. No S15, no Codex.

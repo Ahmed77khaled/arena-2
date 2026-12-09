@@ -26,12 +26,13 @@
   "current_phase": "E",
   "last_task": {
     "id": "D49_PREVIEW_PUBLICATION",
-    "status": "workflow_committed",
+    "status": "ci_deploy_success_live_verification_pending",
     "run": 48425755377
   },
   "next_candidate": {
-    "id": "D49_PREVIEW_VERIFY",
-    "status": "pending"
+    "id": "D49_PREVIEW_LIVE_VERIFY",
+    "status": "pending",
+    "description": "Verify live source markers and assets, then user visual review; no S15."
   },
   "open_browser_qa": [
     {
@@ -1204,7 +1205,7 @@
     }
   },
   "visual_polish_D49": {
-    "status": "integrated_verified_publication_pending",
+    "status": "integrated_ci_deployed_live_verification_pending",
     "base": "ee323e11e26c862585f427cff639b6c5228de68e",
     "slides": [
       5,
@@ -1264,8 +1265,8 @@
       "preview_main_unchanged": true
     },
     "publication": {
-      "status": "workflow_committed",
-      "currently_published_sha": "ee323e11e26c862585f427cff639b6c5228de68e",
+      "status": "ci_deploy_success",
+      "currently_published_sha": "ac9f2acea188ac991251b8ed01e471d000960cbd",
       "baseline_artifact": 16342545616,
       "baseline_sha256": "3e7af02937fc4424b4c25ec3b00b1788453aa09244de1fe88000293d005b5c76",
       "target": "ac9f2acea188ac991251b8ed01e471d000960cbd",
@@ -1275,7 +1276,20 @@
       "preview_sha": "e2ca65a3f92df1efb31afebead84df29050c5107",
       "workflow_blob": "f58934baa966eb07b1765acb40598f767f5d4648",
       "run": 48425755377,
-      "run_status": "in_progress"
+      "run_status": "completed",
+      "conclusion": "success",
+      "build_job": 148738804865,
+      "deploy_job": 148739046405,
+      "static": {
+        "passed": 72,
+        "total": 72
+      },
+      "frozen_files_verified": 21,
+      "artifact": 16345655266,
+      "artifact_bytes": 773967,
+      "artifact_sha256": "9fdb2f90cdf252203011599ccdd61fb3927905e1345dc8a1c7ee1f9e458da13e",
+      "artifact_expiry": "2026-12-10T22:58:39Z",
+      "live_verification": "pending"
     }
   }
 }

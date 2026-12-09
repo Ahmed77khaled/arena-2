@@ -22,3 +22,5 @@ D48 exact candidate QA passed, 18 screenshots reviewed; integration and publicat
 D48 integrated into canonical ChatGPT at ee323e1. Preview remains 7e1f8ca. Next scoped publication, preserve frozen bytes. No Arena/Main changes.
 
 D48 CI deployed exact ee323e1, 71/71 static and 21/21 frozen files intact. Direct live verification and user visual review pending.
+
+D49 CI deployed exact ac9f2ac, 72/72 static and 21/21 frozen files intact. Direct live verification and user visual review pending.
