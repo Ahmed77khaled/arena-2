@@ -10,11 +10,11 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "c6b5ccbf728688e81c73b9d501207d2e64cd14f5"
+      "sha": "2279ba94cb3b115d36a17cca478207e8e153f198"
     },
     "arena": {
       "branch": "arena/readability-review",
-      "sha": "da966bb64b5318fe500e77acd56cb1408af30702"
+      "sha": "d2b41bd22ed12f87c44aa063abb9ac130c2f57ac"
     },
     "preview": {
       "branch": "main",
@@ -67,13 +67,19 @@
     "id": "C13-02",
     "description": "Shorten S13 side explanation only; preserve concepts, layout, timing, votes and handoff",
     "requires_user_instruction": false,
-    "status": "source_committed",
-    "chatgpt": "c6b5ccbf728688e81c73b9d501207d2e64cd14f5",
-    "arena": "da966bb64b5318fe500e77acd56cb1408af30702",
+    "status": "source_corrected",
+    "chatgpt": "2279ba94cb3b115d36a17cca478207e8e153f198",
+    "arena": "d2b41bd22ed12f87c44aa063abb9ac130c2f57ac",
     "validation": "pending",
-    "next_action": "Deploy and validate C13-02",
+    "next_action": "Retry deployment and verify",
     "deploy_run_id": 48274730752,
-    "deploy_status": "in_progress"
+    "deploy_status": "failure",
+    "first_attempt": {
+      "run_id": 48274730752,
+      "chatgpt_pass": 52,
+      "chatgpt_total": 53,
+      "reason": "existing role teaching point required"
+    }
   },
   "open_browser_qa": [
     {
