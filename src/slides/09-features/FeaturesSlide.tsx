@@ -18,7 +18,7 @@ const GROUPS: { name: string; n: number }[] = [
   { name: "Other", n: 11 },
 ];
 
-/* Six excluded identifiers + the separate Label target. */
+/* Six excluded columns + the separate Label target. */
 const EXCLUDED = ["id", "Flow ID", "Src IP", "Dst IP", "Timestamp", "Attempted Category"];
 
 /* Donut geometry (1440×810 frame). */
@@ -94,8 +94,8 @@ export function FeaturesSlide({ active }: { active: boolean }) {
         <span className="fx-x-to-chart" aria-hidden="true">→</span>
       </div>
       <div className="fx-panel-excluded fx-panel reveal" style={at(1.05)}>
-        <div className="fx-panel-ex-heading"><strong><Count active={active} target={6} delay={1050} duration={700}/></strong><h3>Excluded identifiers</h3></div>
-        <ul aria-label="Excluded identifier columns">{EXCLUDED.map((name)=><li key={name}>{name}</li>)}</ul>
+        <div className="fx-panel-ex-heading"><strong><Count active={active} target={6} delay={1050} duration={700}/></strong><h3>Excluded columns</h3></div>
+        <ul aria-label="Excluded columns">{EXCLUDED.map((name)=><li key={name}>{name}</li>)}</ul>
         <p>Learn behaviour, not device identities.</p>
       </div>
       <div className="fx-panel-target fx-panel reveal" style={at(1.5)}>
@@ -116,7 +116,7 @@ export function FeaturesSlide({ active }: { active: boolean }) {
           <span>{s.name}</span><b><Count active={active} target={s.n} delay={1500+s.i*160} duration={700}/></b>
         </span></span>)}
       </div>
-      <p className="fx-policy reveal" style={at(3.05)}>All 84 prepared numeric inputs are used — no model-based feature selection. Removing identifiers helps prevent data leakage.</p>
+      <p className="fx-policy reveal" style={at(3.05)}>All 84 prepared numeric inputs are used — no model-based feature selection. Excluding identifiers and label-related metadata helps reduce leakage risk.</p>
     </section>
   );
 }
