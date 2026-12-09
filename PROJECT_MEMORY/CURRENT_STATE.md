@@ -1,3 +1,7 @@
+## D49 integration preflight
+
+D49 integration authorized by user. Preflight verified canonical ee323e1, exact tested candidate ac9f2ac, ahead 1 behind 0, four expected files, QA 72/72 and 24/24. Non-force fast-forward only to canonical ChatGPT branch with expected old SHA; original main, frozen Arena and preview main protected. Verify refs and document before scoped preview publication.
+
 ## D49 QA passed and evidence reviewed
 
 D49 exact candidate ac9f2acea188ac991251b8ed01e471d000960cbd QA run 48422322290 completed SUCCESS: build, 72/72 static, 24/24 final-state browser cases across six profiles, no browser errors. Artifact 16343791424 (6,498,000 bytes), downloaded SHA256 04b842f3f7881e35b64bc8ad9d6a89dcf811438ee91cc03c51c427283c47c087 matches, CRC clean, report confirms all 24 passes; reviewed all 24 PNGs in four contact sheets. S12 top alignment exact (0px difference in all profiles), same widths, no sampled branch/card collisions or clipping; unequal heights are natural text height, not a top-alignment failure. S09 max count center error 0.0116px, min donut/legend gap 19.4852px, min panel gap 44.5552px. S05 max center error 0.0078125px, padding extra 17.25–33.65625px, min stage gap 30.109375px, min footer gap 9.0625px. S11 prior wire thickness regression passed. These are emulated final-state measurements, not physical device testing or complete timeline proof. Next integrate exact tested candidate then scoped publication, preserving 21 frozen files. No Arena/Main edits, no S15, no Codex.
