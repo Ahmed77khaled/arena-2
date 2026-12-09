@@ -51,6 +51,7 @@ import "./shared/styles/visual-review-followup.css";
 import "./shared/styles/intro-scan-once.css";
 import "./shared/styles/architecture-morph.css";
 import "./shared/styles/preprocessing-connectors.css";
+import "./shared/styles/analytical-polish.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
