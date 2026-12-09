@@ -25,8 +25,8 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "SUPERVISION_PORTRAIT_INTAKE",
-    "status": "mapping_confirmed"
+    "id": "SUPERVISION_PORTRAIT_PREP",
+    "status": "authorized_preflight"
   },
   "next_candidate": {
     "id": "SUPERVISION_PORTRAIT_PREP",
@@ -1292,7 +1292,7 @@
     "user_visual_acceptance": "positive; first 14 provisionally accepted about 90%, future revisions reserved"
   },
   "supervision_portraits": {
-    "status": "mapping_confirmed",
+    "status": "preparation_authorized",
     "branch": "assets/supervisor-portraits",
     "sha": "f2568e513591bab69df83960a6a1efb4a17b1418",
     "base": "ac9f2acea188ac991251b8ed01e471d000960cbd",
@@ -1322,6 +1322,14 @@
         "role": "Project Supervisor"
       }
     },
-    "public_repo": true
+    "public_repo": true,
+    "preparation": {
+      "base": "ac9f2acea188ac991251b8ed01e471d000960cbd",
+      "source": "f2568e513591bab69df83960a6a1efb4a17b1418",
+      "format": "lossless WebP, oriented full resolution, no AI or baked crop",
+      "candidate_branch": "chatgpt/supervision-portraits",
+      "qa_branch": "qa/supervision-portrait-prep",
+      "expected_profiles": 6
+    }
   }
 }

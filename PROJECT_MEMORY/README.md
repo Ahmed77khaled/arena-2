@@ -1,5 +1,8 @@
 # X-IDS | Project Memory — START HERE
 
+**Latest supervision checkpoint:** Supervision portrait preparation approved by user. Scope: isolated candidate based on canonical ac9f2ac; source originals pinned f2568e5 and confirmed mapping. Decode/EXIF transpose, preserve full oriented dimensions, encode lossless WebP with pixel-exact RGB verification and remove EXIF, preserve ICC if present; no AI alteration, no crop baked into files. Use original existing contain and gold/cyan cards, names/roles, pre-decode at opening mount, unchanged supervision timing/geometry/transition. Generate candidate via isolated source-repo QA workflow (only candidate branch push, no force; source main and preview unaffected), static tests including supervision and six-profile browser tests capturing actual images, name fit and handoff to Team. No publication until visual evidence reviewed. User's prior upload is public; no further original files added to active source.
+
+
 **Latest D49 checkpoint — CI deployment succeeded:** D49 scoped preview publication CI SUCCESS, run 48425755377; build job 148738804865 and deploy job 148739046405. Logs confirm 72/72 static, zero failures, previous ZIP digest OK, 21/21 frozen files unchanged by path and SHA256, exact active root ac9f2acea188ac991251b8ed01e471d000960cbd. New Pages artifact 16345655266, 773967 bytes, SHA256 9fdb2f90cdf252203011599ccdd61fb3927905e1345dc8a1c7ee1f9e458da13e, expires 2026-12-10T22:58:39Z. No inactive builds or source main/Arena edits; independent live HTTP verification and user visual acceptance remain pending. Refresh baseline before next publication, or arrange durable verified frozen archive. No S15, no Codex.
 
 
