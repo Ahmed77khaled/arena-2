@@ -26,11 +26,11 @@
   "current_phase": "E",
   "last_task": {
     "id": "SUPERVISION_PORTRAIT_INTAKE",
-    "status": "files_verified_mapping_pending"
+    "status": "mapping_confirmed"
   },
   "next_candidate": {
     "id": "SUPERVISION_PORTRAIT_PREP",
-    "status": "blocked_on_explicit_filename_mapping"
+    "status": "authorized"
   },
   "open_browser_qa": [
     {
@@ -1292,7 +1292,7 @@
     "user_visual_acceptance": "positive; first 14 provisionally accepted about 90%, future revisions reserved"
   },
   "supervision_portraits": {
-    "status": "intake_verified_mapping_pending",
+    "status": "mapping_confirmed",
     "branch": "assets/supervisor-portraits",
     "sha": "f2568e513591bab69df83960a6a1efb4a17b1418",
     "base": "ac9f2acea188ac991251b8ed01e471d000960cbd",
@@ -1312,7 +1312,16 @@
         "blob": "8d6ce6cf34a5c83e9e1c22da3942af3c697d67b2"
       }
     ],
-    "mapping": "pending",
+    "mapping": {
+      "IMG-20261209-WA0060.jpg": {
+        "name": "Eng. Aml Yasser",
+        "role": "Teaching Assistant"
+      },
+      "IMG-20261209-WA0064.jpg": {
+        "name": "Dr. Lamiaa Menshawy",
+        "role": "Project Supervisor"
+      }
+    },
     "public_repo": true
   }
 }
