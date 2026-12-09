@@ -7,7 +7,7 @@
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
 | ChatGPT refined | `c6b5ccbf728688e81c73b9d501207d2e64cd14f5` |
 | Arena refined | `da966bb64b5318fe500e77acd56cb1408af30702` |
-| Preview main | `e192c0f80be493dc999e8f077421d59ec07e3614` |
+| Preview main | `90353e9db381c3b5f19858feebe995af49e70392` |
 
 These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48266402463](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48266402463), completed success; 50/50 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 
@@ -97,6 +97,8 @@ C13-01 browser run [48273106578](https://github.com/Ahmed77khaled/arena-2-previe
 C13-01 corrected browser QA [48273973589](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48273973589) passed 8/8 with all nine assertions per case, no errors. Rendered SVG-normalized spans 140 and 128, including Arena mobile. Artifact 16269545077. No source change in retry; 52/52 code tests per variant and deployed SHAs c3dfad2/2c80f76 unchanged. User authorized C13-02 side text reduction only; keep all explanatory concepts in short form, preserve comparison sections for C13-03, timings, vote/disclaimer/question and variant identity. Arena leaf/chip clearance still flagged for C13-03; no manual visual or projector approval inferred.
 
 C13-02 source implemented. ChatGPT parent c3dfad2 → 9a8351afa375f4f443b5df162636e64677cd8371 (RandomForestSlide.tsx) → c6b5ccbf728688e81c73b9d501207d2e64cd14f5 (static test). Removed repeated definition and X-IDS role, shortened five topic descriptions. Arena parent 2c80f76 → 2be692fac2ca749b548878f04839b453ba6b445a (RandomForestSlide.tsx) → da966bb64b5318fe500e77acd56cb1408af30702 (static test). Removed duplicated stability and role notes (8→6), shortened retained notes, kept probability-averaging caveat and original reveal offsets for retained notes. Both preserve bootstrap with replacement, random subset per split, illustrative majority vote, advantages/limitations and existing closing question. Narration, geometry, CSS, vote timing/data, other slides and main unchanged. New static tests and browser validation pending.
+
+Preview main e192c0f → 90353e9db381c3b5f19858feebe995af49e70392 README trigger; C13-02 deploy [48274730752](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48274730752) in progress. Production main untouched.
 
 ## Outstanding / constraints
 
