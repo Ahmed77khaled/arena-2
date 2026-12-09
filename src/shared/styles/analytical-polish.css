@@ -79,3 +79,19 @@
   /* S09: leave breathing room above the mobile footer. Keep the desktop layout. */
   .frame .fx-slide .fx-policy { top: 78.5%; padding: .35cqw .65cqw; font-size: 1.25cqw; }
 }
+
+/* D1-F01: the Phase B boxes and SVG use the same design-space coordinates.
+   Keep the held-out path independent and the closing copy above the footer.
+   Desktop geometry and all reveal timings remain unchanged. */
+@media (max-width: 950px) and (orientation: landscape) {
+  .frame[data-slide="ml"] .ml-slide .ml-b-flow { transform: none !important; }
+  .frame[data-slide="ml"] .ml-slide .ml-summary-band {
+    top: 79.3%; bottom: 16.3%;
+    grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+    gap: .65cqw; align-items: start;
+  }
+  .frame[data-slide="ml"] .ml-slide .ml-summary-copy { gap: .12cqw; }
+  .frame[data-slide="ml"] .ml-slide .ml-take { font: 700 max(9px, 1.35cqw)/1.1 Arial,sans-serif; }
+  .frame[data-slide="ml"] .ml-slide .ml-baseline { font: 500 max(8px, 1.12cqw)/1.12 Arial,sans-serif; }
+  .frame[data-slide="ml"] .ml-slide .ml-question { box-sizing: border-box; padding: .24cqw .4cqw; font: 700 max(9px, 1.3cqw)/1.1 Arial,sans-serif; }
+}
