@@ -25,52 +25,13 @@
   "implemented_slides": 13,
   "current_phase": "C",
   "last_task": {
-    "id": "C13-02",
-    "description": "Shorten S13 side explanation only; preserve concepts, layout, timing, votes and handoff",
-    "requires_user_instruction": false,
-    "status": "browser_passed",
-    "chatgpt": "2279ba94cb3b115d36a17cca478207e8e153f198",
-    "arena": "d2b41bd22ed12f87c44aa063abb9ac130c2f57ac",
-    "validation": "passed",
-    "next_action": "Verify C13-02 browser results before C13-03",
-    "deploy_run_id": 48275047097,
-    "deploy_status": "success",
-    "first_attempt": {
-      "run_id": 48274730752,
-      "chatgpt_pass": 52,
-      "chatgpt_total": 53,
-      "reason": "existing role teaching point required"
-    },
-    "artifact_id": 16268928495,
-    "code_tests": {
-      "chatgpt": {
-        "pass": 53,
-        "total": 53
-      },
-      "arena": {
-        "pass": 53,
-        "total": 53
-      }
-    },
-    "qa_commit": "3550bd909fb71b6de768c44aa40ec9a5acd59b88",
-    "qa_run_id": 48275255027,
-    "qa_status": "success",
-    "qa_cases": {
-      "total": 8,
-      "passed": 8,
-      "failed": 0
-    },
-    "results_artifact_id": 16268784262,
-    "visual_acceptance": "pending"
-  },
-  "next_candidate": {
     "id": "C13-03",
     "description": "Split comparison panels left/right and improve diagram clearances",
     "requires_user_instruction": false,
-    "status": "corrected_deployed_browser_pending",
+    "status": "browser_passed",
     "chatgpt": "d7c9e2383550d91520301249d03f6c5738743e9b",
     "arena": "bce88e6f9ab718a9dbc98eb502fe62083567765d",
-    "validation": "pending",
+    "validation": "passed",
     "next_action": "Deploy and verify corrected C13-03, then C13-04 authorized",
     "deploy_run_id": 48277012217,
     "deploy_status": "success",
@@ -90,13 +51,11 @@
     "qa_status": "failure",
     "qa_cases": {
       "total": 8,
-      "passed": 4,
-      "failed": 4
+      "passed": 8,
+      "failed": 0
     },
     "results_artifact_id": 16269403148,
-    "issues": [
-      "Arena rail overlaps Limitations card; scoped CSS correction committed"
-    ],
+    "issues": [],
     "retry_deploy_run_id": 48277957813,
     "retry_deploy_status": "success",
     "retry_artifact_id": 16270528343,
@@ -112,7 +71,15 @@
     },
     "retry_qa_commit": "1dd3697c27f1935c9e4383122d5e5dee3906d5ac",
     "retry_qa_run_id": 48278155319,
-    "retry_qa_status": "in_progress"
+    "retry_qa_status": "success",
+    "retry_results_artifact_id": 16271070918,
+    "visual_acceptance": "pending"
+  },
+  "next_candidate": {
+    "id": "C13-04",
+    "description": "Verify and improve vote animation sequence while preserving geometry, labels and result",
+    "requires_user_instruction": false,
+    "status": "authorized"
   },
   "open_browser_qa": [
     {
