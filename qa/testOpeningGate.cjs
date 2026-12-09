@@ -60,9 +60,9 @@ test('opening wordmark keeps its exact identity with extra spacing after the hyp
   assert.match(opening, /<h1>X-<span className="opening-title-ids">IDS<\/span><\/h1>/);
   assert.match(css, /\.opening-slide h1 \.opening-title-ids\s*\{\s*padding-inline-start: 0\.075em;/);
 });
-test('opening hides only the upper brand while retaining other slides and the shield', () => {
+test('all slides omit the upper brand while retaining edition and opening shield', () => {
   const scene=read('src/scene.tsx'), css=read('src/shared/styles/opening-identity.css'), world=read('src/shared/visuals/World.tsx');
-  assert.match(scene, /\{\(!onOpening \|\| supervisionActive\) && \(\s*<div className="brand">[\s\S]*?<Mark \/>[\s\S]*?<\/div>\s*\)\}/);
+  assert.doesNotMatch(scene, /className="brand"|RESEARCH SYSTEMS/);
   assert.match(scene, /<div className="edition">/);
   assert.match(css, /\.frame\[data-slide="opening"\] > header\s*\{\s*justify-content: flex-end;/);
   assert.match(scene, /<OpeningShieldSequence svgRef=\{p\.svg\}/);
