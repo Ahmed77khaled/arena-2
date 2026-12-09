@@ -59,3 +59,7 @@
   .frame .arch-slide .zone-chip.ml { top: 29.5%; }
   .frame .arch-slide .zone-chip.app { top: 68.55%; }
 }
+
+/* User visual revision: compact objective takeaway, not a full-width strip. */
+.frame .obj-slide .obj-takeaway { left: 14%; right: 14%; box-sizing: border-box; text-align: center; padding: .7cqw 1.1cqw; border: 1px solid #41607b; border-radius: .6cqw; background: #102438; }
+.frame .obj-slide .obj-takeaway strong, .frame .obj-slide .obj-takeaway p { font-size: max(12px, 1.9cqw); line-height: 1.2; margin: 0; }
