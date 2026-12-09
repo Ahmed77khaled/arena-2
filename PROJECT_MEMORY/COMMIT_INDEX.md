@@ -373,3 +373,6 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | 2026-12-09 | [8ee2ab2](https://github.com/Ahmed77khaled/arena-2/commit/8ee2ab201f1385155ce4c759deea332a16641383) | ChatGPT guard |
 | 2026-12-09 | [66fee39](https://github.com/Ahmed77khaled/arena-2/commit/66fee399d37562fc1514db0c264a045142bf05df) | Arena mobile typography |
 | 2026-12-09 | [9a2dfd0](https://github.com/Ahmed77khaled/arena-2/commit/9a2dfd073c0ed88ed05d08453f9d11e0a2efcb6e) | Arena guard |
+
+| 2026-12-09 | [3befe71](https://github.com/Ahmed77khaled/arena-2-preview/commit/3befe71d082980f8f350660b923fceb27c45d72c) | Combined scoped preview trigger |
+| 2026-12-09 | [e1ff026](https://github.com/Ahmed77khaled/arena-2-preview/commit/e1ff02611fb5ca03e19b40be75d03619d5cdad9d) | S13 removal and S10 measured browser QA |
