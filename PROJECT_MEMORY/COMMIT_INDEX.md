@@ -432,3 +432,5 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | 2026-12-09 | [a579eb6](https://github.com/Ahmed77khaled/arena-2-preview/commit/a579eb6005223cc026f3f96b70e7e9245e14c0a9) | Repeat refinement QA after S05 correction |
 
 | 2026-12-09 | [411bb3d](https://github.com/Ahmed77khaled/arena-2-preview/commit/411bb3d6ccfe19afcb25964dd4d2b47219b9143f) | D3 frozen automatic animation audit |
+
+| 2026-12-09 | [1251ea8](https://github.com/Ahmed77khaled/arena-2-preview/commit/1251ea84c84981c5f347836c4744d3177c3e0d67) | D3 correct first-forward and reduced-motion gate test |
