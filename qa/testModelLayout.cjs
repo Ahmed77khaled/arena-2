@@ -182,3 +182,17 @@ test('shared deck wordmark removed while opening identity remains', () => {
   assert.ok(scene.includes('<Mark />'));
   assert.match(identity, /header\s*\{\s*top: 5\.6%;\s*justify-content: flex-end;/);
 });
+
+test('D2 documentation-based corrections preserve reported counts and avoid unsupported label merging claims', () => {
+  const source=p=>readFileSync(join(__dirname,'../src/slides',p),'utf8');
+  assert.ok(source('06-architecture/ArchitectureSlide.tsx').includes('Feature Preparation'));
+  assert.ok(source('07-dataset/DatasetSlide.tsx').includes('Enhanced CIC-IDS2017'));
+  const pre=source('08-preprocessing/PreprocessingSlide.tsx');
+  assert.ok(pre.includes('t: "CLEANED DATA", s: "2,084,722 rows"'));
+  assert.ok(!pre.includes('MERGE LABELS'));
+  const fx=source('09-features/FeaturesSlide.tsx');
+  assert.ok(fx.includes('Excluded columns'));
+  assert.ok(fx.includes('Attempted Category'));
+  assert.ok(fx.includes('no model-based feature selection'));
+  assert.ok(source('03-intro/IntroSlide.tsx').includes('groups related packets between endpoints over time'));
+});
