@@ -25,64 +25,13 @@
   "implemented_slides": 13,
   "current_phase": "C",
   "last_task": {
-    "id": "C13-03",
-    "description": "Split comparison panels left/right and improve diagram clearances",
-    "requires_user_instruction": false,
-    "status": "browser_passed",
-    "chatgpt": "d7c9e2383550d91520301249d03f6c5738743e9b",
-    "arena": "bce88e6f9ab718a9dbc98eb502fe62083567765d",
-    "validation": "passed",
-    "next_action": "Deploy and verify corrected C13-03, then C13-04 authorized",
-    "deploy_run_id": 48277012217,
-    "deploy_status": "success",
-    "artifact_id": 16269522866,
-    "code_tests": {
-      "chatgpt": {
-        "pass": 54,
-        "total": 54
-      },
-      "arena": {
-        "pass": 54,
-        "total": 54
-      }
-    },
-    "qa_commit": "480e30dcb77f63b65299174003a26c4247fb54f3",
-    "qa_run_id": 48277228521,
-    "qa_status": "failure",
-    "qa_cases": {
-      "total": 8,
-      "passed": 8,
-      "failed": 0
-    },
-    "results_artifact_id": 16269403148,
-    "issues": [],
-    "retry_deploy_run_id": 48277957813,
-    "retry_deploy_status": "success",
-    "retry_artifact_id": 16270528343,
-    "retry_code_tests": {
-      "chatgpt": {
-        "pass": 54,
-        "total": 54
-      },
-      "arena": {
-        "pass": 54,
-        "total": 54
-      }
-    },
-    "retry_qa_commit": "1dd3697c27f1935c9e4383122d5e5dee3906d5ac",
-    "retry_qa_run_id": 48278155319,
-    "retry_qa_status": "success",
-    "retry_results_artifact_id": 16271070918,
-    "visual_acceptance": "pending"
-  },
-  "next_candidate": {
     "id": "C13-04",
     "description": "Verify and improve vote animation sequence while preserving geometry, labels and result",
     "requires_user_instruction": false,
-    "status": "deployed_browser_pending",
+    "status": "browser_passed",
     "chatgpt": "7f661e8b1c4be99ea23e1c9d24ce28b4be95699a",
     "arena": "645f690fd1c4d68734a7a25987e40b1503c7118f",
-    "validation": "pending",
+    "validation": "passed",
     "next_action": "Verify C13-04 temporal QA before C13-05",
     "deploy_run_id": 48278976573,
     "deploy_status": "success",
@@ -99,7 +48,20 @@
     },
     "qa_commit": "ed23469b4673881d60076e32623b512a82ffd54a",
     "qa_run_id": 48279199667,
-    "qa_status": "in_progress"
+    "qa_status": "success",
+    "qa_cases": {
+      "total": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "results_artifact_id": 16271527261,
+    "visual_acceptance": "pending"
+  },
+  "next_candidate": {
+    "id": "C13-05",
+    "description": "Clarify sequential-learning handoff; preserve question timing, geometry and voting; no S14 implementation",
+    "requires_user_instruction": false,
+    "status": "authorized"
   },
   "open_browser_qa": [
     {
