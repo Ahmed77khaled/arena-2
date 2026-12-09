@@ -9,7 +9,7 @@
 | Arena refined | `cd77d8b49dae4ff876687a5086a8cc5d3c133fe2` |
 | Preview main | `a655685e9432583d5b1970108bf9469801d94354` |
 
-These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48279999282](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48279999282), completed success; 56/56 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
+These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48282742111](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48282742111), completed success; 57/57 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 
 ## Presentation scope
 
@@ -49,7 +49,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C13-03 — align advantages/limitations layout | Corrected deployment; 54/54 code tests each; browser QA 8/8 |
 | C13-04 — preserve voting and animation | Deployed, 55/55 code tests each; temporal QA 8/8 |
 | C13-05 — preserve XGBoost handoff | Deployed; 56/56 code tests each; final browser QA 8/8 |
-| D1 — visual audit | 78/78 evidence captured; contact sheets and targeted full-size review complete; S11 mobile correction committed; validation pending |
+| D1 — visual audit | 78/78 evidence captured; contact sheets and targeted full-size review complete; S11 mobile correction deployed; browser regression in progress |
 | D2–D6 — content/motion/navigation/performance/backup | Pending; follow D1 findings |
 | First 13 approval (target ≥90% user satisfaction) | Not yet approved |
 | S14–S24 | Locked pending approval |
@@ -148,6 +148,8 @@ User approved D1-F01 only: S11 landscape mobile clearance in both variants. Actu
 D1-F01 implemented in both variants: mobile landscape <=950px only, reset obsolete .ml-b-flow translation to restore SVG/card alignment, summary top 80.25→79.3%, left/right column ratio 1.55→1.85, reduce gap and use minimum 9/8px title/body with tighter leading and compact question. Same existing summary and independent held-out path M625 590H1242V506; no TSX, desktop or animation changes. ChatGPT parent db83ae2 → 7cb86f24c581eeda7d89050594fd2de55fbc3599 (CSS) → d4a5394a791d3b53f3671f05a6253a2c32ba4574 (test); Arena parent 3aca355 → 016905271c86ba5a7b1ec2b7d8cd8a7490095d78 (CSS) → cd77d8b49dae4ff876687a5086a8cc5d3c133fe2 (test). Build and measured browser clearance pending.
 
 D1-F01 preview trigger 5b60b8c → a655685e9432583d5b1970108bf9469801d94354; [deployment 48282742111](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48282742111) queued. Previous verified live version is C13-05 until deployment confirmed.
+
+D1-F01 deployment [48282742111](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48282742111) completed successfully, exact d4a5394/cd77d8b and 57/57 code tests per variant in build 148229315644; artifact 16273475574. Initial QA workflow update returned Action failed and readback confirmed unchanged; successful replacement [7dd1a0b](https://github.com/Ahmed77khaled/arena-2-preview/commit/7dd1a0b7ca9da31cc246ca55ba4ebbee721c2846) reuses six settled D1 viewport cases, captures all 78 slides again, measures S11 footer, label and model clearance and test-path endpoint registration. [Run 48283028354](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48283028354) in progress. No animated browser or physical projector check in this run. No production main changes.
 
 ## Outstanding / constraints
 
