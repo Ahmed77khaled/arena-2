@@ -336,3 +336,7 @@ User requests task-specific Codex delegation when advantageous, with a detailed 
 ## 2026-12-09 — Mandatory documentation gate
 
 User explicitly requires all project work and previous decisions to be documented, with no unrecorded changes. Rechecked actual source heads: production e3efc19 unchanged; ChatGPT f2a0998; Arena 11ffeb5; preview 1339b63. Prior synchronized S14 design, deployment, browser failures, selective Codex handoff and pending Arena work are already documented. Added D-42 and reinforced README, AGENT_WORKFLOW and permanent CONTINUE_PROMPT: record authorized scope before execution, outcomes and failures after each step, verify saved records and sync Notion before proceeding. No source, deployment or QA changes in this turn. Next task remains review of Codex S14 mobile QA handoff and independent Arena revision; S15 locked pending review and approval.
+
+## 2026-12-09 — Presenter preparation planning discussion
+
+While Codex and Arena work on S14, user considers postponing final presentation scripts until all 24 slides and animations are finalized. Proposed two-stage preparation: now, optional provisional scientific talking points and presenter study notes for stable slides only; after final slide/variant approval, finalize allocation among four presenters, scripts, exact timing, transitions, rehearsal and Q&A. No final presenter assignments, scripts, new slide implementation or source changes authorized in this discussion. Await user choice; active S14 handoffs remain unchanged.
