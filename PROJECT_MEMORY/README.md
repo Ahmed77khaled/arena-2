@@ -16,6 +16,10 @@ Mandatory documentation gate: record every substantive project decision, authori
 4. Report what is done, what is open, and the next approved task. Do not repeat completed work. Do not start the next unapproved task.
 5. Follow [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md) before and after each work session. Update the memory branch even when the session changes a decision rather than code.
 
+## Parallel presenter preparation (approved)
+
+User approves two-stage presenter preparation in parallel with S14 agent handoffs. Start scientific study notes, core concepts and likely defense questions for stable slides; provisional allocation only, four presenters, all five remain team members. Defer final scripts, exact animation timing, final assignments, handoffs and rehearsal until all 24 slides and final variant are approved. Source priority: original ML training/preprocessing Jupyter notebook(s) with saved outputs and classification_report, then documented presentation claims, clearly distinguish unverified results and illustrative examples. Existing library copy Network_Intrusion_Detection_MLll.pptx located; no re-upload necessary. Earlier discussion identified my_model_training.ipynb, but actual notebook bytes and final version not yet available; request that notebook (and any separate preprocessing notebook) rather than presentation-only ZIP or unlabelled dashboard prediction output. No invented results. No source edits or S15. Await actual notebook for verification; study-note work can be scoped independently of source-code tasks.
+
 ## Current checkpoint
 
 - Two independent previews: ChatGPT 14, Arena 14, out of 24 planned. Latest verified deploy 48383061745 (68/68 ChatGPT, 82/82 Arena). ChatGPT browser 48383009075 passed desktop 3/6, mobile footer clearance correction pending. Arena browser 48379029766 failed 0/6 despite layout fixes; see latest session log. No S15.

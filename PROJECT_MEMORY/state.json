@@ -680,5 +680,19 @@
       "Arena"
     ],
     "privacy": "public-safe technical records only"
+  },
+  "presenter_preparation": {
+    "decision": "D-43",
+    "status": "approved_awaiting_primary_source",
+    "parallel": true,
+    "phase1": "Scientific study notes and anticipated defense questions for stable slides; provisional allocation only",
+    "phase2": "Final scripts and timing, final presenter assignments, transitions and rehearsal after 24 slides and final variant approval",
+    "sources": {
+      "presentation": "Network_Intrusion_Detection_MLll.pptx (available in library; documented claims, not independent training verification)",
+      "training_notebook": "my_model_training.ipynb (name from prior discussion, actual file/final version unavailable)",
+      "preprocessing_notebook": "request if separate",
+      "classification_report": "saved outputs on labelled held-out test data requested"
+    },
+    "scope": "No source edits or S15; do not conflict with active Codex/Arena S14 tasks"
   }
 }
