@@ -10,42 +10,42 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "4193196a7b2e8f86e89614a6bcc2f80844bb6670"
+      "sha": "0befd47053d5cd0a642a08ff3c495f700a5636b1"
     },
     "arena": {
       "branch": "arena/readability-review",
-      "sha": "34bc60374cc82d43d71ee37bb6d5e78c47258bbb"
+      "sha": "7825854c1f81dbb17a642288c6a384e77d53f8db"
     },
     "preview": {
       "branch": "main",
-      "sha": "2886e39bd2b4a52fcee14dce7302759df81b7310"
+      "sha": "56c123e7cd35b71e3304ee7c7cf5eb047dcdc41b"
     }
   },
   "planned_slides": 24,
   "implemented_slides": 13,
   "current_phase": "C",
   "last_task": {
-    "id": "C12-01",
+    "id": "C12-02",
     "implementation": "done",
     "code_tests": {
       "chatgpt": {
-        "pass": 45,
-        "total": 45
+        "pass": 47,
+        "total": 47
       },
       "arena": {
-        "pass": 45,
-        "total": 45
+        "pass": 47,
+        "total": 47
       }
     },
     "deployment": {
-      "run_id": 48262128117,
+      "run_id": 48264026976,
       "status": "success"
     },
     "visual_acceptance": "pending"
   },
   "next_candidate": {
-    "id": "C12-02",
-    "description": "Enlarge decision tree nodes and key labels",
+    "id": "C12-03",
+    "description": "Move advantages left and limitations right on Decision Tree",
     "requires_user_instruction": true
   },
   "open_browser_qa": [

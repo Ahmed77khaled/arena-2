@@ -218,3 +218,11 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | 2026-12-01 | [4b2e58a](https://github.com/Ahmed77khaled/arena-2-preview/commit/4b2e58a6b76168900cdb328e421875340a37a74c) | ci: deploy X-IDS review branch to independent Pages preview |
 | 2026-12-01 | [e500342](https://github.com/Ahmed77khaled/arena-2-preview/commit/e500342ed907491fe72e003368680cff7a079fb9) | docs: explain production and preview URLs |
 | 2026-12-01 | [a94d9cf](https://github.com/Ahmed77khaled/arena-2-preview/commit/a94d9cfeeedd34255d2c5f5a2460203beb88799f) | Initial commit |
+
+## Subsequent commits — C12-02 (2026-12-09)
+
+| Date (UTC) | Commit | Subject |
+|---|---|---|
+| 2026-12-09 | [0befd47](https://github.com/Ahmed77khaled/arena-2/commit/0befd47053d5cd0a642a08ff3c495f700a5636b1) | feat(phase-c): enlarge Decision Tree nodes and structural labels (C12-02) — ChatGPT |
+| 2026-12-09 | [7825854](https://github.com/Ahmed77khaled/arena-2/commit/7825854c1f81dbb17a642288c6a384e77d53f8db) | feat(phase-c): enlarge Decision Tree nodes and structural labels (C12-02) — Arena |
+| 2026-12-09 | [56c123e](https://github.com/Ahmed77khaled/arena-2-preview/commit/56c123e7cd35b71e3304ee7c7cf5eb047dcdc41b) | deploy: publish C12-02 node and label legibility update |

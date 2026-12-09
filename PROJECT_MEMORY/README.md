@@ -1,6 +1,6 @@
 # X-IDS | Project Memory — START HERE
 
-**Latest verified checkpoint: 2026-12-09 — Phase C / C12-01.**
+**Latest verified checkpoint: 2026-12-09 — Phase C / C12-02.**
 
 This is the canonical handoff for the X-IDS presentation. Read this file first in every new chat or agent session. This branch is a documentation reference, NOT a working presentation branch. Its inherited source is historical; fetch the current working branches instead. Never merge this branch into production.
 
@@ -15,9 +15,9 @@ This is the canonical handoff for the X-IDS presentation. Read this file first i
 ## Current checkpoint
 
 - Two independent previews, 13 implemented slides out of 24 planned.
-- C12-01: Decision Tree geometry widened, source committed in both versions; 45/45 code tests each; deployment succeeded.
-- Visual acceptance of C12-01 is still open. Do not mark it approved until checked.
-- Next proposed step after user review/permission: **C12-02**, enlarge nodes and key labels on S12 only. C12-03 onward, S13 polish and S14 are not authorized by this checkpoint.
+- C12-01 and C12-02: Decision Tree geometry widened, nodes and structural labels enlarged; latest build 47/47 code tests each; deployment succeeded.
+- Visual acceptance of C12-01 and C12-02 is still open. Do not mark them approved until checked.
+- Next proposed step after user review/permission: **C12-03**, advantages left / limitations right on S12 only. C12-04 onward, S13 polish and S14 are not authorized by this checkpoint.
 - Two earlier browser QA runs failed; deployment success does not resolve them.
 - No changes to main, no final comparison or selection by the assistant.
 
