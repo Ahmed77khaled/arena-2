@@ -10,7 +10,7 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "51cba42ee271f1c14beae74d901fdd4070f25cad"
+      "sha": "809a8230479977b60ab635e3182f49d8750f8de9"
     },
     "arena": {
       "branch": "arena/readability-review",
@@ -18,7 +18,7 @@
     },
     "preview": {
       "branch": "main",
-      "sha": "489590e517694f7eceab052698ea5d5c96d74963"
+      "sha": "1f1d307e43067212bd97b182021c4bc478c4c0c3"
     }
   },
   "planned_slides": 24,
@@ -313,7 +313,7 @@
   },
   "s14": {
     "chatgpt": {
-      "status": "deployed_browser_pending",
+      "status": "mobile_fix_committed_retry_pending",
       "sha": "51cba42ee271f1c14beae74d901fdd4070f25cad",
       "code_tests": {
         "passed": 64,
@@ -322,7 +322,20 @@
       "deploy_run": 48311872373,
       "deploy_artifact": 16290555866,
       "qa_run": 48312062833,
-      "qa_status": "in_progress"
+      "qa_status": "initial_failure_retry_pending",
+      "initial_qa": {
+        "run_id": 48312062833,
+        "passed": 3,
+        "total": 6,
+        "mobile_footer_gap_px": -3.265625,
+        "errors": 0
+      },
+      "pending": {
+        "source_sha": "809a8230479977b60ab635e3182f49d8750f8de9",
+        "deploy_run": 48312538232,
+        "qa_run": 48312555811,
+        "qa_commit": "c19fb744a4f9e119e69187b1e4fd1f710bd9d0e4"
+      }
     },
     "arena": {
       "status": "delegated_to_arena_agent",

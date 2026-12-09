@@ -1,6 +1,6 @@
 # X-IDS | Project Memory — START HERE
 
-**Latest verified checkpoint: 2026-12-09 — ChatGPT S14 deployed, 64/64 code tests. Browser QA pending. Arena remains S01–S13 pending Arena agent.**
+**Latest verified checkpoint: 2026-12-09 — ChatGPT S14 deployed, 64/64 code tests. Browser 3/6; mobile footer correction committed, retry pending. Arena remains S01–S13 pending Arena agent.**
 
 This is the canonical handoff for the X-IDS presentation. Read this file first in every new chat or agent session. This branch is a documentation reference, NOT a working presentation branch. Its inherited source is historical; fetch the current working branches instead. Never merge this branch into production.
 
