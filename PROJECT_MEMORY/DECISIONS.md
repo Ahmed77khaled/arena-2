@@ -42,7 +42,9 @@ The status of each decision matters. A meeting idea is not permission to impleme
 
 | D-26 | D1-F02: improve S10 landscape mobile chart labels, counts and footnote clearance without changing values, logarithmic scale or desktop. | Implemented; browser QA 8/8 |
 
-| D-27 | Defer notebook-dependent D2 verification; original PPTX is documentation, not proof of training code. User prioritizes removing shared top-left wordmark and rebalancing S13 after static text removal. Keep opening identity, remaining copy and animation; both variants separate. | Source committed; QA pending |
+| D-27 | Defer notebook-dependent D2 verification; original PPTX is documentation, not proof of training code. User prioritizes removing shared top-left wordmark and rebalancing S13 after static text removal. Keep opening identity, remaining copy and animation; both variants separate. | Implemented; browser QA 8/8 |
+
+| D-28 | Continue D2 using supplied presentation as documentation; correct roster and terminology, replace contradictory label-merging card with reported cleaned-data outcome. Defer notebook-dependent claims and preserve all animation/geometry. | Source committed; validation pending |
 
 ## Open decisions
 
