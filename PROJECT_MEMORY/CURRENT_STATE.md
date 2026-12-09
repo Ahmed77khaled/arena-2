@@ -9,7 +9,7 @@
 | Arena refined | `adaf9a016c0552ea03cb32b00705e07dc8e2590e` |
 | Preview main | `52eaddfe515c6b691c5172f11f211985d2b9a037` |
 
-These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48295787990](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48295787990), completed success; 61/61 ChatGPT and 62/62 Arena code tests. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
+These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48295787990](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48295787990), completed success; 61/61 ChatGPT and 62/62 Arena code tests. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Actual historical logs confirm S09 policyClear failure on both mobile landscape variants and Arena S11 dataNodeContained failure with -17px footer clearance. Latest 48295990940 passed related S09 footer/centering and revised S11 route/summary geometry; exact legacy assertions not rerun. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 
 ## Presentation scope
 
@@ -54,7 +54,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | Latest user refinement — S02/S05/S06/S09/S12/S13 | Final retry 6/6, 78 captures; handoff 988/991ms; 61/61 ChatGPT, 62/62 Arena |
 | D3 — motion audit | Corrected retry passed 6/6, 78/78 states, 72/72 in-slide checks |
 | D4 — navigation/transition audit | Passed 6/6, 744/744 assertions, 178 transitions; morph 991–999ms |
-| D5 — performance audit | Started; six sequential browser cases, metrics pending |
+| D5 — performance audit | Six sequential browser cases running; frozen asset inventory step passed; build sizes recorded, live performance metrics pending |
 | D6 — backup | Pending |
 | First 13 approval (target ≥90% user satisfaction) | Not yet approved |
 | S14–S24 | Locked pending approval |
