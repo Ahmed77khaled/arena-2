@@ -210,3 +210,11 @@ test('approved compact takeaways and one-second architecture handoff preserve mo
   assert.ok(source('slides/02-team/TeamSlide.tsx').includes('Aya Mosleh'));
   assert.ok(source('deck.ts').includes('Aya Ahmed Mosleh'));
 });
+
+test('S05 compact Arena takeaway keeps mobile landscape padding and font within its footer lane',()=>{
+  const css=readFileSync(join(__dirname,'../src/shared/styles/projector-layout-b.css'),'utf8');
+  const mobile=css.split('/* Keep the compact S05 takeaway above the mobile landscape footer.')[1];
+  assert.match(mobile, /@media \(max-width: 950px\) and \(orientation: landscape\)/);
+  assert.match(mobile, /padding: \.4cqw \.7cqw/);
+  assert.match(mobile, /font-size: max\(11px, 1\.6cqw\); line-height: 1\.15/);
+});
