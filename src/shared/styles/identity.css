@@ -52,7 +52,7 @@ footer {
 }
 header {
   top: 5.6%;
-  justify-content: space-between;
+  justify-content: flex-end;
   font-family: monospace;
   letter-spacing: 0.14em;
   font-size: 0.73cqw;
