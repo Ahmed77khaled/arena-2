@@ -89,7 +89,7 @@ test('S14 progressive redesign contains an open training diagram and additive sc
   assert.equal([...slide.matchAll(/<GradientBridge index=/g)].length,2);
   assert.match(slide,/SCORE_STEPS\.map/);
   assert.match(css,/@keyframes xgb-score-motion/);
-  assert.match(css,/left:var\(--xgb-p3\)/);
+  assert.match(css,/translateX\(var\(--xgb-p3\)\)/);
   assert.doesNotMatch(slide,/className="xgb-card/);
 });
 
@@ -105,4 +105,16 @@ test('S14 minimal copy keeps three accessible story beats and a short toy discla
  for(const token of ['Learn from Errors','Improve Step by Step','Detect the Attack','Illustrative scores only','xgb-sr-only','X-IDS Deployed Model']) assert.ok(slide.includes(token),token);
  assert.match(css,/@keyframes xgb-caption-first/);
  assert.doesNotMatch(slide,/>LOSS GRADIENTS<|>Guide next tree<|>FINAL CLASS · HIGHEST SCORE</);
+});
+
+test('S14 synchronized inference shares contribution times and centered score geometry',()=>{
+ const slide=read('src/slides/14-xgboost/XGBoostSlide.tsx'),css=read('src/slides/14-xgboost/styles.css');
+ assert.match(slide,/--xgb-predict-at/);
+ assert.match(slide,/CONTRIBUTION_TIMES\[index\]/);
+ assert.match(slide,/style=\{at\(CONTRIBUTION_TIMES\[i\]\)\}/);
+ assert.match(slide,/pos\(SCORE_STEPS\[i\+1\]\)/);
+ assert.match(slide,/RAIL_L = 218, RAIL_R = 1078/);
+ assert.match(css,/@keyframes xgb-tree-focus/);
+ assert.match(css,/grid-template-columns:25% 46% 25%/);
+ assert.ok(slide.indexOf('Advantages')<slide.indexOf('DETECTED')&&slide.indexOf('DETECTED')<slide.indexOf('Limitations'));
 });
