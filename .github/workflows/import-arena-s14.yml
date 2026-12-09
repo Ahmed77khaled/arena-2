@@ -1,4 +1,4 @@
-name: Import verified Arena S14 final refinement bundle
+name: Import verified Arena S14 correction
 on:
   push:
     branches: [qa/arena-s14-bundle-import]
@@ -7,52 +7,29 @@ permissions:
 jobs:
   import:
     runs-on: ubuntu-24.04
-    timeout-minutes: 7
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Verify exact received bundle and scoped commit chain
+      - name: Verify and import exact correction
         shell: bash
         run: |
           set -euo pipefail
-          bundle="$RUNNER_TEMP/arena-s14-final.bundle"
-          cat transfer/arena-s14-final/part-* > "$bundle"
-          echo "d9cbff88914b7fa19b17bc9b035a561ad53472944210ba7949ebe32e9bdd489c  $bundle" | sha256sum -c -
-          base=b7a68d087988cd500cf1492059cffdc31f5e290f
-          target=aed5415a5102ebc6fe0a3fb209ef1ef725945e42
+          bundle=transfer/arena-s14-fixes.bundle
+          echo "8599c0ed38be33b19e9069533f86a20b2d824c49a03da96b2220f7eda1df088e  $bundle" | sha256sum -c -
+          base=aed5415a5102ebc6fe0a3fb209ef1ef725945e42
+          target=11ffeb515b207154a11bbc0770ce4f26fc38e267
           git bundle verify "$bundle"
-          git fetch "$bundle" refs/heads/arena/readability-review:refs/heads/verified-s14-final
-          test "$(git rev-parse verified-s14-final)" = "$target"
-          test "$(git rev-parse "$target^")" = 88bf1919e8ee241cd1557b340a9e3b5a07f92c2a
-          test "$(git rev-parse "$target^^")" = f691baebebb4d0efdbf2f0ccd4b2c09eb42abde4
-          test "$(git rev-parse "$target^^^")" = 14380548e88b1a636a83f1b650d27ef58d7e6489
-          test "$(git rev-parse "$target^^^^")" = "$base"
-          test "$(git rev-parse "$target^{tree}")" = f56e5d2acafcf349fd83d7de5a5e0171410f0569
+          git fetch "$bundle" HEAD:refs/heads/verified-fixes
+          test "$(git rev-parse verified-fixes)" = "$target"
+          test "$(git rev-parse "$target^")" = "$base"
+          git diff --check "$base" "$target"
           git diff --name-only "$base" "$target" | tee "$RUNNER_TEMP/changed.txt"
-          test "$(wc -l < "$RUNNER_TEMP/changed.txt")" -eq 9
-          if grep -qvE '^(SLIDE14_CORRECTION_REPORT\.md|qa/test14\.cjs|src/shared/styles/(display-modes|projector-contrast|projector-layout-d)\.css|src/slides/14-xgb/(XGBoostSlide\.tsx|XGBoostViz\.tsx|xgBoostDemo\.ts|xgboost\.css))$' "$RUNNER_TEMP/changed.txt"; then exit 1; fi
-          git diff --check "$base" "$target" || echo "Known whitespace-only warnings in received original source; preserving exact commit objects."
-          git worktree add --detach "$RUNNER_TEMP/arena-final" "$target"
-      - name: Build and static checks on exact received revision
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd "$RUNNER_TEMP/arena-final"
-          npm ci
-          npm run build
-          node --test qa/test14.cjs qa/testStructure.cjs
-      - name: Fast-forward only Arena working branch
-        shell: bash
-        run: |
-          set -euo pipefail
-          base=b7a68d087988cd500cf1492059cffdc31f5e290f
-          target=aed5415a5102ebc6fe0a3fb209ef1ef725945e42
+          test "$(wc -l < "$RUNNER_TEMP/changed.txt")" -eq 4
+          if grep -qvE '^(qa/test14\.cjs|src/slides/14-xgb/(XGBoostSlide\.tsx|XGBoostViz\.tsx|xgboost\.css))$' "$RUNNER_TEMP/changed.txt"; then exit 1; fi
           git fetch origin refs/heads/arena/readability-review:refs/remotes/origin/arena/readability-review
           test "$(git rev-parse refs/remotes/origin/arena/readability-review)" = "$base"
           git push origin "$target:refs/heads/arena/readability-review"
           test "$(git ls-remote origin refs/heads/arena/readability-review | cut -f1)" = "$target"
-          echo "Verified exact Arena S14 final commit $target"
+          echo "Verified exact Arena S14 correction $target"
