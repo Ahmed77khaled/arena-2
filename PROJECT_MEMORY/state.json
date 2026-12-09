@@ -61,13 +61,13 @@
     "id": "S13-copy-removal+D1-F02",
     "description": "Remove requested static S13 sections; improve S10 mobile chart typography",
     "requires_user_instruction": false,
-    "status": "built_browser_pending",
+    "status": "deployed_browser_pending",
     "chatgpt": "8ee2ab201f1385155ce4c759deea332a16641383",
     "arena": "9a2dfd073c0ed88ed05d08453f9d11e0a2efcb6e",
     "validation": "pending",
     "next_action": "Confirm deploy and browser results; then D2 scientific content review",
     "deploy_run_id": 48285392490,
-    "deploy_status": "in_progress",
+    "deploy_status": "success",
     "artifact_id": 16274346716,
     "code_tests": {
       "chatgpt": {
