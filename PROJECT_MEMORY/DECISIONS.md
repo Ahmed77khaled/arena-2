@@ -20,10 +20,12 @@ The status of each decision matters. A meeting idea is not permission to impleme
 | D-14 | Save public-safe technical session record, decision changes and real SHAs after every meaningful step, including no-code discussions. | New continuity requirement |
 | D-15 | Do not add speculative visual effects, controls, dependency changes, or choose between variants without scope approval. Existing display modes are not removed silently. | Established |
 
+| D-16 | S12: separate Decision Nodes heading and Yes/No explanation, lower side panels, remove definition/baseline role, centre tree; retain node sizes, illustrative example and closing question. | Implemented C12-04; visual approval pending |
+
 ## Open decisions
 
 - S01 final corner text and any additional wow effect: do not assume approved.
-- S12 C12-02 node sizes and structural label typography and C12-03 side-panel split implemented; visual approval remains open. Exact text reductions (C12-04) are the next incremental task.
+- S12 C12-01 through C12-04 implemented; visual approval remains open. C12-05 packet and closing handoff review is next; no S13 polish until authorized.
 - S13 exact side-text reduction and vote glow: decide in its own approved task.
 - Browser QA failure diagnosis, final projector results and backup checkpoint: verify rather than guess.
 - Final version selection: user only.
