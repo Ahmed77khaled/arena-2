@@ -541,3 +541,5 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | D48 QA retry | e6ae8aa | run 48417540075 | SUCCESS 71/71 + 18/18; artifact 16341570905 reviewed |
 
 | D48 canonical ChatGPT | 7e1f8ca | ee323e11e26c862585f427cff639b6c5228de68e | Non-force fast-forward verified; publication pending |
+
+| D48 preview deployment | 77ab3cd | 34737d98e19fab02106f43e50a631367ce3c613a | Exact source and baseline refreshed; CI pending |

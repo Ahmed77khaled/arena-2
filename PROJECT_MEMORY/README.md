@@ -1,5 +1,8 @@
 # X-IDS | Project Memory — START HERE
 
+**Latest D48 publication checkpoint:** D48 scoped publication workflow committed on preview main 34737d98e19fab02106f43e50a631367ce3c613a (blob 90a86cf10af89df2681b97bf4da4d909ef724910), readback exact. Only six lines changed: active SHA and checkout, baseline artifact and digest, 71 test count, old root marker. All frozen inventory/hash and asset checks retained. Push run 48420233880 in_progress. Production main and Arena untouched. CI outcome and direct live verification pending; no final publication claim.
+
+
 **Latest D48 checkpoint — integrated, publication pending:** 2026-12-10 — D48 integration COMPLETED and verified: non-force fast-forward of chatgpt/phase-08-decision-tree-polish from 7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1 to exact independently tested ee323e11e26c862585f427cff639b6c5228de68e succeeded with expected old SHA. Readback confirmed canonical equals candidate; production main e3efc1913f73d83e19ec174ec329634b2df2e7b9, Arena 11ffeb515b207154a11bbc0770ce4f26fc38e267, preview main 77ab3cded08b6fe5d2c1852efe232c8efbad1108 unchanged. Prior exact candidate evidence 71/71 static, 18/18 browser final-state, 18 screenshots reviewed; no new source changes or merge commit. Published preview remains E4-A 7e1f8ca (CI confirmed; direct HTTP not independently verified). Next scoped D48 preview publication: refresh artifact baseline to last successful 16339701941 with digest c2e9f5062cf85cea20c8341a7834c2c9777f6f783850f449d86c83d331990649, verify artifact availability and contents, pin exact ee323e1 and 71 tests, preserve 21 inactive files byte-for-byte, verify deployment. No publication or S15 in this integration step. Codex unused.
 
 

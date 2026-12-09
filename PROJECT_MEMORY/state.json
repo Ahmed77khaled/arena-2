@@ -18,7 +18,7 @@
     },
     "preview": {
       "branch": "main",
-      "sha": "77ab3cded08b6fe5d2c1852efe232c8efbad1108"
+      "sha": "34737d98e19fab02106f43e50a631367ce3c613a"
     }
   },
   "planned_slides": 24,
@@ -26,11 +26,12 @@
   "current_phase": "E",
   "last_task": {
     "id": "D48_PREVIEW_PUBLICATION",
-    "status": "authorized_preflight_passed"
+    "status": "workflow_committed",
+    "run": 48420233880
   },
   "next_candidate": {
-    "id": "D48_PREVIEW_PUBLICATION",
-    "status": "authorized"
+    "id": "D48_PREVIEW_VERIFY",
+    "status": "pending"
   },
   "open_browser_qa": [
     {
@@ -1175,14 +1176,18 @@
       "preview_main_unchanged": true
     },
     "publication": {
-      "status": "authorized",
+      "status": "workflow_committed",
       "currently_published_sha": "7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1",
       "baseline_artifact": 16339701941,
       "baseline_sha256": "c2e9f5062cf85cea20c8341a7834c2c9777f6f783850f449d86c83d331990649",
       "target": "ee323e11e26c862585f427cff639b6c5228de68e",
       "preview_parent": "77ab3cded08b6fe5d2c1852efe232c8efbad1108",
       "expected_static": 71,
-      "frozen_file_count": 21
+      "frozen_file_count": 21,
+      "preview_sha": "34737d98e19fab02106f43e50a631367ce3c613a",
+      "workflow_blob": "90a86cf10af89df2681b97bf4da4d909ef724910",
+      "run": 48420233880,
+      "run_status": "in_progress"
     }
   }
 }
