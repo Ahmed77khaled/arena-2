@@ -10,11 +10,11 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "d4a5394a791d3b53f3671f05a6253a2c32ba4574"
+      "sha": "ae3ec39647ed8bb81ba9c2c92ef6b34e0ec44e79"
     },
     "arena": {
       "branch": "arena/readability-review",
-      "sha": "cd77d8b49dae4ff876687a5086a8cc5d3c133fe2"
+      "sha": "ad33f369aab51eba1568ffd2d32c2748d4e2d597"
     },
     "preview": {
       "branch": "main",
@@ -25,51 +25,13 @@
   "implemented_slides": 13,
   "current_phase": "D",
   "last_task": {
-    "id": "C13-05",
-    "description": "Clarify sequential-learning handoff; preserve question timing, geometry and voting; no S14 implementation",
-    "requires_user_instruction": false,
-    "status": "browser_passed",
-    "chatgpt": "db83ae2e176874c748ff85afa5a89d914cc314ee",
-    "arena": "3aca35530b90a57092d5fef8c15211ff044a16f4",
-    "validation": "passed",
-    "next_action": "Verify retry; D1 visual audit authorized",
-    "deploy_run_id": 48279999282,
-    "deploy_status": "success",
-    "artifact_id": 16272160709,
-    "code_tests": {
-      "chatgpt": {
-        "pass": 56,
-        "total": 56
-      },
-      "arena": {
-        "pass": 56,
-        "total": 56
-      }
-    },
-    "qa_commit": "fb0479ead38224b5c6b9df35331bda642bf60a70",
-    "qa_run_id": 48280213696,
-    "qa_status": "failure",
-    "qa_cases": {
-      "total": 8,
-      "passed": 8,
-      "failed": 0
-    },
-    "results_artifact_id": 16271761138,
-    "retry_qa_commit": "1cbb303f63fb6bf31f6aed738c4fdec864e2ca35",
-    "retry_qa_run_id": 48280826338,
-    "retry_qa_status": "success",
-    "issues": [],
-    "retry_results_artifact_id": 16270489088,
-    "visual_acceptance": "pending"
-  },
-  "next_candidate": {
     "id": "D1-F01",
     "description": "Mobile landscape S11 summary clearance and Arena wire registration",
     "requires_user_instruction": false,
-    "status": "deployed_browser_pending",
+    "status": "browser_passed",
     "chatgpt": "d4a5394a791d3b53f3671f05a6253a2c32ba4574",
     "arena": "cd77d8b49dae4ff876687a5086a8cc5d3c133fe2",
-    "validation": "pending",
+    "validation": "passed",
     "next_action": "Verify S11 measured clearance and screenshots before remaining findings",
     "deploy_run_id": 48282742111,
     "deploy_status": "success",
@@ -86,7 +48,24 @@
     },
     "qa_commit": "7dd1a0b7ca9da31cc246ca55ba4ebbee721c2846",
     "qa_run_id": 48283028354,
-    "qa_status": "in_progress"
+    "qa_status": "success",
+    "qa_cases": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    "mobile_footer_gap_px": 10.11,
+    "mobile_model_gap_px": 19.28
+  },
+  "next_candidate": {
+    "id": "S13-copy-removal",
+    "description": "Remove four approved static explanatory sections; D1-F02 next also authorized",
+    "requires_user_instruction": false,
+    "status": "source_committed",
+    "chatgpt": "ae3ec39647ed8bb81ba9c2c92ef6b34e0ec44e79",
+    "arena": "ad33f369aab51eba1568ffd2d32c2748d4e2d597",
+    "validation": "pending",
+    "next_action": "Implement D1-F02 then deploy and verify both scoped changes"
   },
   "open_browser_qa": [
     {
@@ -128,14 +107,14 @@
         "slide": 11,
         "scope": "both mobile landscape",
         "issue": "baseline footer separator collision; Arena test route touches model lower edge",
-        "status": "proposed_correction"
+        "status": "browser_passed"
       },
       {
         "id": "D1-F02",
         "slide": 10,
         "scope": "mobile landscape",
         "issue": "small chart labels and footnote near axis ticks",
-        "status": "readability_review"
+        "status": "authorized"
       },
       {
         "id": "D2-F01",
