@@ -30,6 +30,8 @@ The status of each decision matters. A meeting idea is not permission to impleme
 
 | D-20 | C13-03: Advantages left, Limitations right; preserve teaching content and vote geometry while improving clearance. | Implemented; browser QA 8/8 |
 
+| D-21 | C13-04: reveal final class and count together after all five tally segments finish; preserve layout, variant identity, question and reduced-motion final state. | Implemented in source; QA pending |
+
 ## Open decisions
 
 - S01 final corner text and any additional wow effect: do not assume approved.
