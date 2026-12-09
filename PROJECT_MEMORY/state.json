@@ -46,7 +46,12 @@
   "next_candidate": {
     "id": "C12-05",
     "description": "Review S12 rendered clearance, packet and closing handoff before S13 polish",
-    "requires_user_instruction": true
+    "requires_user_instruction": false,
+    "status": "in_progress",
+    "artifact_id": 16264153365,
+    "qa_branch": "qa/c12-05-decision-tree",
+    "qa_commit": "00d197f7e3d683adce7e1c05c24c76957a94df39",
+    "browser_result": "unverified"
   },
   "open_browser_qa": [
     {
