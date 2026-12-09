@@ -82,6 +82,7 @@ const NOTES: ReadonlyArray<{ h: string; p: string; lit: number }> = [
   },
   { h: "Advantages", p: "More stable; less overfitting, typically.", lit: 7.35 },
   { h: "Limitations", p: "Less interpretable; more computation.", lit: 7.5 },
+  { h: "Role in X-IDS", p: "Comparison model.", lit: 7.65 },
 ];
 
 export function RandomForestSlide({ active }: { active: boolean }) {
