@@ -26,21 +26,21 @@ export function DecisionTreeSlide({ active }: { active: boolean }) {
       <DecisionTreeViz />
 
       {/* Seed: the small cyan DT symbol expands into the root. */}
-      <div className="dt-seed" style={{ left: pctX(680), top: pctY(180) }}>
+      <div className="dt-seed" style={{ left: pctX(640), top: pctY(180) }}>
         <ModelSymbol kind="dt" />
       </div>
 
       {/* ── Stage B: structure callouts ── */}
-      <div className="dt-callout reveal" style={{ ...at(2.6), left: pctX(522), top: pctY(112), width: "22%", textAlign: "center" }}>
+      <div className="dt-callout reveal" style={{ ...at(2.6), left: pctX(482), top: pctY(112), width: "22%", maxWidth: "none", textAlign: "center" }}>
         Root Node — first question.
       </div>
-      <div className="dt-callout reveal" style={{ ...at(2.9), left: pctX(190), top: pctY(330), width: "15%" }}>
+      <div className="dt-callout reveal" style={{ ...at(2.9), left: pctX(82), top: pctY(340), width: "15%" }}>
         Decision Nodes — ask yes/no questions.
       </div>
       <div className="dt-callout reveal" style={{ ...at(3.2), left: pctX(790), top: pctY(228), width: "22%", maxWidth: "none", textAlign: "center" }}>
         Branches — possible answers.
       </div>
-      <div className="dt-callout reveal" style={{ ...at(3.5), left: pctX(116), top: pctY(602), width: "20%", textAlign: "center" }}>
+      <div className="dt-callout reveal" style={{ ...at(3.5), left: pctX(75), top: pctY(602), width: "20%", textAlign: "center" }}>
         Leaf Nodes — final class.
       </div>
 
@@ -63,7 +63,7 @@ export function DecisionTreeSlide({ active }: { active: boolean }) {
       </div>
 
       {/* ── Stage C: feature conditions (illustrative) ── */}
-      <div className="dt-cond reveal" style={{ ...at(5.8), left: pctX(548), top: pctY(250) }}>
+      <div className="dt-cond reveal" style={{ ...at(5.8), left: pctX(508), top: pctY(250) }}>
         RST Flag Count &gt; 0?
       </div>
       <div className="dt-cond reveal" style={{ ...at(7.5), left: pctX(790), top: pctY(266), width: "max-content", textAlign: "center" }}>

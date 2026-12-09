@@ -14,14 +14,16 @@ import { CSSProperties } from "react";
 
 const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
 
-/* Node anchors (design space). */
-const ROOT = { x: 680, y: 180, r: 26 };
-const DL = { x: 430, y: 330, r: 20 };
-const DR = { x: 930, y: 330, r: 20 };
-const LL = { x: 260, y: 540, r: 15 };
-const LR = { x: 600, y: 540, r: 15 };
-const RL = { x: 760, y: 540, r: 15 };
-const RR = { x: 1080, y: 540, r: 15 };
+/* C12-01: spread the tree within the existing diagram lane; keep the right rail clear.
+   The root is centred between the outer leaves; every branch and the packet route
+   still derive from these same anchors. Node radii and animation timings are unchanged. */
+const ROOT = { x: 640, y: 180, r: 26 };
+const DL = { x: 365, y: 340, r: 20 };
+const DR = { x: 915, y: 340, r: 20 };
+const LL = { x: 190, y: 550, r: 15 };
+const LR = { x: 540, y: 550, r: 15 };
+const RL = { x: 740, y: 550, r: 15 };
+const RR = { x: 1090, y: 550, r: 15 };
 
 const B_ROOT_DL = `M${ROOT.x} ${ROOT.y} L${DL.x} ${DL.y}`;
 const B_ROOT_DR = `M${ROOT.x} ${ROOT.y} L${DR.x} ${DR.y}`;
