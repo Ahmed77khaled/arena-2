@@ -26,7 +26,7 @@ The status of each decision matters. A meeting idea is not permission to impleme
 
 | D-18 | C13-01: enlarge each variant's own forest graphic; retain vote semantics, timing, text and handoff. | Implemented; 8/8 browser cases passed |
 
-| D-19 | C13-02: concise side teaching copy, retaining bootstrap, random feature selection, majority-vote illustration and comparison headings; remove redundant role/definition prose where appropriate. Keep timing and layout unchanged. | Authorized |
+| D-19 | C13-02: concise side teaching copy, retaining bootstrap, random feature selection, majority-vote illustration and comparison headings; retain a concise X-IDS role, remove redundant definition/stability prose where appropriate. Keep timing and layout unchanged. | Authorized |
 
 ## Open decisions
 
