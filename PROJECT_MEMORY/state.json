@@ -14,7 +14,7 @@
     },
     "arena": {
       "branch": "arena/readability-review",
-      "sha": "b789fa20fc30ae5aae19ce00c1c432d635c79bf9"
+      "sha": "279cc3842bb47b819bd3cd9becd0203fba5cd884"
     },
     "preview": {
       "branch": "main",
@@ -47,7 +47,7 @@
     "id": "C12-05",
     "description": "Review S12 rendered clearance, packet and closing handoff before S13 polish",
     "requires_user_instruction": false,
-    "status": "mobile_fix_in_progress",
+    "status": "mobile_fix_committed",
     "artifact_id": 16264153365,
     "qa_branch": "qa/c12-05-decision-tree",
     "qa_commit": "6337bc79daee46aef69439e43f8ce3a1bc7e2811",
@@ -76,10 +76,10 @@
       "passed": 1,
       "failed": 0
     },
-    "next_action": "Apply same scoped fix to Arena, deploy both and retest",
+    "next_action": "Deploy both and retest",
     "mobile_fix": {
       "chatgpt": "598bab6afc48bb6e7363e0c0010db0fe1f5d4759",
-      "arena": null,
+      "arena": "279cc3842bb47b819bd3cd9becd0203fba5cd884",
       "validation": "pending"
     }
   },
