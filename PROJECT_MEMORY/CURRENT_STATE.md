@@ -1,5 +1,7 @@
 ## E4-A implementation checkpoint
 
+Independent exact-candidate QA triggered in preview QA-only branch qa/e4-a-regression at 0854bdc072ce847ce5b2632533da5e6a54187e9a, run 48398232613 in_progress at check. Uses existing unchanged S14 six-profile browser assertions and full active static suite (expected 70, not confirmed). This does NOT test all four modified slides visually; Codex task saved as CODEX_E4_A_QA_PROMPT.md for 24 changed-slide/profile cases and responsive corrections if needed. User to forward prompt; no Codex work started by ChatGPT. No integration/deployment until verified. All actual source and preview main refs unchanged.
+
 E4-A scoped implementation committed on chatgpt/e4-a-scientific-corrections at 3afc73d1cd7e5fd0808ba387a171c01181a92599, parent fb0f51b. All five file contents read-back verified. S08 clean per CSV then select/merge 85 columns, source total label, unchanged removal counts/timing; S09 source columns label and editorial grouping comment, identical donut proportions; S11 model-specific input/label handling and shared stratified test wording; S13 illustrative vote with probability aggregation explanation, accessible disclaimer. Two new static tests appended to qa/test09.cjs, not executed yet. No CSS or timing edits, no main/ChatGPT canonical branch/preview/Arena/ML modifications. Layout for longer labels not yet browser verified. Next: isolated Codex local build and browser QA; no integration until independently checked. Batch B remains pending, S15 locked.
 
 ## Latest E2 scientific validation / E3 proposal

@@ -26,13 +26,13 @@
   "current_phase": "E",
   "last_task": {
     "id": "E4_A_SCIENTIFIC_CORRECTIONS",
-    "status": "committed_qa_pending",
+    "status": "committed_qa_running_codex_prompt_ready",
     "source_sha": "3afc73d1cd7e5fd0808ba387a171c01181a92599"
   },
   "next_candidate": {
-    "id": "E4_A_QA",
-    "status": "authorized",
-    "description": "Run isolated QA on exact E4-A commit; verify build, regression and desktop/mobile text fit and animation. Codex local browser suitable. Integrate only after independent review. No batch B/S15/Arena edits."
+    "id": "E4_A_QA_REVIEW",
+    "status": "verification_pending",
+    "description": "Inspect run 48398232613 and receive Codex changed-slide visual QA; integrate only after verification. Batch B and S15 not started."
   },
   "open_browser_qa": [
     {
@@ -862,13 +862,28 @@
         "S13"
       ],
       "scope": "ChatGPT only; isolated QA before integration",
-      "status": "committed_qa_pending",
+      "status": "committed_independent_qa_running_codex_prompt_ready",
       "branch": "chatgpt/e4-a-scientific-corrections",
       "sha": "3afc73d1cd7e5fd0808ba387a171c01181a92599",
       "files_verified": 5,
       "new_static_tests": 2,
       "build_status": "not_run",
-      "browser_status": "not_run"
+      "browser_status": "not_run",
+      "independent_qa": {
+        "branch": "qa/e4-a-regression",
+        "sha": "0854bdc072ce847ce5b2632533da5e6a54187e9a",
+        "run": 48398232613,
+        "status": "in_progress",
+        "scope": "active static suite and S14 regression only"
+      },
+      "codex": {
+        "status": "prompt_ready_awaiting_user_handoff",
+        "branch": "codex/e4-a-browser-qa",
+        "effort": "High",
+        "model": "GPT-6.2 if available in Codex",
+        "prompt": "PROJECT_MEMORY/CODEX_E4_A_QA_PROMPT.md",
+        "scope": "S08/09/11/13 six profiles each, 24 cases"
+      }
     }
   }
 }

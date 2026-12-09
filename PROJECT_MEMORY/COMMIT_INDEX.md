@@ -514,3 +514,5 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | Preview | 1339b63 | f348e76f4cc2cbd2989d75ea2767a7e56bb6bb4a | Deploy 48392671462 queued |
 
 | ChatGPT isolated E4-A | fb0f51b | 3afc73d1cd7e5fd0808ba387a171c01181a92599 | S08/09/11/13 scientific copy, two new static checks; no integration yet |
+
+| Preview isolated QA | 38286ff | 0854bdc072ce847ce5b2632533da5e6a54187e9a | E4-A regression run 48398232613 |
