@@ -25,52 +25,13 @@
   "implemented_slides": 13,
   "current_phase": "C",
   "last_task": {
-    "id": "C13-01",
-    "description": "Expand forest graphic in both variants; preserve content and animation",
-    "requires_user_instruction": false,
-    "status": "browser_passed",
-    "chatgpt": "c3dfad22538f52b84861c3e244d85900f685544f",
-    "arena": "2c80f76f5d1eb661dc931d974e645d33c8048caf",
-    "validation": "passed",
-    "next_action": "Verify corrected scale measurement, then authorized C13-02 side text reduction",
-    "deploy_run_id": 48272855993,
-    "deploy_status": "success",
-    "artifact_id": 16268123364,
-    "code_tests": {
-      "chatgpt": {
-        "pass": 52,
-        "total": 52
-      },
-      "arena": {
-        "pass": 52,
-        "total": 52
-      }
-    },
-    "qa_commit": "2f739b59ce1bd4e444f71366cb78ff4d211c7661",
-    "qa_run_id": 48273106578,
-    "qa_status": "failure",
-    "qa_cases": {
-      "total": 8,
-      "passed": 8,
-      "failed": 0
-    },
-    "retry_commit": "93714f5ccdffdcf4f30dbad999c850f83a2cfc53",
-    "retry_run_id": 48273973589,
-    "retry_status": "success",
-    "issues": [
-      "Arena leaf/chip clearance very small; later layout review"
-    ],
-    "results_artifact_id": 16269545077,
-    "visual_acceptance": "pending"
-  },
-  "next_candidate": {
     "id": "C13-02",
     "description": "Shorten S13 side explanation only; preserve concepts, layout, timing, votes and handoff",
     "requires_user_instruction": false,
-    "status": "deployed_browser_pending",
+    "status": "browser_passed",
     "chatgpt": "2279ba94cb3b115d36a17cca478207e8e153f198",
     "arena": "d2b41bd22ed12f87c44aa063abb9ac130c2f57ac",
-    "validation": "pending",
+    "validation": "passed",
     "next_action": "Verify C13-02 browser results before C13-03",
     "deploy_run_id": 48275047097,
     "deploy_status": "success",
@@ -93,7 +54,20 @@
     },
     "qa_commit": "3550bd909fb71b6de768c44aa40ec9a5acd59b88",
     "qa_run_id": 48275255027,
-    "qa_status": "in_progress"
+    "qa_status": "success",
+    "qa_cases": {
+      "total": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "results_artifact_id": 16268784262,
+    "visual_acceptance": "pending"
+  },
+  "next_candidate": {
+    "id": "C13-03",
+    "description": "Split comparison panels left/right and improve diagram clearances",
+    "requires_user_instruction": false,
+    "status": "authorized"
   },
   "open_browser_qa": [
     {
