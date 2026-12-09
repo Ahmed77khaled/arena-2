@@ -357,3 +357,12 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | 2026-12-09 | [a655685](https://github.com/Ahmed77khaled/arena-2-preview/commit/a655685e9432583d5b1970108bf9469801d94354) | D1-F01 preview trigger |
 
 | 2026-12-09 | [7dd1a0b](https://github.com/Ahmed77khaled/arena-2-preview/commit/7dd1a0b7ca9da31cc246ca55ba4ebbee721c2846) | D1-F01 measured viewport regression |
+
+## S13 static copy removal
+
+| 2026-12-09 | [bf7adb4](https://github.com/Ahmed77khaled/arena-2/commit/bf7adb4d57b209eed5bf9e2914b25350067fb651) | ChatGPT copy |
+| 2026-12-09 | [4211701](https://github.com/Ahmed77khaled/arena-2/commit/4211701915581f7cf49c749a172f5dd5416f286d) | ChatGPT test09 |
+| 2026-12-09 | [ae3ec39](https://github.com/Ahmed77khaled/arena-2/commit/ae3ec39647ed8bb81ba9c2c92ef6b34e0ec44e79) | ChatGPT guard |
+| 2026-12-09 | [6e854b2](https://github.com/Ahmed77khaled/arena-2/commit/6e854b264ce6439e77693640457a78efe0c3cd30) | Arena copy |
+| 2026-12-09 | [20a0107](https://github.com/Ahmed77khaled/arena-2/commit/20a0107061d0f11208448c439dcea77cbc8bb827) | Arena test09 |
+| 2026-12-09 | [ad33f36](https://github.com/Ahmed77khaled/arena-2/commit/ad33f369aab51eba1568ffd2d32c2748d4e2d597) | Arena guard |
