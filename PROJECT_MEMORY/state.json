@@ -63,6 +63,30 @@
     "visual_acceptance": "pending"
   },
   "next_candidate": {
+    "id": "D1-F01",
+    "description": "Mobile landscape S11 summary clearance and Arena wire registration",
+    "requires_user_instruction": false,
+    "status": "authorized"
+  },
+  "open_browser_qa": [
+    {
+      "run_id": 48255151011,
+      "status": "failure",
+      "scope": "Phase B"
+    },
+    {
+      "run_id": 48256933484,
+      "status": "failure",
+      "scope": "pacing and alignment"
+    }
+  ],
+  "phase_d": "d1_findings_recorded",
+  "slide14": "not_started",
+  "main_merge_authorized": false,
+  "final_selection": "user_only",
+  "documentation_branch": "project-memory",
+  "privacy": "public-safe technical summaries only",
+  "d1_audit": {
     "id": "D1",
     "description": "Read-only visual audit of first 13 slides in both variants",
     "requires_user_instruction": true,
@@ -101,23 +125,5 @@
         "status": "content_review"
       }
     ]
-  },
-  "open_browser_qa": [
-    {
-      "run_id": 48255151011,
-      "status": "failure",
-      "scope": "Phase B"
-    },
-    {
-      "run_id": 48256933484,
-      "status": "failure",
-      "scope": "pacing and alignment"
-    }
-  ],
-  "phase_d": "d1_findings_recorded",
-  "slide14": "not_started",
-  "main_merge_authorized": false,
-  "final_selection": "user_only",
-  "documentation_branch": "project-memory",
-  "privacy": "public-safe technical summaries only"
+  }
 }
