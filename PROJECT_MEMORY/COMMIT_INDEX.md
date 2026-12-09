@@ -315,3 +315,13 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | 2026-12-09 | [1464b05](https://github.com/Ahmed77khaled/arena-2-preview/commit/1464b05ce970b99893ea38f4ddafd3df84211e66) | Retry C13-03 preview |
 
 | 2026-12-09 | [1dd3697](https://github.com/Ahmed77khaled/arena-2-preview/commit/1dd3697c27f1935c9e4383122d5e5dee3906d5ac) | Retry all C13-03 browser checks |
+
+## C13-04 vote sequencing
+
+| 2026-12-09 | [77397a2](https://github.com/Ahmed77khaled/arena-2/commit/77397a2da1b705bec0e71b3a52f9ed2769a0ed7b) | ChatGPT result clock |
+| 2026-12-09 | [d53fe31](https://github.com/Ahmed77khaled/arena-2/commit/d53fe31cd8794b49985ea9a4014fc269e56805c0) | ChatGPT reveal CSS |
+| 2026-12-09 | [7f661e8](https://github.com/Ahmed77khaled/arena-2/commit/7f661e8b1c4be99ea23e1c9d24ce28b4be95699a) | ChatGPT test |
+| 2026-12-09 | [fe7e24a](https://github.com/Ahmed77khaled/arena-2/commit/fe7e24ac1e1ffb180a364b03732052a1ebaa5cea) | Arena result clock |
+| 2026-12-09 | [0ebd32d](https://github.com/Ahmed77khaled/arena-2/commit/0ebd32d657981e4491343e150a659a3c73d0c03f) | Arena result timing |
+| 2026-12-09 | [761fe9c](https://github.com/Ahmed77khaled/arena-2/commit/761fe9cc58b7b4bb8a9397091e27799d8dc5c333) | Arena reveal CSS |
+| 2026-12-09 | [645f690](https://github.com/Ahmed77khaled/arena-2/commit/645f690fd1c4d68734a7a25987e40b1503c7118f) | Arena test |
