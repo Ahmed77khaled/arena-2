@@ -66,7 +66,7 @@ export const RF_TIMING = {
   tally: 5.0,
   conduit: 5.1,
   meter: 6.15,
-  result: 6.9,
+  result: 7.12,
   question: 7.7,
   shine: 7.95,
 } as const;
