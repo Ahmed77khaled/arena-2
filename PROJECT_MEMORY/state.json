@@ -89,13 +89,27 @@
     "id": "C13-01",
     "description": "Expand forest graphic in both variants; preserve content and animation",
     "requires_user_instruction": false,
-    "status": "source_committed",
+    "status": "deployed_browser_pending",
     "chatgpt": "c3dfad22538f52b84861c3e244d85900f685544f",
     "arena": "2c80f76f5d1eb661dc931d974e645d33c8048caf",
     "validation": "pending",
     "next_action": "Deploy and verify C13-01 only",
     "deploy_run_id": 48272855993,
-    "deploy_status": "in_progress"
+    "deploy_status": "success",
+    "artifact_id": 16268123364,
+    "code_tests": {
+      "chatgpt": {
+        "pass": 52,
+        "total": 52
+      },
+      "arena": {
+        "pass": 52,
+        "total": 52
+      }
+    },
+    "qa_commit": "2f739b59ce1bd4e444f71366cb78ff4d211c7661",
+    "qa_run_id": 48273106578,
+    "qa_status": "in_progress"
   },
   "open_browser_qa": [
     {
