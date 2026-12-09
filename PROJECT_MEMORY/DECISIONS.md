@@ -36,6 +36,8 @@ The status of each decision matters. A meeting idea is not permission to impleme
 
 | D-23 | Phase D starts with read-only visual audit of all 13 slides in both variants, using frozen deployment evidence; review one scope at a time, no personal approval or S14/main changes inferred. | Authorized; D1 in progress |
 
+| D-24 | D1-F01: correct S11 mobile summary clearance and Arena SVG/card alignment; preserve scientific content, desktop and timing. | Authorized |
+
 ## Open decisions
 
 - S01 final corner text and any additional wow effect: do not assume approved.
