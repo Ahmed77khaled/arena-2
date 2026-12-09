@@ -193,8 +193,19 @@
       "diagnosis": {
         "commit": "15fef70a2ab1f5dfaaf9940a131219e0f3d3e94a",
         "run_id": 48306446558,
-        "status": "in_progress"
+        "status": "complete",
+        "variant_jobs": 2,
+        "traversals": 10,
+        "slide_windows": 120,
+        "source_changes": 0,
+        "summary": "Reproduced entry jitter. Neither CSS-only treatment consistently cleared desktop thresholds.",
+        "results_file": "evidence/d5-desktop-diagnosis.json"
       }
+    },
+    "network_experiment": {
+      "commit": "3fc44a3b2fc92d07c4f91ebcdd911e4ba7805858",
+      "run_id": 48307669315,
+      "status": "in_progress"
     }
   }
 }
