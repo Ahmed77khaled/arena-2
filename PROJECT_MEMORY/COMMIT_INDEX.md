@@ -376,3 +376,15 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 
 | 2026-12-09 | [3befe71](https://github.com/Ahmed77khaled/arena-2-preview/commit/3befe71d082980f8f350660b923fceb27c45d72c) | Combined scoped preview trigger |
 | 2026-12-09 | [e1ff026](https://github.com/Ahmed77khaled/arena-2-preview/commit/e1ff02611fb5ca03e19b40be75d03619d5cdad9d) | S13 removal and S10 measured browser QA |
+
+## Wordmark removal / S13 layout revision
+
+| 2026-12-09 | [e4fc21f](https://github.com/Ahmed77khaled/arena-2/commit/e4fc21fdddd660d8ea578bb33fcbdbc3958145b6) | ChatGPT shared wordmark |
+| 2026-12-09 | [b151e4f](https://github.com/Ahmed77khaled/arena-2/commit/b151e4f5ca12c05300eec7609d81a76c3c79ea21) | ChatGPT header alignment |
+| 2026-12-09 | [95adac8](https://github.com/Ahmed77khaled/arena-2/commit/95adac86755fbc9e7212e5e8a2703e41f8ef2e25) | ChatGPT S13 layout |
+| 2026-12-09 | [e431247](https://github.com/Ahmed77khaled/arena-2/commit/e4312477bb49d3605fefc32ddd3adb49cf0d916a) | ChatGPT guards |
+| 2026-12-09 | [61982c9](https://github.com/Ahmed77khaled/arena-2/commit/61982c99c7413af2e9f3e79ad65773e364329f72) | Arena shared wordmark |
+| 2026-12-09 | [f039079](https://github.com/Ahmed77khaled/arena-2/commit/f039079e34d24f34b296e3eb1065642070ea8c7d) | Arena header alignment |
+| 2026-12-09 | [edc333b](https://github.com/Ahmed77khaled/arena-2/commit/edc333b6db3f3eb4a6aafeee56d8161533b322ff) | Arena S13 layout |
+| 2026-12-09 | [8f31c7d](https://github.com/Ahmed77khaled/arena-2/commit/8f31c7defa73a7fb8c62f891f43788d2b7950ab5) | Arena guards |
+| 2026-12-09 | [b1767d5](https://github.com/Ahmed77khaled/arena-2-preview/commit/b1767d590fc468b5d6d1d7ea1ac30afc0ba77fb4) | Preview trigger |
