@@ -26,13 +26,13 @@
   "current_phase": "E",
   "last_task": {
     "id": "ARENA_S14_SYNC_IMPORT",
-    "status": "isolated_import_running",
+    "status": "isolated_import_success",
     "run": 48401080104
   },
   "next_candidate": {
     "id": "ARENA_S14_SYNC_QA",
-    "status": "verify_import_first",
-    "description": "Inspect import run 48401080104 and exact candidate ref; build and independent browser QA using actual new layout selectors without weakening checks. Review role removal; no canonical update until verified. Codex E4-A separate."
+    "status": "authorized",
+    "description": "Run independent browser/build QA on exact isolated candidate. Adapt selectors only, strengthen measured synchronization; no source changes or deployment."
   },
   "open_browser_qa": [
     {
@@ -696,7 +696,7 @@
         ]
       },
       "synchronized_revision": {
-        "status": "isolated_import_running",
+        "status": "isolated_import_success_qa_pending",
         "base_sha": "11ffeb515b207154a11bbc0770ce4f26fc38e267",
         "reported_short_sha": "30915c5",
         "reported_build": "pass",
@@ -736,14 +736,26 @@
         "import_branch": "qa/arena-s14-sync-import",
         "import_commit": "e1b61cd2aca064f8c3c6c505cd732c185187690d",
         "import_run": 48401080104,
-        "import_status": "in_progress",
-        "candidate_ref_verified": false,
+        "import_status": "success",
+        "candidate_ref_verified": true,
         "patch_stats": {
           "files": 4,
           "insertions": 214,
           "deletions": 131,
           "whitespace_only_additions": 4
-        }
+        },
+        "candidate_sha": "30915c590c30861779bd50fb56bb41b0f92562a6",
+        "source_review_issues": [
+          "role text removed",
+          "4s marker animation reaches final later than unchanged classification timing; verify runtime",
+          "duplicate SVG classification near rail end; verify visual"
+        ],
+        "whitespace_lines": [
+          735,
+          743,
+          749,
+          777
+        ]
       }
     }
   },
