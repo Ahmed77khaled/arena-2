@@ -82,3 +82,13 @@ test('S14 separates training and prediction, labels toy scores, replays and sett
   assert.match(css,/@media \(prefers-reduced-motion:reduce\)/);
   assert.match(slide,/STAGE_TIMES = \[1\.7, 3\.15, 4\.6\]/);
 });
+
+test('S14 progressive redesign contains an open training diagram and additive score rail',()=>{
+  const slide=read('src/slides/14-xgboost/XGBoostSlide.tsx'), css=read('src/slides/14-xgboost/styles.css');
+  assert.equal([...slide.matchAll(/<TrainingTree index=/g)].length,3);
+  assert.equal([...slide.matchAll(/<GradientBridge index=/g)].length,2);
+  assert.match(slide,/SCORE_STEPS\.map/);
+  assert.match(css,/@keyframes xgb-score-motion/);
+  assert.match(css,/left:var\(--xgb-p3\)/);
+  assert.doesNotMatch(slide,/className="xgb-card/);
+});
