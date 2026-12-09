@@ -23,48 +23,15 @@
   },
   "planned_slides": 24,
   "implemented_slides": 13,
-  "current_phase": "C",
+  "current_phase": "D",
   "last_task": {
-    "id": "C13-04",
-    "description": "Verify and improve vote animation sequence while preserving geometry, labels and result",
-    "requires_user_instruction": false,
-    "status": "browser_passed",
-    "chatgpt": "7f661e8b1c4be99ea23e1c9d24ce28b4be95699a",
-    "arena": "645f690fd1c4d68734a7a25987e40b1503c7118f",
-    "validation": "passed",
-    "next_action": "Verify C13-04 temporal QA before C13-05",
-    "deploy_run_id": 48278976573,
-    "deploy_status": "success",
-    "artifact_id": 16270123178,
-    "code_tests": {
-      "chatgpt": {
-        "pass": 55,
-        "total": 55
-      },
-      "arena": {
-        "pass": 55,
-        "total": 55
-      }
-    },
-    "qa_commit": "ed23469b4673881d60076e32623b512a82ffd54a",
-    "qa_run_id": 48279199667,
-    "qa_status": "success",
-    "qa_cases": {
-      "total": 8,
-      "passed": 8,
-      "failed": 0
-    },
-    "results_artifact_id": 16271527261,
-    "visual_acceptance": "pending"
-  },
-  "next_candidate": {
     "id": "C13-05",
     "description": "Clarify sequential-learning handoff; preserve question timing, geometry and voting; no S14 implementation",
     "requires_user_instruction": false,
-    "status": "browser_retry",
+    "status": "browser_passed",
     "chatgpt": "db83ae2e176874c748ff85afa5a89d914cc314ee",
     "arena": "3aca35530b90a57092d5fef8c15211ff044a16f4",
-    "validation": "pending",
+    "validation": "passed",
     "next_action": "Verify retry; D1 visual audit authorized",
     "deploy_run_id": 48279999282,
     "deploy_status": "success",
@@ -84,16 +51,30 @@
     "qa_status": "failure",
     "qa_cases": {
       "total": 8,
-      "passed": 7,
-      "failed": 1
+      "passed": 8,
+      "failed": 0
     },
     "results_artifact_id": 16271761138,
     "retry_qa_commit": "1cbb303f63fb6bf31f6aed738c4fdec864e2ca35",
     "retry_qa_run_id": 48280826338,
-    "retry_qa_status": "in_progress",
-    "issues": [
-      "Arena animated decorative shine inflated scrollWidth; screenshot shows question contained; text range verification pending"
-    ]
+    "retry_qa_status": "success",
+    "issues": [],
+    "retry_results_artifact_id": 16270489088,
+    "visual_acceptance": "pending"
+  },
+  "next_candidate": {
+    "id": "D1",
+    "description": "Read-only visual audit of first 13 slides in both variants",
+    "requires_user_instruction": false,
+    "status": "evidence_in_progress",
+    "source_deploy_run_id": 48279999282,
+    "source_artifact_id": 16272160709,
+    "qa_branch": "qa/phase-d1-visual-audit",
+    "qa_commit": "3a65afafd48432d696cac2360b10252c8297dc44",
+    "qa_run_id": 48281107154,
+    "qa_status": "in_progress",
+    "expected_screenshots": 78,
+    "next_action": "Inspect completed D1 screenshots and candidate report; record findings before scoped corrections"
   },
   "open_browser_qa": [
     {
@@ -107,7 +88,7 @@
       "scope": "pacing and alignment"
     }
   ],
-  "phase_d": "review_authorized",
+  "phase_d": "d1_evidence_in_progress",
   "slide14": "not_started",
   "main_merge_authorized": false,
   "final_selection": "user_only",
