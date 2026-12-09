@@ -7,7 +7,7 @@
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
 | ChatGPT refined | `8ee2ab201f1385155ce4c759deea332a16641383` |
 | Arena refined | `9a2dfd073c0ed88ed05d08453f9d11e0a2efcb6e` |
-| Preview main | `a655685e9432583d5b1970108bf9469801d94354` |
+| Preview main | `3befe71d082980f8f350660b923fceb27c45d72c` |
 
 These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48282742111](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48282742111), completed success; 57/57 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 
@@ -49,7 +49,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C13-03 — align advantages/limitations layout | Corrected deployment; 54/54 code tests each; browser QA 8/8 |
 | C13-04 — preserve voting and animation | Deployed, 55/55 code tests each; temporal QA 8/8 |
 | C13-05 — preserve XGBoost handoff | Deployed; 56/56 code tests each; final browser QA 8/8 |
-| D1 — visual audit | 78/78 evidence captured; contact sheets and targeted full-size review complete; S11 mobile correction passed 6/6; S13 copy removal and D1-F02 S10 mobile typography committed; validation pending |
+| D1 — visual audit | 78/78 evidence captured; contact sheets and targeted full-size review complete; S11 mobile correction passed 6/6; S13 copy removal and D1-F02 built, 58/58 each; deploy/QA in progress |
 | D2–D6 — content/motion/navigation/performance/backup | Pending; follow D1 findings |
 | First 13 approval (target ≥90% user satisfaction) | Not yet approved |
 | S14–S24 | Locked pending approval |
@@ -154,6 +154,8 @@ D1-F01 deployment [48282742111](https://github.com/Ahmed77khaled/arena-2-preview
 2026-12-09: D1-F01 [48283028354](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48283028354) passed 6/6, 78/78 captures, no errors. Both mobile cases footer gap 10.11px, model gap 19.28px, test port error <0.02px; desktop cases also pass. User explicitly superseded D-19: remove four static sections from S13 (Bootstrap Sampling, Random Feature Selection, Majority Voting, Role in X-IDS), including their body copy. ChatGPT removed entire rf-explainer; Arena removed four NOTES entries, retained existing separate definition and timed narration, illustrative votes, advantages/limitations, handoff and geometry. ChatGPT d4a5394 → bf7adb4d57b209eed5bf9e2914b25350067fb651 → 4211701915581f7cf49c749a172f5dd5416f286d → ae3ec39647ed8bb81ba9c2c92ef6b34e0ec44e79; Arena cd77d8b → 6e854b264ce6439e77693640457a78efe0c3cd30 → 20a0107061d0f11208448c439dcea77cbc8bb827 → ad33f369aab51eba1568ffd2d32c2748d4e2d597. Updated old exact-copy guards to require retention of comparisons/handoff and absence of removed static sections. User also authorized next D1-F02 S10 mobile readability. S13 validation pending; no main/S14 changes.
 
 D1-F02 implemented: mobile landscape <=950px only, S10 SVG row labels 20 design px and ticks 18 design px (avoids double scaling container units), numeric counts min 8px /1.24cqw, footnote top 82.7%, centered width62%, compact readable text. All existing data, log bar geometry and timing unchanged. ChatGPT ae3ec39 → dd2c96669a16307f5441a39d1584c50eafd3997e (CSS) → 8ee2ab201f1385155ce4c759deea332a16641383 (test); Arena ad33f36 → 66fee399d37562fc1514db0c264a045142bf05df (CSS) → 9a2dfd073c0ed88ed05d08453f9d11e0a2efcb6e (test). Both scoped edits (S13 copy and S10 mobile typography) now ready for one preview deployment; measured text and footer clearance and S13 regressions pending.
+
+Combined scoped preview trigger a655685 → 3befe71d082980f8f350660b923fceb27c45d72c. [Deployment 48285392490](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48285392490) build 148238565678 succeeded with exact 8ee2ab2/9a2dfd0 and 58/58 code tests each. Pages artifact 16274346716; deploy job pending at last check. QA-only [e1ff026](https://github.com/Ahmed77khaled/arena-2-preview/commit/e1ff02611fb5ca03e19b40be75d03619d5cdad9d) adapts old static-copy assertions to user removal, handles absent ChatGPT rail, retains prior S13 geometry/vote/temporal/handoff checks, and adds S10 exact counts, ticks and measured mobile font/row/tick/note/footer clearance. [Browser QA 48285503777](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48285503777) in progress. No new changes to main or S14; D2 next after verification.
 
 ## Outstanding / constraints
 
