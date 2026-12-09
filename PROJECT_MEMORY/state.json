@@ -25,13 +25,12 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "D48_INTEGRATION",
-    "status": "completed_verified"
+    "id": "D48_PREVIEW_PUBLICATION",
+    "status": "authorized_preflight_passed"
   },
   "next_candidate": {
     "id": "D48_PREVIEW_PUBLICATION",
-    "status": "pending",
-    "description": "Refresh baseline from successful E4-A artifact, publish exact ee323e1 with 71 static tests and 21 frozen files preserved; verify CI and live markers."
+    "status": "authorized"
   },
   "open_browser_qa": [
     {
@@ -1176,10 +1175,14 @@
       "preview_main_unchanged": true
     },
     "publication": {
-      "status": "pending",
+      "status": "authorized",
       "currently_published_sha": "7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1",
       "baseline_artifact": 16339701941,
-      "baseline_sha256": "c2e9f5062cf85cea20c8341a7834c2c9777f6f783850f449d86c83d331990649"
+      "baseline_sha256": "c2e9f5062cf85cea20c8341a7834c2c9777f6f783850f449d86c83d331990649",
+      "target": "ee323e11e26c862585f427cff639b6c5228de68e",
+      "preview_parent": "77ab3cded08b6fe5d2c1852efe232c8efbad1108",
+      "expected_static": 71,
+      "frozen_file_count": 21
     }
   }
 }
