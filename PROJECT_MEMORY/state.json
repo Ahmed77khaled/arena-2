@@ -10,11 +10,11 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "7f661e8b1c4be99ea23e1c9d24ce28b4be95699a"
+      "sha": "db83ae2e176874c748ff85afa5a89d914cc314ee"
     },
     "arena": {
       "branch": "arena/readability-review",
-      "sha": "645f690fd1c4d68734a7a25987e40b1503c7118f"
+      "sha": "3aca35530b90a57092d5fef8c15211ff044a16f4"
     },
     "preview": {
       "branch": "main",
@@ -61,7 +61,11 @@
     "id": "C13-05",
     "description": "Clarify sequential-learning handoff; preserve question timing, geometry and voting; no S14 implementation",
     "requires_user_instruction": false,
-    "status": "authorized"
+    "status": "source_committed",
+    "chatgpt": "db83ae2e176874c748ff85afa5a89d914cc314ee",
+    "arena": "3aca35530b90a57092d5fef8c15211ff044a16f4",
+    "validation": "pending",
+    "next_action": "Deploy C13-05 and repeat temporal/geometry QA"
   },
   "open_browser_qa": [
     {
