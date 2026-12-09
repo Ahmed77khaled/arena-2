@@ -19,14 +19,14 @@ const SOURCES = [
   { file: "FRIDAY.CSV", n: 547_557 },
 ];
 
-/* Exact preprocessing operations — no resampling, no invented statistics. */
+/* Documented cleaning stages; final card shows the reported outcome, not an additional operation. */
 const STEPS: { n: string; t: string; s: string; cut?: boolean; fd?: string }[] = [
   { n: "01", t: "COMBINE", s: "5 CSV → 1" },
   { n: "02", t: "FIX INFINITY", s: "∞ → NaN" },
   { n: "03", t: "FILL GAPS", s: "median · mode" },
   { n: "04", t: "REMOVE COPIES", s: "−15,253 rows", cut: true, fd: `${PRE_TIMING.removeStart / 1000}s` },
   { n: "05", t: "FIX CONFLICT", s: "−1 record", cut: true, fd: `${PRE_TIMING.conflictStart / 1000}s` },
-  { n: "06", t: "MERGE LABELS", s: "classes unified" },
+  { n: "06", t: "CLEANED DATA", s: "2,084,722 rows" },
 ];
 
 /* Row count only moves when a removal step completes:
