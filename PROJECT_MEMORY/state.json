@@ -56,7 +56,7 @@
   "next_candidate": {
     "id": "D6",
     "description": "Two independent restorable archives of the frozen variants",
-    "status": "authorized_after_d5",
+    "status": "in_progress",
     "requires_user_instruction": false
   },
   "open_browser_qa": [
@@ -85,7 +85,7 @@
       "exact_legacy_assertion_rerun": false
     }
   ],
-  "phase_d": "d5_desktop_investigation",
+  "phase_d": "d6_source_restore_pending",
   "slide14": "not_started",
   "main_merge_authorized": false,
   "final_selection": "user_only",
@@ -147,7 +147,7 @@
   "d5_audit": {
     "id": "D5",
     "description": "Performance baseline and repeated-navigation stability audit",
-    "status": "desktop_warnings_under_investigation",
+    "status": "measurements_complete_desktop_warnings_open",
     "requires_user_instruction": false,
     "source_deploy_run_id": 48295787990,
     "source_artifact_id": 16279229025,
@@ -155,7 +155,7 @@
     "qa_commit": "de7afceae33fe5affac132a4c14068a1cb6f462e",
     "qa_run_id": 48302573651,
     "qa_status": "success",
-    "next_action": "Read Cinematic metrics, then independently back up and restore both variants.",
+    "next_action": "Real hardware Cinematic verification remains open; no confirmed beneficial source fix. D6 independent backup verification.",
     "preliminary_build_kb": {
       "chatgpt": {
         "js": 286.12,
@@ -205,10 +205,68 @@
     "network_experiment": {
       "commit": "3fc44a3b2fc92d07c4f91ebcdd911e4ba7805858",
       "run_id": 48307669315,
-      "status": "retry_in_progress",
+      "status": "browser_metrics_complete_pixel_comparison_recovered_locally_ci_failed",
       "initial_arena_job": "failed_navigation_wait_before_metrics",
       "retry_commit": "09160fcded06237b4e5f0739fcf408991e80f319",
-      "retry_run": 48308116001
+      "retry_run": 48308116001,
+      "retry_conclusion": "failure",
+      "failure_reason": "Missing PIL in both jobs after browser measurements",
+      "traversals": 8,
+      "slide_windows": 96,
+      "browser_errors": 0,
+      "gpu": "ANGLE SwiftShader software rendering",
+      "artifacts": {
+        "chatgpt": 16287646750,
+        "arena": 16287711723
+      },
+      "pixel": {
+        "svg_image_max_error": 0,
+        "pattern_pixels_over_8_each": 674,
+        "pattern_max_error": 64
+      },
+      "mean_entry_hz": {
+        "chatgpt": {
+          "original": [
+            40.35,
+            39.77
+          ],
+          "svg_image": 37.1,
+          "pattern": 36.63
+        },
+        "arena": {
+          "original": [
+            38.9,
+            40.67
+          ],
+          "svg_image": 36.63,
+          "pattern": 36.56
+        }
+      },
+      "source_changes": 0
     }
+  },
+  "d6_audit": {
+    "status": "static_restore_verified_source_ci_pending",
+    "source_artifact_id": 16279229025,
+    "backup_refs": {
+      "chatgpt": "backup/s01-s13-chatgpt-2026-12-09",
+      "arena": "backup/s01-s13-arena-2026-12-09"
+    },
+    "static_archives": {
+      "chatgpt": {
+        "sha256": "345746a53cf425a9c3250ccbc82f035d2d9dd41feb05d3c3df970f72befd099c",
+        "bytes": 230801,
+        "restored_http_files": 9
+      },
+      "arena": {
+        "sha256": "6dae8fdde68a555dbf1f4d474620912933a9802facc08863fb82f2b6ed63ba09",
+        "bytes": 231761,
+        "restored_http_files": 9
+      }
+    },
+    "qa_branch": "qa/phase-d6-backup-restore",
+    "qa_commit": "308f86c2b0d99c8019d0ecdd253cd75763be1cdb",
+    "qa_run_id": 48309565698,
+    "qa_status": "queued"
   }
 }
