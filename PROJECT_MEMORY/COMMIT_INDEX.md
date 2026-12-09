@@ -507,3 +507,5 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | Preview QA | 68acf6d | 6ea23e51fbd07885625e35cb78b2d1ba3e3718d0 | Browser synchronization checks 48383009075 pending |
 
 | Codex isolated | f2a0998 | fb0f51bcc912f77a03a976edcae85ec4720312e9 | Mobile role line-box fix; one CSS file, +2/-1; independent QA pending |
+
+| Preview QA | 6ea23e5 | 38286ff6546ae11ff80b798bf64435ae4bfce77c | Exact Codex verification run 48391756213 |
