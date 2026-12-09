@@ -26,12 +26,12 @@
   "current_phase": "E",
   "last_task": {
     "id": "VISUAL_POLISH_S09_S11_S12",
-    "status": "authorized_source_reviewed"
+    "status": "candidate_committed_qa_pending"
   },
   "next_candidate": {
-    "id": "VISUAL_POLISH_S09_S11_S12",
+    "id": "D48_BROWSER_QA",
     "status": "authorized",
-    "description": "Implement isolated candidate then QA."
+    "description": "Independent exact candidate build/static and six-profile changed-slide geometry."
   },
   "open_browser_qa": [
     {
@@ -1082,13 +1082,16 @@
     "s15_authorized": false
   },
   "visual_polish_D48": {
-    "status": "authorized",
+    "status": "candidate_committed",
     "base": "7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1",
     "slides": [
       9,
       11,
       12
     ],
-    "codex": "temporarily unavailable user-reported until 01:10 Cairo"
+    "codex": "temporarily unavailable user-reported until 01:10 Cairo",
+    "sha": "ee323e11e26c862585f427cff639b6c5228de68e",
+    "branch": "chatgpt/d48-visual-polish",
+    "files": 4
   }
 }

@@ -533,3 +533,5 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | Preview deployment workflow | f348e76 | 77ab3cded08b6fe5d2c1852efe232c8efbad1108 | ChatGPT-only build, frozen artifact reuse; CI pending |
 
 | Preview deployment | 77ab3cd | run 48413757594 | SUCCESS; 70/70, 21/21 frozen, artifact 16339701941 |
+
+| ChatGPT D48 isolated | 7e1f8ca | ee323e11e26c862585f427cff639b6c5228de68e | S09/S11/S12 scoped candidate; QA pending |
