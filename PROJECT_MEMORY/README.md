@@ -1,6 +1,6 @@
 # X-IDS | Project Memory — START HERE
 
-**Latest verified checkpoint: 2026-12-09 — Both variants 14/24. User approved synchronized tree-to-score visual concept; ChatGPT f2a0998 deployed, 68/68 code, browser 3/6 (mobile footer clearance); Codex correction fb0f51b received and diff verified; independent QA run 48391756213 queued. Arena 11ffeb5 deployed, browser 0/6 (remaining marker timing/reduced-motion issues). S15 not started.**
+**Latest verified checkpoint: 2026-12-09 — Both variants 14/24. User approved synchronized tree-to-score visual concept; ChatGPT f2a0998 deployed, 68/68 code, browser 3/6 (mobile footer clearance); Codex correction fb0f51b received and diff verified; independent QA run 48391756213 passed 6/6; integration pending. Arena 11ffeb5 deployed, browser 0/6 (remaining marker timing/reduced-motion issues). S15 not started.**
 
 This is the canonical handoff for the X-IDS presentation. Read this file first in every new chat or agent session. This branch is a documentation reference, NOT a working presentation branch. Its inherited source is historical; fetch the current working branches instead. Never merge this branch into production.
 
@@ -15,6 +15,10 @@ Mandatory documentation gate: record every substantive project decision, authori
 3. Check the real branch heads and latest preview build / browser-QA runs on GitHub. If a newer commit exists, reconcile its diff before modifying anything.
 4. Report what is done, what is open, and the next approved task. Do not repeat completed work. Do not start the next unapproved task.
 5. Follow [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md) before and after each work session. Update the memory branch even when the session changes a decision rather than code.
+
+## Primary scientific source
+
+[ML_SOURCE_EVIDENCE.md](ML_SOURCE_EVIDENCE.md) — original ML repository and actual notebook with saved results, pinned and reviewed. This supersedes the earlier tentative notebook name and evidence request.
 
 ## Parallel presenter preparation (approved)
 

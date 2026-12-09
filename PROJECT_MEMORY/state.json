@@ -25,14 +25,14 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "S14_CODEX_HANDOFF_REVIEW",
-    "status": "independent_qa_triggered",
-    "source_sha": "fb0f51bcc912f77a03a976edcae85ec4720312e9"
+    "id": "ML_PRIMARY_EVIDENCE_AND_CODEX_QA",
+    "status": "source_reviewed_and_independent_qa_passed",
+    "qa_run_id": 48391756213
   },
   "next_candidate": {
-    "id": "S14_CODEX_INDEPENDENT_QA_RESULT",
-    "status": "verification_pending",
-    "description": "Inspect independent QA 48391756213; if passed, integrate exact fb0f51b into ChatGPT branch and deploy; no Arena, production or S15 changes."
+    "id": "S14_CODEX_FAST_FORWARD_DEPLOY",
+    "status": "authorized",
+    "description": "Fast-forward only ChatGPT source from f2a0998 to exact fb0f51b, deploy preview, verify results; Arena independent, no S15. Parallel scientific study notes approved."
   },
   "open_browser_qa": [
     {
@@ -437,7 +437,7 @@
           "sha": "fb0f51bcc912f77a03a976edcae85ec4720312e9",
           "parent": "f2a09985fa02e4ec4808cf1e19804eb51da8cea3",
           "branch": "codex/s14-sync-qa",
-          "status": "independent_qa_triggered",
+          "status": "independent_qa_passed_integration_pending",
           "reported_build": "pass",
           "reported_browser": {
             "passed": 6,
@@ -462,7 +462,17 @@
           ],
           "independent_qa_run": 48391756213,
           "independent_qa_commit": "38286ff6546ae11ff80b798bf64435ae4bfce77c",
-          "independent_qa_status": "queued"
+          "independent_qa_status": "success",
+          "independent_code_tests": {
+            "passed": 68,
+            "total": 68
+          },
+          "independent_browser": {
+            "passed": 6,
+            "total": 6,
+            "mobile_footer_gap_px": 4.171875
+          },
+          "qa_artifact": 16328759758
         }
       }
     },
@@ -712,15 +722,23 @@
   },
   "presenter_preparation": {
     "decision": "D-43",
-    "status": "approved_awaiting_primary_source",
+    "status": "primary_source_reviewed_ready_for_study_notes",
     "parallel": true,
     "phase1": "Scientific study notes and anticipated defense questions for stable slides; provisional allocation only",
     "phase2": "Final scripts and timing, final presenter assignments, transitions and rehearsal after 24 slides and final variant approval",
     "sources": {
       "presentation": "Network_Intrusion_Detection_MLll.pptx (available in library; documented claims, not independent training verification)",
-      "training_notebook": "my_model_training.ipynb (name from prior discussion, actual file/final version unavailable)",
-      "preprocessing_notebook": "request if separate",
-      "classification_report": "saved outputs on labelled held-out test data requested"
+      "training_notebook": "notebooks/notebooks/01_data_preprocessing.ipynb",
+      "preprocessing_notebook": "same notebook",
+      "classification_report": "saved in notebook cells 41,48,55; exact macro metrics cell 56",
+      "repository": "amrelref3iy/Network-Intrusion-Detection",
+      "source_sha": "b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2",
+      "notebook_blob": "fd11133c2307938a38cbd1209679b2d778e50fa8",
+      "notebook_cells": 73,
+      "saved_outputs_reviewed": true,
+      "evidence_file": "PROJECT_MEMORY/ML_SOURCE_EVIDENCE.md",
+      "retrained": false,
+      "raw_dataset_available": false
     },
     "scope": "No source edits or S15; do not conflict with active Codex/Arena S14 tasks"
   }
