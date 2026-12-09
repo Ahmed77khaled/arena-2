@@ -13,25 +13,26 @@ function ForestTree({ x, index, prediction }: {
   index: number;
   prediction: string;
 }) {
+  // C13-01: enlarge each canopy inside its existing 181-unit vote column.
   const paths = [
-    "M0 0 L-32 48 L-52 96",
-    "M-32 48 L-12 96",
-    "M0 0 L32 48 L12 96",
-    "M32 48 L52 96",
+    "M0 0 L-42 52 L-70 104",
+    "M-42 52 L-17 104",
+    "M0 0 L42 52 L17 104",
+    "M42 52 L70 104",
   ];
   return (
     <g transform={`translate(${x} 316)`} className="rf-tree" style={stage(index)}>
       <text className="rf-tree-label" y={-47} textAnchor="middle">TREE {String(index + 1).padStart(2, "0")}</text>
       <g className="rf-tree-visual">
         {paths.map((d, i) => <path key={i} className="rf-tree-branch" pathLength={1} d={d} />)}
-        <circle className="rf-root" cx={0} cy={0} r={10} />
-        <circle className="rf-decision" cx={-32} cy={48} r={8} />
-        <circle className="rf-decision" cx={32} cy={48} r={8} />
-        {[-52, -12, 12, 52].map(leaf => (
-          <circle key={leaf} className="rf-leaf" data-vote={prediction} cx={leaf} cy={96} r={6} />
+        <circle className="rf-root" cx={0} cy={0} r={12} />
+        <circle className="rf-decision" cx={-42} cy={52} r={10} />
+        <circle className="rf-decision" cx={42} cy={52} r={10} />
+        {[-70, -17, 17, 70].map(leaf => (
+          <circle key={leaf} className="rf-leaf" data-vote={prediction} cx={leaf} cy={104} r={8} />
         ))}
       </g>
-      <path className="rf-vote-link" d="M0 105 V121" pathLength={1} />
+      <path className="rf-vote-link" d="M0 115 V125" pathLength={1} />
     </g>
   );
 }
