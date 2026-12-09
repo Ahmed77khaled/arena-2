@@ -1,5 +1,9 @@
 import { members } from "../../deck";
 import { CyberPortrait } from "./CyberPortrait";
+const shortNames: Readonly<Record<string, string>> = {
+  "01": "Abdul Rahman Nasr", "02": "Ahmed Elfalah", "03": "Amr Elrefaiy",
+  "04": "Amr Elmowafy", "05": "Aya Mosleh",
+};
 export function TeamSlide({ active }: { active: boolean }) {
   return (
     <section className="team-slide" aria-labelledby="team-heading">
@@ -23,7 +27,7 @@ export function TeamSlide({ active }: { active: boolean }) {
               {isPresenter && <b className="presenter-badge">Presenter</b>}
             </div>
             <div className="member-body">
-              <h3>{name}</h3>
+              <h3>{shortNames[id] ?? name}</h3>
               <span>{role}</span>
             </div>
           </li>
