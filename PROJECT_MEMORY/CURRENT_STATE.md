@@ -5,9 +5,9 @@
 | Ref | Verified SHA |
 |---|---|
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
-| ChatGPT refined | `6af166cb9a2532cf1c1b4c150e01669122d56b13` |
-| Arena refined | `b12f6aadf7d1459afcecac56da5e6ab545fb9cef` |
-| Preview main | `c69ac2d01c76495afd959ee38f9b4af3705691ac` |
+| ChatGPT refined | `c586212171eab1a6108231517e2a11181d5b139c` |
+| Arena refined | `73e95c9005588b0b85a2f08579c9ce05476e7392` |
+| Preview main | `d8ac63519ba76b01bdaefa64ecca3ed5db570d2a` |
 
 These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Latest verified deploy: [48289995852](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48289995852), completed success; 60/60 code tests in each current variant. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Cause not confirmed; do not infer a product bug from workflow failure alone. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 
@@ -50,7 +50,8 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C13-04 — preserve voting and animation | Deployed, 55/55 code tests each; temporal QA 8/8 |
 | C13-05 — preserve XGBoost handoff | Deployed; 56/56 code tests each; final browser QA 8/8 |
 | D1 — visual audit | 78/78 evidence captured; contact sheets and targeted full-size review complete; S11 mobile correction passed 6/6; S13 copy removal and D1-F02 passed 8/8; wordmark/S13 layout verified 8/8; personal approval remains separate |
-| D2 — scientific content | Document-supported corrections deployed, 60/60 code tests each; browser QA in progress; notebook-dependent verification open |
+| D2 — scientific content | Document-supported corrections deployed, 60/60 each; browser QA 6/6, 78 captures; notebook-dependent verification open |
+| Latest user refinement — S02/S05/S06/S09/S12/S13 | Source committed; build 60/61 ChatGPT; deployment skipped, timing guard needs reconciliation |
 | D3–D6 — motion/navigation/performance/backup | Pending |
 | First 13 approval (target ≥90% user satisfaction) | Not yet approved |
 | S14–S24 | Locked pending approval |
