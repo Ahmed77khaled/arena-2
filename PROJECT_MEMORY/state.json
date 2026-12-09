@@ -18,7 +18,7 @@
     },
     "preview": {
       "branch": "main",
-      "sha": "f348e76f4cc2cbd2989d75ea2767a7e56bb6bb4a"
+      "sha": "77ab3cded08b6fe5d2c1852efe232c8efbad1108"
     }
   },
   "planned_slides": 24,
@@ -26,12 +26,13 @@
   "current_phase": "E",
   "last_task": {
     "id": "E4_A_CHATGPT_PREVIEW_PUBLICATION",
-    "status": "authorized_preflight_rechecked"
+    "status": "workflow_committed_verified_ci_pending",
+    "run": 48413757594
   },
   "next_candidate": {
-    "id": "E4_A_CHATGPT_PREVIEW_PUBLICATION",
-    "status": "authorized",
-    "description": "Commit scoped deployment workflow to preview repo main; build exact ChatGPT only, reuse frozen bytes and verify before publishing."
+    "id": "E4_A_CHATGPT_PREVIEW_VERIFY",
+    "status": "pending",
+    "description": "Verify build/deployment and frozen hash checks, then live markers. No S15."
   },
   "open_browser_qa": [
     {
@@ -1047,12 +1048,16 @@
         "deployment_status": "not_started"
       },
       "publication": {
-        "status": "authorized",
+        "status": "workflow_committed_ci_pending",
         "source": "7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1",
         "baseline_artifact": 16328368424,
         "baseline_sha256": "44c465c5efb1e07136ba1eeb9cb548f32c148dee8e628db6f7a1905574af90ad",
         "inactive_file_count": 21,
-        "preview_parent": "f348e76f4cc2cbd2989d75ea2767a7e56bb6bb4a"
+        "preview_parent": "f348e76f4cc2cbd2989d75ea2767a7e56bb6bb4a",
+        "preview_sha": "77ab3cded08b6fe5d2c1852efe232c8efbad1108",
+        "workflow_blob": "cbb38b9f12cdd061ffaa643a62fe8d20a3760705",
+        "run": 48413757594,
+        "run_status": "in_progress"
       }
     }
   },
