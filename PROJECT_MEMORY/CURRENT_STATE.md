@@ -1,3 +1,7 @@
+## D49 QA progress
+
+D49 QA checkpoint: run 48422322290, job 148726618336, exact candidate build/static regression step and Chromium installation completed successfully; browser measurements in progress at last check. Static exact count awaits completed log verification; 24 browser cases not yet confirmed. User approved continuation, review and documentation required before integration or publication. No Codex, no Arena/Main changes.
+
 ## D49 QA launched
 
 D49 independent QA workflow on preview-only branch qa/d49-micro-polish, commit cbe82026f7d10f72416fdea1eb22134ca6562265; pins exact ac9f2ac. Reuses successful sequential six-profile runner, expands to 24 final-state cases (S05, S09, S11 regression, S12), retains D48 collision/overflow/wire checks; adds actual card top alignment, center count-to-donut registration, objective fit-content/center/stage/footer checks. Run 48422322290 in_progress. No integration or publication; Codex unused.

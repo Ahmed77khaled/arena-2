@@ -26,7 +26,7 @@
   "current_phase": "E",
   "last_task": {
     "id": "D49_QA",
-    "status": "workflow_committed",
+    "status": "browser_measurements_in_progress",
     "run": 48422322290
   },
   "next_candidate": {
@@ -1223,7 +1223,11 @@
       "branch": "qa/d49-micro-polish",
       "sha": "cbe82026f7d10f72416fdea1eb22134ca6562265",
       "run": 48422322290,
-      "status": "in_progress"
+      "status": "in_progress",
+      "job": 148726618336,
+      "build_static_step": "success",
+      "browser_install": "success",
+      "browser_measurements": "in_progress"
     }
   }
 }
