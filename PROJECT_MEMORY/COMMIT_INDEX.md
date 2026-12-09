@@ -509,3 +509,6 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | Codex isolated | f2a0998 | fb0f51bcc912f77a03a976edcae85ec4720312e9 | Mobile role line-box fix; one CSS file, +2/-1; independent QA pending |
 
 | Preview QA | 6ea23e5 | 38286ff6546ae11ff80b798bf64435ae4bfce77c | Exact Codex verification run 48391756213 |
+
+| ChatGPT | f2a0998 | fb0f51bcc912f77a03a976edcae85ec4720312e9 | Exact Codex fast-forward after 6/6 independent QA |
+| Preview | 1339b63 | f348e76f4cc2cbd2989d75ea2767a7e56bb6bb4a | Deploy 48392671462 queued |

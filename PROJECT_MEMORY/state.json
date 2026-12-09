@@ -10,7 +10,7 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "f2a09985fa02e4ec4808cf1e19804eb51da8cea3"
+      "sha": "fb0f51bcc912f77a03a976edcae85ec4720312e9"
     },
     "arena": {
       "branch": "arena/readability-review",
@@ -18,21 +18,22 @@
     },
     "preview": {
       "branch": "main",
-      "sha": "1339b634dab55b091bf3d221931fc87c8dcad695"
+      "sha": "f348e76f4cc2cbd2989d75ea2767a7e56bb6bb4a"
     }
   },
   "planned_slides": 24,
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "ML_PRIMARY_EVIDENCE_AND_CODEX_QA",
-    "status": "source_reviewed_and_independent_qa_passed",
-    "qa_run_id": 48391756213
+    "id": "S14_CODEX_FAST_FORWARD_DEPLOY",
+    "status": "integrated_deploy_queued",
+    "source_sha": "fb0f51bcc912f77a03a976edcae85ec4720312e9",
+    "deploy_run_id": 48392671462
   },
   "next_candidate": {
-    "id": "S14_CODEX_FAST_FORWARD_DEPLOY",
-    "status": "authorized",
-    "description": "Fast-forward only ChatGPT source from f2a0998 to exact fb0f51b, deploy preview, verify results; Arena independent, no S15. Parallel scientific study notes approved."
+    "id": "S14_VERIFY_CODEX_DEPLOY",
+    "status": "verification_pending",
+    "description": "Verify exact new preview deployment, await independent Arena revision; compare visually before S15. Parallel presenter preparation can use primary evidence."
   },
   "open_browser_qa": [
     {
@@ -295,7 +296,7 @@
   },
   "s14": {
     "chatgpt": {
-      "status": "progressive_redesign_deployed_browser_passed_user_accepted_current_appearance",
+      "status": "synchronized_codex_integrated_browser_passed_deploy_pending",
       "sha": "11aceb20120af71c74164f504d4924f5039b6d09",
       "code_tests": {
         "passed": 65,
@@ -437,7 +438,7 @@
           "sha": "fb0f51bcc912f77a03a976edcae85ec4720312e9",
           "parent": "f2a09985fa02e4ec4808cf1e19804eb51da8cea3",
           "branch": "codex/s14-sync-qa",
-          "status": "independent_qa_passed_integration_pending",
+          "status": "integrated_deploy_pending",
           "reported_build": "pass",
           "reported_browser": {
             "passed": 6,
@@ -472,7 +473,10 @@
             "total": 6,
             "mobile_footer_gap_px": 4.171875
           },
-          "qa_artifact": 16328759758
+          "qa_artifact": 16328759758,
+          "integrated_sha": "fb0f51bcc912f77a03a976edcae85ec4720312e9",
+          "deploy_run": 48392671462,
+          "deploy_status": "queued"
         }
       }
     },
