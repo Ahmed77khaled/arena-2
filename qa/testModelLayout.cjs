@@ -97,3 +97,15 @@ test('C12-05 confines closing-question clearance to small landscape viewports', 
   assert.ok(30+36 < 990/1440*100, 'question must end before the example starts');
   assert.match(read('DecisionTreeSlide.tsx'), /\.\.\.at\(9\.4\)/);
 });
+
+test('C13-01 enlarges the five tree canopies inside their original voting columns', () => {
+  const viz=readFileSync(join(__dirname,'../src/slides/13-random-forest/RandomForestViz.tsx'),'utf8');
+  assert.match(viz,/const CENTERS = \[240, 421, 602, 783, 964\]/);
+  assert.match(viz,/M0 0 L-42 52 L-70 104/);
+  assert.match(viz,/\[-70, -17, 17, 70\]/);
+  assert.match(viz,/cy=\{104\} r=\{8\}/);
+  assert.ok(2*(70+8+2) < 181, 'neighbouring trees retain a gutter');
+  assert.ok(316+104+8+2 < 810*.552, 'leaves clear vote row');
+  assert.match(viz,/M88 292 H964/);
+  assert.match(viz,/M0 115 V125/);
+});
