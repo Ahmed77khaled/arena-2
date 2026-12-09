@@ -10,15 +10,15 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "c586212171eab1a6108231517e2a11181d5b139c"
+      "sha": "ead8fcbf29a599b5f2c1d8f3bad4ed94b41b444f"
     },
     "arena": {
       "branch": "arena/readability-review",
-      "sha": "73e95c9005588b0b85a2f08579c9ce05476e7392"
+      "sha": "9b663566aab84c6f7745eb69622c04d2a1a4dae8"
     },
     "preview": {
       "branch": "main",
-      "sha": "d8ac63519ba76b01bdaefa64ecca3ed5db570d2a"
+      "sha": "038e80f9949552f00b24c0139cac9c688bfea95b"
     }
   },
   "planned_slides": 24,
@@ -61,20 +61,29 @@
   "next_candidate": {
     "id": "D-user-refinement",
     "description": "Short names, compact takeaways, faster architecture handoff and S12/S13 card repositioning",
-    "status": "build_failed",
+    "status": "deployed_browser_pending",
     "requires_user_instruction": false,
-    "chatgpt": "c586212171eab1a6108231517e2a11181d5b139c",
-    "arena": "73e95c9005588b0b85a2f08579c9ce05476e7392",
+    "chatgpt": "ead8fcbf29a599b5f2c1d8f3bad4ed94b41b444f",
+    "arena": "9b663566aab84c6f7745eb69622c04d2a1a4dae8",
     "deploy_run_id": 48293100054,
     "deploy_status": "failure",
     "code_tests": {
       "chatgpt": {
-        "pass": 60,
+        "pass": 61,
         "total": 61
       },
-      "arena": "not verified"
+      "arena": {
+        "pass": 61,
+        "total": 61
+      }
     },
-    "next_action": "Reconcile historical morph assertion, deploy and verify rendered layout/timing; then D3–D6"
+    "next_action": "Verify refined layouts, names and measured handoff before D3 motion review",
+    "retry_deploy_run_id": 48294548420,
+    "retry_deploy_status": "success",
+    "artifact_id": 16277109184,
+    "qa_commit": "8608a24bdf97419799e7639568f6d7f5d3a82de8",
+    "qa_run_id": 48294770161,
+    "qa_status": "in_progress"
   },
   "open_browser_qa": [
     {
