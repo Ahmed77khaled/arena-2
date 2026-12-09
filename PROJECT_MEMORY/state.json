@@ -79,13 +79,27 @@
     "id": "C13-04",
     "description": "Verify and improve vote animation sequence while preserving geometry, labels and result",
     "requires_user_instruction": false,
-    "status": "source_committed",
+    "status": "deployed_browser_pending",
     "chatgpt": "7f661e8b1c4be99ea23e1c9d24ce28b4be95699a",
     "arena": "645f690fd1c4d68734a7a25987e40b1503c7118f",
     "validation": "pending",
-    "next_action": "Deploy C13-04 and test real temporal sequence",
+    "next_action": "Verify C13-04 temporal QA before C13-05",
     "deploy_run_id": 48278976573,
-    "deploy_status": "in_progress"
+    "deploy_status": "success",
+    "artifact_id": 16270123178,
+    "code_tests": {
+      "chatgpt": {
+        "pass": 55,
+        "total": 55
+      },
+      "arena": {
+        "pass": 55,
+        "total": 55
+      }
+    },
+    "qa_commit": "ed23469b4673881d60076e32623b512a82ffd54a",
+    "qa_run_id": 48279199667,
+    "qa_status": "in_progress"
   },
   "open_browser_qa": [
     {
