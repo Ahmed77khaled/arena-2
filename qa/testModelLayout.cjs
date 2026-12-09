@@ -118,3 +118,16 @@ test('C13-02 keeps concise Random Forest teaching concepts and illustrative hand
   for(const phrase of ['Bootstrap Sampling','Resample rows with replacement.','Random Feature Selection','Random feature subset per split.','Majority Voting','Most votes win here','Advantages','Limitations','Role in X-IDS','not actual X-IDS predictions','What if the next tree could learn from previous mistakes?'])assert.ok(slide.includes(phrase),phrase);
   assert.doesNotMatch(slide, /Why It's More Stable|Ask many trees, then combine their answers/);
 });
+
+test('C13-03 separates equal-width comparison panels and translates the forest with its votes', () => {
+  const slide=readFileSync(join(__dirname,'../src/slides/13-rf/RandomForestSlide.tsx'),'utf8');
+  const css=readFileSync(join(__dirname,'../src/shared/styles/projector-layout-d.css'),'utf8').split('/* C13-03')[1];
+  assert.match(slide, /className="rf-comparison rf-advantages reveal"/);
+  assert.match(slide, /className="rf-comparison rf-limitations reveal"/);
+  assert.match(css, /\.rf-comparison\s*\{[^}]*top: 62%; width: 13%;/);
+  assert.match(css, /\.rf-advantages\s*\{ left: 2%;/);
+  assert.match(css, /\.rf-limitations\s*\{ right: 2%;/);
+  assert.match(css, /\.rf-chips, \.frame \.rf-slide \.rf-tally \{ left: 16\.244444%;/);
+  assert.match(css, /\.rf-chips \{ top: 55%;/);
+  assert.match(readFileSync(join(__dirname,'../src/slides/13-rf/RandomForestViz.tsx'),'utf8'), /const CHIP_Y = 497;/);
+});
