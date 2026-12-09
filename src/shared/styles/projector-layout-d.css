@@ -95,3 +95,28 @@
     padding: .35cqw .5cqw;
   }
 }
+
+/* C13-03 — keep the forest and its HTML votes in one translated lane.
+   The comparison cards occupy equal, independent left/right lanes. */
+.frame .rf-slide .rf-viz { left: 5.555556%; right: auto; }
+.frame .rf-slide .rf-votes { left: 15.905556%; }
+.frame .rf-slide .rf-voting-panel,
+.frame .rf-slide .rf-demo-note,
+.frame .rf-slide .rf-question { left: 18.055556%; width: 61.5%; box-sizing: border-box; }
+.frame .rf-slide .rf-demo-note { top: 77%; }
+.frame .rf-slide .rf-explainer { left: 81%; width: 17%; box-sizing: border-box; top: 22%; padding: .55cqw .6cqw; font: 500 1.2cqw/1.16 Arial,sans-serif; }
+.frame .rf-slide .rf-explainer h3 { font: 700 1.28cqw/1.12 Arial,sans-serif; }
+.frame .rf-slide .rf-comparison {
+  position: absolute; top: 62%; width: 13%; box-sizing: border-box;
+  padding: .65cqw .6cqw; border: 1px solid #52698a; border-radius: .45cqw;
+  background: var(--projector-panel, #102438ed); color: #d4e4ef;
+  font: 500 1.2cqw/1.2 Arial,sans-serif;
+}
+.frame .rf-slide .rf-advantages { left: 2%; }
+.frame .rf-slide .rf-limitations { right: 2%; }
+.frame .rf-slide .rf-comparison h3 { margin: 0 0 .3cqw; color: #a4b9ff; font: 700 1.3cqw/1.1 Arial,sans-serif; }
+.frame .rf-slide .rf-comparison p { margin: 0; }
+@media (max-width: 950px) and (orientation: landscape) {
+  .frame .rf-slide .rf-comparison { font-size: max(8px, 1.2cqw); padding: .35cqw; }
+  .frame .rf-slide .rf-comparison h3 { font-size: max(9px, 1.3cqw); }
+}
