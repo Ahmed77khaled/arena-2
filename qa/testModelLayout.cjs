@@ -87,3 +87,13 @@ test('C12-04 keeps subtitle and decision callout in separate lanes and preserves
   assert.match(slide,/Bwd Packet Length Max &gt; threshold\?/);
   assert.match(slide,/Illustrative Example → BENIGN/);
 });
+
+test('C12-05 confines closing-question clearance to small landscape viewports', () => {
+  const css=readFileSync(join(__dirname,'../src/shared/styles/projector-layout-d.css'),'utf8');
+  const mobile=css.split('/* C12-05: mobile landscape only.')[1];
+  assert.ok(mobile);
+  assert.match(mobile, /@media \(max-width: 950px\) and \(orientation: landscape\)/);
+  assert.match(mobile, /\.frame \.dt-slide \.dt-question\s*\{[^}]*left: 30% !important;[^}]*width: 36% !important;[^}]*top: 78\.5% !important;[^}]*box-sizing: border-box;/);
+  assert.ok(30+36 < 990/1440*100, 'question must end before the example starts');
+  assert.match(read('DecisionTreeSlide.tsx'), /\.\.\.at\(9\.4\)/);
+});
