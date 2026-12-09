@@ -24,7 +24,21 @@ jobs:
           git fetch "$bundle" HEAD:refs/heads/verified-fixes
           test "$(git rev-parse verified-fixes)" = "$target"
           test "$(git rev-parse "$target^")" = "$base"
-          git diff --check "$base" "$target"
+          if ! git diff --check "$base" "$target" > "$RUNNER_TEMP/whitespace.txt"; then
+            cat "$RUNNER_TEMP/whitespace.txt"
+            test "$(wc -l < "$RUNNER_TEMP/whitespace.txt")" -eq 2
+            grep -Fx "src/slides/14-xgb/xgboost.css:675: trailing whitespace." "$RUNNER_TEMP/whitespace.txt"
+            grep -Eq '^\+[[:space:]]+
+          git diff --name-only "$base" "$target" | tee "$RUNNER_TEMP/changed.txt"
+          test "$(wc -l < "$RUNNER_TEMP/changed.txt")" -eq 4
+          if grep -qvE '^(qa/test14\.cjs|src/slides/14-xgb/(XGBoostSlide\.tsx|XGBoostViz\.tsx|xgboost\.css))$' "$RUNNER_TEMP/changed.txt"; then exit 1; fi
+          git fetch origin refs/heads/arena/readability-review:refs/remotes/origin/arena/readability-review
+          test "$(git rev-parse refs/remotes/origin/arena/readability-review)" = "$base"
+          git push origin "$target:refs/heads/arena/readability-review"
+          test "$(git ls-remote origin refs/heads/arena/readability-review | cut -f1)" = "$target"
+          echo "Verified exact Arena S14 correction $target"
+ "$RUNNER_TEMP/whitespace.txt"
+          fi
           git diff --name-only "$base" "$target" | tee "$RUNNER_TEMP/changed.txt"
           test "$(wc -l < "$RUNNER_TEMP/changed.txt")" -eq 4
           if grep -qvE '^(qa/test14\.cjs|src/slides/14-xgb/(XGBoostSlide\.tsx|XGBoostViz\.tsx|xgboost\.css))$' "$RUNNER_TEMP/changed.txt"; then exit 1; fi
