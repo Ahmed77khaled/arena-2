@@ -14,9 +14,8 @@ export function presentationAnimationRate(slide: string | undefined, teachingAni
   return teachingAnimation && (slide === "intro" || slide === "problem") ? TEACHING_MOTION_RATE : MOTION_RATE;
 }
 
-/** Shared S05/S06 transition: 2.1s transform + 0.36s max stagger.
- * Leave a short settling margin (2.8 logical seconds / 1.5 = 1.87s). */
-export const ARCHITECTURE_MORPH_MS = 2800;
+/** Shared S05/S06 handoff: 1 second at the 1.5x navigation clock. */
+export const ARCHITECTURE_MORPH_MS = 1500;
 export function isArchitectureMorph(from: string, to: string) {
   return (from === "objectives" && to === "architecture") || (from === "architecture" && to === "objectives");
 }
