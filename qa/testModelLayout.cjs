@@ -112,3 +112,9 @@ test('C13-01 enlarges the five tree canopies inside their original voting column
   assert.match(viz,/Math\.abs\(cx\) === 64 \? 46 : 15/);
   assert.match(viz,/const SEG_CENTERS = \[167\.5, 295\.1, 422\.6, 550\.2, 677\.8\]/);
 });
+
+test('C13-02 keeps concise Random Forest teaching concepts and illustrative handoff', () => {
+  const slide=readFileSync(join(__dirname,'../src/slides/13-rf/RandomForestSlide.tsx'),'utf8');
+  for(const phrase of ['Bootstrap Sampling','Resample rows with replacement.','Random Feature Selection','Random feature subset per split.','Majority Voting','Most votes win here','Advantages','Limitations','not actual X-IDS predictions','What if the next tree could learn from previous mistakes?'])assert.ok(slide.includes(phrase),phrase);
+  assert.doesNotMatch(slide, /Role in X-IDS|Why It's More Stable|Ask many trees, then combine their answers/);
+});
