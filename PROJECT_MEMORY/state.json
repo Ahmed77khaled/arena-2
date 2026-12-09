@@ -10,61 +10,28 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "8ee2ab201f1385155ce4c759deea332a16641383"
+      "sha": "e4312477bb49d3605fefc32ddd3adb49cf0d916a"
     },
     "arena": {
       "branch": "arena/readability-review",
-      "sha": "9a2dfd073c0ed88ed05d08453f9d11e0a2efcb6e"
+      "sha": "8f31c7defa73a7fb8c62f891f43788d2b7950ab5"
     },
     "preview": {
       "branch": "main",
-      "sha": "3befe71d082980f8f350660b923fceb27c45d72c"
+      "sha": "b1767d590fc468b5d6d1d7ea1ac30afc0ba77fb4"
     }
   },
   "planned_slides": 24,
   "implemented_slides": 13,
   "current_phase": "D",
   "last_task": {
-    "id": "D1-F01",
-    "description": "Mobile landscape S11 summary clearance and Arena wire registration",
-    "requires_user_instruction": false,
-    "status": "browser_passed",
-    "chatgpt": "d4a5394a791d3b53f3671f05a6253a2c32ba4574",
-    "arena": "cd77d8b49dae4ff876687a5086a8cc5d3c133fe2",
-    "validation": "passed",
-    "next_action": "Verify S11 measured clearance and screenshots before remaining findings",
-    "deploy_run_id": 48282742111,
-    "deploy_status": "success",
-    "artifact_id": 16273475574,
-    "code_tests": {
-      "chatgpt": {
-        "pass": 57,
-        "total": 57
-      },
-      "arena": {
-        "pass": 57,
-        "total": 57
-      }
-    },
-    "qa_commit": "7dd1a0b7ca9da31cc246ca55ba4ebbee721c2846",
-    "qa_run_id": 48283028354,
-    "qa_status": "success",
-    "qa_cases": {
-      "total": 6,
-      "passed": 6,
-      "failed": 0
-    },
-    "mobile_footer_gap_px": 10.11,
-    "mobile_model_gap_px": 19.28
-  },
-  "next_candidate": {
     "id": "S13-copy-removal+D1-F02",
     "description": "Remove requested static S13 sections; improve S10 mobile chart typography",
     "requires_user_instruction": false,
-    "status": "deployed_browser_pending",
+    "status": "browser_passed",
     "chatgpt": "8ee2ab201f1385155ce4c759deea332a16641383",
     "arena": "9a2dfd073c0ed88ed05d08453f9d11e0a2efcb6e",
-    "validation": "pending",
+    "validation": "passed",
     "next_action": "Confirm deploy and browser results; then D2 scientific content review",
     "deploy_run_id": 48285392490,
     "deploy_status": "success",
@@ -81,7 +48,24 @@
     },
     "qa_commit": "e1ff02611fb5ca03e19b40be75d03619d5cdad9d",
     "qa_run_id": 48285503777,
-    "qa_status": "in_progress"
+    "qa_status": "success",
+    "qa_cases": {
+      "total": 8,
+      "passed": 8,
+      "failed": 0
+    }
+  },
+  "next_candidate": {
+    "id": "D1-user-visual-revision",
+    "description": "Remove shared wordmark from all slides; rebalance S13 in both variants",
+    "status": "source_committed",
+    "requires_user_instruction": false,
+    "chatgpt": "e4312477bb49d3605fefc32ddd3adb49cf0d916a",
+    "arena": "8f31c7defa73a7fb8c62f891f43788d2b7950ab5",
+    "deploy_run_id": 48287722843,
+    "deploy_status": "in_progress",
+    "validation": "pending",
+    "next_action": "Confirm deployment and browser QA then user review"
   },
   "open_browser_qa": [
     {
@@ -130,7 +114,7 @@
         "slide": 10,
         "scope": "mobile landscape",
         "issue": "small chart labels and footnote near axis ticks",
-        "status": "source_committed"
+        "status": "browser_passed"
       },
       {
         "id": "D2-F01",
@@ -140,5 +124,18 @@
         "status": "content_review"
       }
     ]
+  },
+  "d2_audit": {
+    "status": "paused_notebook_unavailable",
+    "findings": [
+      "S02 display name discrepancy",
+      "S03 flow definition",
+      "S06 feature preparation terminology",
+      "S07 Enhanced variant naming",
+      "S08 label merging/resampling contradiction",
+      "S09 excluded columns terminology",
+      "S11 imputation fit relative to split unverified"
+    ],
+    "numerical_consistency": "passed arithmetic; raw data/training not verified"
   }
 }
