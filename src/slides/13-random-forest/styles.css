@@ -252,7 +252,8 @@
   animation: rf-meter-rise 0.35s ease var(--rf-meter-at) both;
 }
 @keyframes rf-meter-rise {
-  to { transform: scaleY(1); }
+  from { opacity: 0; transform: scaleY(0.15); }
+  to { opacity: 1; transform: scaleY(1); }
 }
 .rf-voting-result {
   display: flex;
@@ -319,3 +320,17 @@
 .rf-voting-result small { font-size: 0.9cqw; }
 .rf-demo-note { left: 12.5%; width: 61.5%; top: 75.2%; text-align: center; font-size: 0.91cqw; letter-spacing: 0; }
 .rf-question { left: 12.5%; width: 61.5%; top: 79%; font: 700 1.85cqw/1.2 Arial, sans-serif; padding: 0.55cqw 0.8cqw; }
+
+/* C13-04: count all five votes before revealing the complete result. */
+@media (prefers-reduced-motion: no-preference) {
+  .slide[data-active="true"] .rf-voting-result {
+    animation: rf-result-reveal .4s ease var(--rf-result-at) both;
+  }
+  .slide[data-active="true"] .rf-voting-result strong {
+    animation: rf-result-glow 1.2s ease var(--rf-result-at) both;
+  }
+  @keyframes rf-result-reveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
