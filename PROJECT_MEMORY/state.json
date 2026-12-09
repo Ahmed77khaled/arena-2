@@ -10,42 +10,42 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "60c9a358dbd89bcc375bf15e3daea5b412c37da2"
+      "sha": "c09ac186552c93931eb0dfda7b8c61d1cb0a00a4"
     },
     "arena": {
       "branch": "arena/readability-review",
-      "sha": "a01d574cf32a5bab2b65f58c30796bc06bc2333b"
+      "sha": "b789fa20fc30ae5aae19ce00c1c432d635c79bf9"
     },
     "preview": {
       "branch": "main",
-      "sha": "f76a788777b820c0ebeb0d237d963080bc8d7954"
+      "sha": "4d353259910ecbd5dbb53011aafdb50c2eb73164"
     }
   },
   "planned_slides": 24,
   "implemented_slides": 13,
   "current_phase": "C",
   "last_task": {
-    "id": "C12-03",
+    "id": "C12-04",
     "implementation": "done",
     "code_tests": {
       "chatgpt": {
-        "pass": 49,
-        "total": 49
+        "pass": 50,
+        "total": 50
       },
       "arena": {
-        "pass": 49,
-        "total": 49
+        "pass": 50,
+        "total": 50
       }
     },
     "deployment": {
-      "run_id": 48265080554,
+      "run_id": 48266402463,
       "status": "success"
     },
     "visual_acceptance": "pending"
   },
   "next_candidate": {
-    "id": "C12-04",
-    "description": "Reduce nonessential text on Decision Tree, preserve scientific meaning and handoff",
+    "id": "C12-05",
+    "description": "Review S12 rendered clearance, packet and closing handoff before S13 polish",
     "requires_user_instruction": true
   },
   "open_browser_qa": [
