@@ -36,7 +36,7 @@ const WIDGET_TOP = 312;
 const WIDGET_H = 20;
 const WIDGET_W = 32;
 const ROOT_Y = 350;
-const GROUND_Y = 434;
+const GROUND_Y = 438;
 const CHIP_Y = 485; // conduit start, just under the HTML vote chips
 const PANEL_Y = 530; // conduit landing on the tally panel's top edge
 
@@ -51,21 +51,23 @@ const BLOOM_AT = [3.45, 3.15, RF_TIMING.seedTree, 3.3, 3.6];
 const STEM_AT = [3.45, 3.15, RF_TIMING.seedStem, 3.3, 3.6];
 const WIDGET_AT = [3.6, 3.3, 3.3, 3.45, 3.75];
 
+// C13-01: broaden each canopy without changing column centres, root height,
+// bus registration, vote-chip/conduit alignment or original leaf reveal offsets.
 const BRANCHES = [
-  "M0 0 L-26 38 L-46 76",
-  "M-26 38 L-15 76",
-  "M0 0 L26 38 L46 76",
-  "M26 38 L15 76",
+  "M0 0 L-38 38 L-64 76",
+  "M-38 38 L-20 76",
+  "M0 0 L38 38 L64 76",
+  "M38 38 L20 76",
 ];
 const DECISIONS: ReadonlyArray<readonly [number, number]> = [
-  [-26, 38],
-  [26, 38],
+  [-38, 38],
+  [38, 38],
 ];
 const LEAVES: ReadonlyArray<readonly [number, number]> = [
-  [-46, 76],
-  [-15, 76],
-  [15, 76],
-  [46, 76],
+  [-64, 76],
+  [-20, 76],
+  [20, 76],
+  [64, 76],
 ];
 
 /* ── Concept callouts riding above the bus ────────────────────────────── */
@@ -139,7 +141,7 @@ function ForestTree({
             key={pip}
             className="rf-pip"
             data-lit={lit ? "yes" : "no"}
-            x={13 + pip * 10}
+            x={16 + pip * 10}
             y={-3}
             width={6}
             height={6}
@@ -159,14 +161,14 @@ function ForestTree({
             style={at(branchAt)}
           />
         ))}
-        <circle className="rf-node rf-root" r={9} style={at(nodeAt)} />
+        <circle className="rf-node rf-root" r={12} style={at(nodeAt)} />
         {DECISIONS.map(([cx, cy]) => (
           <circle
             key={`d${cx}`}
             className="rf-node rf-dec"
             cx={cx}
             cy={cy}
-            r={6.5}
+            r={9}
             style={at(nodeAt + 0.08)}
           />
         ))}
@@ -177,8 +179,8 @@ function ForestTree({
             data-vote={prediction}
             cx={cx}
             cy={cy}
-            r={5.5}
-            style={at(nodeAt + 0.2 + Math.abs(cx) * 0.004)}
+            r={7}
+            style={at(nodeAt + 0.2 + (Math.abs(cx) === 64 ? 46 : 15) * 0.004)}
           />
         ))}
       </g>
