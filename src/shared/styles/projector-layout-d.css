@@ -109,7 +109,7 @@
 .frame .rf-slide .rf-rail .rf-note h4 { font: 700 1.04cqw/1.08 "Courier New",monospace; letter-spacing: 0; margin: 0 0 .08cqw; }
 .frame .rf-slide .rf-rail .rf-note p { font: 500 1.08cqw/1.08 Arial,sans-serif; margin: 0; padding: 0; }
 .frame .rf-slide .rf-comparison {
-  position: absolute; top: 44%; width: 16%; box-sizing: border-box;
+  position: absolute; top: 59%; width: 16%; box-sizing: border-box;
   padding: .9cqw .85cqw; border: 1px solid #52698a; border-radius: .45cqw;
   background: var(--projector-panel, #102438ed); color: #d4e4ef;
 }
