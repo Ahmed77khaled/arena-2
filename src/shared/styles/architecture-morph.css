@@ -1,55 +1,77 @@
-/* Only the direct S05 <-> S06 navigation: calmer shared-element morph.
-   Authored CSS seconds are scaled by the existing 1.5x global clock.
-   Keep this attribute for the destination visit so delayed reveals are
-   not retimed when the transition state settles. */
+/* Phase A: intelligible pipeline reveal with a semantic shared-element handoff.
+   S05's original objective cards and ring positions are preserved. */
+.frame[data-slide="architecture"] .journey-layer {
+  opacity: 0; visibility: hidden; transition: none;
+}
+.frame[data-slide="architecture"] .traffic-layer {
+  opacity: 0; visibility: hidden; transition: none;
+}
+.frame .arch-flow-wires, .frame .arch-flow-cards {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  margin: 0; padding: 0; list-style: none; pointer-events: none;
+}
+.frame .arch-flow-card {
+  position: absolute; box-sizing: border-box; display: flex;
+  align-items: center; gap: .9cqw; padding: .7cqw .85cqw;
+  background: #0b1929; border: 1px solid #6b93ac;
+  border-left: 3px solid #a4caff; border-radius: .45cqw;
+  color: #f3f9ff; min-width: 0;
+}
+.frame .arch-flow-card[data-zone="app"] { border-left-color: #c5a7ff; }
+.frame .arch-flow-icon { width: 4.45cqw; flex: 0 0 4.45cqw; color: #a4caff; }
+.frame .arch-flow-card[data-zone="app"] .arch-flow-icon { color: #c5a7ff; }
+.frame .arch-flow-icon svg { display: block; width: 100%; stroke-width: 1.85; }
+.frame .arch-flow-copy { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: .18cqw; }
+.frame .arch-flow-copy em { font: 700 max(8px,1.02cqw)/1 "Courier New",monospace; font-style: normal; color: #a4caff; }
+.frame .arch-flow-copy strong { font: 700 max(11px,1.65cqw)/1.12 Arial,sans-serif; text-wrap: balance; }
+.frame .arch-flow-card[data-zone="app"] .arch-flow-copy em { color: #c5a7ff; }
+.frame .arch-flow-lane { position: absolute; left: 6.53%; right: 6.53%; color: #a4caff; font: 700 max(8px,1.08cqw)/1.1 "Courier New",monospace; letter-spacing: .04em; }
+.frame .arch-flow-lane[data-lane="app"] { color: #c5a7ff; }
+.frame .arch-flow-edge { color: #a4caff; }
+.frame .arch-flow-edge[data-zone="app"] { color: #c5a7ff; }
+.frame .arch-wire, .frame .arch-arrow { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.frame .arch-wire { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.frame .arch-arrow, .frame .arch-handoff-dot { opacity: 0; }
+.frame .arch-slide { --arch-handoff: 0s; }
+.frame[data-architecture-morph="true"][data-slide="architecture"] .arch-slide { --arch-handoff: 1.9s; }
+.frame .architecture-canvas[data-active="true"] .arch-flow-card,
+.frame .architecture-canvas[data-active="true"] .arch-flow-lane {
+  animation-delay: calc(var(--at) + var(--arch-handoff));
+}
+.frame .architecture-canvas[data-active="true"] .arch-wire {
+  animation: arch-wire-draw .4s ease calc(var(--edge-at) + var(--arch-handoff)) both;
+}
+.frame .architecture-canvas[data-active="true"] .arch-arrow {
+  animation: arch-arrow-in .18s ease calc(var(--edge-at) + var(--arch-handoff) + .35s) both;
+}
+@keyframes arch-wire-draw { from { stroke-dashoffset: 1; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes arch-arrow-in { to { opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) {
   .frame[data-architecture-morph="true"][data-motion="transition"] .journey-layer,
   .frame[data-architecture-morph="true"][data-motion="transition"] .traffic-layer,
-  .frame[data-architecture-morph="true"][data-motion="transition"] .network-layer {
-    transform: none;
+  .frame[data-architecture-morph="true"][data-motion="transition"] .network-layer { transform: none; }
+  .frame[data-architecture-morph="true"][data-motion="transition"] .network-layer::after { animation: none; opacity: 0; }
+  .frame[data-architecture-morph="true"][data-slide="architecture"] .architecture-canvas[data-active="true"] .arch-handoff-dot {
+    transform-box: view-box; transform-origin: 0 0;
+    animation: arch-handoff-travel 1.55s cubic-bezier(.4,0,.2,1) var(--handoff-delay) both;
   }
-  .frame[data-architecture-morph="true"][data-motion="transition"] .network-layer::after {
-    animation: none;
-    opacity: 0;
+  @keyframes arch-handoff-travel {
+    0% { transform: var(--from); opacity: 0; }
+    12% { opacity: .8; }
+    70% { opacity: .8; }
+    100% { transform: var(--to); opacity: 0; }
   }
-  .frame[data-architecture-morph="true"] .journey .jnode,
-  .frame[data-architecture-morph="true"] .journey .jseg {
-    transition-duration: 2.1s, .6s;
-    transition-timing-function: cubic-bezier(.4,0,.2,1), ease;
-  }
-  .frame[data-architecture-morph="true"] .journey .jarrow {
-    transition-duration: 2.1s, .45s;
-    transition-timing-function: cubic-bezier(.4,0,.2,1), ease;
-  }
-  .frame[data-architecture-morph="true"] .traffic-stage .host {
-    transition-duration: 2.1s, .55s;
-    transition-timing-function: cubic-bezier(.4,0,.2,1), ease;
-  }
-  /* Avoid the old slide's glow and moving pulses competing with the morph.
-     New labels and lines follow after most of the geometry has settled. */
-  .frame[data-architecture-morph="true"][data-slide="architecture"] .arch-node,
-  .frame[data-architecture-morph="true"][data-slide="architecture"] .zone-chip,
-  .frame[data-architecture-morph="true"][data-slide="objectives"] .obj-stage,
-  .frame[data-architecture-morph="true"][data-slide="objectives"] .obj-takeaway {
-    animation-delay: calc(var(--at, 0s) + 1.6s);
-  }
-  .frame[data-architecture-morph="true"][data-slide="architecture"] .jglow {
-    animation-delay: calc(var(--ga, 0s) + 1.6s);
-  }
-  .frame[data-architecture-morph="true"][data-slide="objectives"] .jglow {
-    animation-delay: calc(var(--go, 0s) + 1.6s);
-  }
-  .frame[data-architecture-morph="true"][data-slide="architecture"] .jline.arch {
-    transition-delay: calc(var(--la, 0s) + 1.6s), calc(var(--la, 0s) + 1.6s);
-  }
-  .frame[data-architecture-morph="true"][data-slide="architecture"] .jarrow.arch {
-    transition-delay: calc(var(--i) * 45ms), calc(var(--aa, 0s) + 1.6s);
-  }
-  .frame[data-architecture-morph="true"][data-slide="architecture"] .jzone {
-    transition-delay: calc(var(--zd) + 1.4s);
-  }
-  .frame[data-architecture-morph="true"][data-slide="architecture"] .jp.arch,
-  .frame[data-architecture-morph="true"][data-slide="objectives"] .jp.obj {
-    animation-delay: calc(var(--pd) + 2.1s);
-  }
+  /* Restore S05's geometry immediately on the backward handoff rather
+     than animate hidden, obsolete architecture matrices backwards. */
+  .frame[data-architecture-morph="true"][data-slide="objectives"] .journey .jnode,
+  .frame[data-architecture-morph="true"][data-slide="objectives"] .journey .jseg,
+  .frame[data-architecture-morph="true"][data-slide="objectives"] .journey .jarrow,
+  .frame[data-architecture-morph="true"][data-slide="objectives"] .traffic-stage .host { transition-duration: 0s; transition-delay: 0s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame .architecture-canvas[data-active="true"] .arch-flow-card,
+  .frame .architecture-canvas[data-active="true"] .arch-flow-lane,
+  .frame .architecture-canvas[data-active="true"] .arch-wire,
+  .frame .architecture-canvas[data-active="true"] .arch-arrow { animation: none !important; opacity: 1; stroke-dashoffset: 0; }
+  .frame .arch-handoff-dot { animation: none !important; opacity: 0; }
 }

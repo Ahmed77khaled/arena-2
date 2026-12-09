@@ -1,0 +1,32 @@
+/* Phase A: independent connectors reveal only with their destination step.
+   The track and cards share identical grid metrics on every landscape size. */
+.frame .pre-slide .pre-steps,
+.frame .pre-slide .pre-connector-track {
+  position: absolute; inset: auto; left: 13.4375%; right: 6.7708%;
+  top: 53.0864%; height: 12.4%; display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr)); gap: .6944cqw;
+  background: none;
+}
+.frame .pre-slide .pre-step {
+  position: relative; left: auto !important; top: auto; width: auto;
+  height: auto; min-width: 0; box-sizing: border-box;
+}
+.frame .pre-connector-track { pointer-events: none; }
+.frame .pre-connector-slot { position: relative; }
+.frame .pre-connector {
+  position: absolute; left: 100%; top: calc(50% - 1px);
+  width: .6944cqw; height: 2px; background: var(--projector-cyan,#8aebff);
+  transform: scaleX(0); transform-origin: left center; opacity: 0;
+}
+.frame .pre-connector::after {
+  content: ""; position: absolute; right: 1px; top: -2px;
+  width: 5px; height: 5px; border-top: 1px solid var(--projector-cyan,#8aebff);
+  border-right: 1px solid var(--projector-cyan,#8aebff); transform: rotate(45deg);
+}
+.frame .preprocessing-canvas[data-active="true"] .pre-connector {
+  animation: pre-connector-build .35s ease calc(var(--connect-at) + .12s) both;
+}
+@keyframes pre-connector-build { to { transform: scaleX(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .frame .preprocessing-canvas[data-active="true"] .pre-connector { animation: none !important; opacity: 1; transform: none; }
+}

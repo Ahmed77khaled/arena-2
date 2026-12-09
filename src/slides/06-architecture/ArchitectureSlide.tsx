@@ -2,11 +2,42 @@ import type { CSSProperties, ReactNode } from "react";
 
 const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
 
-/* Node centres, shared with PipelineJourney (1440×810 frame). */
+/* Three readable rows, numbered serpentine path, no crossing links.
+   Use the same design coordinates for HTML cards and SVG edges. */
+const CARD_W = 352, CARD_H = 88;
 const ARCH: [number, number][] = [
-  [134, 310], [634, 310], [1134, 310],
-  [134, 465], [634, 465], [1134, 465],
-  [134, 620], [634, 620], [1134, 620],
+  [94, 260], [544, 260], [994, 260],
+  [994, 410], [544, 410], [94, 410],
+  [94, 560], [544, 560], [994, 560],
+];
+const revealAt = (i: number) => .65 + i * .68;
+const pctX = (x: number) => `${x / 1440 * 100}%`;
+const pctY = (y: number) => `${y / 810 * 100}%`;
+const LANES = [
+  { title: "01 · DATA PREPARATION", y: 237, first: 0 },
+  { title: "02 · MODEL DEVELOPMENT", y: 387, first: 3 },
+  { title: "03 · DEPLOYMENT & PREDICTION", y: 537, first: 6 },
+];
+/* The cards' outer edges, not their centres, are the connection ports. */
+const EDGES = ARCH.slice(1).map(([nx,ny],i) => {
+  const [x,y] = ARCH[i];
+  const vertical = y !== ny;
+  const right = nx > x;
+  const start = vertical ? [x + CARD_W / 2, y + CARD_H] : [right ? x + CARD_W : x, y + CARD_H / 2];
+  const end = vertical ? [nx + CARD_W / 2, ny - 5] : [right ? nx - 5 : nx + CARD_W + 5, ny + CARD_H / 2];
+  const [ex,ey] = end;
+  const arrow = vertical ? `M${ex-6} ${ey-9}L${ex} ${ey}L${ex+6} ${ey-9}` :
+    `M${ex+(right?-9:9)} ${ey-6}L${ex} ${ey}L${ex+(right?-9:9)} ${ey+6}`;
+  return { d: `M${start[0]} ${start[1]}L${ex} ${ey}`, arrow, at: revealAt(i+1)-.25, app: i>=5 };
+});
+/* Each objective marker moves to its semantic destination, not an
+   arbitrary row position. No old connector matrix is stretched. */
+const HANDOFF = [
+  { from: 198, to: 0 }, // Analyze -> Dataset
+  { from: 459, to: 2 }, // Extract -> Feature Selection
+  { from: 721, to: 3 }, // Train -> Model Training
+  { from: 984, to: 8 }, // Detect -> Prediction Results
+  { from: 1246, to: 7 }, // Deliver -> React Frontend
 ];
 
 const S = 1.7;
@@ -93,43 +124,43 @@ export function ArchitectureSlide() {
         <span>FIG. 06</span> &nbsp;/&nbsp; DEPLOYED SYSTEM MAP
       </div>
 
-      <div className="zone-chip ml reveal" style={at(1.15)}>
-        <i /> MACHINE LEARNING PIPELINE · NOTEBOOK
-      </div>
-      <div className="zone-chip app reveal" style={at(1.3)}>
-        <i /> DEPLOYED SYSTEM · FASTAPI + REACT
-      </div>
+      <svg className="arch-flow-wires" viewBox="0 0 1440 810" aria-hidden="true">
+        {EDGES.map((edge, i) => (
+          <g key={i} className="arch-flow-edge" data-zone={edge.app ? "app" : "ml"}
+            style={{ "--edge-at": `${edge.at}s` } as CSSProperties}>
+            <path className="arch-wire" d={edge.d} pathLength="1" />
+            <path className="arch-arrow" d={edge.arrow} />
+          </g>
+        ))}
+        {HANDOFF.map((item,i) => {
+          const [x,y] = ARCH[item.to];
+          return <g key={item.from} className="arch-handoff-dot" style={{
+            "--from": `translate(${item.from}px,323px)`,
+            "--to": `translate(${x+45}px,${y+CARD_H/2}px)`,
+            "--handoff-delay": `${i*.09}s`,
+          } as CSSProperties}>
+            <circle r="26" fill="none" stroke="#8aebff" strokeWidth="2"/>
+            <circle r="5" fill="#a1f0ff"/>
+          </g>;
+        })}
+      </svg>
 
-      <ol className="arch-nodes">
+      {LANES.map(lane => (
+        <div className="arch-flow-lane reveal" key={lane.title}
+          data-lane={lane.first === 6 ? "app" : "ml"}
+          style={{...at(revealAt(lane.first)-.25), top:pctY(lane.y)}}>{lane.title}</div>
+      ))}
+
+      <ol className="arch-flow-cards" aria-label="System pipeline in numbered order">
         {nodes.map((node, i) => {
-          const [cx, cy] = ARCH[i];
+          const [x,y] = ARCH[i];
           return (
-            <li
-              key={node.name}
-              className="arch-node reveal"
-              data-zone={node.zone}
-              style={{
-                ...at(0.9 + i * 0.42),
-                left: `calc(${((cx / 1440) * 100).toFixed(4)}% - 2.0833cqw)`,
-                top: `calc(${((cy / 810) * 100).toFixed(4)}% - 2.0833cqw)`,
-              }}
-            >
-              <span className="arch-icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={S}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  {icons[i]}
-                </svg>
+            <li key={node.name} className="arch-flow-card reveal" data-zone={node.zone}
+              style={{...at(revealAt(i)), left:pctX(x),top:pctY(y),width:pctX(CARD_W),height:pctY(CARD_H)}}>
+              <span className="arch-flow-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={S} strokeLinecap="round" strokeLinejoin="round">{icons[i]}</svg>
               </span>
-              <span className="arch-label">
-                <em>{i + 1}</em>
-                <strong>{node.name}</strong>
-              </span>
+              <span className="arch-flow-copy"><em>{String(i+1).padStart(2,"0")}</em><strong>{node.name}</strong></span>
             </li>
           );
         })}
