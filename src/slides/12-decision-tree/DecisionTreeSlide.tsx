@@ -11,6 +11,11 @@ import { ModelSymbol } from "../../shared/visuals/ModelSymbol";
 const pctX = (x: number) => `${((x / 1440) * 100).toFixed(4)}%`;
 const pctY = (y: number) => `${((y / 810) * 100).toFixed(4)}%`;
 const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
+// C12-02: keep existing callout anchors and increase legibility in both display modes.
+const calloutType: CSSProperties = {
+  fontFamily: "Arial, sans-serif", fontSize: "max(9px, 1.5cqw)",
+  fontWeight: 700, lineHeight: 1.15, letterSpacing: 0,
+};
 
 export function DecisionTreeSlide({ active }: { active: boolean }) {
   return (
@@ -31,16 +36,16 @@ export function DecisionTreeSlide({ active }: { active: boolean }) {
       </div>
 
       {/* ── Stage B: structure callouts ── */}
-      <div className="dt-callout reveal" style={{ ...at(2.6), left: pctX(482), top: pctY(112), width: "22%", maxWidth: "none", textAlign: "center" }}>
+      <div className="dt-callout reveal" style={{ ...calloutType, ...at(2.6), left: pctX(482), top: pctY(112), width: "22%", maxWidth: "none", textAlign: "center" }}>
         Root Node — first question.
       </div>
-      <div className="dt-callout reveal" style={{ ...at(2.9), left: pctX(82), top: pctY(340), width: "15%" }}>
+      <div className="dt-callout reveal" style={{ ...calloutType, ...at(2.9), left: pctX(82), top: pctY(340), width: "15%" }}>
         Decision Nodes — ask yes/no questions.
       </div>
-      <div className="dt-callout reveal" style={{ ...at(3.2), left: pctX(790), top: pctY(228), width: "22%", maxWidth: "none", textAlign: "center" }}>
+      <div className="dt-callout reveal" style={{ ...calloutType, ...at(3.2), left: pctX(790), top: pctY(228), width: "22%", maxWidth: "none", textAlign: "center" }}>
         Branches — possible answers.
       </div>
-      <div className="dt-callout reveal" style={{ ...at(3.5), left: pctX(75), top: pctY(602), width: "20%", textAlign: "center" }}>
+      <div className="dt-callout reveal" style={{ ...calloutType, ...at(3.5), left: pctX(75), top: pctY(602), width: "20%", textAlign: "center" }}>
         Leaf Nodes — final class.
       </div>
 

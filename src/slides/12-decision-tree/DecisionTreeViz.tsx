@@ -16,14 +16,15 @@ const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
 
 /* C12-01: spread the tree within the existing diagram lane; keep the right rail clear.
    The root is centred between the outer leaves; every branch and the packet route
-   still derive from these same anchors. Node radii and animation timings are unchanged. */
-const ROOT = { x: 640, y: 180, r: 26 };
-const DL = { x: 365, y: 340, r: 20 };
-const DR = { x: 915, y: 340, r: 20 };
-const LL = { x: 190, y: 550, r: 15 };
-const LR = { x: 540, y: 550, r: 15 };
-const RL = { x: 740, y: 550, r: 15 };
-const RR = { x: 1090, y: 550, r: 15 };
+   still derive from these same anchors. C12-02 increases node radii only;
+   positions and animation timings remain unchanged. */
+const ROOT = { x: 640, y: 180, r: 34 };
+const DL = { x: 365, y: 340, r: 26 };
+const DR = { x: 915, y: 340, r: 26 };
+const LL = { x: 190, y: 550, r: 18 };
+const LR = { x: 540, y: 550, r: 18 };
+const RL = { x: 740, y: 550, r: 18 };
+const RR = { x: 1090, y: 550, r: 18 };
 
 const B_ROOT_DL = `M${ROOT.x} ${ROOT.y} L${DL.x} ${DL.y}`;
 const B_ROOT_DR = `M${ROOT.x} ${ROOT.y} L${DR.x} ${DR.y}`;
@@ -54,7 +55,7 @@ function Node({
     <g className={`dt-node ${kind}`} style={style}>
       <circle cx={x} cy={y} r={r} />
       {label && (
-        <text x={x} y={y + 4} className="dt-nlabel">
+        <text x={x} y={y + 6} className="dt-nlabel" style={{ font: "700 18px Arial, sans-serif", letterSpacing: 0 }}>
           {label}
         </text>
       )}
