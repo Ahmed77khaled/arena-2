@@ -14,7 +14,7 @@
     },
     "arena": {
       "branch": "arena/readability-review",
-      "sha": "7921612dad51823453a86afbbbfb899aae019ca6"
+      "sha": "bce88e6f9ab718a9dbc98eb502fe62083567765d"
     },
     "preview": {
       "branch": "main",
@@ -67,11 +67,11 @@
     "id": "C13-03",
     "description": "Split comparison panels left/right and improve diagram clearances",
     "requires_user_instruction": false,
-    "status": "deployed_browser_pending",
+    "status": "source_corrected",
     "chatgpt": "d7c9e2383550d91520301249d03f6c5738743e9b",
-    "arena": "7921612dad51823453a86afbbbfb899aae019ca6",
+    "arena": "bce88e6f9ab718a9dbc98eb502fe62083567765d",
     "validation": "pending",
-    "next_action": "Verify C13-03 browser results before C13-04",
+    "next_action": "Deploy and verify corrected C13-03, then C13-04 authorized",
     "deploy_run_id": 48277012217,
     "deploy_status": "success",
     "artifact_id": 16269522866,
@@ -87,7 +87,16 @@
     },
     "qa_commit": "480e30dcb77f63b65299174003a26c4247fb54f3",
     "qa_run_id": 48277228521,
-    "qa_status": "in_progress"
+    "qa_status": "failure",
+    "qa_cases": {
+      "total": 8,
+      "passed": 4,
+      "failed": 4
+    },
+    "results_artifact_id": 16269403148,
+    "issues": [
+      "Arena rail overlaps Limitations card; scoped CSS correction committed"
+    ]
   },
   "open_browser_qa": [
     {
