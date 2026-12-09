@@ -101,7 +101,7 @@
 .slide[data-active="true"] .xgb-caption-second { animation:xgb-reveal .35s ease 3.7s both; }
 @keyframes xgb-caption-first { 0%,90%{opacity:1}100%{opacity:0} }
 .xgb-training { background:transparent;border-left:2px solid #71d8e8; }
-.xgb-training-viz { top:31%;height:20.5%; }
+.xgb-training-viz { top:31.6%;height:19.9%; }
 .xgb-tree-label { font-size:23px; }
 .xgb-gauge-label { font-size:max(10px,1.3cqw);letter-spacing:0; }
 .xgb-comparison { background:transparent; }
