@@ -46,7 +46,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C12-05 — preserve/check packet & closing handoff | 8/8 browser cases passed; 51/51 code tests each; personal visual acceptance open |
 | C13-01 — expand forest visual | Deployed, 52/52 code tests each; browser QA 8/8 |
 | C13-02 — reduce side explanation | Deployed, 53/53 code tests each; browser QA 8/8 |
-| C13-03 — align advantages/limitations layout | Both sources committed; deploy and QA pending |
+| C13-03 — align advantages/limitations layout | Deployed, 54/54 code tests each; browser QA in progress |
 | C13-04 — preserve voting and animation | Pending |
 | C13-05 — preserve XGBoost handoff | Pending |
 | D1–D6 — visual/content/motion/navigation/performance/backup | Pending |
@@ -111,6 +111,8 @@ C13-02 browser QA [48275255027](https://github.com/Ahmed77khaled/arena-2-preview
 C13-03 implemented in source (user reiterated save every step). ChatGPT parent 2279ba9 → f4251be31a5b49db76163b7627796731aa8fed33 (split panels) → 1c367b1d3942553846f49190b4e92f0bd600c4d0 (CSS) → d7c9e2383550d91520301249d03f6c5738743e9b (test). Arena parent d2b41bd → 053cece75e11700e8bf4878d947977809cd0e72a (split panels) → 62edf9019ee751c647f84c2984ae15a4ef04b232 (CSS) → 793fa867ed3a1a81147f0c1ec55f9495cf684db2 (conduit start) → 7921612dad51823453a86afbbbfb899aae019ca6 (test). Both use matched 13%-wide left/right cards at top 62%, 2% edge inset; SVG/vote overlays translated together (+80/+136 design units respectively), side teaching rail narrowed to 17%, no canopy size reduction. Arena chips lowered to 55%, reduced padding and conduit start 485→497; retained original highlight timings 7.35/7.5. ChatGPT disclaimer lowered to 77%. Copy, votes, animation timing and closing question retained. Source tests/build/browser results not yet confirmed; production main untouched.
 
 C13-03 preview trigger parent 37409a2 → 9a0dd24d774e506719411e6cb17dac7c2eb5d9db, [deploy 48277012217](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48277012217) in progress. Latest successful deployment still C13-02 until verified. Browser regression must now inspect side panels in addition to original concepts and tree/vote alignment.
+
+C13-03 [deploy 48277012217](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48277012217) succeeded; build 148209313905 exact SHAs d7c9e23/7921612 and 54/54 code tests per variant, no failures; Pages artifact 16269522866. QA-only commit [480e30d](https://github.com/Ahmed77khaled/arena-2-preview/commit/480e30dcb77f63b65299174003a26c4247fb54f3) repeats eight cases, checking preserved copy across all three panels, equal dimensions/alignment, overlaps, text fit, normalized leaf-chip gap >=8 design units and footer clearance. [Run 48277228521](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48277228521) in progress. New screenshot review, browser result and projector acceptance pending; C13-04 not started.
 
 ## Outstanding / constraints
 
