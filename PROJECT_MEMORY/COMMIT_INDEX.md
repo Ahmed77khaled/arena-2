@@ -472,3 +472,7 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | Arena | 883b53a | b7a68d087988cd500cf1492059cffdc31f5e290f | Original handoff commit imported |
 | Preview | 4f67e7d | cfb78d221a77c9b26656b1a2c52d9ab892df6c5a | Deploy 48321329917 success |
 | Preview QA | cfb78d221a77c9b26656b1a2c52d9ab892df6c5a (base to verify if needed) | 2c6133a9f7232d933400974e86e3820070a43a25 | Browser 48321525085 failed; see session log |
+
+| ChatGPT | 11aceb2 | 47642e35dab6671e3cca841d25f1286c9680db0a | From Error to Detection story pass |
+| Preview | cfb78d2 | 0c05f5e1d351c17e95aa73d62805d79903623251 | Deploy 48327600375 pending |
+| Preview QA | f0d34c6 | 5cd195449e0ce8d55598aaa4bc141cd4c500d175 | Browser 48327555826 pending |

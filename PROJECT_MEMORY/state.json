@@ -10,7 +10,7 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "11aceb20120af71c74164f504d4924f5039b6d09"
+      "sha": "47642e35dab6671e3cca841d25f1286c9680db0a"
     },
     "arena": {
       "branch": "arena/readability-review",
@@ -18,24 +18,24 @@
     },
     "preview": {
       "branch": "main",
-      "sha": "cfb78d221a77c9b26656b1a2c52d9ab892df6c5a"
+      "sha": "0c05f5e1d351c17e95aa73d62805d79903623251"
     }
   },
   "planned_slides": 24,
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "S14_ARENA_IMPORT_DOCUMENTATION",
-    "description": "Verify imported Arena original commits, deployment and browser failures; save permanent continuation prompt",
-    "status": "documented_arena_qa_open",
-    "source_sha": "b7a68d087988cd500cf1492059cffdc31f5e290f",
-    "deploy_run_id": 48321329917,
-    "qa_run_id": 48321525085
+    "id": "S14_STORY_COMBINED",
+    "description": "Approved story pass and combined Arena correction",
+    "status": "chatgpt_committed_qa_pending_arena_delegated",
+    "source_sha": "47642e35dab6671e3cca841d25f1286c9680db0a",
+    "deploy_run_id": 48327600375,
+    "qa_run_id": 48327555826
   },
   "next_candidate": {
-    "id": "S14_ARENA_QA_REVIEW",
-    "description": "Review Arena S14 evidence, correct scoped layout and scientific/design issues with independent Arena workflow, retry six-case browser QA and obtain user review before S15",
-    "status": "open",
+    "id": "S14_COMBINED_REVIEW",
+    "description": "Verify new ChatGPT deployment and browser QA, receive and verify Arena combined revision, obtain user review before S15",
+    "status": "pending",
     "requires_user_instruction": true
   },
   "open_browser_qa": [
@@ -65,7 +65,7 @@
     }
   ],
   "phase_d": "qa_disposition_complete_hardware_warning_open",
-  "slide14": "chatgpt_accepted_arena_deployed_review_open",
+  "slide14": "chatgpt_story_committed_arena_combined_revision_delegated",
   "main_merge_authorized": false,
   "final_selection": "user_only",
   "documentation_branch": "project-memory",
@@ -273,7 +273,7 @@
     },
     "local_download_verification": "outer and inner CRC, SHA256 manifest and source marker verified"
   },
-  "phase_e": "s14_both_deployed_arena_browser_failed",
+  "phase_e": "s14_combined_story_and_correction_in_progress",
   "qa_branch_disposition": {
     "reviewed": [
       "qa/phase-d5-desktop-diagnosis",
@@ -329,7 +329,16 @@
         "total": 6
       },
       "design": "Progressive Error Correction + Animated Prediction Indicator",
-      "latest_shared_deploy_run": 48321329917
+      "latest_shared_deploy_run": 48321329917,
+      "story_revision": {
+        "sha": "47642e35dab6671e3cca841d25f1286c9680db0a",
+        "parent": "11aceb20120af71c74164f504d4924f5039b6d09",
+        "design": "From Error to Detection",
+        "status": "committed_deploy_qa_pending",
+        "deploy_run": 48327600375,
+        "qa_run": 48327555826,
+        "qa_commit": "5cd195449e0ce8d55598aaa4bc141cd4c500d175"
+      }
     },
     "arena": {
       "status": "deployed_browser_failed_design_review_open",
@@ -395,7 +404,11 @@
         "discrete score cards instead of continuous animated score indicator",
         "training/inference narration distinction and incorrect Tree 03 decision boundary caption"
       ],
-      "visual_acceptance": "not yet"
+      "visual_acceptance": "not yet",
+      "combined_revision": {
+        "status": "delegated",
+        "scope": "previous geometry/footer/timeout fixes plus approved From Error to Detection scenario and animated score rail"
+      }
     }
   },
   "permanent_continuation_prompt": "PROJECT_MEMORY/CONTINUE_PROMPT.md"

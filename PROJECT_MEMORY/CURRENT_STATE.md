@@ -5,9 +5,9 @@
 | Ref | Verified SHA |
 |---|---|
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
-| ChatGPT refined | `11aceb20120af71c74164f504d4924f5039b6d09` |
+| ChatGPT refined | `47642e35dab6671e3cca841d25f1286c9680db0a` |
 | Arena refined | `b7a68d087988cd500cf1492059cffdc31f5e290f` |
-| Preview main | `cfb78d221a77c9b26656b1a2c52d9ab892df6c5a` |
+| Preview main | `0c05f5e1d351c17e95aa73d62805d79903623251` |
 
 These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Frozen S01–S13 deploy: [48295787990](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48295787990), completed success; 61/61 ChatGPT and 62/62 Arena code tests. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Actual historical logs confirm S09 policyClear failure on both mobile landscape variants and Arena S11 dataNodeContained failure with -17px footer clearance. Latest 48295990940 passed related S09 footer/centering and revised S11 route/summary geometry; exact legacy assertions not rerun. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 
@@ -34,6 +34,8 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | S15–S24 | Planned; not started. |
 
 ## Latest Phase E checkpoint
+
+User approved From Error to Detection and requested both improvements in a single pass. ChatGPT source 47642e35dab6671e3cca841d25f1286c9680db0a committed and verified; new deploy 48327600375 and browser QA 48327555826 pending at check. Arena combined correction/creative brief covers prior geometry failures and new story; source unchanged. Historical verified results below remain the last completed deployment/browser evidence.
 
 Both original Arena commits imported and published (883b53a, b7a68d0). [Deploy 48321329917](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48321329917) succeeded, 65/65 ChatGPT and 75/75 Arena. ChatGPT browser 48315235161 passed 6/6 and user accepted current appearance. Arena [browser QA 48321525085](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48321525085) passed 81/81 expanded code tests, failed 0/6 browser cases: five geometry failures (footer gap -56.875px desktop reduced, -50.65625px cinematic, -9.720642px mobile), one desktop projector timeout. Score order/result/replay and no recorded browser errors in measured cases. Source uses discrete score cards, no continuous animated marker; mixed training/inference story and incorrect Tree 03 boundary-crossing caption require review. See session log and evidence artifact 16292763993. Arena not visually accepted. S15 not started; physical projector remains open.
 
