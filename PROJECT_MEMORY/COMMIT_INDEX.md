@@ -355,3 +355,5 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | 2026-12-09 | [cd77d8b](https://github.com/Ahmed77khaled/arena-2/commit/cd77d8b49dae4ff876687a5086a8cc5d3c133fe2) | Arena guard |
 
 | 2026-12-09 | [a655685](https://github.com/Ahmed77khaled/arena-2-preview/commit/a655685e9432583d5b1970108bf9469801d94354) | D1-F01 preview trigger |
+
+| 2026-12-09 | [7dd1a0b](https://github.com/Ahmed77khaled/arena-2-preview/commit/7dd1a0b7ca9da31cc246ca55ba4ebbee721c2846) | D1-F01 measured viewport regression |
