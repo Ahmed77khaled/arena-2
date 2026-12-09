@@ -35,6 +35,8 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 
 ## Latest Phase E checkpoint
 
+Latest verified ChatGPT simplified source ec6c663: deploy 48329958691 success, 67/67 ChatGPT and 75/75 Arena; browser 48329937316 passed 6/6, minimum mobile footer gap 10.03125px, zero recorded errors. Arena final local revision aed5415 reported, remote unchanged b7a68d0, actual final bundle/patch missing, browser QA unverified. Verify short disclaimer explicitly distinguishes scores from probabilities and actual results when source is received. Prior paragraphs below are historical.
+
 Latest: ChatGPT audience simplification deploy 48329081191 succeeded (67/67 and 75/75); browser 48329025848 passed three mobile cases, failed three desktop SVG clearance checks. CSS-only fix ec6c663b87fe76fb1c97b359f662579397f6567a committed; deploy 48329958691 and browser 48329937316 retry pending. Arena reported local 88bf191 before audience simplification, no source artifacts received; request final incremental simplification and combined bundle/patch. Previous checkpoint paragraphs below are historical.
 
 Story revision 47642e3 deployed successfully (48327600375, 66/66 ChatGPT, 75/75 Arena); browser 48327555826 passed 6/6 with no recorded errors. User approved additional audience simplification: source dfcf89413563204464afb97562dff7b2970dd098, deploy 48329081191 and browser 48329025848 pending at check. Arena combined correction brief includes reduced copy. Earlier Arena QA results below remain unresolved.
