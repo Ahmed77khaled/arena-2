@@ -127,3 +127,12 @@ test('C13-03 separates equal-width comparison panels and translates the forest w
   assert.match(css, /\.rf-votes \{ left: 15\.905556%;/);
   assert.match(css, /\.rf-question \{ left: 18\.055556%;/);
 });
+
+test('C13-04 reveals the complete result after the fifth meter segment, before the handoff', () => {
+  const slide=readFileSync(join(__dirname,'../src/slides/13-random-forest/RandomForestSlide.tsx'),'utf8');
+  const css=readFileSync(join(__dirname,'../src/slides/13-random-forest/styles.css'),'utf8');
+  assert.ok(slide.includes('className="rf-voting-result" style={{ "--rf-result-at": "7.4s"'));
+  assert.ok(6.35+4*.16+.35<7.4 && 7.4+.4<8.2);
+  assert.match(css, /animation: rf-result-reveal \.4s ease var\(--rf-result-at\) both;/);
+  assert.match(css, /@media \(prefers-reduced-motion: no-preference\)[\s\S]*rf-result-reveal/);
+});
