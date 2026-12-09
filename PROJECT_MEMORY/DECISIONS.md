@@ -71,3 +71,5 @@ Historical meeting discussion and user preferences were summarized, not copied v
 | D-35 | ChatGPT implements its own variant; Arena agent independently implements Arena Refined from the user-forwarded prompt. Shared scientific scope and separate designs. | S14 approved; ChatGPT deployed; Arena pending. |
 
 | D-36 | Replace boxed S14 pipeline in ChatGPT with open sequential training trees, loss-gradient bridges and a separate animated inference score rail. Preserve toy-score disclaimer and existing shared behavior. Send revised independent creative brief to Arena. | Implemented, deployed, 6/6 browser QA; user accepts current ChatGPT appearance with room for aesthetic improvement. Arena pending. |
+
+| D-37 | Maintain a permanent restart prompt linked from the live Project Memory README. Any new chat must verify current refs/tests, preserve independent variants, update GitHub and Notion after meaningful steps, and report concisely with minimal links. | User requested a stable prompt for any new chat; saved in CONTINUE_PROMPT.md. |

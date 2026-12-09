@@ -6,8 +6,8 @@
 |---|---|
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
 | ChatGPT refined | `11aceb20120af71c74164f504d4924f5039b6d09` |
-| Arena refined | `adaf9a016c0552ea03cb32b00705e07dc8e2590e` |
-| Preview main | `4f67e7df87e87e9f0059bac09c225ecde4e74ea8` |
+| Arena refined | `b7a68d087988cd500cf1492059cffdc31f5e290f` |
+| Preview main | `cfb78d221a77c9b26656b1a2c52d9ab892df6c5a` |
 
 These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Frozen S01–S13 deploy: [48295787990](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48295787990), completed success; 61/61 ChatGPT and 62/62 Arena code tests. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Actual historical logs confirm S09 policyClear failure on both mobile landscape variants and Arena S11 dataNodeContained failure with -17px footer clearance. Latest 48295990940 passed related S09 footer/centering and revised S11 route/summary geometry; exact legacy assertions not rerun. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 
@@ -30,12 +30,12 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | S11 Machine Learning Approach | Phase B independent 80% training / 20% held-out testing routes, evaluation and model areas. |
 | S12 Decision Tree | C12-01–05 implemented; targeted browser QA 8/8; personal approval pending. |
 | S13 Random Forest | C13-01–05 implemented; final targeted browser QA 8/8; personal approval pending. |
-| S14 XGBoost | ChatGPT progressive redesign deployed, 65/65 code tests, 6/6 browser cases; user accepts current appearance, Arena delegated/pending. |
+| S14 XGBoost | Both deployed; ChatGPT 65/65 code, 6/6 browser, user accepts current appearance. Arena 75/75 deploy tests, 81/81 expanded tests; browser 0/6, design review open. |
 | S15–S24 | Planned; not started. |
 
 ## Latest Phase E checkpoint
 
-Previous mobile fix passed 6/6 (48312555811). User-approved progressive redesign now deployed: [48315282012](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48315282012), 65/65 ChatGPT and 62/62 unchanged Arena code tests. [Browser QA 48315235161](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48315235161) 6/6, no recorded errors or overflow; score marker alignment 0px at tested checkpoints, mobile footer gap 8.44px. User accepts current ChatGPT appearance with room for visual improvement. Arena S14 local implementation reported (883b53a), but GitHub branch unchanged and commit unavailable. Push failed in Arena sandbox; actual bundle/patch transfer pending. Browser QA and design conformance unverified. S15 not started. Physical projector remains open.
+Both original Arena commits imported and published (883b53a, b7a68d0). [Deploy 48321329917](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48321329917) succeeded, 65/65 ChatGPT and 75/75 Arena. ChatGPT browser 48315235161 passed 6/6 and user accepted current appearance. Arena [browser QA 48321525085](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48321525085) passed 81/81 expanded code tests, failed 0/6 browser cases: five geometry failures (footer gap -56.875px desktop reduced, -50.65625px cinematic, -9.720642px mobile), one desktop projector timeout. Score order/result/replay and no recorded browser errors in measured cases. Source uses discrete score cards, no continuous animated marker; mixed training/inference story and incorrect Tree 03 boundary-crossing caption require review. See session log and evidence artifact 16292763993. Arena not visually accepted. S15 not started; physical projector remains open.
 
 ## Execution queue
 
@@ -62,7 +62,7 @@ Previous mobile fix passed 6/6 (48312555811). User-approved progressive redesign
 | D5 — performance audit | [Projector baseline](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48302573651) passed 6/6, 78 samples. [Cinematic extension](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48305577975) measured 52/52. Ten desktop slide/profile warnings, zero mobile warnings. [Controlled repeats](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48306446558) reproduced entry jitter; neither CSS treatment reliably fixed it. [First vector experiment](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48307669315) had an Arena navigation timeout; [QA-only retry](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48308116001) failed at missing Pillow; all browser metrics and four image comparisons recovered locally. Neither SVG candidate improves entry cadence; no source edits. Measurement complete with hardware/Cinematic warning follow-up open |
 | D6 — backup | Source backup refs verified; separate static ZIPs restored byte-identically (9/9 each). [Editable source restore CI](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48309565698) passed 2/2, 61/61 and 62/62 tests; rebuilt assets and HTML byte-identical; both downloaded archives independently checksum verified |
 | First 13 approval (target ≥90% user satisfaction) | User requests moving forward after QA branch review; personal visual and hardware acceptance not independently verified |
-| S14 | ChatGPT verified and accepted for now; Arena local handoff received, source publication and review pending |
+| S14 | ChatGPT accepted; Arena deployed but browser geometry and scientific/design review unresolved |
 | S15–S24 | Not started; await Arena S14 review and user direction |
 | Whole-deck review and rehearsal | Pending |
 

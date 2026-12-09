@@ -14,28 +14,28 @@
     },
     "arena": {
       "branch": "arena/readability-review",
-      "sha": "adaf9a016c0552ea03cb32b00705e07dc8e2590e"
+      "sha": "b7a68d087988cd500cf1492059cffdc31f5e290f"
     },
     "preview": {
       "branch": "main",
-      "sha": "4f67e7df87e87e9f0059bac09c225ecde4e74ea8"
+      "sha": "cfb78d221a77c9b26656b1a2c52d9ab892df6c5a"
     }
   },
   "planned_slides": 24,
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "S14_CHATGPT_REDESIGN",
-    "description": "Progressive training trees and animated additive prediction rail",
-    "status": "deployed_browser_passed_user_accepted_current_appearance",
-    "source_sha": "11aceb20120af71c74164f504d4924f5039b6d09",
-    "deploy_run_id": 48315282012,
-    "qa_run_id": 48315235161
+    "id": "S14_ARENA_IMPORT_DOCUMENTATION",
+    "description": "Verify imported Arena original commits, deployment and browser failures; save permanent continuation prompt",
+    "status": "documented_arena_qa_open",
+    "source_sha": "b7a68d087988cd500cf1492059cffdc31f5e290f",
+    "deploy_run_id": 48321329917,
+    "qa_run_id": 48321525085
   },
   "next_candidate": {
-    "id": "S14_ARENA_ARTIFACT",
-    "description": "Receive actual bundle or patch, verify exact source and ancestry, then integrate/build/deploy/browser QA",
-    "status": "awaiting_file_upload",
+    "id": "S14_ARENA_QA_REVIEW",
+    "description": "Review Arena S14 evidence, correct scoped layout and scientific/design issues with independent Arena workflow, retry six-case browser QA and obtain user review before S15",
+    "status": "open",
     "requires_user_instruction": true
   },
   "open_browser_qa": [
@@ -65,7 +65,7 @@
     }
   ],
   "phase_d": "qa_disposition_complete_hardware_warning_open",
-  "slide14": "chatgpt_verified_accepted_arena_local_report_unverified",
+  "slide14": "chatgpt_accepted_arena_deployed_review_open",
   "main_merge_authorized": false,
   "final_selection": "user_only",
   "documentation_branch": "project-memory",
@@ -273,7 +273,7 @@
     },
     "local_download_verification": "outer and inner CRC, SHA256 manifest and source marker verified"
   },
-  "phase_e": "s14_chatgpt_accepted_arena_artifact_transfer_pending",
+  "phase_e": "s14_both_deployed_arena_browser_failed",
   "qa_branch_disposition": {
     "reviewed": [
       "qa/phase-d5-desktop-diagnosis",
@@ -288,7 +288,7 @@
   "memory_policy": "Continuous updates after meaningful steps; no repeated long-term archive work per slide",
   "implemented_slides_by_variant": {
     "chatgpt": 14,
-    "arena": 13
+    "arena": 14
   },
   "s14": {
     "chatgpt": {
@@ -328,12 +328,13 @@
         "passed": 6,
         "total": 6
       },
-      "design": "Progressive Error Correction + Animated Prediction Indicator"
+      "design": "Progressive Error Correction + Animated Prediction Indicator",
+      "latest_shared_deploy_run": 48321329917
     },
     "arena": {
-      "status": "push_failed_bundle_not_received",
-      "sha": "adaf9a016c0552ea03cb32b00705e07dc8e2590e",
-      "implemented_slides": 13,
+      "status": "deployed_browser_failed_design_review_open",
+      "sha": "b7a68d087988cd500cf1492059cffdc31f5e290f",
+      "implemented_slides": 14,
       "prompt": "Revised progressive correction brief delivered; implementation not yet received",
       "local_report": {
         "short_sha": "883b53a",
@@ -348,8 +349,8 @@
         "browser_qa": "not_run",
         "github_commit_lookup": 422,
         "handoff_file_lookup": 404,
-        "design_conformance": "not_verified",
-        "source_available": false,
+        "design_conformance": "review_open",
+        "source_available": true,
         "full_implementation_sha": "883b53a91c62b1c1c02308cbce58285495f69e9b",
         "full_head_sha": "b7a68d087988cd500cf1492059cffdc31f5e290f",
         "push_status": "failed_no_credentials",
@@ -357,8 +358,45 @@
           "slide14-implementation.bundle",
           "slide14-implementation.patch"
         ],
-        "artifacts_received": false
-      }
+        "artifacts_received": true
+      },
+      "implementation_sha": "883b53a91c62b1c1c02308cbce58285495f69e9b",
+      "code_tests": {
+        "passed": 75,
+        "total": 75
+      },
+      "expanded_code_tests": {
+        "passed": 81,
+        "total": 81
+      },
+      "deploy_run": 48321329917,
+      "deploy_artifact": 16293618888,
+      "qa_run": 48321525085,
+      "qa_branch": "qa/s14-arena-browser",
+      "qa_commit": "2c6133a9f7232d933400974e86e3820070a43a25",
+      "qa_status": "failure",
+      "qa_cases": {
+        "passed": 0,
+        "total": 6,
+        "geometry_failures": 5,
+        "timeouts": 1,
+        "recorded_browser_errors": 0
+      },
+      "qa_artifact": 16292763993,
+      "footer_gap_px": {
+        "desktop_reduced": -56.875,
+        "desktop_cinematic": -50.65625,
+        "mobile": -9.72064208984375
+      },
+      "issues": [
+        "title/narration and teaching rail overlaps",
+        "role/footer collision",
+        "desktop projector navigation timeout cause unconfirmed",
+        "discrete score cards instead of continuous animated score indicator",
+        "training/inference narration distinction and incorrect Tree 03 decision boundary caption"
+      ],
+      "visual_acceptance": "not yet"
     }
-  }
+  },
+  "permanent_continuation_prompt": "PROJECT_MEMORY/CONTINUE_PROMPT.md"
 }
