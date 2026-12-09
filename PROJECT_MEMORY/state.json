@@ -10,7 +10,7 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1"
+      "sha": "ee323e11e26c862585f427cff639b6c5228de68e"
     },
     "arena": {
       "branch": "arena/readability-review",
@@ -26,12 +26,12 @@
   "current_phase": "E",
   "last_task": {
     "id": "D48_INTEGRATION",
-    "status": "preflight_passed"
+    "status": "completed_verified"
   },
   "next_candidate": {
-    "id": "D48_INTEGRATION",
-    "status": "authorized",
-    "description": "Fast-forward canonical ChatGPT from 7e1f8ca to exact ee323e1; verify refs and document before publication."
+    "id": "D48_PREVIEW_PUBLICATION",
+    "status": "pending",
+    "description": "Refresh baseline from successful E4-A artifact, publish exact ee323e1 with 71 static tests and 21 frozen files preserved; verify CI and live markers."
   },
   "open_browser_qa": [
     {
@@ -1082,7 +1082,7 @@
     "s15_authorized": false
   },
   "visual_polish_D48": {
-    "status": "qa_passed_evidence_reviewed",
+    "status": "integrated_verified_publication_pending",
     "base": "7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1",
     "slides": [
       9,
@@ -1163,13 +1163,23 @@
       }
     },
     "integration": {
-      "status": "authorized_preflight_passed",
+      "status": "completed_verified",
       "from": "7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1",
       "to": "ee323e11e26c862585f427cff639b6c5228de68e",
       "method": "non-force fast-forward",
       "ahead": 1,
       "behind": 0,
-      "files": 4
+      "files": 4,
+      "readback_sha": "ee323e11e26c862585f427cff639b6c5228de68e",
+      "production_main_unchanged": true,
+      "arena_unchanged": true,
+      "preview_main_unchanged": true
+    },
+    "publication": {
+      "status": "pending",
+      "currently_published_sha": "7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1",
+      "baseline_artifact": 16339701941,
+      "baseline_sha256": "c2e9f5062cf85cea20c8341a7834c2c9777f6f783850f449d86c83d331990649"
     }
   }
 }
