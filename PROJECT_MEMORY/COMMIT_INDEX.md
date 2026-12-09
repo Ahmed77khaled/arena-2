@@ -419,3 +419,8 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | 2026-12-09 | [c586212](https://github.com/Ahmed77khaled/arena-2/commit/c586212171eab1a6108231517e2a11181d5b139c) | ChatGPT latest refinement head |
 | 2026-12-09 | [73e95c9](https://github.com/Ahmed77khaled/arena-2/commit/73e95c9005588b0b85a2f08579c9ce05476e7392) | Arena latest refinement head |
 | 2026-12-09 | [d8ac635](https://github.com/Ahmed77khaled/arena-2-preview/commit/d8ac63519ba76b01bdaefa64ecca3ed5db570d2a) | Latest refinement deploy trigger (failed) |
+
+| 2026-12-09 | [ead8fcb](https://github.com/Ahmed77khaled/arena-2/commit/ead8fcbf29a599b5f2c1d8f3bad4ed94b41b444f) | ChatGPT exact timing guard |
+| 2026-12-09 | [9b66356](https://github.com/Ahmed77khaled/arena-2/commit/9b663566aab84c6f7745eb69622c04d2a1a4dae8) | Arena exact timing guard |
+| 2026-12-09 | [038e80f](https://github.com/Ahmed77khaled/arena-2-preview/commit/038e80f9949552f00b24c0139cac9c688bfea95b) | Retry deployment |
+| 2026-12-09 | [8608a24](https://github.com/Ahmed77khaled/arena-2-preview/commit/8608a24bdf97419799e7639568f6d7f5d3a82de8) | Refinement layout and timing browser QA |
