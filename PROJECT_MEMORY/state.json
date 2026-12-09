@@ -65,16 +65,42 @@
   "next_candidate": {
     "id": "D1",
     "description": "Read-only visual audit of first 13 slides in both variants",
-    "requires_user_instruction": false,
-    "status": "evidence_in_progress",
+    "requires_user_instruction": true,
+    "status": "findings_recorded",
     "source_deploy_run_id": 48279999282,
     "source_artifact_id": 16272160709,
     "qa_branch": "qa/phase-d1-visual-audit",
     "qa_commit": "3a65afafd48432d696cac2360b10252c8297dc44",
     "qa_run_id": 48281107154,
-    "qa_status": "in_progress",
+    "qa_status": "success",
     "expected_screenshots": 78,
-    "next_action": "Inspect completed D1 screenshots and candidate report; record findings before scoped corrections"
+    "next_action": "D1-F01 scoped S11 mobile clearance correction after approval; then D2–D6 review",
+    "screenshots": 78,
+    "results_artifact_id": 16272271061,
+    "visual_review": "six contact sheets and selected full-size screenshots",
+    "findings": [
+      {
+        "id": "D1-F01",
+        "slide": 11,
+        "scope": "both mobile landscape",
+        "issue": "baseline footer separator collision; Arena test route touches model lower edge",
+        "status": "proposed_correction"
+      },
+      {
+        "id": "D1-F02",
+        "slide": 10,
+        "scope": "mobile landscape",
+        "issue": "small chart labels and footnote near axis ticks",
+        "status": "readability_review"
+      },
+      {
+        "id": "D2-F01",
+        "slide": 2,
+        "scope": "ChatGPT",
+        "issue": "fifth member displayed name differs from Arena full name; verify approved roster",
+        "status": "content_review"
+      }
+    ]
   },
   "open_browser_qa": [
     {
@@ -88,7 +114,7 @@
       "scope": "pacing and alignment"
     }
   ],
-  "phase_d": "d1_evidence_in_progress",
+  "phase_d": "d1_findings_recorded",
   "slide14": "not_started",
   "main_merge_authorized": false,
   "final_selection": "user_only",
