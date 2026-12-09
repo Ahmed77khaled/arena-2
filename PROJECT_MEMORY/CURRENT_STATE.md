@@ -45,7 +45,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C12-04 — reduce nonessential text | Implemented, 50/50 each, deployed; visual review pending |
 | C12-05 — preserve/check packet & closing handoff | 8/8 browser cases passed; 51/51 code tests each; personal visual acceptance open |
 | C13-01 — expand forest visual | Deployed, 52/52 code tests each; browser QA 8/8 |
-| C13-02 — reduce side explanation | Source corrected after first build failure; retry in progress |
+| C13-02 — reduce side explanation | Deployed, 53/53 code tests each; browser QA in progress |
 | C13-03 — align advantages/limitations layout | Pending |
 | C13-04 — preserve voting and animation | Pending |
 | C13-05 — preserve XGBoost handoff | Pending |
@@ -103,6 +103,8 @@ Preview main e192c0f → 90353e9db381c3b5f19858feebe995af49e70392 README trigger
 First C13-02 build [48274730752](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48274730752) failed: ChatGPT 52/53, existing qa/test09.cjs requires Role in X-IDS; deployment skipped. Arena test not reached. Restored concise role teaching point in both variants rather than weakening original guard. ChatGPT c6b5ccb → ce5461e368df298a05cf24562a51a33c93257542 → 2279ba94cb3b115d36a17cca478207e8e153f198; Arena da966bb → 3af860cc1e2b401b63b1e9475ab0f7c9fa1a0fde → d2b41bd22ed12f87c44aa063abb9ac130c2f57ac. C13-02 new test now requires role, still excludes repeated stability/definition prose. Arena retained seven notes (not six); role lit at original 7.65. No timing, geometry or main changes. Retry required.
 
 C13-02 retry preview 90353e9 → 37409a25bfc37a1c31c5d89c113d3bf106efa554; [48275047097](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48275047097) in progress. Latest successful deployment remains C13-01 until retry success confirmed.
+
+C13-02 corrected deployment [48275047097](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48275047097) succeeded; build 148202499689 confirms exact 2279ba9/d2b41bd, 53/53 code tests each, zero failures. Artifact 16268928495. Isolated QA commit [3550bd9](https://github.com/Ahmed77khaled/arena-2-preview/commit/3550bd909fb71b6de768c44aa40ec9a5acd59b88) repeats eight geometry/vote cases with new concise-copy assertion; [48275255027](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48275255027) in progress. C13-03 remains next, not implemented. Notion synced with first failure and correction; visual and projector acceptance pending.
 
 ## Outstanding / constraints
 
