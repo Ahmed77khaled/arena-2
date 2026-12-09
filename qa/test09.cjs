@@ -80,7 +80,7 @@ test('S14 separates training and prediction, labels toy scores, replays and sett
   for(const phrase of ['TRAINING','loss gradients','PREDICTION','not probabilities or actual X-IDS results','Advantages','Limitations','Deployed classifier']) assert.ok(slide.includes(phrase));
   assert.match(css,/\.slide\[data-active="true"\] \.xgb-stage/);
   assert.match(css,/@media \(prefers-reduced-motion:reduce\)/);
-  assert.match(slide,/STAGE_TIMES = \[1\.7, 3\.15, 4\.6\]/);
+  assert.match(slide,/STAGE_TIMES = \[2\.5, 4\.05, 5\.6\]/);
 });
 
 test('S14 progressive redesign contains an open training diagram and additive score rail',()=>{
@@ -91,4 +91,11 @@ test('S14 progressive redesign contains an open training diagram and additive sc
   assert.match(css,/@keyframes xgb-score-motion/);
   assert.match(css,/left:var\(--xgb-p3\)/);
   assert.doesNotMatch(slide,/className="xgb-card/);
+});
+
+test('S14 From Error to Detection connects an imperfect baseline to fixed-model inference',()=>{
+ const slide=read('src/slides/14-xgboost/XGBoostSlide.tsx'), css=read('src/slides/14-xgboost/styles.css');
+ for(const token of ['From Error to Detection','xgb-baseline','MODEL READY','New flow · fixed tree scores','xgb-score-pulse','xgb-zero']) assert.ok(slide.includes(token), token);
+ assert.match(css,/@keyframes xgb-score-pulse/);
+ assert.match(css,/@keyframes xgb-classify/);
 });
