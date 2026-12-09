@@ -18,7 +18,7 @@
     },
     "preview": {
       "branch": "main",
-      "sha": "9a0dd24d774e506719411e6cb17dac7c2eb5d9db"
+      "sha": "1464b05ce970b99893ea38f4ddafd3df84211e66"
     }
   },
   "planned_slides": 24,
@@ -96,7 +96,9 @@
     "results_artifact_id": 16269403148,
     "issues": [
       "Arena rail overlaps Limitations card; scoped CSS correction committed"
-    ]
+    ],
+    "retry_deploy_run_id": 48277957813,
+    "retry_deploy_status": "in_progress"
   },
   "open_browser_qa": [
     {
