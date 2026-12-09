@@ -1,5 +1,8 @@
 # X-IDS | Project Memory — START HERE
 
+**Latest D49 checkpoint:** D49 isolated candidate ac9f2acea188ac991251b8ed01e471d000960cbd on chatgpt/d49-micro-polish created from ee323e1; comparison 1 ahead, 0 behind, exactly 4 files. S12 same top y350, equal width 256, symmetric outer margins 26, unchanged tree geometry. S09 CX 956→944 (12 design units left); SVG paths and 84 FEATURES overlay both reference CX, so center travels with donut. S05 existing objective sentence preserved exactly, box fit-content max 90.4%, auto inline margins center, original vertical position/reveal. Static historical expectations updated and one additional regression test; expected 72. QA pending: six profiles for S05/S09/S12 plus S11 regression (24 final-state cases), verify actual top alignment, branch clearance, center registration, fit-content and footer/stage clearance; no integration/publication before review. No Codex.
+
+
 **Latest D48 checkpoint — CI deployment succeeded:** 2026-12-10 — D48 scoped preview publication CI SUCCESS, run 48420233880, build job 148719179691 and deploy job 148719379116 both completed successfully. Logs confirm 71/71 static, zero failures, baseline ZIP SHA256 OK, all 21 frozen paths and SHA256 unchanged, exact active root ee323e11e26c862585f427cff639b6c5228de68e. New Pages artifact 16342545616, 771265 bytes, SHA256 3e7af02937fc4424b4c25ec3b00b1788453aa09244de1fe88000293d005b5c76, expires 2026-12-10T22:26:44Z. No inactive builds; production main and Arena sources unchanged. Direct live HTTP verification and user visual acceptance pending, not implied by CI success. Next publication must refresh pinned baseline before expiry or arrange durable verified archive. No S15. Codex unused.
 
 
