@@ -46,7 +46,7 @@ test('Random Forest explanation is accurate, accessible and ends with the boosti
   for (const term of [
     'Bootstrap Sampling', 'Random Feature Selection', 'Majority Voting',
     'Advantages', 'Limitations', 'Role in X-IDS',
-    'What if the next tree could learn from previous mistakes?',
+    'What if trees learned sequentially to reduce prediction errors?',
   ]) assert.ok(slide.includes(term), `Missing teaching point: ${term}`);
   assert.doesNotMatch(slide, /accuracy:\s*\d+|f1-score:\s*\d+/i);
 });
