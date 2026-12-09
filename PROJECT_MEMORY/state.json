@@ -26,12 +26,13 @@
   "current_phase": "E",
   "last_task": {
     "id": "D48_QA_RETRY",
-    "status": "evidence_reviewed_retry_pending",
+    "status": "passed_evidence_reviewed",
     "run": 48417540075
   },
   "next_candidate": {
-    "id": "D48_QA_RETRY_RESULT",
-    "status": "pending"
+    "id": "D48_INTEGRATION",
+    "status": "authorized",
+    "description": "Fast-forward canonical ChatGPT from 7e1f8ca to exact ee323e1; verify refs and document before publication."
   },
   "open_browser_qa": [
     {
@@ -1082,7 +1083,7 @@
     "s15_authorized": false
   },
   "visual_polish_D48": {
-    "status": "candidate_committed",
+    "status": "qa_passed_evidence_reviewed",
     "base": "7e1f8ca3f379e6b4cb2f356dff7b7e4dab496ed1",
     "slides": [
       9,
@@ -1120,12 +1121,33 @@
       "retry": {
         "sha": "e6ae8aabc4aa300c4931b7b362499b958eb07bdd",
         "run": 48417540075,
-        "status": "in_progress",
+        "status": "completed",
         "source": "ee323e11e26c862585f427cff639b6c5228de68e",
         "job": 148709613388,
         "build_static_step": "success",
         "browser_install": "success",
-        "browser_measurements": "in_progress"
+        "browser_measurements": "completed",
+        "conclusion": "success",
+        "static": {
+          "passed": 71,
+          "total": 71
+        },
+        "browser": {
+          "passed": 18,
+          "total": 18,
+          "errors": 0,
+          "branch_collisions": 0,
+          "clipping": 0
+        },
+        "artifact": 16341570905,
+        "artifact_sha256": "8720a3d1e32def080740a7a30946a4f392e32e37d74652b441fce32576464b92",
+        "artifact_bytes": 4973328,
+        "crc": "pass",
+        "screenshots_reviewed": 18,
+        "min_heading_gap_px": 7.1505,
+        "min_donut_legend_gap_px": 13.7076,
+        "min_policy_footer_gap_px": 8.8594,
+        "max_policy_center_error_px": 0.0078125
       },
       "evidence_review": {
         "artifact": 16339253185,

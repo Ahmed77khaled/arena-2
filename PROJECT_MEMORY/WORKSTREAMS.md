@@ -16,3 +16,5 @@ Scoped workflow committed to preview main; publication verification pending. No 
 Latest deployment: CI SUCCESS 48413757594, exact 7e1f8ca, 70/70 tests, frozen 21/21. Direct live verification pending.
 
 D48: candidate committed, independent changed-slide QA launched; no integration pending result.
+
+D48 exact candidate QA passed, 18 screenshots reviewed; integration and publication still pending.
