@@ -44,7 +44,7 @@ React + TypeScript/Vite; cinematic 16:9, dark navy/cyan persistent network and S
 | C12-03 — advantages left, limitations right | Implemented, 49/49 each, deployed; visual review pending |
 | C12-04 — reduce nonessential text | Implemented, 50/50 each, deployed; visual review pending |
 | C12-05 — preserve/check packet & closing handoff | 8/8 browser cases passed; 51/51 code tests each; personal visual acceptance open |
-| C13-01 — expand forest visual | Deployed, 52/52 tests each; browser QA in progress |
+| C13-01 — expand forest visual | Deployed, 52/52 code tests each; browser QA 7/8, SVG-scale normalization retry pending |
 | C13-02 — reduce side explanation | Pending |
 | C13-03 — align advantages/limitations layout | Pending |
 | C13-04 — preserve voting and animation | Pending |
@@ -91,6 +91,8 @@ C13-01 implemented in both independent sources. ChatGPT parent 598bab6 → 63a78
 Preview main (independent preview repository only) 4340e4a → e192c0f80be493dc999e8f077421d59ec07e3614 README trigger, deploy [48272855993](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48272855993) in progress. Source main remains e3efc19. New static and browser checks not yet confirmed.
 
 C13-01 deploy [48272855993](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48272855993) completed success; build job 148194913020 verified exact c3dfad2/2c80f76 and 52/52 code tests per variant, 0 failures; artifact 16268123364. Isolated QA workflow reused on its existing qa/c12-05-decision-tree branch, commit [2f739b5](https://github.com/Ahmed77khaled/arena-2-preview/commit/2f739b59ce1bd4e444f71366cb78ff4d211c7661), tests exact new artifact and eight desktop/mobile cases (five trees, enlarged spans, clearance, vote registration, illustrative result and question). Run [48273106578](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48273106578) in progress at last check. No manual or physical-projector acceptance claimed.
+
+C13-01 browser run [48273106578](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48273106578) completed 7/8: all six desktop and ChatGPT landscape cases passed; Arena landscape failed only normalized canopy span (117.756 vs expected 128). Inspection confirms existing mobile .rf-slide scale(0.92) explains the measurement (128×0.92≈117.76). Corrected test normalization using SVG getScreenCTM rather than outer frame width, retaining all assertions, no presentation edits. QA-only commit [93714f5](https://github.com/Ahmed77khaled/arena-2-preview/commit/93714f5ccdffdcf4f30dbad999c850f83a2cfc53), retry [48273973589](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48273973589) queued. Arena leaves/chips gap measured ~0.98px desktop and 0.44px mobile (before stroke); flag for clearance improvement in later layout task, not a proven overlap. User requested remaining S13 work and to begin; C13-02 text reduction is next after C13-01 verification.
 
 ## Outstanding / constraints
 
