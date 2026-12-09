@@ -501,3 +501,7 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | Arena | aed5415 | 11ffeb515b207154a11bbc0770ce4f26fc38e267 | Exact targeted correction imported; deploy 48379124127, QA 48379029766 pending |
 | Preview | a7b7cdd | 8fb25fa471d84436d93920cc8296b4b6a6579fdc | Targeted correction deployment |
 | Preview QA | 8215b96 | 720a4efe9cfe922bfc480594d7bb9d9d4f1c1146 | Moving-marker and reduced-motion checks |
+
+| ChatGPT | ec6c663 | f2a09985fa02e4ec4808cf1e19804eb51da8cea3 | Synchronized tree-to-score composition |
+| Preview | 8fb25fa | 1339b634dab55b091bf3d221931fc87c8dcad695 | Deploy 48383061745 pending |
+| Preview QA | 68acf6d | 6ea23e51fbd07885625e35cb78b2d1ba3e3718d0 | Browser synchronization checks 48383009075 pending |

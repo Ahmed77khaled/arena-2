@@ -10,14 +10,18 @@ Received actual slide14-fixes.bundle (2058 bytes, SHA256 8599c0ed38be33b19e90695
 
 Arena reports local targeted correction `11ffeb5` atop `aed5415` (20/20 tests and successful build claimed). Reported moving support to 79%, one SMIL marker, expanded reduced-motion CSS and explicit non-probability disclaimer. Actual remote remains `aed5415`; neither `slide14-fixes.bundle` nor `slide14-fixes.patch` attached. Browser verification and import pending; percentages alone do not demonstrate clearance, and SMIL final state under reduced motion needs verification. No S15.
 
+## Latest approved S14 synchronization revision
+
+User requests tighter visual linkage of trees and Prediction Score, centered score rail and detected PORTSCAN between compact far-left Advantages and far-right Limitations. Two visual concept boards were generated before edits; user selected a concept and explicitly authorized implementation. Preserve common composition, not generated raster artwork. ChatGPT only: ec6c663 -> f2a09985fa02e4ec4808cf1e19804eb51da8cea3; only XGBoostSlide.tsx, styles.css and qa/test09.cjs changed. One shared SVG coordinates three trees, training error grid, curved contribution paths, centered score rail and moving indicator. During TRAINING trees are built; during PREDICTION the same already-trained trees glow sequentially, each contribution badge/path and indicator travel share timing. Toy scores -1.0 -> -0.2 -> +0.4 -> +1.0, not probabilities or actual results; real contributions need not be positive. Three captions retained. Classification centered in three-column bottom row with small outer comparison blocks, disclaimer and role below. Existing theme and navigation retained. QA 6ea23e51fbd07885625e35cb78b2d1ba3e3718d0, run 48383009075 and preview 1339b634dab55b091bf3d221931fc87c8dcad695, deploy 48383061745 in progress at check. New QA measures real synchronous glow/path/badge and marker travel, centering and side clearance, final alignment, caption and replay. Arena previous exact correction 11ffeb5 deploy succeeded 82/82; browser 48379029766 expanded code 88/88 but browser 0/6. Geometry, containment, captions, no errors, disclaimer and normal final position now pass; normal visible marker travels only about 4.27% of rail (3–4 distinct visible positions), reduced marker stays at start and final HTML visibility fails. Artifact 16322923167. Arena source unchanged; provide independent revised brief including synchronized composition and remaining QA failures. Do not start S15 or modify production main.
+
 ## Source-of-truth snapshot
 
 | Ref | Verified SHA |
 |---|---|
 | Main | `e3efc1913f73d83e19ec174ec329634b2df2e7b9` |
-| ChatGPT refined | `ec6c663b87fe76fb1c97b359f662579397f6567a` |
+| ChatGPT refined | `f2a09985fa02e4ec4808cf1e19804eb51da8cea3` |
 | Arena refined | `11ffeb515b207154a11bbc0770ce4f26fc38e267` |
-| Preview main | `8fb25fa471d84436d93920cc8296b4b6a6579fdc` |
+| Preview main | `1339b634dab55b091bf3d221931fc87c8dcad695` |
 
 These are a snapshot, not a promise of latest state forever. C12-05 mobile correction deploy 48271440912 succeeded with 51/51 tests each; the following C12-04 and QA notes are historical. Re-fetch before editing. Frozen S01–S13 deploy: [48295787990](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48295787990), completed success; 61/61 ChatGPT and 62/62 Arena code tests. Historic browser QA: [48255151011](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48255151011) Phase B failure, [48256933484](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48256933484) pacing/alignment failure. Actual historical logs confirm S09 policyClear failure on both mobile landscape variants and Arena S11 dataNodeContained failure with -17px footer clearance. Latest 48295990940 passed related S09 footer/centering and revised S11 route/summary geometry; exact legacy assertions not rerun. Phase A browser QA [48251919599](https://github.com/Ahmed77khaled/arena-2-preview/actions/runs/48251919599) succeeded. C12-01 through C12-04 have not been visually checked on browser/projector.
 
