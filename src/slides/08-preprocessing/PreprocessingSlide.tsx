@@ -8,6 +8,7 @@ const comma = (n: number) => Math.round(n).toLocaleString("en-US");
 /* CSV chip slots, shared with DataFlow (1440×810 frame). */
 const CHIP_CX = [200, 460, 720, 980, 1240];
 const STEP_X = [210, 384, 558, 732, 906, 1080];
+const stepRevealAt = (i: number) => i === 4 ? PRE_TIMING.conflictReveal / 1000 : i === 5 ? PRE_TIMING.mergeReveal / 1000 : 1.7 + i * 0.3;
 const pctX = (x: number) => `${((x / 1440) * 100).toFixed(4)}%`;
 
 const SOURCES = [
@@ -90,6 +91,13 @@ export function PreprocessingSlide({ active }: { active: boolean }) {
         </strong>
       </div>
 
+      <div className="pre-connector-track" aria-hidden="true">
+        {STEPS.slice(1).map((step, i) => (
+          <div key={step.n} className="pre-connector-slot">
+            <span className="pre-connector" style={{ "--connect-at": `${stepRevealAt(i+1)}s` } as CSSProperties}/>
+          </div>
+        ))}
+      </div>
       <ol className="pre-steps" aria-label="Preprocessing stages">
         {STEPS.map((step, i) => (
           <li
@@ -97,7 +105,7 @@ export function PreprocessingSlide({ active }: { active: boolean }) {
             className="pre-step reveal"
             data-cut={step.cut ? "" : undefined}
             style={{
-              ...at(i === 4 ? PRE_TIMING.conflictReveal / 1000 : i === 5 ? PRE_TIMING.mergeReveal / 1000 : 1.7 + i * 0.3),
+              ...at(stepRevealAt(i)),
               left: pctX(STEP_X[i]),
               "--sd": `${i === 4 ? PRE_TIMING.conflictStart / 1000 : i === 5 ? PRE_TIMING.mergeReveal / 1000 : 2.25 + i * 0.3}s`,
               "--cut-duration": i === 3 ? `${(PRE_TIMING.removeEnd - PRE_TIMING.removeStart) / 1000}s` : "1s",
@@ -107,9 +115,6 @@ export function PreprocessingSlide({ active }: { active: boolean }) {
             <em>{step.n}</em>
             <strong>{step.t}</strong>
             <span>{step.s}</span>
-            {i < STEPS.length - 1 && (
-              <i className="pre-arrow" aria-hidden="true" />
-            )}
           </li>
         ))}
       </ol>

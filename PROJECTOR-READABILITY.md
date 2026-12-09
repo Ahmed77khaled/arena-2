@@ -54,3 +54,6 @@ The finite 8-real-second out-and-back scan now uses a 1.8-unit luminous core, a 
 
 ## S05 ↔ S06 — calmer shared-element morph
 Only direct navigation between Objectives and Architecture uses a 2.8 logical-second settling window (~1.87 real seconds), compared with the previous 0.73s forward. Node/segment/host transforms use 2.1 logical seconds plus existing stagger; remove simultaneous full-layer zoom/surge and delay new labels, zones and pulses. Geometry and content unchanged. Animation/transition event callbacks inspect their target element, not every animation in the frame; full mutation sync remains for delayed effects. Reduced motion resolves instantly. Browser and physical-device performance require verification.
+
+## Approved redesign Phase A — S06 and S08
+S06 keeps the nine steps and icons in three numbered serpentine rows with noncrossing edges and sequential reveals. Five S05 markers map semantically to Dataset, Feature Selection, Training, Prediction Results and React Frontend; old animated layers are hidden on S06. S05 design unchanged. S08 replaces the background line with five independent connectors tied to the destination step reveal; row-count sequence unchanged. Reduced-motion final states static. Browser visual/motion QA required.
