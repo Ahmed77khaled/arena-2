@@ -24,7 +24,7 @@ test('Slide 14 has three short sequential messages', () => {
 test('Slide 14 has simplified supporting text', () => {
   assert.match(slideContent, /Learns complex patterns/);
   assert.match(slideContent, /Harder to interpret/);
-  assert.match(slideContent, /X-IDS Deployed Model/);
+  assert.match(slideContent, /DETECTED/);
 });
 
 // Test 3: Disclaimer present

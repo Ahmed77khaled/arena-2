@@ -1,14 +1,17 @@
-/* ═══ Slide 14 — XGBoost "From Error to Detection" — Final Refinement ═══
-   Minimal text, animation-driven storytelling. Three short messages guide
-   the audience while the presenter explains scientific details verbally.
+/* ═══ Slide 14 — XGBoost "From Error to Detection" — Synchronized Composition
+   Animation-driven storytelling with three short messages.
 
-   Scene 01-02: "Learn from Errors"
-   Scene 03: "Improve Step by Step"
-   Scene 04-05: "Detect the Attack"
+   Training phase (Scenes 01-03): Error matrix, gradient signals, sequential trees
+   Inference phase (Scenes 04-05): MODEL READY, trees illuminate sequentially,
+     contribution paths glow from tree to rail, marker travels continuously.
 
-   Large central visualization (16-72% height) with error matrix, sequential
-   trees, continuous score indicator, and PORTSCAN classification.
-   Supporting content simplified to single lines each.
+   Layout (1440x810):
+   - Title: 3% (top-left)
+   - Messages: 7% (top-center)
+   - SVG visualization: 12-68% (large, centered)
+   - Disclaimer: 68% (centered below SVG)
+   - Support bar: 79% — Advantage (left) | DETECTED: PORTSCAN (center) | Limitation (right)
+   - Footer: 92%
    ═════════════════════════════════════════════════════════════════════════ */
 
 import { CSSProperties } from "react";
@@ -85,39 +88,26 @@ export function XGBoostSlide({ active }: { active: boolean }) {
         probabilities or actual X-IDS results.
       </p>
 
-      {/* Final classification — compact, integrated with SVG */}
+      {/* Disclaimer — below the SVG score rail */}
       <div className="xgb-result reveal" style={at(XGB_TIMING.classification)}>
-        <div className="xgb-result-row">
-          <div className="xgb-final-score" data-class="BENIGN">
-            <span>BENIGN</span>
-            <strong>{FINAL_SCORES.BENIGN.toFixed(1)}</strong>
-          </div>
-          <div className="xgb-final-score" data-class="PORTSCAN">
-            <span>PORTSCAN</span>
-            <strong>{FINAL_SCORES.PORTSCAN.toFixed(1)}</strong>
-          </div>
-          <div className="xgb-prediction">
-            <span>PREDICTED</span>
-            <strong>{finalClass}</strong>
-          </div>
-        </div>
         <p className="xgb-demo-note reveal" style={at(XGB_TIMING.classification + 0.2)}>
           Toy scores — not probabilities or actual X-IDS results.
         </p>
       </div>
 
-      {/* Supporting content — simplified single lines */}
+      {/* Support bar: Advantage (left) — Detection (center) — Limitation (right) */}
       <div className="xgb-support reveal" style={at(XGB_TIMING.supporting)}>
         <div className="xgb-support-item">
           <span className="xgb-support-label">Advantage:</span>
           <span className="xgb-support-text">Learns complex patterns.</span>
         </div>
+        <div className="xgb-support-detection">
+          <span className="xgb-detection-label">DETECTED</span>
+          <span className="xgb-detection-value">{finalClass}</span>
+        </div>
         <div className="xgb-support-item">
           <span className="xgb-support-label">Limitation:</span>
           <span className="xgb-support-text">Harder to interpret.</span>
-        </div>
-        <div className="xgb-support-item xgb-support-role">
-          <span className="xgb-support-text">X-IDS Deployed Model.</span>
         </div>
       </div>
     </section>

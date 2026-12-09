@@ -109,6 +109,9 @@ function BoostTree({ stepIndex, x }: { stepIndex: number; x: number }) {
   const step = BOOST_STEPS[stepIndex];
   const label = `T${String(stepIndex + 1).padStart(2, "0")}`;
 
+  /* Inference timing — sequential illumination synced to marker travel */
+  const inferenceTimes = [t.markerStep1 - 0.3, t.markerStep2 - 0.3, t.markerStep3 - 0.3];
+
   return (
     <g transform={`translate(${x} ${TREE_Y})`}>
       {/* Stem */}
@@ -158,6 +161,20 @@ function BoostTree({ stepIndex, x }: { stepIndex: number; x: number }) {
             cy={cy}
             r={4}
             style={at(nodeAt + 0.12 + i * 0.015)}
+          />
+        ))}
+      </g>
+
+      {/* Inference illumination overlay — glows during inference phase */}
+      <g className="xgb-tree-inference" style={at(inferenceTimes[stepIndex])}>
+        {BRANCHES.map((d) => (
+          <path
+            key={`inf-${d}`}
+            d={d}
+            strokeWidth={3}
+            stroke="#f59e42"
+            fill="none"
+            opacity={0.8}
           />
         ))}
       </g>
@@ -376,32 +393,29 @@ export function XGBoostViz() {
           );
         })}
 
-        {/* Single continuously moving score marker */}
-        <circle className="xgb-score-marker xgb-moving-marker" cx={INITIAL_TICK_X} cy={RAIL_Y} r={6} style={at(t.markerInitial)}>
-          <animate
-            attributeName="cx"
-            values={`${INITIAL_TICK_X};${TICK_XS[0]};${TICK_XS[1]};${TICK_XS[2]}`}
-            keyTimes="0;0.33;0.67;1"
-            dur="2s"
-            begin={`${t.markerInitial}s`}
-            fill="freeze"
-            calcMode="spline"
-            keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1"
-          />
-          <animate
-            attributeName="fill"
-            values="#f59e42;#f59e42;#f59e42;#ffe0a5"
-            keyTimes="0;0.33;0.67;1"
-            dur="2s"
-            begin={`${t.markerInitial}s`}
-            fill="freeze"
-          />
-        </circle>
+        {/* Single continuously moving score marker — CSS-driven, synced to inference */}
+        <g className="xgb-marker-travel" style={at(t.markerInitial)}>
+          <circle className="xgb-score-marker" cx={INITIAL_TICK_X} cy={RAIL_Y} r={6} />
+        </g>
 
         {/* Rail segments */}
         <line className="xgb-rail-segment" x1={INITIAL_TICK_X} y1={RAIL_Y} x2={TICK_XS[0]} y2={RAIL_Y} pathLength={1} style={at(t.markerStep1)} />
         <line className="xgb-rail-segment" x1={TICK_XS[0]} y1={RAIL_Y} x2={TICK_XS[1]} y2={RAIL_Y} pathLength={1} style={at(t.markerStep2)} />
         <line className="xgb-rail-segment" x1={TICK_XS[1]} y1={RAIL_Y} x2={TICK_XS[2]} y2={RAIL_Y} pathLength={1} style={at(t.markerStep3)} />
+
+        {/* Contribution paths: tree → rail during inference (glowing, synchronized) */}
+        {TICK_XS.map((tickX, i) => {
+          const contribPathTimes = [t.markerStep1 - 0.2, t.markerStep2 - 0.2, t.markerStep3 - 0.2];
+          return (
+            <path
+              key={`contrib-${i}`}
+              className="xgb-contrib-path"
+              d={`M${TREE_XS[i]} ${TREE_Y + 50} C${TREE_XS[i]} ${TREE_Y + 80}, ${tickX} ${RAIL_Y - 40}, ${tickX} ${RAIL_Y}`}
+              pathLength={1}
+              style={at(contribPathTimes[i])}
+            />
+          );
+        })}
 
         {/* Final classification */}
         <g className="xgb-classification" style={at(t.classification)}>
