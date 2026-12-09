@@ -77,7 +77,7 @@ test('S14 illustrative signed scores accumulate correctly and select the largest
 });
 test('S14 separates training and prediction, labels toy scores, replays and settles under reduced motion',()=>{
   const slide=read('src/slides/14-xgboost/XGBoostSlide.tsx'), css=read('src/slides/14-xgboost/styles.css');
-  for(const phrase of ['TRAINING','loss gradients','PREDICTION','not probabilities or actual X-IDS results','Advantages','Limitations','Deployed classifier']) assert.ok(slide.includes(phrase));
+  for(const phrase of ['TRAINING','loss gradients','PREDICTION','not probabilities or actual X-IDS results','Advantages','Limitations','deployed classifier']) assert.ok(slide.includes(phrase));
   assert.match(css,/\.slide\[data-active="true"\] \.xgb-stage/);
   assert.match(css,/@media \(prefers-reduced-motion:reduce\)/);
   assert.match(slide,/STAGE_TIMES = \[2\.5, 4\.05, 5\.6\]/);
@@ -95,7 +95,14 @@ test('S14 progressive redesign contains an open training diagram and additive sc
 
 test('S14 From Error to Detection connects an imperfect baseline to fixed-model inference',()=>{
  const slide=read('src/slides/14-xgboost/XGBoostSlide.tsx'), css=read('src/slides/14-xgboost/styles.css');
- for(const token of ['From Error to Detection','xgb-baseline','MODEL READY','New flow · fixed tree scores','xgb-score-pulse','xgb-zero']) assert.ok(slide.includes(token), token);
+ for(const token of ['From Error to Detection','xgb-baseline','New Flow','fixed tree scores','xgb-score-pulse','xgb-zero']) assert.ok(slide.includes(token), token);
  assert.match(css,/@keyframes xgb-score-pulse/);
  assert.match(css,/@keyframes xgb-classify/);
+});
+
+test('S14 minimal copy keeps three accessible story beats and a short toy disclaimer',()=>{
+ const slide=read('src/slides/14-xgboost/XGBoostSlide.tsx'), css=read('src/slides/14-xgboost/styles.css');
+ for(const token of ['Learn from Errors','Improve Step by Step','Detect the Attack','Illustrative scores only','xgb-sr-only','X-IDS Deployed Model']) assert.ok(slide.includes(token),token);
+ assert.match(css,/@keyframes xgb-caption-first/);
+ assert.doesNotMatch(slide,/>LOSS GRADIENTS<|>Guide next tree<|>FINAL CLASS · HIGHEST SCORE</);
 });

@@ -90,3 +90,30 @@
 @media (prefers-reduced-motion:reduce) {
  .slide[data-active="true"] .xgb-score-pulse { animation:none!important;opacity:0; }
 }
+
+/* Minimal presentation copy; the explanation belongs to the presenter. */
+.xgb-sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
+.xgb-story-caption { display:grid;flex:1; }
+.xgb-story-caption > span { grid-area:1/1;white-space:nowrap;font-weight:600; }
+.xgb-caption-first { opacity:0; }
+.xgb-caption-second { opacity:0; }
+.slide[data-active="true"] .xgb-caption-first { animation:xgb-caption-first 3.05s linear .65s both; }
+.slide[data-active="true"] .xgb-caption-second { animation:xgb-reveal .35s ease 3.7s both; }
+@keyframes xgb-caption-first { 0%,90%{opacity:1}100%{opacity:0} }
+.xgb-training { background:transparent;border-left:2px solid #71d8e8; }
+.xgb-training-viz { top:31%;height:20.5%; }
+.xgb-tree-label { font-size:23px; }
+.xgb-gauge-label { font-size:max(10px,1.3cqw);letter-spacing:0; }
+.xgb-comparison { background:transparent; }
+.xgb-role { border:none;background:transparent; }
+.xgb-role strong { font-size:max(9px,1.35cqw);letter-spacing:.035em; }
+.xgb-result { border:0;background:transparent; }
+.xgb-class { font-size:max(15px,2.6cqw); }
+.xgb-ready { font-size:max(9px,1.35cqw);letter-spacing:0; }
+@media (max-width:950px) and (orientation:landscape) {
+ .xgb-training-viz { top:31%;height:20%; }
+}
+@media (prefers-reduced-motion:reduce) {
+ .slide[data-active="true"] .xgb-caption-first { animation:none!important;opacity:0; }
+ .slide[data-active="true"] .xgb-caption-second { animation:none!important;opacity:1; }
+}
