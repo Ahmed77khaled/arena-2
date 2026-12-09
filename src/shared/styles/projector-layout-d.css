@@ -28,7 +28,7 @@
   .frame .ml-slide .ml-question { font-size: 1.65cqw; line-height: 1.16; }
   /* S12: allocate a wider explanatory rail, stay beyond the right leaf
      at x=1080. The second condition wraps instead of entering the rail. */
-  .frame .dt-slide .dt-panel { box-sizing: border-box; left: 77.2% !important; width: 20.8% !important; top: 22% !important; padding: .65cqw .7cqw; font: 500 1.36cqw/1.2 Arial,sans-serif; }
+  .frame .dt-slide .dt-panel { box-sizing: border-box; padding: .65cqw .7cqw; font: 500 1.36cqw/1.2 Arial,sans-serif; }
   .frame .dt-slide .dt-panel h4 { font: 700 1.55cqw/1.12 Arial,sans-serif; margin: .6cqw 0 .22cqw; }
   .frame .dt-slide .dt-panel ul { margin-left: 1.05cqw; }
   .frame .dt-slide .dt-panel .dt-role { margin-top: .7cqw; }
@@ -57,3 +57,21 @@
   .frame .rf-slide .rf-question { left: 4.8%; right: 4.8%; top: 81%; padding: .58cqw .8cqw; }
   .frame .rf-slide .rf-question p { font-size: 1.95cqw; line-height: 1.15; }
 }
+
+/* C12-03: the two comparison columns share the same design-space width and
+   heading height. Position is set by the slide; never force both to the right. */
+.frame .dt-slide .dt-comparison {
+  box-sizing: border-box;
+  padding: .45cqw .65cqw;
+  font: 500 1.25cqw/1.18 Arial, sans-serif;
+}
+.frame .dt-slide .dt-comparison h4 {
+  font: 700 1.5cqw/1.12 Arial, sans-serif;
+  margin: 0 0 .22cqw;
+}
+.frame .dt-slide .dt-comparison .dt-def {
+  margin-top: .65cqw;
+  padding-top: .45cqw;
+  border-top: 1px solid #4b9bb344;
+}
+.frame .dt-slide .dt-comparison .dt-role { margin: .4cqw 0 0; }

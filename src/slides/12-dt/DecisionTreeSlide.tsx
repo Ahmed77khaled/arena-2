@@ -49,21 +49,24 @@ export function DecisionTreeSlide({ active }: { active: boolean }) {
         Leaf Nodes — final class.
       </div>
 
-      {/* ── Explanatory panel (far right) ── */}
-      <div className="dt-panel reveal" style={{ ...at(3.0), left: pctX(1136), top: pctY(180), width: "17.5%" }}>
-        <p className="dt-def">
-          A tree asks simple questions about traffic until it reaches a decision.
-        </p>
+      {/* C12-03: matched side columns, outside the tree's central lane.
+          Keep all original copy until the separately approved text-reduction step. */}
+      <div className="dt-panel dt-comparison dt-advantages reveal" style={{ ...at(3.0), left: pctX(72), top: pctY(220), width: pctX(256) }}>
         <h4>Advantages</h4>
         <ul>
           <li>Easy to follow.</li>
           <li>Shows why it chose a class.</li>
         </ul>
+      </div>
+      <div className="dt-panel dt-comparison dt-limitations reveal" style={{ ...at(3.0), left: pctX(1112), top: pctY(220), width: pctX(256) }}>
         <h4>Limitations</h4>
         <ul>
           <li>Can memorise training data (overfit).</li>
           <li>Small data changes can alter the tree.</li>
         </ul>
+        <p className="dt-def">
+          A tree asks simple questions about traffic until it reaches a decision.
+        </p>
         <p className="dt-role">Role in X-IDS: baseline model.</p>
       </div>
 

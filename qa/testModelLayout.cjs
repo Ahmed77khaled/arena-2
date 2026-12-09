@@ -51,3 +51,27 @@ test('C12-02 increases root label and all four structural callouts without chang
     assert.ok(slide.includes(phrase));
   }
 });
+
+
+test('C12-03 places advantages and limitations in matched independent side columns', () => {
+  const slide=read('DecisionTreeSlide.tsx');
+  const cards=[...slide.matchAll(/className="dt-panel dt-comparison dt-(advantages|limitations) reveal" style=\{\{ \.\.\.at\(3\.0\), left: pctX\((\d+)\), top: pctY\((\d+)\), width: pctX\((\d+)\) \}\}/g)].map(([,kind,x,y,w])=>({kind,x:+x,y:+y,w:+w}));
+  assert.deepEqual(cards,[{kind:'advantages',x:72,y:220,w:256},{kind:'limitations',x:1112,y:220,w:256}]);
+  assert.equal(cards[0].x,1440-cards[1].x-cards[1].w);
+  assert.ok(cards[0].x+cards[0].w < 365-26);
+  assert.ok(cards[1].x > 1090+18+1.75);
+  const css=readFileSync(join(__dirname,'../src/shared/styles/projector-layout-d.css'),'utf8');
+  assert.doesNotMatch(css,/\.dt-panel\s*\{[^}]*left:[^}]*!important/);
+  assert.match(css,/\.dt-comparison\s*\{\s*box-sizing: border-box;/);
+});
+test('C12-03 retains original explanatory copy and keeps each heading with its own bullet list', () => {
+  const slide=read('DecisionTreeSlide.tsx');
+  const left=slide.split('dt-advantages reveal')[1].split('</div>')[0];
+  const right=slide.split('dt-limitations reveal')[1].split('</div>')[0];
+  assert.match(left,/<h4>Advantages<\/h4>[\s\S]*Easy to follow\.[\s\S]*Shows why it chose a class\./);
+  assert.doesNotMatch(left,/<h4>Limitations<\/h4>/);
+  assert.match(right,/<h4>Limitations<\/h4>[\s\S]*Can memorise training data \(overfit\)\.[\s\S]*Small data changes can alter the tree\./);
+  assert.doesNotMatch(right,/<h4>Advantages<\/h4>/);
+  assert.match(right,/A tree asks simple questions about traffic until it reaches a decision\./);
+  assert.match(right,/Role in X-IDS: baseline model\./);
+});
