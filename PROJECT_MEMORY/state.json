@@ -25,16 +25,14 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "S14_CODEX_QA_DELEGATION",
-    "status": "prompt_ready_awaiting_user_handoff",
-    "base_sha": "f2a09985fa02e4ec4808cf1e19804eb51da8cea3",
-    "qa_run_id": 48383009075
+    "id": "S14_CODEX_HANDOFF_REVIEW",
+    "status": "diff_verified_independent_qa_pending",
+    "source_sha": "fb0f51bcc912f77a03a976edcae85ec4720312e9"
   },
   "next_candidate": {
-    "id": "S14_CODEX_MOBILE_QA_REVIEW",
-    "description": "Review Codex scoped correction from f2a0998 and browser evidence, integrate ChatGPT only after verification; Arena independent revision pending; no S15",
-    "status": "awaiting_codex_handoff",
-    "requires_user_instruction": true
+    "id": "S14_CODEX_INDEPENDENT_QA",
+    "status": "authorized",
+    "description": "Run six-profile QA pinned to exact Codex commit, integrate only after independent pass, then deploy and verify. Arena independent, no S15."
   },
   "open_browser_qa": [
     {
@@ -434,7 +432,35 @@
           "animated_sync_passed": 4
         },
         "qa_artifact": 16325681153,
-        "mobile_footer_gap_px": -3.078125
+        "mobile_footer_gap_px": -3.078125,
+        "codex": {
+          "sha": "fb0f51bcc912f77a03a976edcae85ec4720312e9",
+          "parent": "f2a09985fa02e4ec4808cf1e19804eb51da8cea3",
+          "branch": "codex/s14-sync-qa",
+          "status": "diff_verified_independent_qa_pending",
+          "reported_build": "pass",
+          "reported_browser": {
+            "passed": 6,
+            "total": 6,
+            "mobile_footer_gap_px": 4.171875
+          },
+          "reported_regressions": {
+            "passed": 68,
+            "total": 68
+          },
+          "reported_expanded": {
+            "passed": 80,
+            "total": 80
+          },
+          "changed_files": [
+            "src/slides/14-xgboost/styles.css"
+          ],
+          "local_evidence_received": false,
+          "unverified": [
+            "four historical Puppeteer scripts",
+            "physical handset and projector"
+          ]
+        }
       }
     },
     "arena": {

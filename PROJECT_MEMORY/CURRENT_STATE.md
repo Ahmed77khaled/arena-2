@@ -1,3 +1,7 @@
+## Latest Codex S14 handoff
+
+Codex S14 handoff received: branch codex/s14-sync-qa exact fb0f51bcc912f77a03a976edcae85ec4720312e9. Independently verified GitHub branch and compare: exactly one commit ahead, zero behind f2a09985fa02e4ec4808cf1e19804eb51da8cea3; only src/slides/14-xgboost/styles.css changed (+2/-1), landscape mobile .xgb-role adds display:flex; justify-content:center, preserving top and font size. Codex reports build, 68/68 regression, 80/80 expanded (includes 68), 6/6 Chromium profiles, mobile footer -3.078125 -> +4.171875 CSS px, all synchronization/replay/final state checks and no browser errors. Four historical Puppeteer scripts and physical handset/projector remain open. Codex screenshots/report are local filesystem paths not directly available here; claims are reported, not independently reproduced yet. Approved next action: rerun existing isolated six-profile QA pinned to exact Codex SHA; after independent verification, fast-forward only ChatGPT source and trigger preview deployment. No Arena, production main or S15 changes. Parallel presenter preparation remains approved; user can send original ML repository link for read-only source verification.
+
 # Current state — 2026-12-09
 
 ## Latest Arena correction import
