@@ -208,7 +208,7 @@ export function RandomForestSlide({ active }: { active: boolean }) {
       {/* ── Stage 5: the cinematic hand-off to Slide 14 ── */}
       <div className="rf-question reveal" style={at(RF_TIMING.question)}>
         <span className="rf-q-tag">STAGE 05</span>
-        <p>What if the next tree could learn from previous mistakes?</p>
+        <p>What if trees learned sequentially to reduce prediction errors?</p>
         <span className="rf-q-next reveal" style={at(8.3)}>
           NEXT · XGBOOST
         </span>
