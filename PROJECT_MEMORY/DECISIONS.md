@@ -109,3 +109,8 @@ Historical meeting discussion and user preferences were summarized, not copied v
 | D-54 | Continuous story, non-ML audience comprehension, one plain-language takeaway per slide, purposeful motion and whole-deck narrative review; preserve D-52/D-53. | User explicitly articulated; applies to remaining slides and final review. |
 
 | D-55 | Apply D-54 to all S01–S24; minimal meaningful text, visual explanation, purposeful attractive motion, academic clarity for mixed expertise, support oral delivery. Consult user and obtain explicit approval before any new change or implementation delegation. | Explicitly required by user; documentation only. Existing approved S18 task sent by user; no new changes authorized. |
+
+
+## S18 hinge refinement — explicit approval
+
+2026-12-10 — User explicitly approves S18-only package motion refinement: visibly closed hold ~1 real second, ~1.5 real seconds hinge-style 3D opening rather than scale collapse, then sequential three contents after complete opening. Preserve visual layout, copy, scientific pending status, reduced-motion accessibility, S01–17, Main, Arena and canonical. Implement on isolated branch from 006bf352; test normal/reduced, replay/fullscreen, actual rendered natural closed/intermediate/open sequence and timing before preview update. No S19 or dashboard changes. User visual acceptance remains open.

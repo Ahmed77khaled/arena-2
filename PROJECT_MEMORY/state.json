@@ -58,9 +58,10 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S18_USER_MOTION_REVIEW",
-    "status": "diagnosis_pending_user_device",
-    "then": "no code edits or S19 without explicit approval"
+    "id": "S18_HINGE_REFINEMENT",
+    "status": "authorized",
+    "base": "006bf3525469d1ae1df2e28fe721236cf732aa14",
+    "then": "QA before isolated preview; user review; no S19"
   },
   "open_browser_qa": [
     {
@@ -2069,5 +2070,12 @@
     "existing_s18_task": "previously approved; user sent to Codex; no scope expansion",
     "documentation_only": true,
     "authorized_exception": "isolated draft hosting QA and deployment of exact S18 clarity candidate only"
+  },
+  "s18_hinge": {
+    "status": "authorized",
+    "base": "006bf3525469d1ae1df2e28fe721236cf732aa14",
+    "hold_real_ms": 1000,
+    "open_real_ms": 1500,
+    "scope": "S18 only"
   }
 }
