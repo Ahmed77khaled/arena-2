@@ -25,12 +25,12 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "SUPERVISION_CODEX_REPORT",
-    "status": "reported_fix_exact_commit_and_evidence_pending"
+    "id": "SUPERVISION_CODEX_HANDOFF",
+    "status": "remote_and_local_evidence_verified"
   },
   "next_candidate": {
-    "id": "SUPERVISION_CODEX_HANDOFF",
-    "status": "blocked_on_exact_commit_and_evidence"
+    "id": "SUPERVISION_CORRECTED_INDEPENDENT_QA",
+    "status": "authorized"
   },
   "open_browser_qa": [
     {
@@ -1292,7 +1292,7 @@
     "user_visual_acceptance": "positive; first 14 provisionally accepted about 90%, future revisions reserved"
   },
   "supervision_portraits": {
-    "status": "desktop_fix_reported_not_verified",
+    "status": "corrected_candidate_local_evidence_reviewed",
     "branch": "assets/supervisor-portraits",
     "sha": "f2568e513591bab69df83960a6a1efb4a17b1418",
     "base": "ac9f2acea188ac991251b8ed01e471d000960cbd",
@@ -1410,7 +1410,7 @@
       }
     },
     "codex": {
-      "status": "reported_pass_exact_commit_and_evidence_pending",
+      "status": "remote_and_uploaded_local_evidence_reviewed",
       "branch": "codex/supervision-portrait-qa",
       "effort": "High",
       "prompt": "PROJECT_MEMORY/CODEX_SUPERVISION_QA_PROMPT.md",
@@ -1442,10 +1442,24 @@
       },
       "reported_zip_sha256": "60a1b791b54b738f8ed71ec2369904cce525e6434e3330a0d90aecd7025c7d92",
       "reported_screenshots": 93,
-      "remote_commit": "unavailable_422",
-      "local_evidence": "not_accessible",
+      "remote_commit": "verified",
+      "local_evidence": "sha256_match_crc_clean_report_json_logs_patch_and_96_pngs_reviewed",
       "review_concern": "normal readable hold ~0.65s; no timing change authorized",
-      "advisory": "GHSA-7mvr-c777-76hp (reported temporary QA dependency; app audit reported zero)"
+      "advisory": "GHSA-7mvr-c777-76hp (reported temporary QA dependency; app audit reported zero)",
+      "archive_entries": 115,
+      "runtime_screenshots": 93,
+      "diagnostic_screenshots": 3,
+      "remote_diff": {
+        "ahead": 1,
+        "behind": 0,
+        "files": 1,
+        "additions": 5
+      },
+      "canonical_compare": {
+        "ahead": 2,
+        "behind": 0,
+        "files": 6
+      }
     }
   }
 }
