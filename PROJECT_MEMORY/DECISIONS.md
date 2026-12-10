@@ -101,3 +101,5 @@ Historical meeting discussion and user preferences were summarized, not copied v
 | D-50 | Laptop/desktop presentation is the priority. Defer inherited mobile touch-footer collision as documented non-blocking limitation; prioritize desktop/projector QA and preserve approved layout/timing. | User explicitly directed; no mobile fix requested, hardware QA remains open. |
 
 | D-51 | Codex uses unique isolated task branches and agent-managed online evidence: separate evidence branch, downloadable GitHub Actions artifacts, durable sanitized archive if permitted; user does not relay files. Preserve privacy and report retention/access blockers. | User explicitly requested; next desktop integration prompt prepared. |
+
+| D-52 | Data-driven design-first after ML rebuild; old results historical only; draft S15–24 with pending values, central data source, reconcile all S01–24 claims on new repo receipt, final release evidence gate. | User explicitly approved design work; final evidence and publication pending. |

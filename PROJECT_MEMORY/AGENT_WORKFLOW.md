@@ -55,3 +55,8 @@ D-47 — Active development focus: user raised the option of discontinuing paral
 ## D-51 online-only agent handoff
 
 Codex must use a unique isolated source branch per substantial task, push exact tested SHA, and maintain a separate evidence branch with small reports, reproducible runners, manifest and proposed content. Heavy evidence uses downloadable GitHub Actions artifacts with IDs, SHA256, size and expiry, plus durable sanitized evidence-only archive where permissions and workflows allow. No private material in public repo, large ZIPs in source history, force push, production merge/deploy or local-only handoffs. Agent performs uploads; user does not relay files. Coordinator independently retrieves evidence and verifies exact candidate. See CODEX_DESKTOP_INTEGRATION_ONLINE_HANDOFF.md.
+
+
+## D-52 mandatory new ML repository trigger
+
+Read [ML_REBUILD_SYNC_PROTOCOL.md](ML_REBUILD_SYNC_PROTOCOL.md) when the new ML repository is supplied. Design-first drafts authorized; final evidence and publication not authorized by this decision. Reconcile all slides and presenter notes before final release.

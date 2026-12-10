@@ -58,11 +58,11 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S15_CONTENT_DESIGN_APPROVAL",
-    "status": "blocked_on_content_strategy_approval_new_ml_evidence_pending",
-    "source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6",
-    "brief": "PROJECT_MEMORY/S15_MODEL_COMPARISON_PROPOSAL.md",
-    "s15_authorized": false
+    "id": "S15_DATA_DRIVEN_DRAFT",
+    "status": "authorized",
+    "base": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6",
+    "branch": "chatgpt/s15-data-driven-draft",
+    "protocol": "PROJECT_MEMORY/ML_REBUILD_SYNC_PROTOCOL.md"
   },
   "open_browser_qa": [
     {
@@ -1185,7 +1185,7 @@
     "arena_is_active_blocker": false,
     "final_selection": "user_only",
     "main_merge_authorized": false,
-    "s15_authorized": false,
+    "s15_authorized": true,
     "presentation_acceptance": {
       "priority": "laptop_desktop_projector",
       "mobile_touch_footer": "known_deferred_nonblocking",
@@ -1855,11 +1855,14 @@
     "live": "web_retry_inaccessible"
   },
   "ml_rebuild_evidence": {
-    "status": "user_reported_rebuild_new_repository_pending",
+    "status": "design_first_approved_new_repository_pending",
     "historical_commit": "b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2",
     "historical_results_current_verified": false,
     "scope": "reconcile S07–S14 and S15–S24 dependent claims",
     "proposed_strategy": "isolated placeholder layout, versioned result manifest, final evidence gate",
-    "implementation_authorized": false
+    "implementation_authorized": true,
+    "decision": "D-52",
+    "protocol": "PROJECT_MEMORY/ML_REBUILD_SYNC_PROTOCOL.md",
+    "final_scientific_release_authorized": false
   }
 }

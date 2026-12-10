@@ -1,6 +1,6 @@
 # S15 — Model Comparison (proposed for approval)
 
-Status: discussion only. No implementation authorization inferred.
+Status: D-52 design-first draft approved. Numerical table below is HISTORICAL ONLY, not current results. Use explicit Pending values; integrated model tag and winner highlights only after new evidence. See ML_REBUILD_SYNC_PROTOCOL.md.
 
 Source: original ML notebook commit b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2, blob fd11133c2307938a38cbd1209679b2d778e50fa8; cells 34, 35, 39, 46, 53, 56, 57 directly verified. Same stratified held-out set: 416,945 flows, 27 classes.
 
