@@ -58,11 +58,11 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S17_HYBRID_LIVE_QA_REVIEW",
-    "status": "in_progress",
+    "id": "S18_SCENARIO_DISCUSSION",
+    "status": "discussion_only",
     "source": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
-    "run": 48598413706,
-    "then": "user visual feedback/acceptance; S18 scenario discussion only"
+    "parallel_qa": "S17 reduced-motion initial visibility targeted verification; no code without scope approval",
+    "then": "explicit S18 concept approval before implementation"
   },
   "open_browser_qa": [
     {
@@ -1924,18 +1924,18 @@
   "draft_preview": {
     "repository": "Ahmed77khaled/arena-2-draft-preview",
     "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/",
-    "source": "407538d16bf9f5204ab9e93f41c791c5e5aed67b",
-    "hosting_sha": "d8fea203b2410e26c1a344aa171ea4f3e9c59cab",
-    "run": 48596624353,
-    "qa_artifact": 16428792840,
-    "live_artifact": 16429812854,
-    "status": "prior_exploration_ci_success_not_design_accepted",
+    "source": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
+    "hosting_sha": "815ddc8b44571b6f01e9f06c213a35d775b91f63",
+    "run": 48598413706,
+    "qa_artifact": 16430605617,
+    "live_artifact": 16431265551,
+    "status": "ci_live_pass_reduced_initial_capture_caveat",
     "last_slide": 17,
-    "user_accepted": "S15/S16 provisional design only",
+    "user_accepted": "S15–S17 provisional design",
     "next_source": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
     "next_hosting_sha": "815ddc8b44571b6f01e9f06c213a35d775b91f63",
     "next_run": 48598413706,
-    "next_status": "in_progress"
+    "next_status": "success"
   },
   "s17_draft": {
     "status": "static_browser_pass_draft_hosting_in_progress",
@@ -1965,8 +1965,14 @@
     "hybrid_static": "97/97",
     "hybrid_expanded": "106/106",
     "hybrid_browser_run": 48598413706,
-    "hybrid_status": "static_pass_hosting_qa_in_progress",
-    "user_visual_accepted": false
+    "hybrid_status": "ci_live_pass_user_provisional_acceptance_reduced_capture_caveat",
+    "user_visual_accepted": "provisional",
+    "hybrid_browser_profiles": "4/4",
+    "hybrid_qa_artifact": 16430605617,
+    "hybrid_live_artifact": 16431265551,
+    "hybrid_min_footer_clearance": 28.388671875,
+    "hybrid_min_column_gap": 10.183181762695312,
+    "visual_caveat": "Both reduced-motion initial final screenshots blank except background/banner/number; replay/fullscreen readable; cause unverified; targeted visibility check required"
   },
   "scenario_first": {
     "decision": "D-53",
