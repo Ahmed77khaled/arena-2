@@ -58,13 +58,12 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S18_DRAFT_LIVE_QA_REVIEW",
-    "status": "hosting_in_progress",
+    "id": "S18_USER_LIVE_REVIEW",
+    "status": "pending",
     "source": "97a88e203ad8576de77821bea73d63ea54263257",
-    "hosting_sha": "2d9a96953bcef21c6092f2cb8f5b62082ebc0b89",
-    "parallel_qa": "Codex S17 visibility prompt sent; result pending",
-    "then": "verify live QA/screenshots, user review, then S19 scenario discussion",
-    "run": 48602798508
+    "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/",
+    "parallel_qa": "Future screenshot gate: ancestor + title/stages + rendered pixel validation; no app change needed from S17 investigation",
+    "then": "S19 scenario discussion after user acceptance"
   },
   "open_browser_qa": [
     {
@@ -1926,18 +1925,18 @@
   "draft_preview": {
     "repository": "Ahmed77khaled/arena-2-draft-preview",
     "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/",
-    "source": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
-    "hosting_sha": "815ddc8b44571b6f01e9f06c213a35d775b91f63",
-    "run": 48598413706,
-    "qa_artifact": 16430605617,
-    "live_artifact": 16431265551,
-    "status": "ci_live_pass_reduced_initial_capture_caveat",
-    "last_slide": 17,
+    "source": "97a88e203ad8576de77821bea73d63ea54263257",
+    "hosting_sha": "2d9a96953bcef21c6092f2cb8f5b62082ebc0b89",
+    "run": 48602798508,
+    "qa_artifact": 16433395697,
+    "live_artifact": 16430718940,
+    "status": "ci_live_pass_user_review_pending",
+    "last_slide": 18,
     "user_accepted": "S15–S17 provisional design",
     "next_source": "97a88e203ad8576de77821bea73d63ea54263257",
     "next_hosting_sha": "2d9a96953bcef21c6092f2cb8f5b62082ebc0b89",
     "next_run": 48602798508,
-    "next_status": "in_progress"
+    "next_status": "success"
   },
   "s17_draft": {
     "status": "static_browser_pass_draft_hosting_in_progress",
@@ -1974,7 +1973,7 @@
     "hybrid_live_artifact": 16431265551,
     "hybrid_min_footer_clearance": 28.388671875,
     "hybrid_min_column_gap": 10.183181762695312,
-    "visual_caveat": "Both reduced-motion initial final screenshots blank except background/banner/number; replay/fullscreen readable; cause unverified; targeted visibility check required"
+    "visual_caveat": "Codex verified transient handoff, no persistent blank on tested source; full screenshot pixel gate pending"
   },
   "scenario_first": {
     "decision": "D-53",
@@ -1991,11 +1990,24 @@
     "approved": "B+C"
   },
   "s17_visibility_qa": {
-    "status": "user_confirms_prompt_sent_results_pending",
-    "brief": "PROJECT_MEMORY/CODEX_S17_VISIBILITY_QA.md"
+    "status": "investigation_verified_transient_handoff_no_app_fix",
+    "brief": "PROJECT_MEMORY/CODEX_S17_VISIBILITY_QA.md",
+    "run": 48605263723,
+    "artifact": 16433413144,
+    "artifact_sha256": "cd745dedd42aba3ca2e079f7aa88e052b79fef3cfb440d7593ac59b0a373f733",
+    "report_commit": "a60c704175c9e2e00dbfae0eb7a74ecb51448ec3",
+    "local_reduced_readable_ms": [
+      29.1,
+      62.7
+    ],
+    "ci_reduced_readable_ms": [
+      52.5,
+      77.4
+    ],
+    "qa_pixel_gate": "pending_integration"
   },
   "s18_draft": {
-    "status": "static_pass_hosting_in_progress",
+    "status": "ci_live_pass_user_visual_review_pending",
     "base": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
     "source": "97a88e203ad8576de77821bea73d63ea54263257",
     "branch": "chatgpt/s18-hybrid-bc",
@@ -2005,6 +2017,11 @@
     "expanded": "110/110",
     "draft_slides": 18,
     "design_approval": "B+C explicit",
-    "user_visual_accepted": false
+    "user_visual_accepted": false,
+    "browser_profiles": "4/4",
+    "qa_artifact": 16433395697,
+    "live_artifact": 16430718940,
+    "min_footer_clearance": 28.53125,
+    "reviewed_screenshots": 12
   }
 }
