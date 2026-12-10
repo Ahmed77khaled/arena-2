@@ -22,7 +22,7 @@
     }
   },
   "planned_slides": 24,
-  "implemented_slides": 14,
+  "implemented_slides": 19,
   "current_phase": "E",
   "last_task": {
     "id": "SUPERVISION_REPLAY_PREVIEW_VERIFY",
@@ -58,12 +58,11 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S19_ISOLATED_PREVIEW",
-    "status": "publication_ci_browser_in_progress",
+    "id": "S19_USER_VISUAL_REVIEW",
+    "status": "live_verified_user_review_pending",
     "source": "977a702dea222f2b221b103e75ff5e26de3fb15e",
-    "hosting_sha": "2668d1f41338cff8985dbb532cc90f00182d2e2d",
-    "then": "verify actual Actions run, deployment/live QA and visual review before S20",
-    "run": 48646679778
+    "run": 48646679778,
+    "then": "user reviews S18/S19; S20 Cyber Portal approved, gated on current actual dashboard evidence"
   },
   "open_browser_qa": [
     {
@@ -981,7 +980,19 @@
       "structured missing_features not surfaced"
     ],
     "runtime_verified": false,
-    "source_changes": false
+    "source_changes": false,
+    "cinematic_dashboard_handoff": {
+      "status": "prompt_approved_ready_for_teammate_external_execution_unconfirmed",
+      "repository": "amrelref3iy/Network-Intrusion-Detection",
+      "reviewed_main": "b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2",
+      "current_screenshot": "old Sentinel AI UI differs from remote; private conversation only",
+      "brief": "PROJECT_MEMORY/CODEX_CINEMATIC_DASHBOARD_HANDOFF.md",
+      "design_system": "PROJECT_MEMORY/DESIGN_SYSTEM_CINEMATIC_ACADEMIC.md",
+      "source_changes": false,
+      "runtime_verified": false,
+      "actual_new_ui": "pending",
+      "external_url": "pending"
+    }
   },
   "scientific_audit": {
     "decision": "D-45",
@@ -1925,18 +1936,21 @@
   "draft_preview": {
     "repository": "Ahmed77khaled/arena-2-draft-preview",
     "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/",
-    "source": "8fd833648a06aa7c4a7467376e62469dfc7c0748",
-    "hosting_sha": "b27dd3dfdb01d79a20382ee266d95f1705b1cf77",
-    "run": 48633330143,
-    "qa_artifact": 16449467827,
-    "live_artifact": 16448998912,
-    "status": "ci_live_normal_and_reduced_pass_user_review_pending",
-    "last_slide": 18,
+    "source": "977a702dea222f2b221b103e75ff5e26de3fb15e",
+    "hosting_sha": "2668d1f41338cff8985dbb532cc90f00182d2e2d",
+    "run": 48646679778,
+    "qa_artifact": 16455768158,
+    "live_artifact": 16456178520,
+    "status": "ci_live_pass_user_review_pending",
+    "last_slide": 19,
     "user_accepted": "S15–S17 provisional design",
     "next_source": "977a702dea222f2b221b103e75ff5e26de3fb15e",
     "next_hosting_sha": "2668d1f41338cff8985dbb532cc90f00182d2e2d",
     "next_run": 48646679778,
-    "next_status": "build_static_pass_browser_in_progress"
+    "next_status": "completed_success",
+    "release": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/tag/evidence-s19-api-977a702dea22-48646679778-1",
+    "qa_sha256": "5061d1f925e37cbc516aa3ab80fbcb8c694e01357875620891940c45b44f096e",
+    "live_sha256": "3f727149158298e9c670c84ccb1b6f7393038d9383c98ac27abb377ad43c854d"
   },
   "s17_draft": {
     "status": "static_browser_pass_draft_hosting_in_progress",
@@ -2113,7 +2127,7 @@
     ]
   },
   "s19_draft": {
-    "status": "codex_rail_repair_verified_awaiting_coordinator_review",
+    "status": "isolated_preview_live_verified_user_review_pending",
     "concept": "A+C request/inference/response",
     "base": "8fd833648a06aa7c4a7467376e62469dfc7c0748",
     "implementation_evidence": "pending",
@@ -2217,7 +2231,14 @@
       "entries": 105,
       "screenshots_contact_sheet_reviewed": 14,
       "physical_projector": "pending",
-      "deployment": "isolated_preview_submitted_live_pending"
+      "deployment": "live_verified",
+      "live_artifact": 16456178520,
+      "live_sha256": "3f727149158298e9c670c84ccb1b6f7393038d9383c98ac27abb377ad43c854d",
+      "live_crc": "pass",
+      "live_entries": 39,
+      "live_contact_sheet_reviewed": 14,
+      "live_s19": "4/4",
+      "live_footer_min": 28.53125
     }
   },
   "final_chapter_planning": {
@@ -2233,10 +2254,30 @@
     "concept": "Cyber Portal automatic reveal + intentional external launch",
     "brief": "PROJECT_MEMORY/S20_SCENARIOS.md",
     "implementation_authorized": true,
-    "dashboard_source": "teammate external dashboard, actual UI pending",
+    "dashboard_source": "teammate old UI screenshot received, redesign handoff approved; updated actual UI and URL pending",
     "csv_upload_in_s20": false,
     "external_url": "pending",
     "demo_fallback": "verified local recording proposed",
-    "implementation_gate": "after S19 live verification and visual review; actual dashboard evidence required for final reveal/launch"
+    "implementation_gate": "S19 user visual review and actual dashboard UI/URL before final S20 implementation"
+  },
+  "design_system": {
+    "version": "1.0",
+    "name": "Cinematic Academic",
+    "source_snapshot": "977a702dea222f2b221b103e75ff5e26de3fb15e",
+    "md": {
+      "filename": "Cinematic_Academic_Design_System.md",
+      "bytes": 19059,
+      "sha256": "3ce11b176b5e3bbd2e62a0d1a50358d08f2b9a492be9dfd92892ac8a13f05214",
+      "durable_text": "PROJECT_MEMORY/DESIGN_SYSTEM_CINEMATIC_ACADEMIC.md"
+    },
+    "zip": {
+      "filename": "Cinematic_Academic_Design_System_v1.zip",
+      "bytes": 1415040,
+      "sha256": "50fb1aa1747d278253fd3faf92a808176d1c47091e410e9061292e2ad254274b",
+      "entries": 12,
+      "crc": "pass",
+      "durable_binary": "conversation attachment; not uploaded to GitHub"
+    },
+    "independent_of_presentation_site": true
   }
 }
