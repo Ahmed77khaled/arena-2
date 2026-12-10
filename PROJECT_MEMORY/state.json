@@ -58,11 +58,10 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S19_USER_VISUAL_REVIEW",
-    "status": "live_verified_user_review_pending",
-    "source": "977a702dea222f2b221b103e75ff5e26de3fb15e",
-    "run": 48646679778,
-    "then": "user reviews S18/S19; S20 Cyber Portal approved, gated on current actual dashboard evidence"
+    "id": "S20_CYBER_PORTAL",
+    "status": "concept_approved_waiting_dashboard_evidence",
+    "base": "977a702dea222f2b221b103e75ff5e26de3fb15e",
+    "then": "review actual updated dashboard UI and URL; alternatively discuss S22 first only if user approves deferral of S20/21"
   },
   "open_browser_qa": [
     {
@@ -1941,9 +1940,9 @@
     "run": 48646679778,
     "qa_artifact": 16455768158,
     "live_artifact": 16456178520,
-    "status": "ci_live_pass_user_review_pending",
+    "status": "live_verified_s19_user_accepted_s18_refinement_deferred",
     "last_slide": 19,
-    "user_accepted": "S15–S17 provisional design",
+    "user_accepted": "S15–S17 provisional design; S19 current visual design accepted; S18 refinement deferred",
     "next_source": "977a702dea222f2b221b103e75ff5e26de3fb15e",
     "next_hosting_sha": "2668d1f41338cff8985dbb532cc90f00182d2e2d",
     "next_run": 48646679778,
@@ -2127,7 +2126,7 @@
     ]
   },
   "s19_draft": {
-    "status": "isolated_preview_live_verified_user_review_pending",
+    "status": "isolated_preview_live_and_user_visual_accepted",
     "concept": "A+C request/inference/response",
     "base": "8fd833648a06aa7c4a7467376e62469dfc7c0748",
     "implementation_evidence": "pending",
@@ -2239,6 +2238,12 @@
       "live_contact_sheet_reviewed": 14,
       "live_s19": "4/4",
       "live_footer_min": 28.53125
+    },
+    "user_visual_review": {
+      "status": "accepted",
+      "source": "977a702dea222f2b221b103e75ff5e26de3fb15e",
+      "scope": "current design and visual experience only",
+      "date": "2026-12-10"
     }
   },
   "final_chapter_planning": {
@@ -2258,7 +2263,7 @@
     "csv_upload_in_s20": false,
     "external_url": "pending",
     "demo_fallback": "verified local recording proposed",
-    "implementation_gate": "S19 user visual review and actual dashboard UI/URL before final S20 implementation"
+    "implementation_gate": "S19 user visual gate satisfied; updated actual dashboard UI/URL pending for S20 final implementation"
   },
   "design_system": {
     "version": "1.0",
@@ -2279,5 +2284,12 @@
       "durable_binary": "conversation attachment; not uploaded to GitHub"
     },
     "independent_of_presentation_site": true
+  },
+  "s18_deferred_refinement": {
+    "status": "user_requested_later_visual_improvement",
+    "source": "8fd833648a06aa7c4a7467376e62469dfc7c0748",
+    "details": "not yet specified",
+    "implementation_authorized": false,
+    "review": "later separately approved checkpoint"
   }
 }
