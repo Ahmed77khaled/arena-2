@@ -1,0 +1,217 @@
+{
+  "sourceSha": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
+  "chromium": "143.0.7499.4",
+  "method": "CDP compositor PNG screencast; full means ≥90% of final high-contrast pixels per region within RGB ±35",
+  "profiles": [
+    {
+      "name": "projector-reduced",
+      "passed": true,
+      "errors": [],
+      "cases": [
+        {
+          "name": "opening-end",
+          "firstFullyReadableMs": 62.7,
+          "captureSource": "compositor",
+          "previousSampleMs": 49.8,
+          "gateTimeMs": 11.6,
+          "parentOpacity": 0,
+          "parentVisibility": "hidden",
+          "minStageOpacity": 1,
+          "parentTransition": "opacity 0.01s, transform 0.01s cubic-bezier(0.6, 0, 0.2, 1), visibility 0.01s linear",
+          "capturedFrames": 27,
+          "meshPreserved": true
+        },
+        {
+          "name": "s16-next",
+          "firstFullyReadableMs": 29.1,
+          "captureSource": "compositor",
+          "previousSampleMs": 16.4,
+          "gateTimeMs": 8,
+          "parentOpacity": 0,
+          "parentVisibility": "hidden",
+          "minStageOpacity": 1,
+          "parentTransition": "opacity 0.01s, transform 0.01s cubic-bezier(0.6, 0, 0.2, 1), visibility 0.01s linear",
+          "capturedFrames": 5,
+          "meshPreserved": true
+        },
+        {
+          "name": "replay",
+          "firstFullyReadableMs": 33.7,
+          "captureSource": "compositor",
+          "previousSampleMs": 20.6,
+          "gateTimeMs": 8.3,
+          "parentOpacity": 0,
+          "parentVisibility": "hidden",
+          "minStageOpacity": 1,
+          "parentTransition": "opacity 0.01s, transform 0.01s cubic-bezier(0.6, 0, 0.2, 1), visibility 0.01s linear",
+          "capturedFrames": 5,
+          "meshPreserved": true
+        },
+        {
+          "name": "parent-transition-probe",
+          "firstFullyReadableMs": 45.6,
+          "captureSource": "compositor",
+          "previousSampleMs": 35.1,
+          "gateTimeMs": 20.9,
+          "parentOpacity": 1,
+          "parentVisibility": "visible",
+          "minStageOpacity": 1,
+          "parentTransition": "none",
+          "capturedFrames": 6,
+          "meshPreserved": true
+        }
+      ]
+    },
+    {
+      "name": "cinematic-reduced",
+      "passed": true,
+      "errors": [],
+      "cases": [
+        {
+          "name": "opening-end",
+          "firstFullyReadableMs": 52.7,
+          "captureSource": "compositor",
+          "previousSampleMs": 39,
+          "gateTimeMs": 7.8,
+          "parentOpacity": 0,
+          "parentVisibility": "hidden",
+          "minStageOpacity": 1,
+          "parentTransition": "opacity 0.01s, transform 0.01s cubic-bezier(0.6, 0, 0.2, 1), visibility 0.01s linear",
+          "capturedFrames": 55,
+          "meshPreserved": true
+        },
+        {
+          "name": "s16-next",
+          "firstFullyReadableMs": 37.3,
+          "captureSource": "compositor",
+          "previousSampleMs": 23.6,
+          "gateTimeMs": 7.3,
+          "parentOpacity": 0,
+          "parentVisibility": "hidden",
+          "minStageOpacity": 1,
+          "parentTransition": "opacity 0.01s, transform 0.01s cubic-bezier(0.6, 0, 0.2, 1), visibility 0.01s linear",
+          "capturedFrames": 5,
+          "meshPreserved": true
+        },
+        {
+          "name": "replay",
+          "firstFullyReadableMs": 37.1,
+          "captureSource": "compositor",
+          "previousSampleMs": 23.2,
+          "gateTimeMs": 8.2,
+          "parentOpacity": 0,
+          "parentVisibility": "hidden",
+          "minStageOpacity": 1,
+          "parentTransition": "opacity 0.01s, transform 0.01s cubic-bezier(0.6, 0, 0.2, 1), visibility 0.01s linear",
+          "capturedFrames": 5,
+          "meshPreserved": true
+        },
+        {
+          "name": "parent-transition-probe",
+          "firstFullyReadableMs": 39.7,
+          "captureSource": "compositor",
+          "previousSampleMs": 22.6,
+          "gateTimeMs": 6.8,
+          "parentOpacity": 1,
+          "parentVisibility": "visible",
+          "minStageOpacity": 1,
+          "parentTransition": "none",
+          "capturedFrames": 5,
+          "meshPreserved": true
+        }
+      ]
+    },
+    {
+      "name": "projector-normal",
+      "passed": true,
+      "errors": [],
+      "cases": [
+        {
+          "name": "opening-end",
+          "firstFullyReadableMs": 2957.9,
+          "captureSource": "compositor",
+          "previousSampleMs": 2937.1,
+          "gateTimeMs": 2988.1,
+          "parentOpacity": 1,
+          "parentVisibility": "visible",
+          "minStageOpacity": 0.993033,
+          "parentTransition": "opacity 0.55s, transform 0.8s cubic-bezier(0.6, 0, 0.2, 1), visibility linear",
+          "capturedFrames": 151,
+          "meshPreserved": true
+        },
+        {
+          "name": "s16-next",
+          "firstFullyReadableMs": 2949.4,
+          "captureSource": "compositor",
+          "previousSampleMs": 2927.5,
+          "gateTimeMs": 3001.1,
+          "parentOpacity": 1,
+          "parentVisibility": "visible",
+          "minStageOpacity": 0.993009,
+          "parentTransition": "opacity 0.55s, transform 0.8s cubic-bezier(0.6, 0, 0.2, 1), visibility linear",
+          "capturedFrames": 151,
+          "meshPreserved": true
+        },
+        {
+          "name": "replay",
+          "firstFullyReadableMs": 2929.1,
+          "captureSource": "compositor",
+          "previousSampleMs": 2907.1,
+          "gateTimeMs": 2977.2,
+          "parentOpacity": 1,
+          "parentVisibility": "visible",
+          "minStageOpacity": 0.993008,
+          "parentTransition": "opacity 0.55s, transform 0.8s cubic-bezier(0.6, 0, 0.2, 1), visibility linear",
+          "capturedFrames": 156,
+          "meshPreserved": true
+        }
+      ]
+    },
+    {
+      "name": "cinematic-normal",
+      "passed": true,
+      "errors": [],
+      "cases": [
+        {
+          "name": "opening-end",
+          "firstFullyReadableMs": 2935.9,
+          "captureSource": "compositor",
+          "previousSampleMs": 2915.9,
+          "gateTimeMs": 2994.8,
+          "parentOpacity": 1,
+          "parentVisibility": "visible",
+          "minStageOpacity": 1,
+          "parentTransition": "opacity 0.55s, transform 0.8s cubic-bezier(0.6, 0, 0.2, 1), visibility linear",
+          "capturedFrames": 180,
+          "meshPreserved": true
+        },
+        {
+          "name": "s16-next",
+          "firstFullyReadableMs": 2970.3,
+          "captureSource": "compositor",
+          "previousSampleMs": 2957.5,
+          "gateTimeMs": 3028.4,
+          "parentOpacity": 1,
+          "parentVisibility": "visible",
+          "minStageOpacity": 0.999999,
+          "parentTransition": "opacity 0.55s, transform 0.8s cubic-bezier(0.6, 0, 0.2, 1), visibility linear",
+          "capturedFrames": 191,
+          "meshPreserved": true
+        },
+        {
+          "name": "replay",
+          "firstFullyReadableMs": 2919.1,
+          "captureSource": "compositor",
+          "previousSampleMs": 2901.5,
+          "gateTimeMs": 2975,
+          "parentOpacity": 1,
+          "parentVisibility": "visible",
+          "minStageOpacity": 0.993028,
+          "parentTransition": "opacity 0.55s, transform 0.8s cubic-bezier(0.6, 0, 0.2, 1), visibility linear",
+          "capturedFrames": 179,
+          "meshPreserved": true
+        }
+      ]
+    }
+  ]
+}
