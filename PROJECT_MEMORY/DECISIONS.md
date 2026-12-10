@@ -151,3 +151,10 @@ Historical meeting discussion and user preferences were summarized, not copied v
 ## S22 integration authorization
 
 2026-12-11 — User provisionally accepts S22 current visual design as sufficient, explicitly authorizes integration and publication with the other slides, requests full review before S23 planning. Do not redesign S22 without separate approval. Technical implementation decision: append one actual S22 entry to the 19-slide navigable draft, retain logical 22/24 header/footer/progress via a sparse slot mapping, leave S20/21 planned (unimplemented and skipped by navigation), do not create deceptive placeholder slides. S19 Next will now go to S22, Previous returns to S19, End goes to S22; later insert S20/21 in final order. Only the isolated draft-preview hosting repo may be published, not source production main, Arena, canonical or old preview. Preserve standalone S22 component and artwork, adapt only deck integration/styles where necessary, regress unchanged earlier content and strict tests, new integration browser checks for exact numbering/progress/navigation, natural/reduced visibility, replay/fullscreen, footer/no overflow and rendered pixels. No S23 until integration publication/live QA reviewed. S18 deferred improvement, S17 Windows baseline issue, physical projector and rebuilt scientific evidence remain open.
+
+
+## D-56 research-first design
+
+2026-12-11 — D-56: user requests research-first scenario design for each slide: research the best ways to communicate its specific information BEFORE producing scenarios. Apply to remaining slides and future review of S01–24; no automatic redesign or implementation authorization. Preserve D-52/53/54/55, approved designs and S22 gate. General methodology sources reviewed: MIT EECS Communication Lab, Penn State Assertion-Evidence, Mayer multimedia learning. No S23-specific research/design yet; S22 run 48672009117 still in progress at check. No source/hosting changes.
+
+Read [RESEARCH_FIRST_DESIGN_PROTOCOL.md](RESEARCH_FIRST_DESIGN_PROTOCOL.md).

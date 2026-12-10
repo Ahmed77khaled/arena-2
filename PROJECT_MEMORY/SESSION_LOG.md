@@ -970,3 +970,10 @@ All three Actions archives and the public review ZIP were verified. Notion synce
 ## S22 scoped QA correction submitted
 
 2026-12-11 — Implemented approved S22 QA measurement correction in isolated draft-preview main at 42b56a13fd7195efaffceaf834db2bf9dd284138, parent 2d0fa3d936d4fd08b2c48352aaa8386c591c514a. Remote compare confirms exactly one changed file tools/s22-integrated-browser.mjs (+10/-4). Replaced frame-wide zero-scroll assertion with strict active canvas zero scroll/size equality and same-profile measured adjacent S19 frame scroll/client equality; require clipped frame and zero document overflow for both. Preserve active content geometry, text, pixel, timeline, progress, normal/reduced, replay, mode and fullscreen assertions; add fullscreen S19 baseline and S22 return verification. Exact application source f3c4cd29aa755d87df867d26ea0a3a8eab17db95, workflow, production, canonical ChatGPT, Arena and visual design unchanged. Run [48672009117](https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48672009117) queued at initial check; not yet a pass or publication. Prior diagnostic artifact 16465909235 retained. Next review all QA and live verification evidence before S23; no Codex used.
+
+
+## D-56 research-first design
+
+2026-12-11 — D-56: user requests research-first scenario design for each slide: research the best ways to communicate its specific information BEFORE producing scenarios. Apply to remaining slides and future review of S01–24; no automatic redesign or implementation authorization. Preserve D-52/53/54/55, approved designs and S22 gate. General methodology sources reviewed: MIT EECS Communication Lab, Penn State Assertion-Evidence, Mayer multimedia learning. No S23-specific research/design yet; S22 run 48672009117 still in progress at check. No source/hosting changes.
+
+Read [RESEARCH_FIRST_DESIGN_PROTOCOL.md](RESEARCH_FIRST_DESIGN_PROTOCOL.md).

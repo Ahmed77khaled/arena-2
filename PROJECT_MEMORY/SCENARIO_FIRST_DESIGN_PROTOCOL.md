@@ -60,3 +60,10 @@ Recommended hybrid B+C: left TRAINING ENVIRONMENT (trained model, selection pend
 ## Final chapter stepwise planning / S20 scenario discussion
 
 2026-12-10 — User explicitly approves planning the final five-slide story step by step, focusing on one slide at a time and documenting each step. Planning approval only: no S20 implementation or delegation, no changes to live preview, source branches or other slides. S19 Codex candidate 977a702dea222f2b221b103e75ff5e26de3fb15e independently checked against bee7dcf: exactly one CSS file, symmetric block padding. Run 48641898737 all 3 jobs success; 104/104, 113/113, three browser suites 4/4 each; before/after rail excess 5→0 CSS px and sampled bright-pixel overlap 100%, min footer 28.53125px. Coordinator checked actual CI logs, source diff, report and artifact metadata, not independent ZIP bytes; Codex reported CRC verification and durable archiving in progress. Windows S17 pre-existing baseline/candidate flags remain; S19 live/user review pending. Keep S19 review gate separate. Begin S20 scenario discussion only using DASHBOARD_HANDOFF.md and D-52; dashboard rebuilt implementation not verified. Recommend A+B: recognizable schematic dashboard, sequential focus on input, overview, records; no demo run, fake values or unconfirmed functionality. User choice of S20 concept required before implementation and only after S19 review. S21–24 deferred to their own discussion.
+
+
+## D-56 research-first design
+
+2026-12-11 — D-56: user requests research-first scenario design for each slide: research the best ways to communicate its specific information BEFORE producing scenarios. Apply to remaining slides and future review of S01–24; no automatic redesign or implementation authorization. Preserve D-52/53/54/55, approved designs and S22 gate. General methodology sources reviewed: MIT EECS Communication Lab, Penn State Assertion-Evidence, Mayer multimedia learning. No S23-specific research/design yet; S22 run 48672009117 still in progress at check. No source/hosting changes.
+
+Read [RESEARCH_FIRST_DESIGN_PROTOCOL.md](RESEARCH_FIRST_DESIGN_PROTOCOL.md).

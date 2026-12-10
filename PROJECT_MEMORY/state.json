@@ -2487,5 +2487,14 @@
       "adjacent_s19_frame_equality": true,
       "fullscreen_baseline": true
     }
+  },
+  "research_first_design": {
+    "decision": "D-56",
+    "status": "active",
+    "protocol": "PROJECT_MEMORY/RESEARCH_FIRST_DESIGN_PROTOCOL.md",
+    "first_new_slide": "S23 after S22 integration/live review",
+    "applies_to": "remaining slides and future whole-deck review",
+    "explicit_concept_approval_required": true,
+    "automatic_redesign_authorized": false
   }
 }
