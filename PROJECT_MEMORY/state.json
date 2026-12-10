@@ -10,7 +10,7 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "32835e658f0403e8d0324644edefae17fd802f68"
+      "sha": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
     },
     "arena": {
       "branch": "arena/readability-review",
@@ -18,42 +18,40 @@
     },
     "preview": {
       "branch": "main",
-      "sha": "c84ac686ccfeb88e9e99fc1d2bb2e68384464f3f"
+      "sha": "350f174d37a19a30cbcdcfff6fece2c92a5f2545"
     }
   },
   "planned_slides": 24,
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "SUPERVISION_REPLAY_INDEPENDENT_CI",
-    "status": "success_evidence_reviewed",
-    "run": 48572385071,
-    "qa_sha": "eb3c645a3c17341e72ac0c5b8a14374e9938a5db",
+    "id": "SUPERVISION_REPLAY_GUARDED_INTEGRATION",
+    "status": "integrated_preview_ci_started",
+    "base": "32835e658f0403e8d0324644edefae17fd802f68",
     "source_sha": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6",
+    "method": "guarded_nonforce_fast_forward",
+    "files": 9,
+    "qa_run": 48572385071,
     "static": "83/83",
     "expanded": "92/92",
     "desktop_profiles": "10/10",
     "numbered_cases": "140/140",
-    "blank_observations": 0,
-    "reduced_replay_readiness_ms": [
-      11.4,
-      12.6
-    ],
-    "artifact_id": 16419375047,
-    "artifact_sha256": "ad0a686c8400acadaaa878befdfa537ee2d55ce620bb7741a8b62caba402e588",
-    "inventory_verified": 391,
-    "replay_screenshots_reviewed": 20,
-    "visual_observation": "transient outgoing title behind reduced cinematic portraits, absent in readable frame; normal earliest diagnostics include outgoing opening before portraits visible",
-    "physical_hardware": "untested"
+    "preview_sha": "350f174d37a19a30cbcdcfff6fece2c92a5f2545",
+    "preview_run": 48575936083,
+    "preview_status": "in_progress",
+    "baseline_artifact": 16383798346,
+    "baseline_sha256": "9e11d624ac8b9a960537d33973be046990500cc60461862a153ee7bde13d9a91",
+    "baseline_bytes": 1599471,
+    "baseline_files": 33,
+    "frozen_files": 21,
+    "previous_deployed_source": "0c5f111633475962c7cb7697ea404980357820e7"
   },
   "next_candidate": {
-    "id": "SUPERVISION_REPLAY_GUARDED_INTEGRATION",
+    "id": "SUPERVISION_REPLAY_PREVIEW_VERIFY",
     "status": "pending",
-    "base": "32835e658f0403e8d0324644edefae17fd802f68",
-    "target": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6",
-    "ahead": 2,
-    "behind": 0,
-    "files": 9
+    "run": 48575936083,
+    "source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6",
+    "preview_sha": "350f174d37a19a30cbcdcfff6fece2c92a5f2545"
   },
   "open_browser_qa": [
     {
