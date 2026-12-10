@@ -690,3 +690,8 @@ Wide/hold preview publication CI SUCCESS: run 48508183134, build job 14901933468
 ## S19 scoped diagnostic candidate
 
 - [`977a702dea222f2b221b103e75ff5e26de3fb15e`](https://github.com/Ahmed77khaled/arena-2/commit/977a702dea222f2b221b103e75ff5e26de3fb15e) — S19 rail bounds repair, direct parent `bee7dcf1f0b2663b16677e383ccdbc14dcb9031e`. [Exact QA](https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48641898737).
+
+
+## S19 isolated publication submission
+
+2026-12-10 — S19 isolated draft publication submitted after explicit user approval. Hosting repository arena-2-draft-preview only, main fast-forward from b27dd3dfdb01d79a20382ee266d95f1705b1cf77 to 2668d1f41338cff8985dbb532cc90f00182d2e2d; expected-parent lease used and remote SHA verified. Exact source 977a702dea222f2b221b103e75ff5e26de3fb15e, eight pin/runner/staging/static files byte-identical to successful QA branch 91b638cc55476cd2ae9fae9558a647b2c06dc057; only workflow and archive helper adapted for approved publication. Ten-file hosting diff verified. Pipeline rechecks exact ancestry and 12-file S19 diff, 104/113 static tests, all four profiles per regression/S18/S19, rail diagnostic, then isolated Pages deployment, exact live SHA/19 marker, S16 reduced/S18 normal and reduced/S19 all four live, and durable evidence release. Push workflow not yet listed at first query; deployment and live verification pending, do not claim public S19 available. Production source main, canonical, Arena, old preview and source candidate untouched. S20 concept approved but gated on S19 live verification/review and actual dashboard UI/URL; no S20 implementation this step.

@@ -59,9 +59,10 @@
   },
   "next_candidate": {
     "id": "S19_ISOLATED_PREVIEW",
-    "status": "authorized",
+    "status": "publication_workflow_submitted",
     "source": "977a702dea222f2b221b103e75ff5e26de3fb15e",
-    "then": "live QA and visual review before S20"
+    "hosting_sha": "2668d1f41338cff8985dbb532cc90f00182d2e2d",
+    "then": "verify actual Actions run, deployment/live QA and visual review before S20"
   },
   "open_browser_qa": [
     {
@@ -1931,10 +1932,10 @@
     "status": "ci_live_normal_and_reduced_pass_user_review_pending",
     "last_slide": 18,
     "user_accepted": "S15–S17 provisional design",
-    "next_source": "006bf3525469d1ae1df2e28fe721236cf732aa14",
-    "next_hosting_sha": "597f02864a49d7cc6458be029d2eb69e3ca2cf5c",
-    "next_run": 48625226861,
-    "next_status": "completed_success"
+    "next_source": "977a702dea222f2b221b103e75ff5e26de3fb15e",
+    "next_hosting_sha": "2668d1f41338cff8985dbb532cc90f00182d2e2d",
+    "next_run": null,
+    "next_status": "workflow_submitted_live_pending"
   },
   "s17_draft": {
     "status": "static_browser_pass_draft_hosting_in_progress",
@@ -2215,7 +2216,7 @@
       "entries": 105,
       "screenshots_contact_sheet_reviewed": 14,
       "physical_projector": "pending",
-      "deployment": "isolated_preview_authorized"
+      "deployment": "isolated_preview_submitted_live_pending"
     }
   },
   "final_chapter_planning": {
