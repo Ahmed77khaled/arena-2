@@ -58,11 +58,12 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S16_DRAFT_BROWSER_REVIEW",
-    "status": "pending",
+    "id": "S16_REPAIR_AND_ISOLATED_LIVE_REVIEW",
+    "status": "codex_handoff_prepared_not_executed",
     "source": "79a44c275a7ecbfa279d779f4d852df0198a28b9",
-    "run": 48582558631,
-    "then": "S17 data-driven design draft"
+    "failed_run": 48582558631,
+    "brief": "PROJECT_MEMORY/CODEX_S16_LIVE_REVIEW_HANDOFF.md",
+    "then": "user live review S15/S16 before S17"
   },
   "open_browser_qa": [
     {
@@ -1896,7 +1897,7 @@
     "screenshots_reviewed": 8
   },
   "s16_draft": {
-    "status": "implemented_static_pass_browser_in_progress",
+    "status": "browser_fail_layout_repair_required",
     "base": "8ef04e25db2bcb80b6ba2660657e87e7d8310276",
     "source": "79a44c275a7ecbfa279d779f4d852df0198a28b9",
     "branch": "chatgpt/s16-data-driven-draft",
@@ -1906,8 +1907,12 @@
     "expanded": "101/101",
     "qa_sha": "ffe7c23cb031f089b00d05f06aba3b3a2f9d9748",
     "browser_run": 48582558631,
-    "browser_status": "in_progress",
+    "browser_status": "failure",
     "draft_slides": 16,
-    "published_slides": 14
+    "published_slides": 14,
+    "browser_profiles": "0/4",
+    "browser_artifact": 16423111328,
+    "artifact_sha256": "e791f4b5c1c513808e8dafbe7158cc1d2ecac91ccc40e6598cced0334bc769c7",
+    "failure": "content/footer collision all four profiles; screenshot analysis cards overlap matrix"
   }
 }
