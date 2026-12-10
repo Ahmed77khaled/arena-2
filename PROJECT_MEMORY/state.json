@@ -58,11 +58,10 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S18_CLARITY_PREVIEW_APPROVAL",
-    "status": "awaiting_explicit_user_approval",
+    "id": "S18_CLARITY_PREVIEW_DEPLOY",
+    "status": "authorized",
     "source": "006bf3525469d1ae1df2e28fe721236cf732aa14",
-    "base": "97a88e203ad8576de77821bea73d63ea54263257",
-    "then": "if authorized, adapt isolated draft hosting QA, verify publish and user review; S19 discussion after acceptance"
+    "then": "gated QA/live verification and user visual review; no S19"
   },
   "open_browser_qa": [
     {
@@ -2024,7 +2023,7 @@
     "reviewed_screenshots": 12
   },
   "s18_revision": {
-    "status": "codex_candidate_independently_verified_awaiting_preview_approval",
+    "status": "isolated_preview_update_explicitly_authorized",
     "base": "97a88e203ad8576de77821bea73d63ea54263257",
     "recommended": "Open package + train once / reuse",
     "scenarios": "PROJECT_MEMORY/S18_SCENARIOS.md",
@@ -2043,7 +2042,8 @@
     "browser_profiles": "4/4",
     "min_footer_clearance": 28.53125,
     "preview_published": false,
-    "user_visual_accepted": false
+    "user_visual_accepted": false,
+    "preview_approval": true
   },
   "narrative_first": {
     "decision": "D-54",
@@ -2062,6 +2062,7 @@
     "new_changes_authorized": false,
     "scope": "whole_deck",
     "existing_s18_task": "previously approved; user sent to Codex; no scope expansion",
-    "documentation_only": true
+    "documentation_only": true,
+    "authorized_exception": "isolated draft hosting QA and deployment of exact S18 clarity candidate only"
   }
 }
