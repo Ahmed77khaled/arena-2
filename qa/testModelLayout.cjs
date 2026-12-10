@@ -229,7 +229,7 @@ test('D49 keeps the feature count registered to the shifted donut and objective 
   assert.ok(fx.includes('left:pctX(CX),top:pctY(CY)'));
   assert.ok(fx.includes('target={84}'));
   const objectives=source('slides/05-objectives/ObjectivesSlide.tsx');
-  assert.ok(objectives.includes('From raw network data to a clear security decision.'));
+  assert.ok(objectives.includes('From network flow records to a predicted class.'));
   const css=source('shared/styles/projector-layout-b.css');
   assert.ok(css.includes('.frame .obj-slide .obj-takeaway { left: 0; right: 0; width: fit-content; max-width: 90.4%; margin-inline: auto;'));
 });

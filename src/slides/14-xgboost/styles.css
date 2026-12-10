@@ -11,6 +11,12 @@
 @keyframes xgb-reveal { from { opacity:0; } to { opacity:1; } }
 .xgb-training { position:absolute; left:5%; right:5%; top:27%; display:flex; align-items:center; gap:1.15cqw; padding:.38cqw .8cqw; border-left:2px solid #71d8e8; color:#d1e2ef; font:600 max(9px,1.35cqw)/1.18 Arial,sans-serif; }
 .xgb-training strong,.xgb-role strong { color:#7be4f3; font:700 max(8px,1.13cqw)/1.15 Arial,sans-serif; letter-spacing:.04em; white-space:nowrap; }
+.xgb-phase-title { display:grid; }
+.xgb-phase-title > span { grid-area:1/1; }
+.xgb-phase-prediction { opacity:0; }
+.slide[data-active="true"] .xgb-phase-training { animation:xgb-phase-out 0s var(--xgb-at) both; }
+.slide[data-active="true"] .xgb-phase-prediction { animation:xgb-reveal 0s var(--xgb-at) both; }
+@keyframes xgb-phase-out { from { opacity:1; } to { opacity:0; } }
 .xgb-story-caption { display:grid;flex:1; }
 .xgb-story-caption > span { grid-area:1/1;white-space:nowrap;opacity:0; }
 .slide[data-active="true"] .xgb-caption-first { animation:xgb-caption-first 3.05s linear .65s both; }
@@ -18,7 +24,8 @@
 .slide[data-active="true"] .xgb-caption-third { animation:xgb-reveal .35s ease 6.55s both; }
 @keyframes xgb-caption-first { 0%,90%{opacity:1}100%{opacity:0} }
 @keyframes xgb-caption-second { 0%{opacity:0}12%,90%{opacity:1}100%{opacity:0} }
-.xgb-training-viz { position:absolute; top:31.6%; left:5%; width:90%; height:36.6%; overflow:visible; }
+/* Shift the whole drawing toward center to balance its left-side annotations. */
+.xgb-training-viz { position:absolute; top:31.6%; left:6.5%; width:90%; height:36.6%; overflow:visible; }
 .xgb-tree-label { fill:#e4f5ff; font:700 23px Arial,sans-serif; letter-spacing:1px; }
 .xgb-tree-glyph { fill:#0b2038; stroke:#a2c4fa; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
 .xgb-tree-glyph .xgb-root { stroke:#9cddf9; stroke-width:3.5; fill:#1d3552; }
@@ -90,6 +97,8 @@
 }
 @media (prefers-reduced-motion:reduce) {
  .slide[data-active="true"] .xgb-stage { opacity:1;animation:none!important; }
+ .slide[data-active="true"] .xgb-phase-training { animation:none!important;opacity:0; }
+ .slide[data-active="true"] .xgb-phase-prediction { animation:none!important;opacity:1; }
  .slide[data-active="true"] .xgb-branch { animation:none!important;stroke-dashoffset:0; }
  .slide[data-active="true"] .xgb-gradient-pulse { animation:none!important;opacity:0; }
  .slide[data-active="true"] .xgb-tree-glyph { animation:none!important; }

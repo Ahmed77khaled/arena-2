@@ -77,7 +77,7 @@ test('S14 illustrative signed scores accumulate correctly and select the largest
 });
 test('S14 separates training and prediction, labels toy scores, replays and settles under reduced motion',()=>{
   const slide=read('src/slides/14-xgboost/XGBoostSlide.tsx'), css=read('src/slides/14-xgboost/styles.css');
-  for(const phrase of ['TRAINING','loss gradients','PREDICTION','not probabilities or actual X-IDS results','Advantages','Limitations','deployed classifier']) assert.ok(slide.includes(phrase));
+  for(const phrase of ['TRAINING','loss gradients','PREDICTION','not probabilities or actual X-IDS results','Advantages','Limitations','integrated classifier']) assert.ok(slide.includes(phrase));
   assert.match(css,/\.slide\[data-active="true"\] \.xgb-stage/);
   assert.match(css,/@media \(prefers-reduced-motion:reduce\)/);
   assert.match(slide,/STAGE_TIMES = \[2\.5, 4\.05, 5\.6\]/);
@@ -102,7 +102,7 @@ test('S14 From Error to Detection connects an imperfect baseline to fixed-model 
 
 test('S14 minimal copy keeps three accessible story beats and a short toy disclaimer',()=>{
  const slide=read('src/slides/14-xgboost/XGBoostSlide.tsx'), css=read('src/slides/14-xgboost/styles.css');
- for(const token of ['Learn from Errors','Improve Step by Step','Detect the Attack','Illustrative scores only','xgb-sr-only','X-IDS Deployed Model']) assert.ok(slide.includes(token),token);
+ for(const token of ['Learn from Errors','Improve Step by Step','Detect the Attack','Illustrative scores only','xgb-sr-only','X-IDS Integrated Model']) assert.ok(slide.includes(token),token);
  assert.match(css,/@keyframes xgb-caption-first/);
  assert.doesNotMatch(slide,/>LOSS GRADIENTS<|>Guide next tree<|>FINAL CLASS · HIGHEST SCORE</);
 });
@@ -133,4 +133,25 @@ test('E4-A model-specific preparation and RF probability aggregation are explici
  for(const phrase of ['27 classes','Scaled inputs · balanced weights','Unscaled · balanced subsamples','Unscaled · encoded labels','Same Stratified Split. Shared Test Set.','1,667,777','416,945']) assert.ok(ml.includes(phrase),phrase);
  assert.doesNotMatch(ml,/Fair Model Comparison|labels 0–26/);
  for(const phrase of ['ILLUSTRATIVE VOTE','Toy votes; actual RF averages class probabilities.','not actual X-IDS predictions']) assert.ok(rf.includes(phrase),phrase);
+});
+
+test('E4-B labels the flow-record pipeline without implying live capture or deployment',()=>{
+ const intro=read('src/slides/03-introduction/IntroSlide.tsx');
+ const objectives=read('src/slides/05-objectives/ObjectivesSlide.tsx');
+ const arch=read('src/slides/06-architecture/ArchitectureSlide.tsx');
+ assert.match(intro,/>ML ANALYZES FLOW FEATURES</);
+ assert.match(objectives,/title: "Prepare"/);
+ assert.match(objectives,/27 classes: BENIGN and 26 attack-related classes/);
+ for(const phrase of ['From dataset preparation to CSV-based prediction.','SYSTEM PIPELINE','Saved Model + Encoder','MODEL INTEGRATION & PREDICTION']) assert.ok(arch.includes(phrase),phrase);
+ assert.equal([...arch.matchAll(/\{ name: "[^"]+", zone:/g)].length,9);
+});
+
+test('E4-B shares inference onset with the visible phase title and preserves the shared diagram',()=>{
+ const slide=read('src/slides/14-xgboost/XGBoostSlide.tsx');
+ const css=read('src/slides/14-xgboost/styles.css');
+ assert.match(slide,/const PREDICTION_AT = 6\.55/);
+ assert.match(slide,/className="xgb-phase-title" aria-hidden="true" style=\{at\(PREDICTION_AT\)\}/);
+ assert.match(slide,/className="xgb-flow-label xgb-stage" style=\{at\(PREDICTION_AT\)\}/);
+ assert.match(css,/@media \(prefers-reduced-motion:reduce\)[\s\S]*xgb-phase-prediction[^}]*opacity:1/);
+ assert.match(css,/\.xgb-training-viz \{[^}]*left:6\.5%; width:90%/);
 });

@@ -16,7 +16,7 @@ const pctY = (y: number) => `${y / 810 * 100}%`;
 const LANES = [
   { title: "01 · DATA PREPARATION", y: 237, first: 0 },
   { title: "02 · MODEL DEVELOPMENT", y: 387, first: 3 },
-  { title: "03 · DEPLOYMENT & PREDICTION", y: 537, first: 6 },
+  { title: "03 · MODEL INTEGRATION & PREDICTION", y: 537, first: 6 },
 ];
 /* The cards' outer edges, not their centres, are the connection ports. */
 const EDGES = ARCH.slice(1).map(([nx,ny],i) => {
@@ -34,7 +34,7 @@ const EDGES = ARCH.slice(1).map(([nx,ny],i) => {
    arbitrary row position. No old connector matrix is stretched. */
 const HANDOFF = [
   { from: 198, to: 0 }, // Analyze -> Dataset
-  { from: 459, to: 2 }, // Extract -> Feature Preparation
+  { from: 459, to: 2 }, // Prepare -> Feature Preparation
   { from: 721, to: 3 }, // Train -> Model Training
   { from: 984, to: 8 }, // Detect -> Prediction Results
   { from: 1246, to: 7 }, // Deliver -> React Frontend
@@ -103,7 +103,7 @@ const nodes = [
   { name: "Feature Preparation", zone: "ml" },
   { name: "Model Training", zone: "ml" },
   { name: "Model Evaluation", zone: "ml" },
-  { name: "Saved Model (.pkl)", zone: "ml" },
+  { name: "Saved Model + Encoder", zone: "ml" },
   { name: "FastAPI Backend", zone: "app" },
   { name: "React Frontend", zone: "app" },
   { name: "Prediction Results", zone: "app" },
@@ -117,11 +117,11 @@ export function ArchitectureSlide() {
           <em /> SYSTEM DESIGN
         </div>
         <h2 id="arch-heading">System Architecture</h2>
-        <p className="plain-lead">How the system works, from collecting data to detecting cyber attacks.</p>
+        <p className="plain-lead">From dataset preparation to CSV-based prediction.</p>
       </div>
 
       <div className="slide-figure reveal" style={at(0.3)}>
-        <span>FIG. 06</span> &nbsp;/&nbsp; DEPLOYED SYSTEM MAP
+        <span>FIG. 06</span> &nbsp;/&nbsp; SYSTEM PIPELINE
       </div>
 
       <svg className="arch-flow-wires" viewBox="0 0 1440 810" aria-hidden="true">
