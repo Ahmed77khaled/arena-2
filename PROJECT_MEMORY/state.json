@@ -58,11 +58,10 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S19_QA",
-    "status": "browser_in_progress",
+    "id": "S19_RAIL_REPAIR",
+    "status": "authorized",
     "source": "3bba61bfe4be2c14cff284ab80c857d1afc29b64",
-    "run": 48634585385,
-    "then": "verify build and browser evidence before any S19 preview; no S20"
+    "then": "strict QA rerun; no S20"
   },
   "open_browser_qa": [
     {
@@ -2112,7 +2111,7 @@
     ]
   },
   "s19_draft": {
-    "status": "build_static_pass_browser_in_progress",
+    "status": "qa_failed_repair_authorized",
     "concept": "A+C request/inference/response",
     "base": "8fd833648a06aa7c4a7467376e62469dfc7c0748",
     "implementation_evidence": "pending",
@@ -2127,6 +2126,10 @@
     "static": "104/104",
     "expanded": "113/113",
     "diff_gate": "success",
-    "build": "success"
+    "build": "success",
+    "qa_conclusion": "failure",
+    "qa_artifact": 16449314104,
+    "failure": "all 4 S19 profiles rail overflow; S15–18 passed",
+    "repair_scope": "S19 rail CSS only"
   }
 }
