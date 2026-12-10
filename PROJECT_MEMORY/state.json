@@ -25,13 +25,12 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "SUPERVISION_WIDE_HOLD_PUBLICATION",
-    "status": "ci_deploy_success_live_verification_pending",
-    "run": 48508183134
+    "id": "USER_ACCEPTANCE_FINAL_REFINEMENTS",
+    "status": "documented"
   },
   "next_candidate": {
-    "id": "SUPERVISION_WIDE_HOLD_VISUAL_REVIEW",
-    "status": "pending"
+    "id": "SUPERVISION_FIVE_SECOND_HOLD",
+    "status": "authorized"
   },
   "open_browser_qa": [
     {
@@ -799,6 +798,15 @@
       "model": "GPT-6.2 Sol if available",
       "effort": "High",
       "scope": "S14 mobile role/footer clearance + local browser visual QA"
+    },
+    "priority_sprint": {
+      "status": "prompt_prepared_user_handoff_required",
+      "base": "0c5f111633475962c7cb7697ea404980357820e7",
+      "branch": "codex/e4-b-centering-qa",
+      "prompt": "PROJECT_MEMORY/CODEX_E4_B_FINAL_14_SPRINT.md",
+      "scope": "E4-B and S14 centering; full existing deck QA; proposed source-grounded S15-24 storyboard only",
+      "effort": "High",
+      "quota": "user reports about one day remaining"
     }
   },
   "documentation_gate": {
@@ -1661,8 +1669,28 @@
         "artifact_sha256": "9e11d624ac8b9a960537d33973be046990500cc60461862a153ee7bde13d9a91",
         "artifact_expiry": "2026-12-11T08:49:00Z",
         "live_verification": "pending",
-        "visual_acceptance": "pending"
+        "visual_acceptance": "positive_user_requests_one_second_shorter"
       }
+    },
+    "final_hold": {
+      "status": "authorized",
+      "base": "0c5f111633475962c7cb7697ea404980357820e7",
+      "branch": "chatgpt/supervision-five-second-hold",
+      "real_timing_ms": {
+        "entry": 2500,
+        "hold": 5000,
+        "handoff": 1600
+      },
+      "logical_timing_ms": {
+        "reveal": 800,
+        "clear": 11250,
+        "decompose": 11650,
+        "distribute": 12350,
+        "team": 13150,
+        "scan": 13650,
+        "staticHold": 5000
+      },
+      "expected_static": 79
     }
   }
 }
