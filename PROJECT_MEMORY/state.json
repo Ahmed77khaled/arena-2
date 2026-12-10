@@ -10,7 +10,7 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "4d14e81f7d66e78fb5907c97315aec030e1a3609"
+      "sha": "0c5f111633475962c7cb7697ea404980357820e7"
     },
     "arena": {
       "branch": "arena/readability-review",
@@ -25,12 +25,11 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "SUPERVISION_WIDE_HOLD_QA_RESULT",
-    "status": "passed_evidence_reviewed",
-    "run": 48506730939
+    "id": "SUPERVISION_WIDE_HOLD_INTEGRATION",
+    "status": "verified"
   },
   "next_candidate": {
-    "id": "SUPERVISION_WIDE_HOLD_INTEGRATION",
+    "id": "SUPERVISION_WIDE_HOLD_PUBLICATION",
     "status": "authorized"
   },
   "open_browser_qa": [
@@ -1542,7 +1541,7 @@
       "visual_acceptance": "user_reviewed_requested_refinement"
     },
     "refinement": {
-      "status": "qa_passed",
+      "status": "integrated_preview_pending",
       "base": "4d14e81f7d66e78fb5907c97315aec030e1a3609",
       "branch": "chatgpt/supervision-wide-hold",
       "aspect_ratio": "5:4",
@@ -1618,6 +1617,11 @@
         "artifact_bytes": 4936215,
         "artifact_sha256": "1a796ec7fe525fb16f5cbe82288b23fcb2ec9560936b94cdf01a44bb2d339281",
         "evidence": "actual_hash_crc_json_and_18_screenshots_reviewed"
+      },
+      "integration": {
+        "from": "4d14e81f7d66e78fb5907c97315aec030e1a3609",
+        "to": "0c5f111633475962c7cb7697ea404980357820e7",
+        "method": "guarded_nonforce_fast_forward"
       }
     }
   }
