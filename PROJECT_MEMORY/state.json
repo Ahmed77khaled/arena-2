@@ -58,10 +58,11 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S15_DATA_DRIVEN_DRAFT",
-    "status": "authorized",
-    "base": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6",
-    "branch": "chatgpt/s15-data-driven-draft",
+    "id": "S15_DRAFT_BROWSER_REVIEW",
+    "status": "pending",
+    "source": "8ef04e25db2bcb80b6ba2660657e87e7d8310276",
+    "run": 48580813588,
+    "then": "S16 data-driven design draft",
     "protocol": "PROJECT_MEMORY/ML_REBUILD_SYNC_PROTOCOL.md"
   },
   "open_browser_qa": [
@@ -1863,6 +1864,27 @@
     "implementation_authorized": true,
     "decision": "D-52",
     "protocol": "PROJECT_MEMORY/ML_REBUILD_SYNC_PROTOCOL.md",
-    "final_scientific_release_authorized": false
+    "final_scientific_release_authorized": false,
+    "manifest_path": "src/shared/data/projectResults.ts",
+    "manifest_status": "pending_no_current_results",
+    "migration_scope": "S15 only; S01–24 reconciliation required on new repo",
+    "draft_branch": "chatgpt/s15-data-driven-draft",
+    "draft_sha": "8ef04e25db2bcb80b6ba2660657e87e7d8310276"
+  },
+  "s15_draft": {
+    "status": "implemented_static_pass_browser_in_progress",
+    "base": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6",
+    "source": "8ef04e25db2bcb80b6ba2660657e87e7d8310276",
+    "branch": "chatgpt/s15-data-driven-draft",
+    "files": 10,
+    "static_run": 48580483003,
+    "static": "88/88",
+    "expanded": "97/97",
+    "qa_sha": "22d877cf86e5faa88418c7182800038ed14a7dd9",
+    "browser_run": 48580813588,
+    "planned_browser_profiles": 4,
+    "browser_status": "in_progress",
+    "draft_slides": 15,
+    "published_slides": 14
   }
 }
