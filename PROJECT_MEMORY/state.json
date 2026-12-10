@@ -25,12 +25,13 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "SUPERVISION_FIVE_SECOND_HOLD",
-    "status": "candidate_created"
+    "id": "SUPERVISION_FIVE_SECOND_QA",
+    "status": "workflow_committed",
+    "run": 48509854931
   },
   "next_candidate": {
-    "id": "SUPERVISION_FIVE_SECOND_QA",
-    "status": "authorized"
+    "id": "SUPERVISION_FIVE_SECOND_QA_RESULT",
+    "status": "pending"
   },
   "open_browser_qa": [
     {
@@ -1692,7 +1693,15 @@
       },
       "expected_static": 79,
       "candidate": "32835e658f0403e8d0324644edefae17fd802f68",
-      "files": 2
+      "files": 2,
+      "qa": {
+        "branch": "qa/supervision-five-second-hold",
+        "sha": "661a7c6ad050ae6e3ba3f15313e91f246d06dc85",
+        "run": 48509854931,
+        "status": "in_progress",
+        "expected_static": 79,
+        "expected_profiles": 6
+      }
     }
   }
 }

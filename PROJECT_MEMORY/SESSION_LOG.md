@@ -599,3 +599,6 @@ User very happy with latest published wide portrait result; accepts current visu
 
 
 Isolated final supervision hold candidate 32835e658f0403e8d0324644edefae17fd802f68 created, 1 ahead/0 behind 0c5f111; exactly supervisionTiming.ts and test-supervision.cjs changed. Shifted clear/decompose/distribute/team/scan by -1500 logical ms at 1.5x, staticHold -1000ms; unchanged entry 2.5s, handoff 1.6s, intended readable hold 5s and total 9.1s. No crop, CSS, portrait, global motion or other slide change. Next QA reuses six profiles with adjusted timing assertions, 79 tests expected and exact asset hash checks. Candidate not yet merged/published. Codex sprint independent from this patch.
+
+
+Independent five-second supervision QA launched, read-only branch qa/supervision-five-second-hold at 661a7c6ad050ae6e3ba3f15313e91f246d06dc85, exact candidate 32835e6, 79 tests, six browser profiles, unchanged portrait hashes and crop/geometry checks, measured 5s readable hold and 9.1s animated release. Run 48509854931 in_progress. No integration/publication yet. Codex priority sprint prompt prepared separately; user must start it in Codex, no direct delegation executed.
