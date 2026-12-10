@@ -24,7 +24,8 @@
 .api-model-core svg { width:8cqw; height:auto; max-height:55%; color:#8fe3e9; }
 .api-links { height:84%; display:grid; grid-template-rows:1fr 1fr; align-items:center; gap:1.15cqw; min-width:0; padding-top:1.35cqw; box-sizing:border-box; }
 .api-rail { display:grid; gap:.42cqw; justify-items:center; min-width:0; color:#bce8f0; font:700 max(8px,.95cqw)/1.15 Arial,sans-serif; text-align:center; }
-.api-line { position:relative; width:100%; height:2px; background:#64b6c9; }
+/* Reserve space for the rotated arrowheads and the moving pulse at both endpoints. */
+.api-line { position:relative; width:calc(100% - 1.4cqw); height:2px; background:#64b6c9; }
 .api-line::after { content:""; position:absolute; right:0; top:50%; width:.48cqw; height:.48cqw; border-top:2px solid #8ce5ec; border-right:2px solid #8ce5ec; transform:translateY(-50%) rotate(45deg); }
 .api-reverse { color:#9cdbce; }
 .api-reverse .api-line { background:#67b6a9; }
