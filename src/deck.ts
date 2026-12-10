@@ -18,6 +18,7 @@ export const slides = [
   { id: 'confusion', title: 'Confusion Matrix', transition: 'reorganize' },
   { id: 'importance', title: 'Feature Importance', transition: 'distribute' },
   { id: 'integration', title: 'Model Integration', transition: 'gather' },
+  { id: 'api', title: 'API Integration', transition: 'reorganize' },
 ] as const;
 
 export type Member = {
