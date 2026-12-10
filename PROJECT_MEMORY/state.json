@@ -22,7 +22,7 @@
     }
   },
   "planned_slides": 24,
-  "implemented_slides": 19,
+  "implemented_slides": 20,
   "current_phase": "E",
   "last_task": {
     "id": "SUPERVISION_REPLAY_PREVIEW_VERIFY",
@@ -59,11 +59,11 @@
   },
   "next_candidate": {
     "id": "S22_INTEGRATION",
-    "status": "publication_ci_in_progress",
+    "status": "publication_blocked_s22_frame_overflow",
     "source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
     "hosting_sha": "dea0eb79b443fa8935b685cc5a4d563370ec17f0",
     "run": 48669015995,
-    "then": "inspect actual CI, deployment and live verification before S23 discussion"
+    "then": "diagnose and repair frame overflow, strict full QA, isolated deploy/live verify before S23"
   },
   "open_browser_qa": [
     {
@@ -1948,7 +1948,7 @@
     "next_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
     "next_hosting_sha": "dea0eb79b443fa8935b685cc5a4d563370ec17f0",
     "next_run": 48669015995,
-    "next_status": "s22_integration_publication_in_progress",
+    "next_status": "s22_integration_qa_failed_not_deployed",
     "release": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/tag/evidence-s19-api-977a702dea22-48646679778-1",
     "qa_sha256": "5061d1f925e37cbc516aa3ab80fbcb8c694e01357875620891940c45b44f096e",
     "live_sha256": "3f727149158298e9c670c84ccb1b6f7393038d9383c98ac27abb377ad43c854d"
@@ -2405,5 +2405,26 @@
     "scientific_evidence": "rebuilt pending",
     "deployment": "outside_authorized_scope",
     "report": "PROJECT_MEMORY/S22_IMPLEMENTATION_REPORT.md"
+  },
+  "s22_integration": {
+    "status": "browser_failed_publication_skipped",
+    "source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
+    "hosting_sha": "dea0eb79b443fa8935b685cc5a4d563370ec17f0",
+    "run": 48669015995,
+    "static": {
+      "required": "104/104",
+      "expanded": "113/113",
+      "integration": "4/4"
+    },
+    "browser": {
+      "s15_s17": "4/4",
+      "s18": "4/4",
+      "s19": "4/4",
+      "s22": "0/4"
+    },
+    "failure": "frame scroll overflow; root cause pending",
+    "artifact": 16467382098,
+    "last_verified_live_slide": 19,
+    "implemented_candidate_slides": 20
   }
 }
