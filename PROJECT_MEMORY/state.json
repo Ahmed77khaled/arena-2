@@ -26,38 +26,34 @@
   "current_phase": "E",
   "last_task": {
     "id": "SUPERVISION_REPLAY_INDEPENDENT_CI",
-    "status": "in_progress_partial_pass",
+    "status": "success_evidence_reviewed",
     "run": 48572385071,
     "qa_sha": "eb3c645a3c17341e72ac0c5b8a14374e9938a5db",
     "source_sha": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6",
-    "partial": {
-      "static": "83/83",
-      "expanded": "92/92",
-      "centering": "success",
-      "reduced_profiles": "2/2",
-      "numbered_cases": "28/28",
-      "reduced_blank_samples": 0,
-      "reduced_replay_readiness_ms": [
-        11.4,
-        12.6
-      ],
-      "reduced_hold_ms": [
-        4990.4,
-        5000.7
-      ],
-      "normal_profiles_pending": 8,
-      "artifact_id": 16417063372,
-      "artifact_sha256": "90a220622cdfd48d578cd795c7cac55107e9a81c56c597244d1a1e26e8bab5d7",
-      "visual_observation": "one earliest cinematic screenshot retains outgoing opening title briefly; readable frame clear"
-    }
+    "static": "83/83",
+    "expanded": "92/92",
+    "desktop_profiles": "10/10",
+    "numbered_cases": "140/140",
+    "blank_observations": 0,
+    "reduced_replay_readiness_ms": [
+      11.4,
+      12.6
+    ],
+    "artifact_id": 16419375047,
+    "artifact_sha256": "ad0a686c8400acadaaa878befdfa537ee2d55ce620bb7741a8b62caba402e588",
+    "inventory_verified": 391,
+    "replay_screenshots_reviewed": 20,
+    "visual_observation": "transient outgoing title behind reduced cinematic portraits, absent in readable frame; normal earliest diagnostics include outgoing opening before portraits visible",
+    "physical_hardware": "untested"
   },
   "next_candidate": {
-    "id": "SUPERVISION_REPLAY_CI_EVIDENCE_REVIEW",
+    "id": "SUPERVISION_REPLAY_GUARDED_INTEGRATION",
     "status": "pending",
-    "expected_required": 83,
-    "expected_expanded": 92,
-    "expected_desktop_profiles": 10,
-    "expected_numbered_cases": 140
+    "base": "32835e658f0403e8d0324644edefae17fd802f68",
+    "target": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6",
+    "ahead": 2,
+    "behind": 0,
+    "files": 9
   },
   "open_browser_qa": [
     {
@@ -1185,7 +1181,7 @@
       "priority": "laptop_desktop_projector",
       "mobile_touch_footer": "known_deferred_nonblocking",
       "physical_hardware": "untested",
-      "desktop_independent_combined_qa": "pending"
+      "desktop_independent_combined_qa": "success_evidence_reviewed"
     }
   },
   "visual_polish_D48": {
