@@ -55,3 +55,8 @@
   .sup-units,.sup-light { display:none; }
   .frame[data-supervision="active"] .shield-wrap,.frame[data-supervision="active"] .focus-veil,.frame[data-supervision="active"] .network-mesh { transition:none; }
 }
+
+/* Keep intrinsic portrait sizes from expanding the desktop card row. */
+@media (min-width:951px) {
+  .sup-card { min-height:0; }
+}
