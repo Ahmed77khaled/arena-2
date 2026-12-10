@@ -58,10 +58,10 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S19_CODEX_REPAIR_REVIEW",
-    "status": "exact_candidate_verified",
+    "id": "S19_ISOLATED_PREVIEW",
+    "status": "approval_pending",
     "source": "977a702dea222f2b221b103e75ff5e26de3fb15e",
-    "then": "coordinator reviews the exact commit and archived evidence before any separately approved preview change"
+    "then": "isolated draft deployment, live QA and user visual review"
   },
   "open_browser_qa": [
     {
@@ -2206,11 +2206,16 @@
       }
     },
     "coordinator_review": {
-      "status": "source_diff_ci_logs_report_metadata_checked_zip_review_pending",
+      "status": "candidate_evidence_reviewed_preview_approval_pending",
       "source": "977a702dea222f2b221b103e75ff5e26de3fb15e",
       "run": 48641898737,
+      "artifact": 16453273938,
+      "archive_sha256": "2b65bed7c00ad1db34aae5c477977d9f1097fe6f08c27a6158a6f1ec06b4f453",
+      "crc": "pass",
+      "entries": 105,
+      "screenshots_contact_sheet_reviewed": 14,
       "physical_projector": "pending",
-      "deployment": "not_authorized_in_planning_turn"
+      "deployment": "not_yet_authorized"
     }
   },
   "final_chapter_planning": {
@@ -2223,10 +2228,12 @@
       "S24 Conclusion"
     ],
     "active_discussion": "S20",
-    "concept": "actual external dashboard + cinematic reveal + guided focus recommended; not approved",
+    "concept": "Cyber Portal reveal + intentional launch of real dashboard; proposed only",
     "brief": "PROJECT_MEMORY/S20_SCENARIOS.md",
     "implementation_authorized": false,
     "dashboard_source": "teammate external dashboard, actual UI pending",
-    "csv_upload_in_s20": false
+    "csv_upload_in_s20": false,
+    "external_url": "pending",
+    "demo_fallback": "verified local recording proposed"
   }
 }
