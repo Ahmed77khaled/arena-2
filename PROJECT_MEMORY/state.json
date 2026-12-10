@@ -58,11 +58,11 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S17_HYBRID_BC_IMPLEMENTATION",
-    "status": "authorized",
-    "base": "407538d16bf9f5204ab9e93f41c791c5e5aed67b",
-    "protocol": "PROJECT_MEMORY/SCENARIO_FIRST_DESIGN_PROTOCOL.md",
-    "then": "QA and user live review only; no S18 implementation"
+    "id": "S17_HYBRID_LIVE_QA_REVIEW",
+    "status": "in_progress",
+    "source": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
+    "run": 48598413706,
+    "then": "user visual feedback/acceptance; S18 scenario discussion only"
   },
   "open_browser_qa": [
     {
@@ -1867,8 +1867,8 @@
     "manifest_path": "src/shared/data/projectResults.ts",
     "manifest_status": "pending_no_current_results",
     "migration_scope": "S15 comparison, S16 confusion, S17 importance; reconcile all S01–24 on new ML repo",
-    "draft_branch": "chatgpt/s17-data-driven-draft",
-    "draft_sha": "407538d16bf9f5204ab9e93f41c791c5e5aed67b",
+    "draft_branch": "chatgpt/s17-hybrid-bc",
+    "draft_sha": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
     "model_research": "teammate shortlist requested; no new model selected; current three IDs provisional"
   },
   "s15_draft": {
@@ -1924,18 +1924,18 @@
   "draft_preview": {
     "repository": "Ahmed77khaled/arena-2-draft-preview",
     "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/",
-    "source": "cf4852d8cf1b3c264888224ac0c10636132137cd",
-    "hosting_sha": "81afc4c8d76e9b00855206f5e8ed0b93f0ec5256",
-    "run": 48591844000,
-    "qa_artifact": 16425449908,
-    "live_artifact": 16426314064,
-    "status": "ci_live_pass_coordinator_http_unavailable",
-    "last_slide": 16,
+    "source": "407538d16bf9f5204ab9e93f41c791c5e5aed67b",
+    "hosting_sha": "d8fea203b2410e26c1a344aa171ea4f3e9c59cab",
+    "run": 48596624353,
+    "qa_artifact": 16428792840,
+    "live_artifact": 16429812854,
+    "status": "prior_exploration_ci_success_not_design_accepted",
+    "last_slide": 17,
     "user_accepted": "S15/S16 provisional design only",
-    "next_source": "407538d16bf9f5204ab9e93f41c791c5e5aed67b",
-    "next_hosting_sha": "d8fea203b2410e26c1a344aa171ea4f3e9c59cab",
-    "next_run": 48596624353,
-    "next_status": "success_prior_exploration_not_design_accepted"
+    "next_source": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
+    "next_hosting_sha": "815ddc8b44571b6f01e9f06c213a35d775b91f63",
+    "next_run": 48598413706,
+    "next_status": "in_progress"
   },
   "s17_draft": {
     "status": "static_browser_pass_draft_hosting_in_progress",
@@ -1957,7 +1957,16 @@
     "published_slides": 14,
     "design_approval": "hybrid_B_C_explicitly_approved",
     "scenario_review": "approved_for_implementation",
-    "prior_exploration_sha": "407538d16bf9f5204ab9e93f41c791c5e5aed67b"
+    "prior_exploration_sha": "407538d16bf9f5204ab9e93f41c791c5e5aed67b",
+    "hybrid_source": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
+    "hybrid_branch": "chatgpt/s17-hybrid-bc",
+    "hybrid_files": 4,
+    "hybrid_static_run": 48598294626,
+    "hybrid_static": "97/97",
+    "hybrid_expanded": "106/106",
+    "hybrid_browser_run": 48598413706,
+    "hybrid_status": "static_pass_hosting_qa_in_progress",
+    "user_visual_accepted": false
   },
   "scenario_first": {
     "decision": "D-53",
