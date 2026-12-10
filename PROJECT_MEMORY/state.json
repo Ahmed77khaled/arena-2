@@ -800,7 +800,7 @@
       "scope": "S14 mobile role/footer clearance + local browser visual QA"
     },
     "priority_sprint": {
-      "status": "candidate_verified_runtime_reported_touch_blocker_evidence_pending",
+      "status": "candidate_verified_desktop_evidence_pending_mobile_limitation_deferred",
       "base": "0c5f111633475962c7cb7697ea404980357820e7",
       "branch": "codex/e4-b-centering-qa",
       "prompt": "PROJECT_MEMORY/CODEX_E4_B_FINAL_14_SPRINT.md",
@@ -822,7 +822,7 @@
       },
       "evidence_sha256": "f8f00140b3b4662d74eb918c7c05c5c24a1d7697a61f4ad5064c95a2ccc2cd4d",
       "evidence_status": "local_files_not_received",
-      "followup": "recommended_pending_user_authorization"
+      "followup": "mobile_touch_fix_deferred_by_user_nonblocking"
     }
   },
   "documentation_gate": {
@@ -1103,7 +1103,13 @@
     "arena_is_active_blocker": false,
     "final_selection": "user_only",
     "main_merge_authorized": false,
-    "s15_authorized": false
+    "s15_authorized": false,
+    "presentation_acceptance": {
+      "priority": "laptop_desktop_projector",
+      "mobile_touch_footer": "known_deferred_nonblocking",
+      "physical_hardware": "untested",
+      "desktop_independent_combined_qa": "pending"
+    }
   },
   "visual_polish_D48": {
     "status": "integrated_ci_deployed_live_verification_pending",
