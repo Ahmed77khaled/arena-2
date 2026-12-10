@@ -575,3 +575,6 @@ Independent wide/hold QA launched on read-only qa/supervision-wide-hold at 01006
 
 
 Wide/hold QA run 48505912385 completed failure solely at count guard: both portrait hashes OK, build and all 79 tests passed, zero failures; expected count was 78. Browser skipped. Artifact 16384120909 SHA256 7103a78e482672e623518c9baff8fdf6e26d7125696c3b842892412ec89a1c78. User requests latest publication status/continuation. Correct expected count only (78→79), no test removed and no source changes; rerun same candidate and six browser profiles. Published root still 4d14e81; do not claim latest is published until pass and scoped publication. No canonical/main/Arena/preview changes yet.
+
+
+Wide/hold independent QA retry committed 507d275c2a73d6577bae836c1a6c09f460b5d18f; exact workflow readback, only pass-count guard 78→79. Same candidate 0c5f111, same six profiles and original portrait bytes. Run 48506730939 in_progress. Latest published root remains 4d14e81 until corrected browser evidence passes and publication succeeds.

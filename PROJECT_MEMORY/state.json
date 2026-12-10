@@ -25,13 +25,13 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "SUPERVISION_WIDE_HOLD_QA",
-    "status": "count_guard_retry_authorized",
-    "run": 48505912385
+    "id": "SUPERVISION_WIDE_HOLD_QA_RETRY",
+    "status": "workflow_committed",
+    "run": 48506730939
   },
   "next_candidate": {
-    "id": "SUPERVISION_WIDE_HOLD_QA_RETRY",
-    "status": "authorized"
+    "id": "SUPERVISION_WIDE_HOLD_QA_RESULT",
+    "status": "pending"
   },
   "open_browser_qa": [
     {
@@ -1583,6 +1583,13 @@
         "guard": "expected 78 vs actual 79",
         "browser": "skipped",
         "artifact": 16384120909
+      },
+      "qa_retry": {
+        "sha": "507d275c2a73d6577bae836c1a6c09f460b5d18f",
+        "run": 48506730939,
+        "status": "in_progress",
+        "expected_static": 79,
+        "expected_profiles": 6
       }
     }
   }
