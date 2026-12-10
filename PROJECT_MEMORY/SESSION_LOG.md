@@ -832,3 +832,7 @@ Independent five-second supervision QA launched, read-only branch qa/supervision
 ## S19 rail diagnostic execution authorized
 
 2026-12-10 — User authorized executing S19_CODEX_RAIL_DIAGNOSTIC.md. Isolated candidate branch codex/s19-rail-overflow starts from bee7dcf1f0b2663b16677e383ccdbc14dcb9031e; the exact QA runner starts at 0abe9e4a33ee5ee656620a4ed39d5e3931710f96 in arena-2-draft-preview. First reproduce strict overflow and measure Chromium boxes, computed styles and painted frames. Repair only the S19 source if supported by those measurements, preserve all tests and pending scientific evidence, and verify the exact candidate and downloadable archive. No source changes, publication, merge or S20 at this checkpoint.
+
+## S19 rail overflow reproduced in Chromium
+
+2026-12-10 — The unchanged S19 runner on exact bee7dcf reproduced strict rail overflow in all four desktop profiles and recorded zero browser errors. On 1440×810 Projector the request rail measured 161×24 client and 161×29 scroll. Chromium's actual ::after border quad ended 5.30 CSS px below that rail, the centered pulse ended 3.45 CSS px below it even at zero opacity, and removing both in an isolated browser probe cleared overflow. Disabling only the arrowhead left 3 px of scroll excess. The previous width adjustment addresses the horizontal axis. Baseline pulse and final PNGs show the intended unclipped flow. Repair plan is symmetric vertical room in the rail grid, preserving the centered painted positions and existing endpoint reserve. Source remains at baseline at this checkpoint.
