@@ -25,12 +25,13 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "E4B_DESKTOP_COMBINED_HANDOFF",
-    "status": "received_partially_independently_verified_codex_paused"
+    "id": "E4B_ARCHIVE_REVIEW_AND_REPAIR_SCOPE",
+    "status": "verified_scope_authorized"
   },
   "next_candidate": {
-    "id": "E4B_DESKTOP_INDEPENDENT_REVIEW",
-    "status": "pending_reduced_replay_diagnosis_no_integration"
+    "id": "SUPERVISION_REPLAY_IMAGE_REUSE",
+    "status": "authorized_pending",
+    "base": "eb8bfe145f438ad5c354c680c26ef7cefd6f7bf9"
   },
   "open_browser_qa": [
     {
@@ -850,7 +851,7 @@
         "bytes": 161214068,
         "sha256": "c24443d68ed0d23889c61d2f7fbc2aee483c021b765184691f52b0c1336adf4d",
         "expiry": "2027-01-09T10:47:00Z",
-        "status": "metadata_verified_not_full_download"
+        "status": "downloaded_hash_crc_marker_and_deck_json_verified"
       },
       "reduced_artifact": {
         "id": 16395052732,
