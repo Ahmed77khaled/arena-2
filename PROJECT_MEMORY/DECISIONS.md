@@ -99,3 +99,5 @@ Historical meeting discussion and user preferences were summarized, not copied v
 | D-49 | S12 same-level cards; S09 tiny left shift with shared center; S05 fit-content takeaway. | User requested; isolated candidate and QA before integration. |
 
 | D-50 | Laptop/desktop presentation is the priority. Defer inherited mobile touch-footer collision as documented non-blocking limitation; prioritize desktop/projector QA and preserve approved layout/timing. | User explicitly directed; no mobile fix requested, hardware QA remains open. |
+
+| D-51 | Codex uses unique isolated task branches and agent-managed online evidence: separate evidence branch, downloadable GitHub Actions artifacts, durable sanitized archive if permitted; user does not relay files. Preserve privacy and report retention/access blockers. | User explicitly requested; next desktop integration prompt prepared. |

@@ -29,8 +29,8 @@
     "status": "verified"
   },
   "next_candidate": {
-    "id": "SUPERVISION_FIVE_SECOND_PUBLICATION",
-    "status": "authorized_pending"
+    "id": "E4B_DESKTOP_COMBINED_CANDIDATE_QA",
+    "status": "prompt_prepared_evidence_online_handoff"
   },
   "open_browser_qa": [
     {
@@ -800,7 +800,7 @@
       "scope": "S14 mobile role/footer clearance + local browser visual QA"
     },
     "priority_sprint": {
-      "status": "candidate_verified_desktop_evidence_pending_mobile_limitation_deferred",
+      "status": "evidence_received_reviewed_combined_qa_pending",
       "base": "0c5f111633475962c7cb7697ea404980357820e7",
       "branch": "codex/e4-b-centering-qa",
       "prompt": "PROJECT_MEMORY/CODEX_E4_B_FINAL_14_SPRINT.md",
@@ -821,8 +821,26 @@
         "legacy_scripts_blocked": 4
       },
       "evidence_sha256": "f8f00140b3b4662d74eb918c7c05c5c24a1d7697a61f4ad5064c95a2ccc2cd4d",
-      "evidence_status": "local_files_not_received",
-      "followup": "mobile_touch_fix_deferred_by_user_nonblocking"
+      "evidence_status": "zip_sha_crc_verified_raw_results_and_desktop_contact_sheets_reviewed",
+      "followup": "mobile_touch_fix_deferred_by_user_nonblocking",
+      "evidence_bytes": 49845508,
+      "evidence_entries": 248,
+      "pngs": 186,
+      "desktop_functional_cases": "42/42",
+      "desktop_reduced_replay_observation": "one blank frame at 9.5ms, both readable at 26.2ms; screenshot blank; verify combined candidate",
+      "storyboard_status": "reviewed_proposal_not_approved"
+    },
+    "online_handoff": {
+      "decision": "D-51",
+      "status": "user_authorized_protocol_prompt_prepared",
+      "source_branch_pattern": "codex/<task>",
+      "evidence_branch": "codex/qa-evidence",
+      "heavy_artifacts": "GitHub Actions artifacts; durable public-safe evidence-only archive if allowed; no private data",
+      "prompt": "PROJECT_MEMORY/CODEX_DESKTOP_INTEGRATION_ONLINE_HANDOFF.md",
+      "next_candidate_branch": "codex/e4-b-desktop-integration",
+      "base": "32835e658f0403e8d0324644edefae17fd802f68",
+      "cherry_pick": "d07735f7036152d0dd7c9596465f64044954e8e8",
+      "status_detail": "not_started_no_combined_commit"
     }
   },
   "documentation_gate": {

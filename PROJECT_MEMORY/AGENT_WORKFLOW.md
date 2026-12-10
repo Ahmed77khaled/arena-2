@@ -50,3 +50,8 @@ Maintain WORKSTREAMS.md as the short actionable index, reconcile README/current-
 ## Active workstream override (D-47)
 
 D-47 — Active development focus: user raised the option of discontinuing parallel Arena work and delegated the choice of focus. Freeze Arena Refined as a reversible, non-destructive archival/reference variant; ChatGPT is the only active presentation development track. No more Arena correction prompts, code, QA or deployments unless user explicitly reopens that track. Keep its canonical, candidate, preview and evidence intact; no merge, deletion, production main change or final presentation acceptance inferred. This supersedes dual-variant execution/acceptance dependencies only for active work; S15 still needs user authorization.
+
+
+## D-51 online-only agent handoff
+
+Codex must use a unique isolated source branch per substantial task, push exact tested SHA, and maintain a separate evidence branch with small reports, reproducible runners, manifest and proposed content. Heavy evidence uses downloadable GitHub Actions artifacts with IDs, SHA256, size and expiry, plus durable sanitized evidence-only archive where permissions and workflows allow. No private material in public repo, large ZIPs in source history, force push, production merge/deploy or local-only handoffs. Agent performs uploads; user does not relay files. Coordinator independently retrieves evidence and verifies exact candidate. See CODEX_DESKTOP_INTEGRATION_ONLINE_HANDOFF.md.
