@@ -1,3 +1,7 @@
+## Wider portraits and hold publication launched
+
+Wide/hold scoped preview publication workflow committed at preview main c84ac686ccfeb88e9e99fc1d2bb2e68384464f3f (blob 907a4e4bf89c050655797e30408155064eeece45), readback exact. Only seven lines changed: active SHA twice, baseline artifact/digest, prior root, expected 79 tests and verified baseline count 33. All frozen 21 files and built portrait hash gates retained. Run 48508183134 in_progress. No final deployment claim until CI succeeds; source main and Arena unchanged.
+
 ## Wide hold publication baseline verified
 
 Wide/hold publication baseline verified read-only: Pages artifact 16350919754 downloaded actual 1600115 bytes SHA256 c8c7b4c247f526d15789f603e1e883dbe11d3d677a876fe982f82ed447f2c072, CRC clean, safe tar regular-file inventory 33 (12 active root, 21 frozen); all five source markers match, prior root 4d14e81. Available, expires 2026-12-11T00:50:07Z. Scoped workflow update: pin 0c5f111, previous artifact/digest/root, observed 79 static tests, prior inventory gate 33 (two new WebPs were added in last deployment), keep frozen 21 and built portrait hash checks intact. No inactive rebuild. No publication yet.
