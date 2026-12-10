@@ -59,7 +59,7 @@
   },
   "next_candidate": {
     "id": "S19_QA",
-    "status": "in_progress",
+    "status": "browser_in_progress",
     "source": "3bba61bfe4be2c14cff284ab80c857d1afc29b64",
     "run": 48634585385,
     "then": "verify build and browser evidence before any S19 preview; no S20"
@@ -2112,7 +2112,7 @@
     ]
   },
   "s19_draft": {
-    "status": "qa_in_progress",
+    "status": "build_static_pass_browser_in_progress",
     "concept": "A+C request/inference/response",
     "base": "8fd833648a06aa7c4a7467376e62469dfc7c0748",
     "implementation_evidence": "pending",
@@ -2123,6 +2123,10 @@
     "expected_expanded": 113,
     "qa_branch": "qa/s19-api-journey",
     "qa_sha": "7a28cfa68d1f81ee563f43eb172593e750106493",
-    "qa_run": 48634585385
+    "qa_run": 48634585385,
+    "static": "104/104",
+    "expanded": "113/113",
+    "diff_gate": "success",
+    "build": "success"
   }
 }

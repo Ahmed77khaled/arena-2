@@ -1,5 +1,9 @@
 # X-IDS | Active workstreams — 2026-12-09
 
+## Latest checkpoint (supersedes historical table below)
+
+2026-12-10 — S19 QA run 48634585385: exact 12-file source diff gate and build/static regression step completed SUCCESS; required 104/104 and expanded 113/113 are enforced by the successful static.sh gate. Real Chromium suites still in progress at check, visual evidence not yet available. No code edits, no deployment, no S20. User requests continued work and continuous documentation. Next inspect completed QA logs/artifacts, correct defects if necessary within approved S19 scope, then isolated draft review only after successful verification and S18 visual review; discuss S20 separately after S19 review. S18 hinge remains live and technically verified, user personal review pending. Rebuilt ML repository/evidence still needed for final scientific reconciliation, not a blocker for design drafts.
+
 | Workstream | Verified state | Next allowed task | Gate |
 |---|---|---|---|
 | Presentation ChatGPT — active | 14/24; working ref integrated 7e1f8ca; live fb0f51b pending publication; E4-A local 24/24 reviewed and independent 70/70 + S14 6/6 | Scoped preview publication review and verification, then visual review | No S15 before user approval; no main changes |
