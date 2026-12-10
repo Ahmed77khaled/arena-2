@@ -2223,8 +2223,10 @@
       "S24 Conclusion"
     ],
     "active_discussion": "S20",
-    "concept": "A+B recommended, not approved",
+    "concept": "actual external dashboard + cinematic reveal + guided focus recommended; not approved",
     "brief": "PROJECT_MEMORY/S20_SCENARIOS.md",
-    "implementation_authorized": false
+    "implementation_authorized": false,
+    "dashboard_source": "teammate external dashboard, actual UI pending",
+    "csv_upload_in_s20": false
   }
 }

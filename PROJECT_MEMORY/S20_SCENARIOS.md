@@ -19,3 +19,14 @@ Recommendation: A+B. One large simplified dashboard throughout; short sequential
 
 ## Gates
 Planning only approved by user. S20 design choice, S19 coordinator evidence review and isolated live/visual acceptance remain open before S20 implementation. No source changes, deployment, Codex S20 delegation, dashboard implementation, or S21 design approval inferred.
+
+
+## Revision — external dashboard clarification (supersedes CSV-focused scenarios above)
+
+The user confirms the intended showcase is the separate dashboard a teammate is developing. The previous CSV-centered proposal was based on historical source, not the intended new presentation. Do not show CSV Upload in S20. The external dashboard's actual input mechanism and features remain unverified.
+
+- A: use the teammate's actual interface as the focal point (prefer verified screenshot or faithful recreation of actual visible layout; no invented metrics). Strong authenticity, but dependent on UI handoff.
+- B: create a second dashboard visualization from the existing design reference. Flexible and polished, but duplicates teammate work and can diverge from the real product; not recommended as final view.
+- C: combine the real interface with presentation-only cinematic choreography. Carry a generic prediction/response cue from S19, reveal the actual dashboard as a large single focal point, sequentially highlight only 2–3 confirmed regions, and settle on the full view. Presentation explains rather than simulates the product. Recommended hybrid of real-dashboard reuse, guided focus and narrative handoff.
+
+Proposed takeaway: “See the threat. Understand the traffic.” Wording and exact regions subject to actual UI evidence and user approval. S21 proposed as separate external demo, with verified recording/screenshots fallback, not an automatic live navigation or integration. No implementation or S21 decision in this turn. Preserve the original D-44 brief as historical reference, do not rewrite the teammate's contract from this clarification.
