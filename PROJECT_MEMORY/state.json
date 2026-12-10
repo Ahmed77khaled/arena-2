@@ -58,11 +58,10 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S18_HINGE_QA",
-    "status": "in_progress",
+    "id": "S18_HINGE_PREVIEW",
+    "status": "qa_pass_preview_next",
     "source": "8fd833648a06aa7c4a7467376e62469dfc7c0748",
-    "run": 48632216531,
-    "then": "verify completed logs and evidence before isolated preview; no S19"
+    "then": "isolated draft only; user review; S19 concept approval"
   },
   "open_browser_qa": [
     {
@@ -2073,7 +2072,7 @@
     "authorized_exception": "isolated draft hosting QA and deployment of exact S18 clarity candidate only"
   },
   "s18_hinge": {
-    "status": "qa_in_progress",
+    "status": "qa_pass_preview_next",
     "base": "006bf3525469d1ae1df2e28fe721236cf732aa14",
     "hold_real_ms": 1000,
     "open_real_ms": 1500,
@@ -2083,6 +2082,20 @@
     "files": 3,
     "qa_branch": "qa/s18-hinge-refinement",
     "qa_sha": "4c12cbab707a3b518ba21ee35b6f463c8c95ed66",
-    "qa_run": 48632216531
+    "qa_run": 48632216531,
+    "qa_conclusion": "success",
+    "qa_artifact": 16450921066,
+    "static": "101/101",
+    "expanded": "110/110",
+    "browser": "4/4 each suite",
+    "hold_ms": [
+      1000.7,
+      1020.7
+    ],
+    "travel_ms": [
+      1481.5,
+      1512.9
+    ],
+    "native_pixels": true
   }
 }
