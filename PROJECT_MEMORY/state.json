@@ -25,12 +25,12 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "SUPERVISION_FIVE_SECOND_INTEGRATION",
-    "status": "verified"
+    "id": "E4B_DESKTOP_COMBINED_HANDOFF",
+    "status": "received_partially_independently_verified_codex_paused"
   },
   "next_candidate": {
-    "id": "E4B_DESKTOP_COMBINED_CANDIDATE_QA",
-    "status": "prompt_prepared_evidence_online_handoff"
+    "id": "E4B_DESKTOP_INDEPENDENT_REVIEW",
+    "status": "pending_reduced_replay_diagnosis_no_integration"
   },
   "open_browser_qa": [
     {
@@ -832,7 +832,7 @@
     },
     "online_handoff": {
       "decision": "D-51",
-      "status": "user_authorized_protocol_prompt_prepared",
+      "status": "online_handoff_verified_durable_draft_incomplete_codex_paused",
       "source_branch_pattern": "codex/<task>",
       "evidence_branch": "codex/qa-evidence",
       "heavy_artifacts": "GitHub Actions artifacts; durable public-safe evidence-only archive if allowed; no private data",
@@ -840,7 +840,39 @@
       "next_candidate_branch": "codex/e4-b-desktop-integration",
       "base": "32835e658f0403e8d0324644edefae17fd802f68",
       "cherry_pick": "d07735f7036152d0dd7c9596465f64044954e8e8",
-      "status_detail": "not_started_no_combined_commit"
+      "status_detail": "not_started_no_combined_commit",
+      "candidate": "eb8bfe145f438ad5c354c680c26ef7cefd6f7bf9",
+      "evidence_ref": "f09750d6fde240b0deb94b06d57a4831552e5faa",
+      "qa_sha": "30d8b6009be58e776cbea9f6ebdb7a64f63e0b22",
+      "run": 48527332598,
+      "artifact": {
+        "id": 16396477688,
+        "bytes": 161214068,
+        "sha256": "c24443d68ed0d23889c61d2f7fbc2aee483c021b765184691f52b0c1336adf4d",
+        "expiry": "2027-01-09T10:47:00Z",
+        "status": "metadata_verified_not_full_download"
+      },
+      "reduced_artifact": {
+        "id": 16395052732,
+        "sha256": "0fd0aca8c47cf7ea489fbcba5fbc5f08d285bd7458a3801086315c42a4520494",
+        "entries": 56,
+        "status": "downloaded_hash_crc_marker_and_four_replay_screenshots_verified"
+      },
+      "release": {
+        "id": 476550144,
+        "draft": true,
+        "ci_archive_uploaded": true,
+        "other_archives_incomplete": true
+      },
+      "qa": {
+        "required": 81,
+        "expanded": 90,
+        "ci_profiles": "10/10",
+        "local_profiles": "9/10",
+        "numbered_cases_each": "140/140",
+        "reduced_replay_gate": "local threshold miss 35.1/35.3ms; one blank sample reproduced CI",
+        "independent_full_rerun": "pending"
+      }
     }
   },
   "documentation_gate": {
