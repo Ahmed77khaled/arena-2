@@ -59,10 +59,9 @@
   },
   "next_candidate": {
     "id": "S22_LIMITATIONS",
-    "status": "verified_isolated_candidate_ready_for_review",
-    "base": "977a702dea222f2b221b103e75ff5e26de3fb15e",
+    "status": "coordinator_reviewed_user_visual_review_pending",
     "source": "8b992360149475192e0236903d49b7546b7bba4b",
-    "then": "coordinator and user review the isolated S22 candidate and evidence before any separately approved next step"
+    "then": "user reviews standalone S22; only then discuss S23, no integration/deployment yet"
   },
   "open_browser_qa": [
     {
@@ -2303,7 +2302,7 @@
     "review": "later separately approved checkpoint"
   },
   "s22_planning": {
-    "status": "isolated_candidate_verified_awaiting_review",
+    "status": "coordinator_reviewed_user_visual_review_pending",
     "brief": "PROJECT_MEMORY/S22_SCENARIOS.md",
     "recommended": "B+C evidence boundary with visual mini-examples",
     "implementation_authorized": true,
@@ -2311,7 +2310,19 @@
     "preview_strategy": "standalone review entry, true 22/24, no changes to current deck or hosting",
     "concept": "B+C",
     "handoff": "PROJECT_MEMORY/S22_CODEX_IMPLEMENTATION.md",
-    "execution": "codex_implemented_and_verified"
+    "execution": "codex_implemented_and_verified",
+    "coordinator_review": {
+      "source": "8b992360149475192e0236903d49b7546b7bba4b",
+      "run": 48661929076,
+      "evidence_artifact": 16464595334,
+      "portable_artifact": 16464375685,
+      "archive_checks": "two ZIPs independently SHA256 and CRC verified; source markers match",
+      "visual": "full-size projector final and 12-image contact sheet reviewed",
+      "footer_min": 26.015625,
+      "portable_runtime": "Codex smoke verified; not independently rerun",
+      "user_review": "pending",
+      "physical_projector": "pending"
+    }
   },
   "s22_review": {
     "status": "exact_candidate_verified_pending_coordinator_review",
