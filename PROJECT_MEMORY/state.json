@@ -25,13 +25,14 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "E4B_ARCHIVE_REVIEW_AND_REPAIR_SCOPE",
-    "status": "verified_scope_authorized"
+    "id": "SUPERVISION_REPLAY_IMAGE_REUSE",
+    "status": "candidate_created_unverified",
+    "sha": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6",
+    "branch": "chatgpt/supervision-replay-readiness"
   },
   "next_candidate": {
-    "id": "SUPERVISION_REPLAY_IMAGE_REUSE",
-    "status": "authorized_pending",
-    "base": "eb8bfe145f438ad5c354c680c26ef7cefd6f7bf9"
+    "id": "SUPERVISION_REPLAY_INDEPENDENT_CI",
+    "status": "authorized_pending"
   },
   "open_browser_qa": [
     {
