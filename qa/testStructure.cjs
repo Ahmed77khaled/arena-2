@@ -8,10 +8,10 @@ const folders = [
   '01-opening', '02-team', '03-introduction', '04-problem',
   '05-objectives', '06-architecture', '07-dataset', '08-preprocessing',
   '09-features', '10-imbalance', '11-ml-approach',
-  '12-decision-tree', '13-random-forest', '14-xgboost', '15-model-comparison', '16-confusion-matrix', '17-feature-importance', '18-model-integration', '19-api-integration',
+  '12-decision-tree', '13-random-forest', '14-xgboost', '15-model-comparison', '16-confusion-matrix', '17-feature-importance', '18-model-integration', '19-api-integration', '22-limitations',
 ];
 
-test('each of the 19 implemented slides owns its component and local CSS', () => {
+test('each of the 20 implemented slides owns its component and local CSS', () => {
   for (const folder of folders) {
     const dir = join(root, 'slides', folder);
     assert.ok(existsSync(dir), `Missing slide folder: ${folder}`);
@@ -23,7 +23,7 @@ test('each of the 19 implemented slides owns its component and local CSS', () =>
       '07-dataset': 'DatasetSlide', '08-preprocessing': 'PreprocessingSlide',
       '09-features': 'FeaturesSlide', '10-imbalance': 'ImbalanceSlide',
       '11-ml-approach': 'MLApproachSlide', '12-decision-tree': 'DecisionTreeSlide',
-      '13-random-forest': 'RandomForestSlide', '14-xgboost': 'XGBoostSlide', '15-model-comparison': 'ModelComparisonSlide', '16-confusion-matrix': 'ConfusionMatrixSlide', '17-feature-importance': 'FeatureImportanceSlide', '18-model-integration': 'ModelIntegrationSlide', '19-api-integration': 'ApiIntegrationSlide',
+      '13-random-forest': 'RandomForestSlide', '14-xgboost': 'XGBoostSlide', '15-model-comparison': 'ModelComparisonSlide', '16-confusion-matrix': 'ConfusionMatrixSlide', '17-feature-importance': 'FeatureImportanceSlide', '18-model-integration': 'ModelIntegrationSlide', '19-api-integration': 'ApiIntegrationSlide', '22-limitations': 'LimitationsSlide',
     }[folder]}.tsx`)), `Missing component: ${folder}`);
   }
 });
@@ -49,7 +49,7 @@ test('slide stylesheet manifest imports every original section in cascade order'
     'shared/styles/featureflow.css', 'slides/09-features/styles.css',
     'slides/10-imbalance/styles.css', 'slides/11-ml-approach/styles.css',
     'slides/12-decision-tree/styles.css', 'slides/13-random-forest/styles.css',
-    'shared/styles/reduced-motion.css', 'shared/styles/mobile.css', 'slides/14-xgboost/styles.css', 'slides/15-model-comparison/styles.css', 'slides/16-confusion-matrix/styles.css', 'slides/17-feature-importance/styles.css', 'slides/18-model-integration/styles.css', 'slides/19-api-integration/styles.css',
+    'shared/styles/reduced-motion.css', 'shared/styles/mobile.css', 'slides/14-xgboost/styles.css', 'slides/15-model-comparison/styles.css', 'slides/16-confusion-matrix/styles.css', 'slides/17-feature-importance/styles.css', 'slides/18-model-integration/styles.css', 'slides/19-api-integration/styles.css', 'slides/22-limitations/styles.css',
   ].map(path => './' + path);
   assert.deepEqual(imports.slice(0, expected.length), expected);
   assert.equal(new Set(imports).size, imports.length, 'CSS imports should not repeat');

@@ -19,7 +19,12 @@ export const slides = [
   { id: 'importance', title: 'Feature Importance', transition: 'distribute' },
   { id: 'integration', title: 'Model Integration', transition: 'gather' },
   { id: 'api', title: 'API Integration', transition: 'reorganize' },
+  { id: 'limitations', title: 'Limitations', transition: 'reorganize', number: 22 },
 ] as const;
+
+// Draft navigation visits built slides only; retain final numbering across gaps.
+export const slideNumbers = slides.map((slide, index) => 'number' in slide ? slide.number : index + 1);
+export function slideNumber(position: number) { return slideNumbers[position]; }
 
 export type Member = {
   id: string;

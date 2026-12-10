@@ -28,6 +28,7 @@ import { ModelComparisonSlide } from "./slides/15-model-comparison/ModelComparis
 import { ConfusionMatrixSlide } from "./slides/16-confusion-matrix/ConfusionMatrixSlide";
 import { FeatureImportanceSlide } from "./slides/17-feature-importance/FeatureImportanceSlide";
 import { ModelIntegrationSlide } from "./slides/18-model-integration/ModelIntegrationSlide";
+import { LimitationsSlide } from "./slides/22-limitations/LimitationsSlide";
 import { ApiIntegrationSlide } from "./slides/19-api-integration/ApiIntegrationSlide";
 import { FeatureFlow } from "./shared/visuals/FeatureFlow";
 import { usePlayback } from "./shared/hooks/usePlayback";
@@ -35,7 +36,7 @@ import { openingAdvance, isOpeningTap } from "./shared/hooks/openingGate";
 import { usePresentation } from "./shared/hooks/usePresentation";
 import { swipeDirection } from "./shared/utils/touchNavigation";
 import { ControlIcon } from "./shared/components/ControlIcon";
-import { plannedSlideCount, slides } from "./deck";
+import { plannedSlideCount, slides, slideNumber, slideNumbers } from "./deck";
 import "./shared/styles/identity.css";
 import "./slides/01-opening/styles.css";
 import "./shared/styles/presentation.css";
@@ -104,9 +105,9 @@ function DeckBar({
           <li
             key={i}
             data-state={
-              i === position
+              i + 1 === slideNumber(position)
                 ? "current"
-                : i < slides.length
+                : slideNumbers.includes(i + 1)
                   ? "built"
                   : "planned"
             }
@@ -114,7 +115,7 @@ function DeckBar({
         ))}
       </ol>
       <time aria-live="polite">
-        <strong>{pad(position + 1)}</strong>{" "}
+        <strong>{pad(slideNumber(position))}</strong>{" "}
         <span>/ {plannedSlideCount}</span>
       </time>
       <button
@@ -267,7 +268,7 @@ function Scene() {
           <div className="edition">
             TECHNICAL PRESENTATION <i />
             <b>
-              {pad(deck.index + 1)}
+              {pad(slideNumber(deck.index))}
               <span className="sr-only"> of {plannedSlideCount}</span>
             </b>
           </div>
@@ -443,6 +444,11 @@ function Scene() {
         <SlideCanvas active={deck.slide.id === "api"} className="api-canvas">
           <ApiIntegrationSlide active={deck.slide.id === "api"} />
           <DeckBar position={18} navigate={deck.navigate} fullscreen={fullscreen} />
+        </SlideCanvas>
+
+        <SlideCanvas active={deck.slide.id === "limitations"} className="limitations-canvas">
+          <LimitationsSlide active={deck.slide.id === "limitations"} />
+          <DeckBar position={19} navigate={deck.navigate} fullscreen={fullscreen} />
         </SlideCanvas>
 
         {supervision && <SupervisionBridge targets={supervision} />}

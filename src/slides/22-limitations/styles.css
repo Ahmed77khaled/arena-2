@@ -215,3 +215,9 @@
     opacity: 1;
   }
 }
+
+/* Integrated draft: preserve the approved standalone title and network treatment
+   against later shared projector rules, without changing earlier slides. */
+.frame .limitations-canvas .lim-title h2 { font-size: 4.75cqw; line-height: 1.15; margin-top: 0.44cqw; color: var(--lim-ink); }
+.frame .limitations-canvas .lim-title .eyebrow { font-size: 0.91cqw; letter-spacing: 0.135em; color: var(--lim-cyan); }
+.frame[data-slide="limitations"][data-display-mode="cinematic"] .network-mesh { opacity: 0.29; }
