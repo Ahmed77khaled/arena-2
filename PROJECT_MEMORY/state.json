@@ -26,11 +26,11 @@
   "current_phase": "E",
   "last_task": {
     "id": "SUPERVISION_PREVIEW_PUBLICATION",
-    "status": "workflow_committed",
+    "status": "ci_deploy_success_live_verification_pending",
     "run": 48443180071
   },
   "next_candidate": {
-    "id": "SUPERVISION_PUBLICATION_RESULT",
+    "id": "SUPERVISION_PREVIEW_LIVE_VERIFY",
     "status": "pending"
   },
   "open_browser_qa": [
@@ -1293,7 +1293,7 @@
     "user_visual_acceptance": "positive; first 14 provisionally accepted about 90%, future revisions reserved"
   },
   "supervision_portraits": {
-    "status": "integrated_preview_pending",
+    "status": "integrated_ci_deployed_visual_review_pending",
     "branch": "assets/supervisor-portraits",
     "sha": "f2568e513591bab69df83960a6a1efb4a17b1418",
     "base": "ac9f2acea188ac991251b8ed01e471d000960cbd",
@@ -1515,16 +1515,31 @@
       "files": 6
     },
     "publication": {
-      "status": "workflow_committed",
+      "status": "ci_deploy_success",
       "source": "4d14e81f7d66e78fb5907c97315aec030e1a3609",
       "preview_sha": "75c988602a28c54f359c961bd1cb6b30bf26891f",
       "workflow_blob": "1b77aa076704b0851fd793978d42071ea3613f83",
       "baseline_artifact": 16345655266,
       "run": 48443180071,
-      "run_status": "in_progress",
+      "run_status": "completed",
       "expected_static": 77,
       "expected_frozen": 21,
-      "built_portrait_hash_gate": true
+      "built_portrait_hash_gate": true,
+      "conclusion": "success",
+      "build_job": 148799945151,
+      "deploy_job": 148800069746,
+      "static": {
+        "passed": 77,
+        "total": 77
+      },
+      "frozen_files_verified": 21,
+      "built_portrait_hashes_verified": 2,
+      "artifact": 16350919754,
+      "artifact_bytes": 1600115,
+      "artifact_sha256": "c8c7b4c247f526d15789f603e1e883dbe11d3d677a876fe982f82ed447f2c072",
+      "artifact_expiry": "2026-12-11T00:50:07Z",
+      "live_verification": "pending",
+      "visual_acceptance": "pending"
     }
   }
 }
