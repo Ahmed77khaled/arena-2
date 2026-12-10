@@ -1,0 +1,156 @@
+[
+  {
+    "archive": "desktop-integration-windows.zip",
+    "bytes": 180260952,
+    "sha256": "69be840626711ad65961d61723d646e857de1bb5b434506f09f426f57174c6c3",
+    "chunks": [
+      {
+        "name": "transfer-desktop-integration-windows-000.part",
+        "bytes": 8388608,
+        "sha256": "f1ee5c343ef6f07846d5e7e3ca1116e206afbe7c943ecfab70751af9722d6021"
+      },
+      {
+        "name": "transfer-desktop-integration-windows-001.part",
+        "bytes": 8388608,
+        "sha256": "a4541d4c1878893df94ec711a0bfb394b656c33160cb8bc1caacb729f036c135"
+      },
+      {
+        "name": "transfer-desktop-integration-windows-002.part",
+        "bytes": 8388608,
+        "sha256": "c0fdf4b4b8b4f30e0c960a8f4fc098c405b3ff5af85b272869187381b518af3d"
+      },
+      {
+        "name": "transfer-desktop-integration-windows-003.part",
+        "bytes": 8388608,
+        "sha256": "63f1247c44e37591f941a8c063df326f12e2b8beb7d1625451a6c2e84768039e"
+      },
+      {
+        "name": "transfer-desktop-integration-windows-004.part",
+        "bytes": 8388608,
+        "sha256": "0d48a0597db01e4b9dff66ac58e9711f08e9c7e651d25c0c350e1d3567e9438c"
+      },
+      {
+        "name": "transfer-desktop-integration-windows-005.part",
+        "bytes": 8388608,
+        "sha256": "e7d092b1ecc149886a54c90b323977ce13df24444a6f985a6f024a80d0867d3f"
+      },
+      {
+        "name": "transfer-desktop-integration-windows-006.part",
+        "bytes": 8388608,
+        "sha256": "975869a22899049e5dce018c97401333f0475c359e385066912670311e2495ae"
+      },
+      {
+        "name": "transfer-desktop-integration-windows-007.part",
+        "bytes": 8388608,
+        "sha256": "f18845d0a0bce3f8119d933d2f3eeb49797f040cc8a1095a2e8307443ac3098a"
+      },
+      {
+        "name": "transfer-desktop-integration-windows-008.part",
+        "bytes": 8388608,
+        "sha256": "3238118448f48742e58b227d28032e84dbb786ee255d2de441501afc1eb62bc0"
+      },
+      {
+        "name": "transfer-desktop-integration-windows-009.part",
+        "bytes": 8388608,
+        "sha256": "d864c3751ee758b9b2fe43e3519576f0b430c5c3988d7021eb0600f1de3e4d0e"
+      },
+      {
+        "name": "transfer-desktop-integration-windows-010.part",
+        "bytes": 8388608,
+        "sha256": "b2b317940b70a5fc11ae2f6b2fa13e0469a166eb616a6f016e3106513e037fb5"
+      },
+      {
+        "name": "transfer-desktop-integration-windows-011.part",
+        "bytes": 8388608,
+        "sha256": "f0b21a59b4ecb7aca29d71a04b469992499d6d91ecfb1ce3da385a56fc100f9f"
+      },
+      {
+        "name": "transfer-desktop-integration-windows-012.part",
+        "bytes": 8388608,
+        "sha256": "a8ff01932f732da1fd99650ac5c6718b8d9688303a619dc362373971ec9ee4bb"
+      },
+      {
+        "name": "transfer-desktop-integration-windows-013.part",
+        "bytes": 8388608,
+        "sha256": "91c1f2047cc91c428a6fe76ee9e8fa0a1d2b01d61f53472b731e1d3c9dfcb2a3"
+      },
+      {
+        "name": "transfer-desktop-integration-windows-014.part",
+        "bytes": 8388608,
+        "sha256": "686aff8e1e5cd6c813fb20c2ae1b99c178a084620fa4ca54d485d1d50ba42290"
+      },
+      {
+        "name": "transfer-desktop-integration-windows-015.part",
+        "bytes": 8388608,
+        "sha256": "d4c8b665f85d8937267310feb27ef1e4dc4874b5507fc945dd9150670d958d80"
+      },
+      {
+        "name": "transfer-desktop-integration-windows-016.part",
+        "bytes": 8388608,
+        "sha256": "9d3a1831c85fc2e7770fccb4baceb41cc0444b23d26f671ee1dc0fde10ae6865"
+      },
+      {
+        "name": "transfer-desktop-integration-windows-017.part",
+        "bytes": 8388608,
+        "sha256": "b72b18bc952c314e45d287a559f00afe0d12910319664049dffbdcc63425f2e4"
+      },
+      {
+        "name": "transfer-desktop-integration-windows-018.part",
+        "bytes": 8388608,
+        "sha256": "c0e8404ac9656d821e301a21bc794727605c523f843d11b47a26d033fe0d5b84"
+      },
+      {
+        "name": "transfer-desktop-integration-windows-019.part",
+        "bytes": 8388608,
+        "sha256": "f3d4dc72f7e958616c75bb885009fb7340c1c3f6185ba75e0bbd191237006477"
+      },
+      {
+        "name": "transfer-desktop-integration-windows-020.part",
+        "bytes": 8388608,
+        "sha256": "747b60ff7ff9b1580ec30cb9a49055a1d7dc1a8b20032cd16369137e9a101dbf"
+      },
+      {
+        "name": "transfer-desktop-integration-windows-021.part",
+        "bytes": 4100184,
+        "sha256": "0c59a001765faf9937bf58be7f24da55326262689fbecb5241ff90350540cb9b"
+      }
+    ]
+  },
+  {
+    "archive": "e4-b-centering-evidence-public.zip",
+    "bytes": 49850713,
+    "sha256": "c8afbbe4e15c0ca415be622c3e54ca2b985d939f37cf97bc3e95c906445e74e3",
+    "chunks": [
+      {
+        "name": "transfer-e4-b-centering-evidence-public-000.part",
+        "bytes": 8388608,
+        "sha256": "5e03482954bd7311ed57b8e2424a3a9c4129f10e4582496e8b26ce8bcb584cda"
+      },
+      {
+        "name": "transfer-e4-b-centering-evidence-public-001.part",
+        "bytes": 8388608,
+        "sha256": "f36e70e86951d2573889cfdae0f80bd73cda2304a43ec31b71bcf1c010e9f5bd"
+      },
+      {
+        "name": "transfer-e4-b-centering-evidence-public-002.part",
+        "bytes": 8388608,
+        "sha256": "8d9f812fda489d434615a6fb6bd5e53d59091b2a56329ef37a46781b1881079c"
+      },
+      {
+        "name": "transfer-e4-b-centering-evidence-public-003.part",
+        "bytes": 8388608,
+        "sha256": "57118ada5fadb367a1d308e36b83f948efef729d00f26e4dbb8f64274d7a5962"
+      },
+      {
+        "name": "transfer-e4-b-centering-evidence-public-004.part",
+        "bytes": 8388608,
+        "sha256": "f8c0eaa440b41f1f2fa74abc3eddd832c6a817e2a776ab728b2d7930d6c3bbb3"
+      },
+      {
+        "name": "transfer-e4-b-centering-evidence-public-005.part",
+        "bytes": 7907673,
+        "sha256": "f56a103a4a3dd0ad3c4f0194466ba4900f27173c18810c224158d36411f9f7de"
+      }
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+name: Verify and transfer evidence archive bytes
+on:
+  push:
+    branches: [codex/e4-b-evidence-transfer]
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the three archives and attach to the existing evidence draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash transfer.sh
