@@ -59,9 +59,9 @@
   },
   "next_candidate": {
     "id": "S22_LIMITATIONS",
-    "status": "scenario_discussion_pending_concept_approval",
+    "status": "codex_handoff_ready",
     "base": "977a702dea222f2b221b103e75ff5e26de3fb15e",
-    "then": "choose concept and isolated review strategy, record approval before implementation"
+    "then": "user forwards scoped task; verify candidate and browser evidence before isolated review"
   },
   "open_browser_qa": [
     {
@@ -2302,11 +2302,14 @@
     "review": "later separately approved checkpoint"
   },
   "s22_planning": {
-    "status": "scenario_discussion_pending_concept_approval",
+    "status": "concept_approved_codex_handoff_ready",
     "brief": "PROJECT_MEMORY/S22_SCENARIOS.md",
     "recommended": "B+C evidence boundary with visual mini-examples",
-    "implementation_authorized": false,
+    "implementation_authorized": true,
     "scientific_evidence": "rebuilt pending",
-    "preview_strategy": "must agree before code; no false S20 numbering"
+    "preview_strategy": "standalone review entry, true 22/24, no changes to current deck or hosting",
+    "concept": "B+C",
+    "handoff": "PROJECT_MEMORY/S22_CODEX_IMPLEMENTATION.md",
+    "execution": "not_started_by_coordinator"
   }
 }
