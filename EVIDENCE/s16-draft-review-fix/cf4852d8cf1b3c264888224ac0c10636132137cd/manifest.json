@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "sourceSha": "cf4852d8cf1b3c264888224ac0c10636132137cd",
+  "baseSha": "79a44c275a7ecbfa279d779f4d852df0198a28b9",
+  "sourceBranch": "codex/s16-draft-review-fix",
+  "evidenceBranch": "codex/qa-evidence",
+  "evidenceContentCommit": "341690139415bb714885f822232874532ac1bb50",
+  "hostingEvidenceCommit": "3179f909cd82ca74267759d442337b6bca27d6b7",
+  "hostingWorkflowSha": "81afc4c8d76e9b00855206f5e8ed0b93f0ec5256",
+  "report": "REPORT.md",
+  "summary": "summary.json",
+  "liveUrl": "https://ahmed77khaled.github.io/arena-2-draft-preview/",
+  "sourceMarker": "https://ahmed77khaled.github.io/arena-2-draft-preview/draft-source.json",
+  "rebuiltResults": "pending",
+  "ci": {
+    "runId": 48591844000,
+    "url": "https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48591844000",
+    "conclusion": "success",
+    "buildAndQa": 149313601542,
+    "draftDeploy": 149315183139,
+    "live": 149315369247,
+    "archives": 149315879125
+  },
+  "retentionDays": 30,
+  "release": {
+    "url": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/tag/evidence-s16-cf4852d8cf1b-48591844000-1",
+    "tag": "evidence-s16-cf4852d8cf1b-48591844000-1",
+    "id": 476968475,
+    "prerelease": true,
+    "archiveBytesVerified": true
+  },
+  "archives": [
+    {
+      "name": "s16-draft-review-evidence.zip",
+      "artifactId": 16425449908,
+      "artifactUrl": "https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48591844000/artifacts/16425449908",
+      "bytes": 4806496,
+      "sha256": "35d7232925384094fa080d015c0f7811eef3f82b9122668e049a652f5e4b26bc",
+      "expiresUtc": "2027-01-09T16:24:05Z",
+      "releaseAssetId": 861232425,
+      "profiles": 4,
+      "releaseDownload": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/download/evidence-s16-cf4852d8cf1b-48591844000-1/s16-draft-review-evidence.zip"
+    },
+    {
+      "name": "s16-live-verification.zip",
+      "artifactId": 16426314064,
+      "artifactUrl": "https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48591844000/artifacts/16426314064",
+      "bytes": 809202,
+      "sha256": "d2a2a44acd956c5eb77e4622414e56b717e821842c1cf99b0f3821148277728f",
+      "expiresUtc": "2027-01-09T16:25:03Z",
+      "releaseAssetId": 861232423,
+      "profiles": 1,
+      "releaseDownload": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/download/evidence-s16-cf4852d8cf1b-48591844000-1/s16-live-verification.zip"
+    }
+  ]
+}
