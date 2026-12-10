@@ -25,11 +25,11 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "USER_ACCEPTANCE_FINAL_REFINEMENTS",
-    "status": "documented"
+    "id": "SUPERVISION_FIVE_SECOND_HOLD",
+    "status": "candidate_created"
   },
   "next_candidate": {
-    "id": "SUPERVISION_FIVE_SECOND_HOLD",
+    "id": "SUPERVISION_FIVE_SECOND_QA",
     "status": "authorized"
   },
   "open_browser_qa": [
@@ -1673,7 +1673,7 @@
       }
     },
     "final_hold": {
-      "status": "authorized",
+      "status": "candidate_created",
       "base": "0c5f111633475962c7cb7697ea404980357820e7",
       "branch": "chatgpt/supervision-five-second-hold",
       "real_timing_ms": {
@@ -1690,7 +1690,9 @@
         "scan": 13650,
         "staticHold": 5000
       },
-      "expected_static": 79
+      "expected_static": 79,
+      "candidate": "32835e658f0403e8d0324644edefae17fd802f68",
+      "files": 2
     }
   }
 }
