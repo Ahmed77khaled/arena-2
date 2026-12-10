@@ -1,7 +1,7 @@
-name: Supervision exact candidate browser QA
+name: Supervision wide portrait and hold QA
 on:
   push:
-    branches: [qa/supervision-portrait-browser]
+    branches: [qa/supervision-wide-hold]
 permissions:
   contents: read
 jobs:
@@ -15,7 +15,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 4d14e81f7d66e78fb5907c97315aec030e1a3609
+          ref: 0c5f111633475962c7cb7697ea404980357820e7
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -23,9 +23,9 @@ jobs:
           node-version: '22'
       - name: Verify exact candidate and portrait bytes
         run: |
-          test "$(git -C candidate rev-parse HEAD)" = "4d14e81f7d66e78fb5907c97315aec030e1a3609"
+          test "$(git -C candidate rev-parse HEAD)" = "0c5f111633475962c7cb7697ea404980357820e7"
           mkdir -p evidence
-          printf '%s\n' '4d14e81f7d66e78fb5907c97315aec030e1a3609' > evidence/candidate-sha.txt
+          printf '%s\n' '0c5f111633475962c7cb7697ea404980357820e7' > evidence/candidate-sha.txt
           cd candidate/src/slides/01-opening/portraits
           echo 'e9319af6ae0128f6e794ad9a4aa38df0eb434f43402291952394748e0418d374  lamiaa-menshawy.webp' | sha256sum -c
           echo 'a5c4eedd07d4d7d13ca131a1a96b7aa10fa4871ccd4bbd01470ae5447f33f0e3  aml-yasser.webp' | sha256sum -c
@@ -42,7 +42,7 @@ jobs:
           npm ci
           npm run build
           node --test qa/test08.cjs qa/test09.cjs qa/testTouch.cjs qa/testStructure.cjs qa/testOpeningGate.cjs qa/testModelLayout.cjs qa/test-supervision.cjs | tee ../evidence/static.log
-          grep -qx '# pass 77' ../evidence/static.log
+          grep -qx '# pass 78' ../evidence/static.log
           grep -qx '# fail 0' ../evidence/static.log
       - name: Install compatible browser
         working-directory: candidate
@@ -59,5 +59,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: supervision-exact-browser-evidence
+          name: supervision-wide-hold-evidence
           path: evidence/
