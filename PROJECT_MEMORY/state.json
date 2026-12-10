@@ -58,10 +58,11 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S18_CLARITY_PREVIEW_DEPLOY",
-    "status": "authorized",
+    "id": "S18_CLARITY_PREVIEW_VERIFY",
+    "status": "hosting_in_progress",
     "source": "006bf3525469d1ae1df2e28fe721236cf732aa14",
-    "then": "gated QA/live verification and user visual review; no S19"
+    "run": 48625226861,
+    "then": "verify actual live evidence and user review; no S19 without approval"
   },
   "open_browser_qa": [
     {
@@ -1931,10 +1932,10 @@
     "status": "ci_live_pass_user_review_pending",
     "last_slide": 18,
     "user_accepted": "S15–S17 provisional design",
-    "next_source": "97a88e203ad8576de77821bea73d63ea54263257",
-    "next_hosting_sha": "2d9a96953bcef21c6092f2cb8f5b62082ebc0b89",
-    "next_run": 48602798508,
-    "next_status": "success"
+    "next_source": "006bf3525469d1ae1df2e28fe721236cf732aa14",
+    "next_hosting_sha": "597f02864a49d7cc6458be029d2eb69e3ca2cf5c",
+    "next_run": 48625226861,
+    "next_status": "in_progress"
   },
   "s17_draft": {
     "status": "static_browser_pass_draft_hosting_in_progress",
@@ -2023,7 +2024,7 @@
     "reviewed_screenshots": 12
   },
   "s18_revision": {
-    "status": "isolated_preview_update_explicitly_authorized",
+    "status": "authorized_preview_hosting_in_progress",
     "base": "97a88e203ad8576de77821bea73d63ea54263257",
     "recommended": "Open package + train once / reuse",
     "scenarios": "PROJECT_MEMORY/S18_SCENARIOS.md",
@@ -2043,7 +2044,9 @@
     "min_footer_clearance": 28.53125,
     "preview_published": false,
     "user_visual_accepted": false,
-    "preview_approval": true
+    "preview_approval": true,
+    "hosting_sha": "597f02864a49d7cc6458be029d2eb69e3ca2cf5c",
+    "hosting_run": 48625226861
   },
   "narrative_first": {
     "decision": "D-54",
