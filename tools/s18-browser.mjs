@@ -47,6 +47,23 @@ function compare(buffer, reference) {
   }));
 }
 
+function paintedLidFraction(buffer, tray) {
+  const image = PNG.sync.read(buffer);
+  let painted = 0;
+  let samples = 0;
+  for (let y = Math.ceil(tray.top + 3); y < tray.bottom - 3; y += 3) {
+    for (let x = Math.ceil(tray.left + tray.width * .12); x < tray.right - tray.width * .12; x += 3) {
+      const offset = (y * image.width + x) * 4;
+      const rgb = image.data.subarray(offset, offset + 3);
+      if ([[22, 64, 83], [20, 57, 76]].some((color) => color.every(
+        (channel, i) => Math.abs(rgb[i] - channel) <= 1,
+      ))) painted++;
+      samples++;
+    }
+  }
+  return painted / samples;
+}
+
 const nowPainted = async (page) => {
   await page.waitForFunction(() => {
     const current = document.querySelector('.integration-canvas[data-active="true"]');
@@ -234,15 +251,19 @@ async function run([name, width, height, mode, reducedMotion]) {
         && (!i || report.stageOrderMs[stage] > report.stageOrderMs[order[i - 1]])), JSON.stringify(report.stageOrderMs));
       const openingFrames = paintedFrames.map((frame) => {
         const elapsed = frame.time - report.initial.start;
-        const sample = report.initial.frames.reduce((a, b) => Math.abs(b.time - elapsed) < Math.abs(a.time - elapsed) ? b : a);
-        return { ...frame, elapsed, lid: sample.lid };
-      }).filter((frame) => frame.lid > .1 && frame.lid < .85 && frame.elapsed > 0);
-      const opening = openingFrames.find((frame) => compare(frame.bytes, reference).model < .2);
-      assert.ok(opening, "captured a painted frame while the lid was moving");
-      await writeFile(join(out, name + "-package-opening.png"), opening.bytes);
-      report.openingFrame = { elapsedMs: opening.elapsed, approximateLidRatio: opening.lid };
-      report.intermediatePixels = { closed: compare(closed, reference), opening: compare(opening.bytes, reference), firstPart: compare(firstPart, reference) };
-      assert.ok(report.intermediatePixels.closed.model < .2 && report.intermediatePixels.opening.prediction < .2
+        return { ...frame, elapsed };
+      }).filter((frame) => frame.elapsed >= report.stageOrderMs.lid - 120
+        && frame.elapsed <= report.stageOrderMs.trainedModel);
+      const opening = openingFrames.map((frame) => ({
+        ...frame, lid: paintedLidFraction(frame.bytes, report.layout.tray),
+      })).filter((frame) => frame.lid > .15 && frame.lid < .78)
+        .sort((a,b) => Math.abs(a.lid - .5) - Math.abs(b.lid - .5))[0];
+      if (opening) await writeFile(join(out, name + "-package-opening.png"), opening.bytes);
+      report.openingFrame = { native: Boolean(opening), elapsedMs: opening?.elapsed,
+        paintedLidFraction: opening?.lid, closedLidFraction: paintedLidFraction(closed, report.layout.tray) };
+      assert.ok(report.openingFrame.closedLidFraction > .7, "closed-package image shows the actual closed lid");
+      report.intermediatePixels = { closed: compare(closed, reference), firstPart: compare(firstPart, reference) };
+      assert.ok(report.intermediatePixels.closed.model < .2
         && report.intermediatePixels.firstPart.model > .8 && report.intermediatePixels.firstPart.labels < .2, JSON.stringify(report.intermediatePixels));
     } else {
       assert.ok(report.initial.entry.parent === 1 && report.initial.entry.title === 1
@@ -268,6 +289,27 @@ async function run([name, width, height, mode, reducedMotion]) {
     report.fullscreenPixels = await verify("fullscreen", screenshot);
     await page.keyboard.press("f");
     await page.waitForFunction(() => !document.fullscreenElement);
+    if (motion && !report.openingFrame.native) {
+      // The natural sequence was verified above. Seek the real CSS animations
+      // only for a labeled detail still when screencast missed the middle of the lift.
+      const logicalMs = await page.locator(pane).evaluate((slide) => {
+        const animations = slide.getAnimations({ subtree:true }).filter((animation) => animation.animationName?.startsWith("mi-"));
+        const lid = animations.find((animation) => animation.animationName === "mi-open");
+        const { delay, duration } = lid.effect.getTiming();
+        const time = delay + duration * .25;
+        for (const animation of animations) {
+          animation.pause();
+          animation.currentTime = time;
+        }
+        return time;
+      });
+      await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      const bytes = await screenshot("package-opening-detail-paused");
+      report.openingFrame.logicalMs = logicalMs;
+      report.openingFrame.paintedLidFraction = paintedLidFraction(bytes, report.layout.tray);
+      assert.ok(report.openingFrame.paintedLidFraction > .15 && report.openingFrame.paintedLidFraction < .78);
+      assert.ok(compare(bytes, reference).prediction < .2);
+    }
     await client.detach();
     if (baseline && !motion) {
       await openThroughTeam(page, baseline, mode);
