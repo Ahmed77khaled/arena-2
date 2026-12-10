@@ -4,7 +4,7 @@
 .frame .cm-slide .deck-title {left:4.8%;top:11%}
 .frame .cm-slide .deck-subtitle {border:0;padding:0;margin:.45cqw 0 0;font:500 max(10px,1.65cqw)/1.16 Arial,sans-serif;color:#b4cbdc}
 .frame .cm-slide .slide-figure {top:12%;right:5%}
-.cm-body {position:absolute;top:29%;left:6%;right:6%;bottom:12%;display:grid;grid-template-columns:1fr 1fr;gap:2.8cqw}
+.cm-body {position:absolute;top:29%;left:6%;right:6%;bottom:16%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.8cqw}
 .cm-matrix {display:flex;flex-direction:column;min-width:0;min-height:0;gap:.65cqw}
 .cm-top {display:flex;align-items:center;justify-content:space-between;gap:.5cqw;color:#d9efff;font:700 max(10px,1.28cqw)/1.2 Arial,sans-serif}
 .cm-badge {padding:.35cqw .55cqw;border:1px solid #b39155;border-radius:.4cqw;background:#332b21;color:#ffe2a2;font:700 max(8px,.86cqw)/1.15 Arial,sans-serif;white-space:nowrap}
@@ -22,7 +22,8 @@
 .cm-legend i {display:inline-block;width:.68cqw;height:.68cqw;background:#57dbcf;margin-right:.35cqw;vertical-align:middle}
 .cm-legend span:last-child i {background:#f1ab79}
 .cm-scale {margin:0;text-align:center;font:500 max(8px,.9cqw)/1.15 Arial,sans-serif;color:#c7ddeb}
-.cm-analysis {min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.75cqw}
+/* The shared opening-caption styles target aside elements. Keep S16 in the grid flow. */
+.cm-analysis {position:static;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:.75cqw;letter-spacing:normal;text-transform:none}
 .cm-card,.cm-take {padding:.85cqw 1cqw;background:#102b40;border-left:2px solid #64cce0;min-width:0}
 .cm-card h3 {margin:0 0 .4cqw;color:#9be9f3;font:700 max(12px,1.42cqw)/1.12 Arial,sans-serif}
 .cm-card p,.cm-take {margin:0;color:#d3e6f2;font:500 max(10px,1.2cqw)/1.28 Arial,sans-serif}
