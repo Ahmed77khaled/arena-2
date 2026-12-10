@@ -249,6 +249,15 @@ async function run([name, width, height, mode, reducedMotion]) {
     if (motion) {
       assert.ok(order.every((stage, i) => report.stageOrderMs[stage] !== null
         && (!i || report.stageOrderMs[stage] > report.stageOrderMs[order[i - 1]])), JSON.stringify(report.stageOrderMs));
+      const beforeOpening = paintedFrames.filter((frame) => {
+        const t = frame.time - report.initial.start;
+        return t >= report.stageOrderMs.package && t < report.stageOrderMs.lid;
+      });
+      const closedFrames = [closed, ...beforeOpening.map((frame) => frame.bytes)]
+        .map((bytes) => ({ bytes, lid: paintedLidFraction(bytes, report.layout.tray) }))
+        .sort((a,b) => b.lid - a.lid);
+      const closedNative = closedFrames[0].lid > .7 ? closedFrames[0] : null;
+      if (closedNative) await writeFile(join(out, name + "-closed-package.png"), closedNative.bytes);
       const openingFrames = paintedFrames.map((frame) => {
         const elapsed = frame.time - report.initial.start;
         return { ...frame, elapsed };
@@ -260,11 +269,10 @@ async function run([name, width, height, mode, reducedMotion]) {
         .sort((a,b) => Math.abs(a.lid - .5) - Math.abs(b.lid - .5))[0];
       if (opening) await writeFile(join(out, name + "-package-opening.png"), opening.bytes);
       report.openingFrame = { native: Boolean(opening), elapsedMs: opening?.elapsed,
-        paintedLidFraction: opening?.lid, closedLidFraction: paintedLidFraction(closed, report.layout.tray) };
-      assert.ok(report.openingFrame.closedLidFraction > .7, "closed-package image shows the actual closed lid");
-      report.intermediatePixels = { closed: compare(closed, reference), firstPart: compare(firstPart, reference) };
-      assert.ok(report.intermediatePixels.closed.model < .2
-        && report.intermediatePixels.firstPart.model > .8 && report.intermediatePixels.firstPart.labels < .2, JSON.stringify(report.intermediatePixels));
+        paintedLidFraction: opening?.lid, closedNative: Boolean(closedNative), closedLidFraction: closedNative?.lid };
+      report.intermediatePixels = { firstPart: compare(firstPart, reference) };
+      if (closedNative) report.intermediatePixels.closed = compare(closedNative.bytes, reference);
+      assert.ok(report.intermediatePixels.firstPart.model > .8 && report.intermediatePixels.firstPart.labels < .2, JSON.stringify(report.intermediatePixels));
     } else {
       assert.ok(report.initial.entry.parent === 1 && report.initial.entry.title === 1
         && report.initial.entry.stageMin === 1 && report.initial.entry.lidRatio < .15, JSON.stringify(report.initial.entry));
@@ -289,27 +297,42 @@ async function run([name, width, height, mode, reducedMotion]) {
     report.fullscreenPixels = await verify("fullscreen", screenshot);
     await page.keyboard.press("f");
     await page.waitForFunction(() => !document.fullscreenElement);
-    if (motion && !report.openingFrame.native) {
+    if (motion && (!report.openingFrame.native || !report.openingFrame.closedNative)) {
       // The natural sequence was verified above. Seek the real CSS animations
       // only for a labeled detail still when screencast missed the middle of the lift.
-      const logicalMs = await page.locator(pane).evaluate((slide) => {
+      const seek = (moving) => page.locator(pane).evaluate((slide, moving) => {
         const animations = slide.getAnimations({ subtree:true }).filter((animation) => animation.animationName?.startsWith("mi-"));
         const lid = animations.find((animation) => animation.animationName === "mi-open");
         const { delay, duration } = lid.effect.getTiming();
-        const time = delay + duration * .25;
+        const time = moving ? delay + duration * .25 : delay - 60;
         for (const animation of animations) {
           animation.pause();
           animation.currentTime = time;
         }
         return time;
-      });
-      await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-      const bytes = await screenshot("package-opening-detail-paused");
-      report.openingFrame.logicalMs = logicalMs;
-      report.openingFrame.paintedLidFraction = paintedLidFraction(bytes, report.layout.tray);
-      assert.ok(report.openingFrame.paintedLidFraction > .15 && report.openingFrame.paintedLidFraction < .78);
-      assert.ok(compare(bytes, reference).prediction < .2);
+      }, moving);
+      const detail = async (moving, label) => {
+        const logicalMs = await seek(moving);
+        await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        const bytes = await screenshot(label);
+        return { logicalMs, bytes, lid: paintedLidFraction(bytes, report.layout.tray) };
+      };
+      if (!report.openingFrame.closedNative) {
+        const closed = await detail(false, "closed-package-detail-paused");
+        report.openingFrame.closedLogicalMs = closed.logicalMs;
+        report.openingFrame.closedLidFraction = closed.lid;
+        report.intermediatePixels.closed = compare(closed.bytes, reference);
+        assert.ok(closed.lid > .7);
+      }
+      if (!report.openingFrame.native) {
+        const opening = await detail(true, "package-opening-detail-paused");
+        report.openingFrame.logicalMs = opening.logicalMs;
+        report.openingFrame.paintedLidFraction = opening.lid;
+        assert.ok(opening.lid > .15 && opening.lid < .78);
+        assert.ok(compare(opening.bytes, reference).prediction < .2);
+      }
     }
+    if (motion) assert.ok(report.intermediatePixels.closed.model < .2);
     await client.detach();
     if (baseline && !motion) {
       await openThroughTeam(page, baseline, mode);
