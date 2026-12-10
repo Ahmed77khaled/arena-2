@@ -59,7 +59,7 @@
   },
   "next_candidate": {
     "id": "S22_INTEGRATION",
-    "status": "diagnostic_retry_in_progress",
+    "status": "measured_legacy_frame_overflow_qa_correction_pending",
     "source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
     "hosting_sha": "2d0fa3d936d4fd08b2c48352aaa8386c591c514a",
     "run": 48670565329,
@@ -1948,7 +1948,7 @@
     "next_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
     "next_hosting_sha": "2d0fa3d936d4fd08b2c48352aaa8386c591c514a",
     "next_run": 48670565329,
-    "next_status": "s22_frame_diagnostic_retry_in_progress",
+    "next_status": "measured_legacy_frame_overflow_qa_correction_pending",
     "release": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/tag/evidence-s19-api-977a702dea22-48646679778-1",
     "qa_sha256": "5061d1f925e37cbc516aa3ab80fbcb8c694e01357875620891940c45b44f096e",
     "live_sha256": "3f727149158298e9c670c84ccb1b6f7393038d9383c98ac27abb377ad43c854d"
@@ -2430,7 +2430,7 @@
       "hosting_sha": "2d0fa3d936d4fd08b2c48352aaa8386c591c514a",
       "parent": "dea0eb79b443fa8935b685cc5a4d563370ec17f0",
       "run": 48670565329,
-      "status": "in_progress",
+      "status": "failure",
       "source_unchanged": true,
       "strict_gate_unchanged": true,
       "latest_check": {
@@ -2439,7 +2439,31 @@
         "build_regression": "success",
         "chromium": "in_progress",
         "artifact": "not yet available"
-      }
+      },
+      "artifact": 16465909235,
+      "sha256": "1eb71bbca64f489ebf82c7b351d213ca02a0969a07c8a19b79b6bd529a4a7114",
+      "bytes": 30706630,
+      "crc": "pass",
+      "entries": 123,
+      "frame_scroll_s19_s22": {
+        "projector": [
+          1554,
+          821
+        ],
+        "cinematic": [
+          1381,
+          730
+        ]
+      },
+      "active_s22_overflow": [
+        0,
+        0
+      ],
+      "document_overflow": [
+        0,
+        0
+      ],
+      "diagnosis": "existing hidden canvas geometry counted by frame-wide assertion; same adjacent S19 baseline"
     },
     "initial_artifact_review": {
       "id": 16467382098,
