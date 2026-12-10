@@ -26,6 +26,7 @@ import { RandomForestSlide } from "./slides/13-random-forest/RandomForestSlide";
 import { XGBoostSlide } from "./slides/14-xgboost/XGBoostSlide";
 import { ModelComparisonSlide } from "./slides/15-model-comparison/ModelComparisonSlide";
 import { ConfusionMatrixSlide } from "./slides/16-confusion-matrix/ConfusionMatrixSlide";
+import { FeatureImportanceSlide } from "./slides/17-feature-importance/FeatureImportanceSlide";
 import { FeatureFlow } from "./shared/visuals/FeatureFlow";
 import { usePlayback } from "./shared/hooks/usePlayback";
 import { openingAdvance, isOpeningTap } from "./shared/hooks/openingGate";
@@ -425,6 +426,11 @@ function Scene() {
         <SlideCanvas active={deck.slide.id === "confusion"} className="confusion-canvas">
           <ConfusionMatrixSlide active={deck.slide.id === "confusion"} />
           <DeckBar position={15} navigate={deck.navigate} fullscreen={fullscreen} />
+        </SlideCanvas>
+
+        <SlideCanvas active={deck.slide.id === "importance"} className="importance-canvas">
+          <FeatureImportanceSlide active={deck.slide.id === "importance"} />
+          <DeckBar position={16} navigate={deck.navigate} fullscreen={fullscreen} />
         </SlideCanvas>
 
         {supervision && <SupervisionBridge targets={supervision} />}

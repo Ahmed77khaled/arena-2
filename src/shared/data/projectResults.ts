@@ -14,6 +14,15 @@ export type ConfusionEvidence = {
   labels: string[];
   counts: number[][]; // rows = actual, columns = predicted
 };
+export const importanceMethods = ["gain", "impurity", "split_count"] as const;
+export type ImportanceMethod = typeof importanceMethods[number];
+export type FeatureImportanceEvidence = {
+  modelId: ModelId;
+  modelSha256: string;
+  runId: string;
+  method: ImportanceMethod;
+  scores: { feature: string; score: number }[];
+};
 export type ResultsManifest = {
   schemaVersion: 1;
   status: "pending" | "verified";
@@ -28,6 +37,7 @@ export type ResultsManifest = {
   comparison: Record<ModelId, ModelMetrics> | null;
   integratedModel: ModelId | null;
   confusionMatrix?: ConfusionEvidence | null;
+  featureImportance?: FeatureImportanceEvidence | null;
 };
 export const projectResults: ResultsManifest = {
   schemaVersion: 1,
@@ -37,6 +47,7 @@ export const projectResults: ResultsManifest = {
   comparison: null,
   integratedModel: null,
   confusionMatrix: null,
+  featureImportance: null,
 };
 // Fail closed: partial, unverified, malformed, or incomparable results are never displayed.
 export function verifiedComparison(m: ResultsManifest): Record<ModelId, ModelMetrics> | null {
@@ -86,4 +97,21 @@ export function classRecalls(e: ConfusionEvidence) {
 export function largestErrors(e: ConfusionEvidence) {
   return e.counts.flatMap((row,i)=>row.map((count,j)=>({actual:e.labels[i],predicted:e.labels[j],count,i,j})))
     .filter(x=>x.i!==x.j&&x.count>0).sort((a,b)=>b.count-a.count||a.i-b.i||a.j-b.j).slice(0,3);
+}
+
+/** Nonnegative global importance only; do not mix or infer scores from other methods. */
+export function verifiedImportance(m: ResultsManifest): FeatureImportanceEvidence | null {
+  const c=verifiedComparison(m), e=m.featureImportance, p=m.provenance, d=m.dataset;
+  if(!c || !e || !p || !d || e.runId!==p.runId ||
+     !plannedModels.some(x=>x.id===e.modelId) || !/^[a-f0-9]{64}$/i.test(e.modelSha256) ||
+     !importanceMethods.includes(e.method) || !Array.isArray(e.scores) || e.scores.length!==d.featureCount) return null;
+  if(e.scores.some(s=>!s || typeof s.feature!=="string" || !s.feature.trim() || !Number.isFinite(s.score) || s.score<0))return null;
+  if(new Set(e.scores.map(s=>s.feature.trim())).size!==e.scores.length)return null;
+  const sum=e.scores.reduce((a,s)=>a+s.score,0);
+  return Number.isFinite(sum)&&sum>0?e:null;
+}
+export function rankedImportance(e: FeatureImportanceEvidence) {
+  const sum=e.scores.reduce((a,s)=>a+s.score,0);
+  return e.scores.map((s,index)=>({...s,index,share:s.score/sum}))
+    .sort((a,b)=>b.score-a.score||a.index-b.index).slice(0,4);
 }

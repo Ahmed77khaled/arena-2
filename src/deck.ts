@@ -16,6 +16,7 @@ export const slides = [
   { id: 'xgb', title: 'XGBoost', transition: 'gather' },
   { id: 'comparison', title: 'Model Comparison', transition: 'reorganize' },
   { id: 'confusion', title: 'Confusion Matrix', transition: 'reorganize' },
+  { id: 'importance', title: 'Feature Importance', transition: 'distribute' },
 ] as const;
 
 export type Member = {
