@@ -8,6 +8,12 @@ export const plannedModels = [
 ] as const;
 export type ModelId = typeof plannedModels[number]["id"];
 export type ModelMetrics = Record<MetricKey, number>;
+export type ConfusionEvidence = {
+  modelId: ModelId;
+  testSplitSha256: string;
+  labels: string[];
+  counts: number[][]; // rows = actual, columns = predicted
+};
 export type ResultsManifest = {
   schemaVersion: 1;
   status: "pending" | "verified";
@@ -21,6 +27,7 @@ export type ResultsManifest = {
   } | null;
   comparison: Record<ModelId, ModelMetrics> | null;
   integratedModel: ModelId | null;
+  confusionMatrix?: ConfusionEvidence | null;
 };
 export const projectResults: ResultsManifest = {
   schemaVersion: 1,
@@ -29,6 +36,7 @@ export const projectResults: ResultsManifest = {
   dataset: null,
   comparison: null,
   integratedModel: null,
+  confusionMatrix: null,
 };
 // Fail closed: partial, unverified, malformed, or incomparable results are never displayed.
 export function verifiedComparison(m: ResultsManifest): Record<ModelId, ModelMetrics> | null {
@@ -50,4 +58,32 @@ export function leaders(c: Record<ModelId, ModelMetrics> | null, k: MetricKey): 
   const values = plannedModels.map(({id})=>Number.parseFloat(percent(c[id][k])));
   const max = Math.max(...values);
   return plannedModels.filter((_,i)=>values[i]===max).map(m=>m.id);
+}
+
+/** Missing/mismatched evidence stays pending; counts are never inferred. */
+export function verifiedConfusion(m: ResultsManifest): ConfusionEvidence | null {
+  const c = verifiedComparison(m), e = m.confusionMatrix, d = m.dataset;
+  if (!c || !e || !d || !m.provenance || e.testSplitSha256 !== m.provenance.testSplitSha256 ||
+      !plannedModels.some(x=>x.id===e.modelId) || !Array.isArray(e.labels) || !Array.isArray(e.counts)) return null;
+  const n = e.labels.length;
+  if (n !== d.classCount || n < 2 || n > 100 || e.counts.length !== n ||
+      e.labels.some(s=>typeof s!=="string" || !s.trim()) || new Set(e.labels).size!==n) return null;
+  let total=0, correct=0;
+  for(let i=0;i<n;i++){
+    const row=e.counts[i];
+    if(!Array.isArray(row)||row.length!==n||row.some(v=>!Number.isSafeInteger(v)||v<0))return null;
+    total+=row.reduce((a,b)=>a+b,0);correct+=row[i];
+  }
+  if(total!==d.testRows || Math.abs(correct/total-c[e.modelId].accuracy)>0.00000051)return null;
+  return e;
+}
+export function classRecalls(e: ConfusionEvidence) {
+  return e.labels.map((label,i)=>{
+    const support=e.counts[i].reduce((a,b)=>a+b,0);
+    return {label,support,recall:support>0?e.counts[i][i]/support:null};
+  });
+}
+export function largestErrors(e: ConfusionEvidence) {
+  return e.counts.flatMap((row,i)=>row.map((count,j)=>({actual:e.labels[i],predicted:e.labels[j],count,i,j})))
+    .filter(x=>x.i!==x.j&&x.count>0).sort((a,b)=>b.count-a.count||a.i-b.i||a.j-b.j).slice(0,3);
 }

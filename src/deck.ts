@@ -15,6 +15,7 @@ export const slides = [
   { id: 'rf', title: 'Random Forest', transition: 'distribute' },
   { id: 'xgb', title: 'XGBoost', transition: 'gather' },
   { id: 'comparison', title: 'Model Comparison', transition: 'reorganize' },
+  { id: 'confusion', title: 'Confusion Matrix', transition: 'reorganize' },
 ] as const;
 
 export type Member = {
