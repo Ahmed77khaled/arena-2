@@ -26,10 +26,30 @@
   "current_phase": "E",
   "last_task": {
     "id": "SUPERVISION_REPLAY_INDEPENDENT_CI",
-    "status": "queued",
+    "status": "in_progress_partial_pass",
     "run": 48572385071,
     "qa_sha": "eb3c645a3c17341e72ac0c5b8a14374e9938a5db",
-    "source_sha": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
+    "source_sha": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6",
+    "partial": {
+      "static": "83/83",
+      "expanded": "92/92",
+      "centering": "success",
+      "reduced_profiles": "2/2",
+      "numbered_cases": "28/28",
+      "reduced_blank_samples": 0,
+      "reduced_replay_readiness_ms": [
+        11.4,
+        12.6
+      ],
+      "reduced_hold_ms": [
+        4990.4,
+        5000.7
+      ],
+      "normal_profiles_pending": 8,
+      "artifact_id": 16417063372,
+      "artifact_sha256": "90a220622cdfd48d578cd795c7cac55107e9a81c56c597244d1a1e26e8bab5d7",
+      "visual_observation": "one earliest cinematic screenshot retains outgoing opening title briefly; readable frame clear"
+    }
   },
   "next_candidate": {
     "id": "SUPERVISION_REPLAY_CI_EVIDENCE_REVIEW",
