@@ -59,9 +59,10 @@
   },
   "next_candidate": {
     "id": "S18_HINGE_QA",
-    "status": "pending",
+    "status": "in_progress",
     "source": "8fd833648a06aa7c4a7467376e62469dfc7c0748",
-    "then": "verify before isolated preview; no S19"
+    "run": 48632216531,
+    "then": "verify completed logs and evidence before isolated preview; no S19"
   },
   "open_browser_qa": [
     {
@@ -2072,13 +2073,16 @@
     "authorized_exception": "isolated draft hosting QA and deployment of exact S18 clarity candidate only"
   },
   "s18_hinge": {
-    "status": "implemented_unverified",
+    "status": "qa_in_progress",
     "base": "006bf3525469d1ae1df2e28fe721236cf732aa14",
     "hold_real_ms": 1000,
     "open_real_ms": 1500,
     "scope": "S18 only",
     "branch": "chatgpt/s18-hinge-refinement",
     "source": "8fd833648a06aa7c4a7467376e62469dfc7c0748",
-    "files": 3
+    "files": 3,
+    "qa_branch": "qa/s18-hinge-refinement",
+    "qa_sha": "4c12cbab707a3b518ba21ee35b6f463c8c95ed66",
+    "qa_run": 48632216531
   }
 }
