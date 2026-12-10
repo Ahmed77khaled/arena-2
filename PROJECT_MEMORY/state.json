@@ -58,10 +58,11 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S18_CLARITY_REVISION_APPROVAL",
-    "status": "awaiting_explicit_concept_approval",
+    "id": "S18_STORY_CLARITY_CODEX",
+    "status": "handoff_prepared_not_executed",
     "source": "97a88e203ad8576de77821bea73d63ea54263257",
-    "then": "approved revision only, QA, live review; S19 deferred"
+    "brief": "PROJECT_MEMORY/CODEX_S18_STORY_CLARITY.md",
+    "then": "independent QA and draft preview review; S19 after acceptance"
   },
   "open_browser_qa": [
     {
@@ -2023,9 +2024,17 @@
     "reviewed_screenshots": 12
   },
   "s18_revision": {
-    "status": "awaiting_explicit_concept_approval",
+    "status": "approved_codex_handoff_prepared",
     "base": "97a88e203ad8576de77821bea73d63ea54263257",
     "recommended": "Open package + train once / reuse",
-    "scenarios": "PROJECT_MEMORY/S18_SCENARIOS.md"
+    "scenarios": "PROJECT_MEMORY/S18_SCENARIOS.md",
+    "approved": "Open package + train once / reuse",
+    "brief": "PROJECT_MEMORY/CODEX_S18_STORY_CLARITY.md"
+  },
+  "narrative_first": {
+    "decision": "D-54",
+    "required": true,
+    "protocol": "PROJECT_MEMORY/NARRATIVE_FIRST_PROTOCOL.md",
+    "final_review": "pending"
   }
 }
