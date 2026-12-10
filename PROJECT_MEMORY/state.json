@@ -58,10 +58,10 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S19_RAIL_REPAIR",
-    "status": "authorized",
-    "source": "3bba61bfe4be2c14cff284ab80c857d1afc29b64",
-    "then": "strict QA rerun; no S20"
+    "id": "S19_RAIL_REPAIR_QA",
+    "status": "pending",
+    "source": "bee7dcf1f0b2663b16677e383ccdbc14dcb9031e",
+    "then": "strict QA; no S20"
   },
   "open_browser_qa": [
     {
@@ -2111,11 +2111,11 @@
     ]
   },
   "s19_draft": {
-    "status": "qa_failed_repair_authorized",
+    "status": "repair_committed_unverified",
     "concept": "A+C request/inference/response",
     "base": "8fd833648a06aa7c4a7467376e62469dfc7c0748",
     "implementation_evidence": "pending",
-    "source": "3bba61bfe4be2c14cff284ab80c857d1afc29b64",
+    "source": "bee7dcf1f0b2663b16677e383ccdbc14dcb9031e",
     "branch": "chatgpt/s19-api-journey",
     "files": 12,
     "expected_static": 104,
@@ -2130,6 +2130,7 @@
     "qa_conclusion": "failure",
     "qa_artifact": 16449314104,
     "failure": "all 4 S19 profiles rail overflow; S15–18 passed",
-    "repair_scope": "S19 rail CSS only"
+    "repair_scope": "S19 rail CSS only",
+    "repair_parent": "3bba61bfe4be2c14cff284ab80c857d1afc29b64"
   }
 }
