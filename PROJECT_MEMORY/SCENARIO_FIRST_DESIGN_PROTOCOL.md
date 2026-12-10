@@ -14,3 +14,9 @@ The user explicitly reminded the coordinator of the established collaborative de
 - C: Single focused ranking chart — centered chart with four large rows, method/model caption and one short caveat, then a visual handoff to S18; strongest projector readability, least explanatory motion.
 
 Coordinator recommendation: B, with C's uncluttered chart and short text; the user may choose A, B, C, hybrid, or a different concept. No implementation authorization inferred. Existing S17 exploration remains accessible on its branch; no new code or deployment changes while discussing.
+
+## S17 approved hybrid B+C (2026-12-10)
+
+2026-12-10 — User explicitly approved S17 hybrid B+C: abstract network traffic → neutral model-analysis node → branching paths → four large ranked tracks, minimal text and projector readability. Keep existing shared background; motion is illustrative, not individual inference or causal evidence. Show four empty tracks in pending state; actual bars only from verified manifest. Preserve previous exploration 407538d as checkpoint, implement only S17. Prior exploration hosting run 48596624353 now completed successfully (CI status checked); this is not acceptance of its design. New hybrid requires own QA and live review, then explicit feedback before S18. No final data or production publication.
+
+Storyboard: 0.6s traffic rail; 1.0s analysis node; 1.55s connector trunk; four equal-weight branches and rows staggered from 2.0s; final short global/not-causal caveat at approximately 4s. Use schematic SVG/CSS motion, no raster images or dependence on new data. Reduced motion displays settled scene immediately. Pending tracks have no fill; verified tracks share one 0–100% of total scale. Visual review required before S18.

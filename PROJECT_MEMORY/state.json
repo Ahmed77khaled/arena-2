@@ -58,12 +58,11 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S17_SCENARIO_DISCUSSION",
-    "status": "awaiting_explicit_concept_approval",
-    "source": "407538d16bf9f5204ab9e93f41c791c5e5aed67b",
+    "id": "S17_HYBRID_BC_IMPLEMENTATION",
+    "status": "authorized",
+    "base": "407538d16bf9f5204ab9e93f41c791c5e5aed67b",
     "protocol": "PROJECT_MEMORY/SCENARIO_FIRST_DESIGN_PROTOCOL.md",
-    "prior_hosting_run": 48596624353,
-    "then": "implement approved S17 concept, QA, live review; S18 scenario discussion only after acceptance"
+    "then": "QA and user live review only; no S18 implementation"
   },
   "open_browser_qa": [
     {
@@ -1936,7 +1935,7 @@
     "next_source": "407538d16bf9f5204ab9e93f41c791c5e5aed67b",
     "next_hosting_sha": "d8fea203b2410e26c1a344aa171ea4f3e9c59cab",
     "next_run": 48596624353,
-    "next_status": "in_progress"
+    "next_status": "success_prior_exploration_not_design_accepted"
   },
   "s17_draft": {
     "status": "static_browser_pass_draft_hosting_in_progress",
@@ -1956,8 +1955,9 @@
     "reviewed_screenshots": 4,
     "draft_slides": 17,
     "published_slides": 14,
-    "design_approval": "not_approved_initial_exploration",
-    "scenario_review": "reopened"
+    "design_approval": "hybrid_B_C_explicitly_approved",
+    "scenario_review": "approved_for_implementation",
+    "prior_exploration_sha": "407538d16bf9f5204ab9e93f41c791c5e5aed67b"
   },
   "scenario_first": {
     "decision": "D-53",
