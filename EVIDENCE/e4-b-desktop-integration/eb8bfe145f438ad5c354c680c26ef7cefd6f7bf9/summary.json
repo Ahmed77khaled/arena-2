@@ -1,0 +1,3283 @@
+{
+  "local": {
+    "deck": {
+      "browser": "143.0.7499.4",
+      "platform": "win32",
+      "sourceSha": "eb8bfe145f438ad5c354c680c26ef7cefd6f7bf9",
+      "profiles": [
+        {
+          "name": "1920x1080-projector",
+          "width": 1920,
+          "height": 1080,
+          "mode": "projector",
+          "motion": "no-preference",
+          "pass": true,
+          "slideCases": 14,
+          "passedSlideCases": 14,
+          "failedSlideCases": [],
+          "errors": [],
+          "failures": [],
+          "fullscreen": {
+            "status": "F entered and exited; actual viewport measured",
+            "window": [
+              1920,
+              1080
+            ],
+            "visual": [
+              1920,
+              1080,
+              1
+            ],
+            "document": [
+              1920,
+              1080
+            ],
+            "actual": true
+          },
+          "modeToggle": [
+            {
+              "mode": "cinematic",
+              "status": "Cinematic mode",
+              "sameCanvas": true
+            },
+            {
+              "mode": "projector",
+              "status": "Projector mode",
+              "sameCanvas": true
+            }
+          ],
+          "fridayCounter": {
+            "beforeMs": 2297,
+            "settledMs": 2339,
+            "expected": {
+              ".ds-stat-value span": [
+                "2,099,976",
+                "91",
+                "5"
+              ],
+              ".ds-count span": [
+                "371,624",
+                "322,078",
+                "496,641",
+                "362,076",
+                "547,557"
+              ]
+            }
+          },
+          "minFooterTextClearance": 18.3125,
+          "minFooterRegionClearance": 4.40625,
+          "s14RoleClearance": 27.078125,
+          "s06Morph": "true",
+          "supervision": [
+            {
+              "tag": "entry",
+              "titleMs": 520.6,
+              "bothCompleteMs": 66.8,
+              "firstReadableMs": 2510.2,
+              "lastReadableMs": 7633.8,
+              "holdMs": 5156,
+              "handoffUnitsMs": 7926.2,
+              "releaseMs": 9104.4,
+              "teamReadyMs": 8794.7,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1920x1080-projector-s01-supervision-entry-earliest-diagnostic.png",
+              "decodedReadable": "1920x1080-projector-s01-supervision-entry-decoded-readable.png"
+            },
+            {
+              "tag": "replay",
+              "titleMs": 509.4,
+              "bothCompleteMs": 43.3,
+              "firstReadableMs": 2510.7,
+              "lastReadableMs": 7631.2,
+              "holdMs": 5157.7,
+              "handoffUnitsMs": 7979.2,
+              "releaseMs": 9102.1,
+              "teamReadyMs": 8772,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1920x1080-projector-s01-supervision-replay-earliest-diagnostic.png",
+              "decodedReadable": "1920x1080-projector-s01-supervision-replay-decoded-readable.png"
+            }
+          ]
+        },
+        {
+          "name": "1920x1080-cinematic",
+          "width": 1920,
+          "height": 1080,
+          "mode": "cinematic",
+          "motion": "no-preference",
+          "pass": true,
+          "slideCases": 14,
+          "passedSlideCases": 14,
+          "failedSlideCases": [],
+          "errors": [],
+          "failures": [],
+          "fullscreen": {
+            "status": "F entered and exited; actual viewport measured",
+            "window": [
+              1920,
+              1080
+            ],
+            "visual": [
+              1920,
+              1080,
+              1
+            ],
+            "document": [
+              1920,
+              1080
+            ],
+            "actual": true
+          },
+          "modeToggle": [
+            {
+              "mode": "projector",
+              "status": "Projector mode",
+              "sameCanvas": true
+            },
+            {
+              "mode": "cinematic",
+              "status": "Cinematic mode",
+              "sameCanvas": true
+            }
+          ],
+          "fridayCounter": {
+            "beforeMs": 2270,
+            "settledMs": 2338,
+            "expected": {
+              ".ds-stat-value span": [
+                "2,099,976",
+                "91",
+                "5"
+              ],
+              ".ds-count span": [
+                "371,624",
+                "322,078",
+                "496,641",
+                "362,076",
+                "547,557"
+              ]
+            }
+          },
+          "minFooterTextClearance": 18.3125,
+          "minFooterRegionClearance": 4.40625,
+          "s14RoleClearance": 27.078125,
+          "s06Morph": "true",
+          "supervision": [
+            {
+              "tag": "entry",
+              "titleMs": 500.9,
+              "bothCompleteMs": 729.9,
+              "firstReadableMs": 2507.2,
+              "lastReadableMs": 7620.7,
+              "holdMs": 5138.900000000001,
+              "handoffUnitsMs": 7891.8,
+              "releaseMs": 9109.8,
+              "teamReadyMs": 8784.5,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1920x1080-cinematic-s01-supervision-entry-earliest-diagnostic.png",
+              "decodedReadable": "1920x1080-cinematic-s01-supervision-entry-decoded-readable.png"
+            },
+            {
+              "tag": "replay",
+              "titleMs": 542.3,
+              "bothCompleteMs": 45.2,
+              "firstReadableMs": 2535.7,
+              "lastReadableMs": 7620.2,
+              "holdMs": 5122.8,
+              "handoffUnitsMs": 7921.5,
+              "releaseMs": 9114.7,
+              "teamReadyMs": 8775.8,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1920x1080-cinematic-s01-supervision-replay-earliest-diagnostic.png",
+              "decodedReadable": "1920x1080-cinematic-s01-supervision-replay-decoded-readable.png"
+            }
+          ]
+        },
+        {
+          "name": "1440x810-projector",
+          "width": 1440,
+          "height": 810,
+          "mode": "projector",
+          "motion": "no-preference",
+          "pass": true,
+          "slideCases": 14,
+          "passedSlideCases": 14,
+          "failedSlideCases": [],
+          "errors": [],
+          "failures": [],
+          "fullscreen": {
+            "status": "F entered and exited; actual viewport measured",
+            "window": [
+              1440,
+              810
+            ],
+            "visual": [
+              1440,
+              810,
+              1
+            ],
+            "document": [
+              1440,
+              810
+            ],
+            "actual": true
+          },
+          "modeToggle": [
+            {
+              "mode": "cinematic",
+              "status": "Cinematic mode",
+              "sameCanvas": true
+            },
+            {
+              "mode": "projector",
+              "status": "Projector mode",
+              "sameCanvas": true
+            }
+          ],
+          "fridayCounter": {
+            "beforeMs": 2241,
+            "settledMs": 2325,
+            "expected": {
+              ".ds-stat-value span": [
+                "2,099,976",
+                "91",
+                "5"
+              ],
+              ".ds-count span": [
+                "371,624",
+                "322,078",
+                "496,641",
+                "362,076",
+                "547,557"
+              ]
+            }
+          },
+          "minFooterTextClearance": 13.609375,
+          "minFooterRegionClearance": 2.546875,
+          "s14RoleClearance": 20.078125,
+          "s06Morph": "true",
+          "supervision": [
+            {
+              "tag": "entry",
+              "titleMs": 483.2,
+              "bothCompleteMs": 39.4,
+              "firstReadableMs": 2484.7,
+              "lastReadableMs": 7600.3,
+              "holdMs": 5132,
+              "handoffUnitsMs": 7891.1,
+              "releaseMs": 9105.1,
+              "teamReadyMs": 8772,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1440x810-projector-s01-supervision-entry-earliest-diagnostic.png",
+              "decodedReadable": "1440x810-projector-s01-supervision-entry-decoded-readable.png"
+            },
+            {
+              "tag": "replay",
+              "titleMs": 497.7,
+              "bothCompleteMs": 34.8,
+              "firstReadableMs": 2499,
+              "lastReadableMs": 7601.6,
+              "holdMs": 5123.3,
+              "handoffUnitsMs": 7885.8,
+              "releaseMs": 9107.6,
+              "teamReadyMs": 8769.4,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1440x810-projector-s01-supervision-replay-earliest-diagnostic.png",
+              "decodedReadable": "1440x810-projector-s01-supervision-replay-decoded-readable.png"
+            }
+          ]
+        },
+        {
+          "name": "1440x810-cinematic",
+          "width": 1440,
+          "height": 810,
+          "mode": "cinematic",
+          "motion": "no-preference",
+          "pass": true,
+          "slideCases": 14,
+          "passedSlideCases": 14,
+          "failedSlideCases": [],
+          "errors": [],
+          "failures": [],
+          "fullscreen": {
+            "status": "F entered and exited; actual viewport measured",
+            "window": [
+              1440,
+              810
+            ],
+            "visual": [
+              1440,
+              810,
+              1
+            ],
+            "document": [
+              1440,
+              810
+            ],
+            "actual": true
+          },
+          "modeToggle": [
+            {
+              "mode": "projector",
+              "status": "Projector mode",
+              "sameCanvas": true
+            },
+            {
+              "mode": "cinematic",
+              "status": "Cinematic mode",
+              "sameCanvas": true
+            }
+          ],
+          "fridayCounter": {
+            "beforeMs": 2256,
+            "settledMs": 2325,
+            "expected": {
+              ".ds-stat-value span": [
+                "2,099,976",
+                "91",
+                "5"
+              ],
+              ".ds-count span": [
+                "371,624",
+                "322,078",
+                "496,641",
+                "362,076",
+                "547,557"
+              ]
+            }
+          },
+          "minFooterTextClearance": 13.609375,
+          "minFooterRegionClearance": 2.546875,
+          "s14RoleClearance": 20.078125,
+          "s06Morph": "true",
+          "supervision": [
+            {
+              "tag": "entry",
+              "titleMs": 479.1,
+              "bothCompleteMs": 41.1,
+              "firstReadableMs": 2478.8,
+              "lastReadableMs": 7590.8,
+              "holdMs": 5128.599999999999,
+              "handoffUnitsMs": 7883.6,
+              "releaseMs": 9106,
+              "teamReadyMs": 8778,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1440x810-cinematic-s01-supervision-entry-earliest-diagnostic.png",
+              "decodedReadable": "1440x810-cinematic-s01-supervision-entry-decoded-readable.png"
+            },
+            {
+              "tag": "replay",
+              "titleMs": 507,
+              "bothCompleteMs": 45.4,
+              "firstReadableMs": 2491,
+              "lastReadableMs": 7600.7,
+              "holdMs": 5131.9,
+              "handoffUnitsMs": 7898.7,
+              "releaseMs": 9107.6,
+              "teamReadyMs": 8776.2,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1440x810-cinematic-s01-supervision-replay-earliest-diagnostic.png",
+              "decodedReadable": "1440x810-cinematic-s01-supervision-replay-decoded-readable.png"
+            }
+          ]
+        },
+        {
+          "name": "1366x768-projector",
+          "width": 1366,
+          "height": 768,
+          "mode": "projector",
+          "motion": "no-preference",
+          "pass": true,
+          "slideCases": 14,
+          "passedSlideCases": 14,
+          "failedSlideCases": [],
+          "errors": [],
+          "failures": [],
+          "fullscreen": {
+            "status": "F entered and exited; actual viewport measured",
+            "window": [
+              1366,
+              768
+            ],
+            "visual": [
+              1366,
+              768,
+              1
+            ],
+            "document": [
+              1366,
+              768
+            ],
+            "actual": true
+          },
+          "modeToggle": [
+            {
+              "mode": "cinematic",
+              "status": "Cinematic mode",
+              "sameCanvas": true
+            },
+            {
+              "mode": "projector",
+              "status": "Projector mode",
+              "sameCanvas": true
+            }
+          ],
+          "fridayCounter": {
+            "beforeMs": 2250,
+            "settledMs": 2315,
+            "expected": {
+              ".ds-stat-value span": [
+                "2,099,976",
+                "91",
+                "5"
+              ],
+              ".ds-count span": [
+                "371,624",
+                "322,078",
+                "496,641",
+                "362,076",
+                "547,557"
+              ]
+            }
+          },
+          "minFooterTextClearance": 12.09375,
+          "minFooterRegionClearance": 2.265625,
+          "s14RoleClearance": 18.96875,
+          "s06Morph": "true",
+          "supervision": [
+            {
+              "tag": "entry",
+              "titleMs": 486.5,
+              "bothCompleteMs": 39.2,
+              "firstReadableMs": 2491.6,
+              "lastReadableMs": 7601.9,
+              "holdMs": 5127.700000000001,
+              "handoffUnitsMs": 7886.6,
+              "releaseMs": 9109.2,
+              "teamReadyMs": 8778.5,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1366x768-projector-s01-supervision-entry-earliest-diagnostic.png",
+              "decodedReadable": "1366x768-projector-s01-supervision-entry-decoded-readable.png"
+            },
+            {
+              "tag": "replay",
+              "titleMs": 469.9,
+              "bothCompleteMs": 34.2,
+              "firstReadableMs": 2479.5,
+              "lastReadableMs": 7587.3,
+              "holdMs": 5126.3,
+              "handoffUnitsMs": 7884.1,
+              "releaseMs": 9105.4,
+              "teamReadyMs": 8773.4,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1366x768-projector-s01-supervision-replay-earliest-diagnostic.png",
+              "decodedReadable": "1366x768-projector-s01-supervision-replay-decoded-readable.png"
+            }
+          ]
+        },
+        {
+          "name": "1366x768-cinematic",
+          "width": 1366,
+          "height": 768,
+          "mode": "cinematic",
+          "motion": "no-preference",
+          "pass": true,
+          "slideCases": 14,
+          "passedSlideCases": 14,
+          "failedSlideCases": [],
+          "errors": [],
+          "failures": [],
+          "fullscreen": {
+            "status": "F entered and exited; actual viewport measured",
+            "window": [
+              1366,
+              768
+            ],
+            "visual": [
+              1366,
+              768,
+              1
+            ],
+            "document": [
+              1366,
+              768
+            ],
+            "actual": true
+          },
+          "modeToggle": [
+            {
+              "mode": "projector",
+              "status": "Projector mode",
+              "sameCanvas": true
+            },
+            {
+              "mode": "cinematic",
+              "status": "Cinematic mode",
+              "sameCanvas": true
+            }
+          ],
+          "fridayCounter": {
+            "beforeMs": 2240,
+            "settledMs": 2323,
+            "expected": {
+              ".ds-stat-value span": [
+                "2,099,976",
+                "91",
+                "5"
+              ],
+              ".ds-count span": [
+                "371,624",
+                "322,078",
+                "496,641",
+                "362,076",
+                "547,557"
+              ]
+            }
+          },
+          "minFooterTextClearance": 12.09375,
+          "minFooterRegionClearance": 2.265625,
+          "s14RoleClearance": 18.96875,
+          "s06Morph": "true",
+          "supervision": [
+            {
+              "tag": "entry",
+              "titleMs": 468.9,
+              "bothCompleteMs": 36.3,
+              "firstReadableMs": 2468.2,
+              "lastReadableMs": 7584.8,
+              "holdMs": 5133.2,
+              "handoffUnitsMs": 7870.3,
+              "releaseMs": 9106.2,
+              "teamReadyMs": 8774.5,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1366x768-cinematic-s01-supervision-entry-earliest-diagnostic.png",
+              "decodedReadable": "1366x768-cinematic-s01-supervision-entry-decoded-readable.png"
+            },
+            {
+              "tag": "replay",
+              "titleMs": 474.9,
+              "bothCompleteMs": 44.8,
+              "firstReadableMs": 2475.1,
+              "lastReadableMs": 7589.5,
+              "holdMs": 5131.4,
+              "handoffUnitsMs": 7891.9,
+              "releaseMs": 9104.9,
+              "teamReadyMs": 8776.4,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1366x768-cinematic-s01-supervision-replay-earliest-diagnostic.png",
+              "decodedReadable": "1366x768-cinematic-s01-supervision-replay-decoded-readable.png"
+            }
+          ]
+        },
+        {
+          "name": "1280x720-projector",
+          "width": 1280,
+          "height": 720,
+          "mode": "projector",
+          "motion": "no-preference",
+          "pass": true,
+          "slideCases": 14,
+          "passedSlideCases": 14,
+          "failedSlideCases": [],
+          "errors": [],
+          "failures": [],
+          "fullscreen": {
+            "status": "F entered and exited; actual viewport measured",
+            "window": [
+              1280,
+              720
+            ],
+            "visual": [
+              1280,
+              720,
+              1
+            ],
+            "document": [
+              1280,
+              720
+            ],
+            "actual": true
+          },
+          "modeToggle": [
+            {
+              "mode": "cinematic",
+              "status": "Cinematic mode",
+              "sameCanvas": true
+            },
+            {
+              "mode": "projector",
+              "status": "Projector mode",
+              "sameCanvas": true
+            }
+          ],
+          "fridayCounter": {
+            "beforeMs": 2246,
+            "settledMs": 2314,
+            "expected": {
+              ".ds-stat-value span": [
+                "2,099,976",
+                "91",
+                "5"
+              ],
+              ".ds-count span": [
+                "371,624",
+                "322,078",
+                "496,641",
+                "362,076",
+                "547,557"
+              ]
+            }
+          },
+          "minFooterTextClearance": 11.234375,
+          "minFooterRegionClearance": 1.96875,
+          "s14RoleClearance": 17.75,
+          "s06Morph": "true",
+          "supervision": [
+            {
+              "tag": "entry",
+              "titleMs": 489.2,
+              "bothCompleteMs": 38.5,
+              "firstReadableMs": 2488.5,
+              "lastReadableMs": 7604.1,
+              "holdMs": 5133.3,
+              "handoffUnitsMs": 7888.9,
+              "releaseMs": 9118.4,
+              "teamReadyMs": 8772.6,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1280x720-projector-s01-supervision-entry-earliest-diagnostic.png",
+              "decodedReadable": "1280x720-projector-s01-supervision-entry-decoded-readable.png"
+            },
+            {
+              "tag": "replay",
+              "titleMs": 466.4,
+              "bothCompleteMs": 48.4,
+              "firstReadableMs": 2469.2,
+              "lastReadableMs": 7582.9,
+              "holdMs": 5131.1,
+              "handoffUnitsMs": 7870.3,
+              "releaseMs": 9103,
+              "teamReadyMs": 8769.9,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1280x720-projector-s01-supervision-replay-earliest-diagnostic.png",
+              "decodedReadable": "1280x720-projector-s01-supervision-replay-decoded-readable.png"
+            }
+          ]
+        },
+        {
+          "name": "1280x720-cinematic",
+          "width": 1280,
+          "height": 720,
+          "mode": "cinematic",
+          "motion": "no-preference",
+          "pass": true,
+          "slideCases": 14,
+          "passedSlideCases": 14,
+          "failedSlideCases": [],
+          "errors": [],
+          "failures": [],
+          "fullscreen": {
+            "status": "F entered and exited; actual viewport measured",
+            "window": [
+              1280,
+              720
+            ],
+            "visual": [
+              1280,
+              720,
+              1
+            ],
+            "document": [
+              1280,
+              720
+            ],
+            "actual": true
+          },
+          "modeToggle": [
+            {
+              "mode": "projector",
+              "status": "Projector mode",
+              "sameCanvas": true
+            },
+            {
+              "mode": "cinematic",
+              "status": "Cinematic mode",
+              "sameCanvas": true
+            }
+          ],
+          "fridayCounter": {
+            "beforeMs": 2251,
+            "settledMs": 2316,
+            "expected": {
+              ".ds-stat-value span": [
+                "2,099,976",
+                "91",
+                "5"
+              ],
+              ".ds-count span": [
+                "371,624",
+                "322,078",
+                "496,641",
+                "362,076",
+                "547,557"
+              ]
+            }
+          },
+          "minFooterTextClearance": 11.234375,
+          "minFooterRegionClearance": 1.96875,
+          "s14RoleClearance": 17.75,
+          "s06Morph": "true",
+          "supervision": [
+            {
+              "tag": "entry",
+              "titleMs": 470.2,
+              "bothCompleteMs": 37.3,
+              "firstReadableMs": 2469.7,
+              "lastReadableMs": 7587,
+              "holdMs": 5132.7,
+              "handoffUnitsMs": 7871.2,
+              "releaseMs": 9105.4,
+              "teamReadyMs": 8775.8,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1280x720-cinematic-s01-supervision-entry-earliest-diagnostic.png",
+              "decodedReadable": "1280x720-cinematic-s01-supervision-entry-decoded-readable.png"
+            },
+            {
+              "tag": "replay",
+              "titleMs": 508.2,
+              "bothCompleteMs": 27,
+              "firstReadableMs": 2486,
+              "lastReadableMs": 7592.2,
+              "holdMs": 5123.2,
+              "handoffUnitsMs": 7885.5,
+              "releaseMs": 9105.4,
+              "teamReadyMs": 8770.2,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1280x720-cinematic-s01-supervision-replay-earliest-diagnostic.png",
+              "decodedReadable": "1280x720-cinematic-s01-supervision-replay-decoded-readable.png"
+            }
+          ]
+        },
+        {
+          "name": "1440x810-projector-reduced",
+          "width": 1440,
+          "height": 810,
+          "mode": "projector",
+          "motion": "reduce",
+          "pass": true,
+          "slideCases": 14,
+          "passedSlideCases": 14,
+          "failedSlideCases": [],
+          "errors": [],
+          "failures": [],
+          "fullscreen": {
+            "status": "F entered and exited; actual viewport measured",
+            "window": [
+              1440,
+              810
+            ],
+            "visual": [
+              1440,
+              810,
+              1
+            ],
+            "document": [
+              1440,
+              810
+            ],
+            "actual": true
+          },
+          "modeToggle": [
+            {
+              "mode": "cinematic",
+              "status": "Cinematic mode",
+              "sameCanvas": true
+            },
+            {
+              "mode": "projector",
+              "status": "Projector mode",
+              "sameCanvas": true
+            }
+          ],
+          "fridayCounter": {
+            "beforeMs": 165,
+            "settledMs": 169,
+            "expected": {
+              ".ds-stat-value span": [
+                "2,099,976",
+                "91",
+                "5"
+              ],
+              ".ds-count span": [
+                "371,624",
+                "322,078",
+                "496,641",
+                "362,076",
+                "547,557"
+              ]
+            }
+          },
+          "minFooterTextClearance": 13.609375,
+          "minFooterRegionClearance": 2.546875,
+          "s14RoleClearance": 20.078125,
+          "s06Morph": "true",
+          "supervision": [
+            {
+              "tag": "entry",
+              "titleMs": 11.2,
+              "bothCompleteMs": 11.2,
+              "firstReadableMs": 11.2,
+              "lastReadableMs": 4994.6,
+              "holdMs": 4997.1,
+              "releaseMs": 5008.3,
+              "teamReadyMs": 5008.3,
+              "earlyTeamImages": 0,
+              "maxUnits": 0,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1440x810-projector-reduced-s01-supervision-entry-earliest-diagnostic.png",
+              "decodedReadable": "1440x810-projector-reduced-s01-supervision-entry-decoded-readable.png"
+            },
+            {
+              "tag": "replay",
+              "titleMs": 11.9,
+              "bothCompleteMs": 24.6,
+              "firstReadableMs": 24.6,
+              "lastReadableMs": 4991.1,
+              "holdMs": 4979,
+              "releaseMs": 5003.6,
+              "teamReadyMs": 5003.6,
+              "earlyTeamImages": 0,
+              "maxUnits": 0,
+              "blankFrames": 1,
+              "blankAtMs": [
+                11.9
+              ],
+              "earliestDiagnostic": "1440x810-projector-reduced-s01-supervision-replay-earliest-diagnostic.png",
+              "decodedReadable": "1440x810-projector-reduced-s01-supervision-replay-decoded-readable.png"
+            }
+          ]
+        },
+        {
+          "name": "1280x720-cinematic-reduced",
+          "width": 1280,
+          "height": 720,
+          "mode": "cinematic",
+          "motion": "reduce",
+          "pass": false,
+          "slideCases": 14,
+          "passedSlideCases": 14,
+          "failedSlideCases": [],
+          "errors": [],
+          "failures": [
+            {
+              "step": "navigation/replay",
+              "error": "portrait readiness beyond a single replay mount sample: {\"frames\":1,\"earliest\":13.7,\"latest\":13.7,\"firstReadable\":35.1}"
+            }
+          ],
+          "fullscreen": {
+            "status": "F entered and exited; actual viewport measured",
+            "window": [
+              1280,
+              720
+            ],
+            "visual": [
+              1280,
+              720,
+              1
+            ],
+            "document": [
+              1280,
+              720
+            ],
+            "actual": true
+          },
+          "modeToggle": [
+            {
+              "mode": "projector",
+              "status": "Projector mode",
+              "sameCanvas": true
+            },
+            {
+              "mode": "cinematic",
+              "status": "Cinematic mode",
+              "sameCanvas": true
+            }
+          ],
+          "fridayCounter": {
+            "beforeMs": 170,
+            "settledMs": 173,
+            "expected": {
+              ".ds-stat-value span": [
+                "2,099,976",
+                "91",
+                "5"
+              ],
+              ".ds-count span": [
+                "371,624",
+                "322,078",
+                "496,641",
+                "362,076",
+                "547,557"
+              ]
+            }
+          },
+          "minFooterTextClearance": 11.234375,
+          "minFooterRegionClearance": 1.96875,
+          "s14RoleClearance": 17.75,
+          "s06Morph": "true",
+          "supervision": [
+            {
+              "tag": "entry",
+              "titleMs": 7.2,
+              "bothCompleteMs": 7.2,
+              "firstReadableMs": 7.2,
+              "lastReadableMs": 5006.8,
+              "holdMs": 5006.2,
+              "releaseMs": 5013.4,
+              "teamReadyMs": 5013.4,
+              "earlyTeamImages": 0,
+              "maxUnits": 0,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1280x720-cinematic-reduced-s01-supervision-entry-earliest-diagnostic.png",
+              "decodedReadable": "1280x720-cinematic-reduced-s01-supervision-entry-decoded-readable.png"
+            },
+            {
+              "tag": "replay",
+              "titleMs": 13.7,
+              "bothCompleteMs": 35.1,
+              "firstReadableMs": 35.1,
+              "lastReadableMs": 4996.2,
+              "holdMs": 4967.799999999999,
+              "releaseMs": 5002.9,
+              "teamReadyMs": 5002.9,
+              "earlyTeamImages": 0,
+              "maxUnits": 0,
+              "blankFrames": 1,
+              "blankAtMs": [
+                13.7
+              ],
+              "earliestDiagnostic": "1280x720-cinematic-reduced-s01-supervision-replay-earliest-diagnostic.png",
+              "decodedReadable": "1280x720-cinematic-reduced-s01-supervision-replay-decoded-readable.png"
+            }
+          ]
+        }
+      ],
+      "passedProfiles": 9,
+      "passedSlideCases": 140,
+      "finalSlideCases": 140,
+      "browserErrors": 0
+    },
+    "temporal": {
+      "profiles": [
+        {
+          "name": "1920x1080-projector",
+          "pass": true,
+          "errors": [],
+          "predictionAtMs": 4442.9000000059605,
+          "flowAtMs": 4442.9000000059605,
+          "conflictingFrames": 0,
+          "legs": [
+            {
+              "intermediatePositions": 6,
+              "largestStepFraction": 0.16480263815588575,
+              "syncTravel": 301.75440979003906,
+              "pathDrawProgress": 0.265833
+            },
+            {
+              "intermediatePositions": 8,
+              "largestStepFraction": 0.1605770342252008,
+              "syncTravel": 275.64105224609375,
+              "pathDrawProgress": 0.341022
+            },
+            {
+              "intermediatePositions": 7,
+              "largestStepFraction": 0.20812491483466572,
+              "syncTravel": 268.642578125,
+              "pathDrawProgress": 0.53961
+            }
+          ],
+          "reentry": "reset and played to final",
+          "roleClearance": 27.078125,
+          "classificationCenterOffset": 0.015625,
+          "railCenterOffset": 28.796905517578125
+        },
+        {
+          "name": "1920x1080-cinematic",
+          "pass": true,
+          "errors": [],
+          "predictionAtMs": 4433.899999991059,
+          "flowAtMs": 4433.899999991059,
+          "conflictingFrames": 0,
+          "legs": [
+            {
+              "intermediatePositions": 5,
+              "largestStepFraction": 0.21940792195289166,
+              "syncTravel": 276.5579071044922,
+              "pathDrawProgress": 0.203582
+            },
+            {
+              "intermediatePositions": 5,
+              "largestStepFraction": 0.3205131105390247,
+              "syncTravel": 238.92568969726562,
+              "pathDrawProgress": 0.341172
+            },
+            {
+              "intermediatePositions": 6,
+              "largestStepFraction": 0.20843772001044697,
+              "syncTravel": 268.7501220703125,
+              "pathDrawProgress": 0.432529
+            }
+          ],
+          "reentry": "reset and played to final",
+          "roleClearance": 27.078125,
+          "classificationCenterOffset": 0.015625,
+          "railCenterOffset": 28.796905517578125
+        },
+        {
+          "name": "1440x810-projector",
+          "pass": true,
+          "errors": [],
+          "predictionAtMs": 4424.20000000298,
+          "flowAtMs": 4424.20000000298,
+          "conflictingFrames": 0,
+          "legs": [
+            {
+              "intermediatePositions": 9,
+              "largestStepFraction": 0.2190789511037427,
+              "syncTravel": 282.8947448730469,
+              "pathDrawProgress": 0.341105
+            },
+            {
+              "intermediatePositions": 11,
+              "largestStepFraction": 0.10705140579578487,
+              "syncTravel": 206.73077392578125,
+              "pathDrawProgress": 0.341271
+            },
+            {
+              "intermediatePositions": 12,
+              "largestStepFraction": 0.1043753217357074,
+              "syncTravel": 201.56256103515625,
+              "pathDrawProgress": 0.432649
+            }
+          ],
+          "reentry": "reset and played to final",
+          "roleClearance": 20.078125,
+          "classificationCenterOffset": 0.015625,
+          "railCenterOffset": 21.59375
+        },
+        {
+          "name": "1440x810-cinematic",
+          "pass": true,
+          "errors": [],
+          "predictionAtMs": 4363.79999999702,
+          "flowAtMs": 4363.79999999702,
+          "conflictingFrames": 0,
+          "legs": [
+            {
+              "intermediatePositions": 12,
+              "largestStepFraction": 0.21940799092137542,
+              "syncTravel": 282.89471435546875,
+              "pathDrawProgress": 0.340991
+            },
+            {
+              "intermediatePositions": 14,
+              "largestStepFraction": 0.15993576641230622,
+              "syncTravel": 192.92120361328125,
+              "pathDrawProgress": 0.431717
+            },
+            {
+              "intermediatePositions": 13,
+              "largestStepFraction": 0.10468735805777618,
+              "syncTravel": 228.41064453125,
+              "pathDrawProgress": 0.539798
+            }
+          ],
+          "reentry": "reset and played to final",
+          "roleClearance": 20.078125,
+          "classificationCenterOffset": 0.015625,
+          "railCenterOffset": 21.59375
+        },
+        {
+          "name": "1366x768-projector",
+          "pass": true,
+          "errors": [],
+          "predictionAtMs": 4357.70000000298,
+          "flowAtMs": 4357.70000000298,
+          "conflictingFrames": 0,
+          "legs": [
+            {
+              "intermediatePositions": 15,
+              "largestStepFraction": 0.1644735921826016,
+              "syncTravel": 268.329345703125,
+              "pathDrawProgress": 0.432239
+            },
+            {
+              "intermediatePositions": 16,
+              "largestStepFraction": 0.10673097579762009,
+              "syncTravel": 209.10177612304688,
+              "pathDrawProgress": 0.432438
+            },
+            {
+              "intermediatePositions": 18,
+              "largestStepFraction": 0.10406257352796233,
+              "syncTravel": 216.5638427734375,
+              "pathDrawProgress": 0.539943
+            }
+          ],
+          "reentry": "reset and played to final",
+          "roleClearance": 18.96875,
+          "classificationCenterOffset": 0.03125,
+          "railCenterOffset": 20.4609375
+        },
+        {
+          "name": "1366x768-cinematic",
+          "pass": true,
+          "errors": [],
+          "predictionAtMs": 4371.0999999940395,
+          "flowAtMs": 4371.0999999940395,
+          "conflictingFrames": 0,
+          "legs": [
+            {
+              "intermediatePositions": 12,
+              "largestStepFraction": 0.1098684445366806,
+              "syncTravel": 286.031982421875,
+              "pathDrawProgress": 0.431507
+            },
+            {
+              "intermediatePositions": 15,
+              "largestStepFraction": 0.10673085104179847,
+              "syncTravel": 209.10171508789062,
+              "pathDrawProgress": 0.432301
+            },
+            {
+              "intermediatePositions": 15,
+              "largestStepFraction": 0.1043748373495975,
+              "syncTravel": 203.87420654296875,
+              "pathDrawProgress": 0.540478
+            }
+          ],
+          "reentry": "reset and played to final",
+          "roleClearance": 18.96875,
+          "classificationCenterOffset": 0.03125,
+          "railCenterOffset": 20.4609375
+        },
+        {
+          "name": "1280x720-projector",
+          "pass": true,
+          "errors": [],
+          "predictionAtMs": 4380,
+          "flowAtMs": 4380,
+          "conflictingFrames": 0,
+          "legs": [
+            {
+              "intermediatePositions": 15,
+              "largestStepFraction": 0.1095395223382356,
+              "syncTravel": 268.25962829589844,
+              "pathDrawProgress": 0.431929
+            },
+            {
+              "intermediatePositions": 19,
+              "largestStepFraction": 0.05384604636586898,
+              "syncTravel": 196.035888671875,
+              "pathDrawProgress": 0.432128
+            },
+            {
+              "intermediatePositions": 19,
+              "largestStepFraction": 0.10406242510609401,
+              "syncTravel": 203.10333251953125,
+              "pathDrawProgress": 0.540276
+            }
+          ],
+          "reentry": "reset and played to final",
+          "roleClearance": 17.75,
+          "classificationCenterOffset": 0.015625,
+          "railCenterOffset": 19.187530517578125
+        },
+        {
+          "name": "1280x720-cinematic",
+          "pass": true,
+          "errors": [],
+          "predictionAtMs": 4400.70000000298,
+          "flowAtMs": 4400.70000000298,
+          "conflictingFrames": 0,
+          "legs": [
+            {
+              "intermediatePositions": 16,
+              "largestStepFraction": 0.10986847344927395,
+              "syncTravel": 268.2596130371094,
+              "pathDrawProgress": 0.432037
+            },
+            {
+              "intermediatePositions": 16,
+              "largestStepFraction": 0.10705122361953989,
+              "syncTravel": 183.76068115234375,
+              "pathDrawProgress": 0.432235
+            },
+            {
+              "intermediatePositions": 18,
+              "largestStepFraction": 0.10437500840009384,
+              "syncTravel": 203.03173828125,
+              "pathDrawProgress": 0.539707
+            }
+          ],
+          "reentry": "reset and played to final",
+          "roleClearance": 17.75,
+          "classificationCenterOffset": 0.015625,
+          "railCenterOffset": 19.187530517578125
+        },
+        {
+          "name": "1440x810-projector-reduced",
+          "pass": true,
+          "errors": [],
+          "reentry": "static final state restored",
+          "roleClearance": 20.078125,
+          "classificationCenterOffset": 0.015625,
+          "railCenterOffset": 21.59375
+        },
+        {
+          "name": "1280x720-cinematic-reduced",
+          "pass": true,
+          "errors": [],
+          "reentry": "static final state restored",
+          "roleClearance": 17.75,
+          "classificationCenterOffset": 0.015625,
+          "railCenterOffset": 19.187530517578125
+        }
+      ],
+      "passedProfiles": 10
+    },
+    "copy": {
+      "profiles": [
+        {
+          "name": "1920x1080-projector",
+          "errors": [],
+          "cases": [
+            {
+              "slide": 3,
+              "pass": true,
+              "clearance": 42.203125
+            },
+            {
+              "slide": 5,
+              "pass": true,
+              "clearance": 89.28759765625
+            },
+            {
+              "slide": 6,
+              "pass": true,
+              "clearance": 86.47705078125
+            }
+          ]
+        },
+        {
+          "name": "1920x1080-cinematic",
+          "errors": [],
+          "cases": [
+            {
+              "slide": 3,
+              "pass": true,
+              "clearance": 42.203125
+            },
+            {
+              "slide": 5,
+              "pass": true,
+              "clearance": 89.3341064453125
+            },
+            {
+              "slide": 6,
+              "pass": true,
+              "clearance": 86.418212890625
+            }
+          ]
+        },
+        {
+          "name": "1440x810-projector",
+          "errors": [],
+          "cases": [
+            {
+              "slide": 3,
+              "pass": true,
+              "clearance": 29.109375
+            },
+            {
+              "slide": 5,
+              "pass": true,
+              "clearance": 66.26226806640625
+            },
+            {
+              "slide": 6,
+              "pass": true,
+              "clearance": 64.4354248046875
+            }
+          ]
+        },
+        {
+          "name": "1440x810-cinematic",
+          "errors": [],
+          "cases": [
+            {
+              "slide": 3,
+              "pass": true,
+              "clearance": 29.109375
+            },
+            {
+              "slide": 5,
+              "pass": true,
+              "clearance": 66.2247314453125
+            },
+            {
+              "slide": 6,
+              "pass": true,
+              "clearance": 64.48626708984375
+            }
+          ]
+        },
+        {
+          "name": "1366x768-projector",
+          "errors": [],
+          "cases": [
+            {
+              "slide": 3,
+              "pass": true,
+              "clearance": 28.03125
+            },
+            {
+              "slide": 5,
+              "pass": true,
+              "clearance": 62.64666748046875
+            },
+            {
+              "slide": 6,
+              "pass": true,
+              "clearance": 61.060302734375
+            }
+          ]
+        },
+        {
+          "name": "1366x768-cinematic",
+          "errors": [],
+          "cases": [
+            {
+              "slide": 3,
+              "pass": true,
+              "clearance": 28.03125
+            },
+            {
+              "slide": 5,
+              "pass": true,
+              "clearance": 62.64654541015625
+            },
+            {
+              "slide": 6,
+              "pass": true,
+              "clearance": 61.11102294921875
+            }
+          ]
+        },
+        {
+          "name": "1280x720-projector",
+          "errors": [],
+          "cases": [
+            {
+              "slide": 3,
+              "pass": true,
+              "clearance": 22.84375
+            },
+            {
+              "slide": 5,
+              "pass": true,
+              "clearance": 58.5062255859375
+            },
+            {
+              "slide": 6,
+              "pass": true,
+              "clearance": 57.16998291015625
+            }
+          ]
+        },
+        {
+          "name": "1280x720-cinematic",
+          "errors": [],
+          "cases": [
+            {
+              "slide": 3,
+              "pass": true,
+              "clearance": 22.84375
+            },
+            {
+              "slide": 5,
+              "pass": true,
+              "clearance": 58.50634765625
+            },
+            {
+              "slide": 6,
+              "pass": true,
+              "clearance": 57.16973876953125
+            }
+          ]
+        },
+        {
+          "name": "1440x810-projector-reduced",
+          "errors": [],
+          "cases": [
+            {
+              "slide": 3,
+              "pass": true,
+              "clearance": 29.109375
+            },
+            {
+              "slide": 5,
+              "pass": true,
+              "clearance": 66.34375
+            },
+            {
+              "slide": 6,
+              "pass": true,
+              "clearance": 64.625
+            }
+          ]
+        },
+        {
+          "name": "1280x720-cinematic-reduced",
+          "errors": [],
+          "cases": [
+            {
+              "slide": 3,
+              "pass": true,
+              "clearance": 22.84375
+            },
+            {
+              "slide": 5,
+              "pass": true,
+              "clearance": 58.671875
+            },
+            {
+              "slide": 6,
+              "pass": true,
+              "clearance": 57.359375
+            }
+          ]
+        }
+      ],
+      "cases": 30,
+      "passedCases": 30
+    },
+    "centering": [
+      {
+        "name": "1920x1080-projector",
+        "pass": true,
+        "centerBefore": -88.70050048828125,
+        "centerAfter": -59.90362548828125,
+        "resultCenterOffset": -0.015625,
+        "railCenterOffset": 28.796905517578125,
+        "roleClearance": 27.078125,
+        "change": {
+          "centerErrorReduction": 28.796875,
+          "svgShift": 28.796875,
+          "railShift": 28.796875,
+          "footerGapChange": 0,
+          "resultCenterChange": 0
+        }
+      },
+      {
+        "name": "1920x1080-cinematic",
+        "pass": true,
+        "centerBefore": -88.70050048828125,
+        "centerAfter": -59.90362548828125,
+        "resultCenterOffset": -0.015625,
+        "railCenterOffset": 28.796905517578125,
+        "roleClearance": 27.078125,
+        "change": {
+          "centerErrorReduction": 28.796875,
+          "svgShift": 28.796875,
+          "railShift": 28.796875,
+          "footerGapChange": 0,
+          "resultCenterChange": 0
+        }
+      },
+      {
+        "name": "1440x810-projector",
+        "pass": true,
+        "centerBefore": -66.419921875,
+        "centerAfter": -44.826171875,
+        "resultCenterOffset": -0.015625,
+        "railCenterOffset": 21.59375,
+        "roleClearance": 20.078125,
+        "change": {
+          "centerErrorReduction": 21.59375,
+          "svgShift": 21.59375,
+          "railShift": 21.59375,
+          "footerGapChange": 0,
+          "resultCenterChange": 0
+        }
+      },
+      {
+        "name": "1440x810-cinematic",
+        "pass": true,
+        "centerBefore": -66.419921875,
+        "centerAfter": -44.826171875,
+        "resultCenterOffset": -0.015625,
+        "railCenterOffset": 21.59375,
+        "roleClearance": 20.078125,
+        "change": {
+          "centerErrorReduction": 21.59375,
+          "svgShift": 21.59375,
+          "railShift": 21.59375,
+          "footerGapChange": 0,
+          "resultCenterChange": 0
+        }
+      },
+      {
+        "name": "1366x768-projector",
+        "pass": true,
+        "centerBefore": -63.08205159505212,
+        "centerAfter": -42.61330159505212,
+        "resultCenterOffset": -0.03125,
+        "railCenterOffset": 20.4609375,
+        "roleClearance": 18.96875,
+        "change": {
+          "centerErrorReduction": 20.46875,
+          "svgShift": 20.46875,
+          "railShift": 20.46875,
+          "footerGapChange": 0,
+          "resultCenterChange": 0
+        }
+      },
+      {
+        "name": "1366x768-cinematic",
+        "pass": true,
+        "centerBefore": -63.08205159505212,
+        "centerAfter": -42.61330159505212,
+        "resultCenterOffset": -0.03125,
+        "railCenterOffset": 20.4609375,
+        "roleClearance": 18.96875,
+        "change": {
+          "centerErrorReduction": 20.46875,
+          "svgShift": 20.46875,
+          "railShift": 20.46875,
+          "footerGapChange": 0,
+          "resultCenterChange": 0
+        }
+      },
+      {
+        "name": "1280x720-projector",
+        "pass": true,
+        "centerBefore": -59.13240559895837,
+        "centerAfter": -39.94490559895837,
+        "resultCenterOffset": -0.015625,
+        "railCenterOffset": 19.187530517578125,
+        "roleClearance": 17.75,
+        "change": {
+          "centerErrorReduction": 19.1875,
+          "svgShift": 19.1875,
+          "railShift": 19.1875,
+          "footerGapChange": 0,
+          "resultCenterChange": 0
+        }
+      },
+      {
+        "name": "1280x720-cinematic",
+        "pass": true,
+        "centerBefore": -59.13240559895837,
+        "centerAfter": -39.94490559895837,
+        "resultCenterOffset": -0.015625,
+        "railCenterOffset": 19.187530517578125,
+        "roleClearance": 17.75,
+        "change": {
+          "centerErrorReduction": 19.1875,
+          "svgShift": 19.1875,
+          "railShift": 19.1875,
+          "footerGapChange": 0,
+          "resultCenterChange": 0
+        }
+      }
+    ]
+  },
+  "actions": {
+    "deck": {
+      "browser": "143.0.7499.4",
+      "platform": "linux",
+      "sourceSha": "eb8bfe145f438ad5c354c680c26ef7cefd6f7bf9",
+      "profiles": [
+        {
+          "name": "1280x720-projector",
+          "width": 1280,
+          "height": 720,
+          "mode": "projector",
+          "motion": "no-preference",
+          "pass": true,
+          "slideCases": 14,
+          "passedSlideCases": 14,
+          "failedSlideCases": [],
+          "errors": [],
+          "failures": [],
+          "fullscreen": {
+            "status": "F entered and exited; actual viewport measured",
+            "window": [
+              1280,
+              720
+            ],
+            "visual": [
+              1280,
+              720,
+              1
+            ],
+            "document": [
+              1280,
+              720
+            ],
+            "actual": true
+          },
+          "modeToggle": [
+            {
+              "mode": "cinematic",
+              "status": "Cinematic mode",
+              "sameCanvas": true
+            },
+            {
+              "mode": "projector",
+              "status": "Projector mode",
+              "sameCanvas": true
+            }
+          ],
+          "fridayCounter": {
+            "beforeMs": 2266,
+            "settledMs": 2314,
+            "expected": {
+              ".ds-stat-value span": [
+                "2,099,976",
+                "91",
+                "5"
+              ],
+              ".ds-count span": [
+                "371,624",
+                "322,078",
+                "496,641",
+                "362,076",
+                "547,557"
+              ]
+            }
+          },
+          "minFooterTextClearance": 11.234375,
+          "minFooterRegionClearance": 1.96875,
+          "s14RoleClearance": 17.75,
+          "s06Morph": "true",
+          "supervision": [
+            {
+              "tag": "entry",
+              "titleMs": 486.1,
+              "bothCompleteMs": 50.5,
+              "firstReadableMs": 2498,
+              "lastReadableMs": 7602.4,
+              "holdMs": 5121.1,
+              "handoffUnitsMs": 7886.8,
+              "releaseMs": 9104.8,
+              "teamReadyMs": 8770.9,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1280x720-projector-s01-supervision-entry-earliest-diagnostic.png",
+              "decodedReadable": "1280x720-projector-s01-supervision-entry-decoded-readable.png"
+            },
+            {
+              "tag": "replay",
+              "titleMs": 490.4,
+              "bothCompleteMs": 45.1,
+              "firstReadableMs": 2497.3,
+              "lastReadableMs": 7609,
+              "holdMs": 5129.3,
+              "handoffUnitsMs": 7908.8,
+              "releaseMs": 9102.7,
+              "teamReadyMs": 8768.4,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1280x720-projector-s01-supervision-replay-earliest-diagnostic.png",
+              "decodedReadable": "1280x720-projector-s01-supervision-replay-decoded-readable.png"
+            }
+          ]
+        },
+        {
+          "name": "1280x720-cinematic",
+          "width": 1280,
+          "height": 720,
+          "mode": "cinematic",
+          "motion": "no-preference",
+          "pass": true,
+          "slideCases": 14,
+          "passedSlideCases": 14,
+          "failedSlideCases": [],
+          "errors": [],
+          "failures": [],
+          "fullscreen": {
+            "status": "F entered and exited; actual viewport measured",
+            "window": [
+              1280,
+              720
+            ],
+            "visual": [
+              1280,
+              720,
+              1
+            ],
+            "document": [
+              1280,
+              720
+            ],
+            "actual": true
+          },
+          "modeToggle": [
+            {
+              "mode": "projector",
+              "status": "Projector mode",
+              "sameCanvas": true
+            },
+            {
+              "mode": "cinematic",
+              "status": "Cinematic mode",
+              "sameCanvas": true
+            }
+          ],
+          "fridayCounter": {
+            "beforeMs": 2258,
+            "settledMs": 2325,
+            "expected": {
+              ".ds-stat-value span": [
+                "2,099,976",
+                "91",
+                "5"
+              ],
+              ".ds-count span": [
+                "371,624",
+                "322,078",
+                "496,641",
+                "362,076",
+                "547,557"
+              ]
+            }
+          },
+          "minFooterTextClearance": 11.234375,
+          "minFooterRegionClearance": 1.96875,
+          "s14RoleClearance": 17.75,
+          "s06Morph": "true",
+          "supervision": [
+            {
+              "tag": "entry",
+              "titleMs": 488.4,
+              "bothCompleteMs": 22.8,
+              "firstReadableMs": 2488.5,
+              "lastReadableMs": 7604.9,
+              "holdMs": 5133.1,
+              "handoffUnitsMs": 7894.1,
+              "releaseMs": 9105.7,
+              "teamReadyMs": 8770.3,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1280x720-cinematic-s01-supervision-entry-earliest-diagnostic.png",
+              "decodedReadable": "1280x720-cinematic-s01-supervision-entry-decoded-readable.png"
+            },
+            {
+              "tag": "replay",
+              "titleMs": 504.3,
+              "bothCompleteMs": 44.4,
+              "firstReadableMs": 2485.5,
+              "lastReadableMs": 7603.4,
+              "holdMs": 5138.9,
+              "handoffUnitsMs": 7899.1,
+              "releaseMs": 9102.7,
+              "teamReadyMs": 8769.1,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1280x720-cinematic-s01-supervision-replay-earliest-diagnostic.png",
+              "decodedReadable": "1280x720-cinematic-s01-supervision-replay-decoded-readable.png"
+            }
+          ]
+        },
+        {
+          "name": "1366x768-projector",
+          "width": 1366,
+          "height": 768,
+          "mode": "projector",
+          "motion": "no-preference",
+          "pass": true,
+          "slideCases": 14,
+          "passedSlideCases": 14,
+          "failedSlideCases": [],
+          "errors": [],
+          "failures": [],
+          "fullscreen": {
+            "status": "F entered and exited; actual viewport measured",
+            "window": [
+              1366,
+              768
+            ],
+            "visual": [
+              1366,
+              768,
+              1
+            ],
+            "document": [
+              1366,
+              768
+            ],
+            "actual": true
+          },
+          "modeToggle": [
+            {
+              "mode": "cinematic",
+              "status": "Cinematic mode",
+              "sameCanvas": true
+            },
+            {
+              "mode": "projector",
+              "status": "Projector mode",
+              "sameCanvas": true
+            }
+          ],
+          "fridayCounter": {
+            "beforeMs": 2263,
+            "settledMs": 2331,
+            "expected": {
+              ".ds-stat-value span": [
+                "2,099,976",
+                "91",
+                "5"
+              ],
+              ".ds-count span": [
+                "371,624",
+                "322,078",
+                "496,641",
+                "362,076",
+                "547,557"
+              ]
+            }
+          },
+          "minFooterTextClearance": 12.09375,
+          "minFooterRegionClearance": 2.265625,
+          "s14RoleClearance": 18.96875,
+          "s06Morph": "true",
+          "supervision": [
+            {
+              "tag": "entry",
+              "titleMs": 494.3,
+              "bothCompleteMs": 31.9,
+              "firstReadableMs": 2501.6,
+              "lastReadableMs": 7610.6,
+              "holdMs": 5125.6,
+              "handoffUnitsMs": 7902.1,
+              "releaseMs": 9105.6,
+              "teamReadyMs": 8771,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1366x768-projector-s01-supervision-entry-earliest-diagnostic.png",
+              "decodedReadable": "1366x768-projector-s01-supervision-entry-decoded-readable.png"
+            },
+            {
+              "tag": "replay",
+              "titleMs": 509.2,
+              "bothCompleteMs": 42.2,
+              "firstReadableMs": 2504.7,
+              "lastReadableMs": 7613.8,
+              "holdMs": 5131.400000000001,
+              "handoffUnitsMs": 7901.1,
+              "releaseMs": 9102.6,
+              "teamReadyMs": 8768.3,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1366x768-projector-s01-supervision-replay-earliest-diagnostic.png",
+              "decodedReadable": "1366x768-projector-s01-supervision-replay-decoded-readable.png"
+            }
+          ]
+        },
+        {
+          "name": "1366x768-cinematic",
+          "width": 1366,
+          "height": 768,
+          "mode": "cinematic",
+          "motion": "no-preference",
+          "pass": true,
+          "slideCases": 14,
+          "passedSlideCases": 14,
+          "failedSlideCases": [],
+          "errors": [],
+          "failures": [],
+          "fullscreen": {
+            "status": "F entered and exited; actual viewport measured",
+            "window": [
+              1366,
+              768
+            ],
+            "visual": [
+              1366,
+              768,
+              1
+            ],
+            "document": [
+              1366,
+              768
+            ],
+            "actual": true
+          },
+          "modeToggle": [
+            {
+              "mode": "projector",
+              "status": "Projector mode",
+              "sameCanvas": true
+            },
+            {
+              "mode": "cinematic",
+              "status": "Cinematic mode",
+              "sameCanvas": true
+            }
+          ],
+          "fridayCounter": {
+            "beforeMs": 2260,
+            "settledMs": 2317,
+            "expected": {
+              ".ds-stat-value span": [
+                "2,099,976",
+                "91",
+                "5"
+              ],
+              ".ds-count span": [
+                "371,624",
+                "322,078",
+                "496,641",
+                "362,076",
+                "547,557"
+              ]
+            }
+          },
+          "minFooterTextClearance": 12.09375,
+          "minFooterRegionClearance": 2.265625,
+          "s14RoleClearance": 18.96875,
+          "s06Morph": "true",
+          "supervision": [
+            {
+              "tag": "entry",
+              "titleMs": 485.5,
+              "bothCompleteMs": 46.1,
+              "firstReadableMs": 2494.6,
+              "lastReadableMs": 7602.3,
+              "holdMs": 5125,
+              "handoffUnitsMs": 7901.7,
+              "releaseMs": 9104.5,
+              "teamReadyMs": 8770.4,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1366x768-cinematic-s01-supervision-entry-earliest-diagnostic.png",
+              "decodedReadable": "1366x768-cinematic-s01-supervision-entry-decoded-readable.png"
+            },
+            {
+              "tag": "replay",
+              "titleMs": 482,
+              "bothCompleteMs": 24.5,
+              "firstReadableMs": 2482.6,
+              "lastReadableMs": 7594.2,
+              "holdMs": 5132.5,
+              "handoffUnitsMs": 7900.4,
+              "releaseMs": 9102.9,
+              "teamReadyMs": 8768.5,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1366x768-cinematic-s01-supervision-replay-earliest-diagnostic.png",
+              "decodedReadable": "1366x768-cinematic-s01-supervision-replay-decoded-readable.png"
+            }
+          ]
+        },
+        {
+          "name": "1440x810-projector",
+          "width": 1440,
+          "height": 810,
+          "mode": "projector",
+          "motion": "no-preference",
+          "pass": true,
+          "slideCases": 14,
+          "passedSlideCases": 14,
+          "failedSlideCases": [],
+          "errors": [],
+          "failures": [],
+          "fullscreen": {
+            "status": "F entered and exited; actual viewport measured",
+            "window": [
+              1440,
+              810
+            ],
+            "visual": [
+              1440,
+              810,
+              1
+            ],
+            "document": [
+              1440,
+              810
+            ],
+            "actual": true
+          },
+          "modeToggle": [
+            {
+              "mode": "cinematic",
+              "status": "Cinematic mode",
+              "sameCanvas": true
+            },
+            {
+              "mode": "projector",
+              "status": "Projector mode",
+              "sameCanvas": true
+            }
+          ],
+          "fridayCounter": {
+            "beforeMs": 2300,
+            "settledMs": 2327,
+            "expected": {
+              ".ds-stat-value span": [
+                "2,099,976",
+                "91",
+                "5"
+              ],
+              ".ds-count span": [
+                "371,624",
+                "322,078",
+                "496,641",
+                "362,076",
+                "547,557"
+              ]
+            }
+          },
+          "minFooterTextClearance": 13.609375,
+          "minFooterRegionClearance": 2.546875,
+          "s14RoleClearance": 20.078125,
+          "s06Morph": "true",
+          "supervision": [
+            {
+              "tag": "entry",
+              "titleMs": 504.4,
+              "bothCompleteMs": 69.9,
+              "firstReadableMs": 2513,
+              "lastReadableMs": 7619.9,
+              "holdMs": 5123.4,
+              "handoffUnitsMs": 7916.9,
+              "releaseMs": 9105.5,
+              "teamReadyMs": 8771.2,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1440x810-projector-s01-supervision-entry-earliest-diagnostic.png",
+              "decodedReadable": "1440x810-projector-s01-supervision-entry-decoded-readable.png"
+            },
+            {
+              "tag": "replay",
+              "titleMs": 526.4,
+              "bothCompleteMs": 71.7,
+              "firstReadableMs": 2525.8,
+              "lastReadableMs": 7625.1,
+              "holdMs": 5125.9,
+              "handoffUnitsMs": 7942,
+              "releaseMs": 9104.8,
+              "teamReadyMs": 8769.1,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1440x810-projector-s01-supervision-replay-earliest-diagnostic.png",
+              "decodedReadable": "1440x810-projector-s01-supervision-replay-decoded-readable.png"
+            }
+          ]
+        },
+        {
+          "name": "1440x810-cinematic",
+          "width": 1440,
+          "height": 810,
+          "mode": "cinematic",
+          "motion": "no-preference",
+          "pass": true,
+          "slideCases": 14,
+          "passedSlideCases": 14,
+          "failedSlideCases": [],
+          "errors": [],
+          "failures": [],
+          "fullscreen": {
+            "status": "F entered and exited; actual viewport measured",
+            "window": [
+              1440,
+              810
+            ],
+            "visual": [
+              1440,
+              810,
+              1
+            ],
+            "document": [
+              1440,
+              810
+            ],
+            "actual": true
+          },
+          "modeToggle": [
+            {
+              "mode": "projector",
+              "status": "Projector mode",
+              "sameCanvas": true
+            },
+            {
+              "mode": "cinematic",
+              "status": "Cinematic mode",
+              "sameCanvas": true
+            }
+          ],
+          "fridayCounter": {
+            "beforeMs": 2300,
+            "settledMs": 2320,
+            "expected": {
+              ".ds-stat-value span": [
+                "2,099,976",
+                "91",
+                "5"
+              ],
+              ".ds-count span": [
+                "371,624",
+                "322,078",
+                "496,641",
+                "362,076",
+                "547,557"
+              ]
+            }
+          },
+          "minFooterTextClearance": 13.609375,
+          "minFooterRegionClearance": 2.546875,
+          "s14RoleClearance": 20.078125,
+          "s06Morph": "true",
+          "supervision": [
+            {
+              "tag": "entry",
+              "titleMs": 494,
+              "bothCompleteMs": 60.5,
+              "firstReadableMs": 2495.6,
+              "lastReadableMs": 7618.5,
+              "holdMs": 5142.6,
+              "handoffUnitsMs": 7904.3,
+              "releaseMs": 9106.5,
+              "teamReadyMs": 8775.3,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1440x810-cinematic-s01-supervision-entry-earliest-diagnostic.png",
+              "decodedReadable": "1440x810-cinematic-s01-supervision-entry-decoded-readable.png"
+            },
+            {
+              "tag": "replay",
+              "titleMs": 520.7,
+              "bothCompleteMs": 41.6,
+              "firstReadableMs": 2519.9,
+              "lastReadableMs": 7630.4,
+              "holdMs": 5161.700000000001,
+              "handoffUnitsMs": 7927.5,
+              "releaseMs": 9102.5,
+              "teamReadyMs": 8769.6,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1440x810-cinematic-s01-supervision-replay-earliest-diagnostic.png",
+              "decodedReadable": "1440x810-cinematic-s01-supervision-replay-decoded-readable.png"
+            }
+          ]
+        },
+        {
+          "name": "1920x1080-projector",
+          "width": 1920,
+          "height": 1080,
+          "mode": "projector",
+          "motion": "no-preference",
+          "pass": true,
+          "slideCases": 14,
+          "passedSlideCases": 14,
+          "failedSlideCases": [],
+          "errors": [],
+          "failures": [],
+          "fullscreen": {
+            "status": "F entered and exited; actual viewport measured",
+            "window": [
+              1920,
+              1080
+            ],
+            "visual": [
+              1920,
+              1080,
+              1
+            ],
+            "document": [
+              1920,
+              1080
+            ],
+            "actual": true
+          },
+          "modeToggle": [
+            {
+              "mode": "cinematic",
+              "status": "Cinematic mode",
+              "sameCanvas": true
+            },
+            {
+              "mode": "projector",
+              "status": "Projector mode",
+              "sameCanvas": true
+            }
+          ],
+          "fridayCounter": {
+            "beforeMs": 2342,
+            "settledMs": 2350,
+            "expected": {
+              ".ds-stat-value span": [
+                "2,099,976",
+                "91",
+                "5"
+              ],
+              ".ds-count span": [
+                "371,624",
+                "322,078",
+                "496,641",
+                "362,076",
+                "547,557"
+              ]
+            }
+          },
+          "minFooterTextClearance": 18.3125,
+          "minFooterRegionClearance": 4.40625,
+          "s14RoleClearance": 27.078125,
+          "s06Morph": "true",
+          "supervision": [
+            {
+              "tag": "entry",
+              "titleMs": 574.9,
+              "bothCompleteMs": 99.3,
+              "firstReadableMs": 2564.7,
+              "lastReadableMs": 7634.5,
+              "holdMs": 5107.1,
+              "handoffUnitsMs": 7972.4,
+              "releaseMs": 9105.5,
+              "teamReadyMs": 8770.7,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1920x1080-projector-s01-supervision-entry-earliest-diagnostic.png",
+              "decodedReadable": "1920x1080-projector-s01-supervision-entry-decoded-readable.png"
+            },
+            {
+              "tag": "replay",
+              "titleMs": 665.3,
+              "bothCompleteMs": 102.8,
+              "firstReadableMs": 2661.3,
+              "lastReadableMs": 7732.4,
+              "holdMs": 5125.3,
+              "handoffUnitsMs": 8068.5,
+              "releaseMs": 9103.4,
+              "teamReadyMs": 8768.4,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1920x1080-projector-s01-supervision-replay-earliest-diagnostic.png",
+              "decodedReadable": "1920x1080-projector-s01-supervision-replay-decoded-readable.png"
+            }
+          ]
+        },
+        {
+          "name": "1920x1080-cinematic",
+          "width": 1920,
+          "height": 1080,
+          "mode": "cinematic",
+          "motion": "no-preference",
+          "pass": true,
+          "slideCases": 14,
+          "passedSlideCases": 14,
+          "failedSlideCases": [],
+          "errors": [],
+          "failures": [],
+          "fullscreen": {
+            "status": "F entered and exited; actual viewport measured",
+            "window": [
+              1920,
+              1080
+            ],
+            "visual": [
+              1920,
+              1080,
+              1
+            ],
+            "document": [
+              1920,
+              1080
+            ],
+            "actual": true
+          },
+          "modeToggle": [
+            {
+              "mode": "projector",
+              "status": "Projector mode",
+              "sameCanvas": true
+            },
+            {
+              "mode": "cinematic",
+              "status": "Cinematic mode",
+              "sameCanvas": true
+            }
+          ],
+          "fridayCounter": {
+            "beforeMs": 2320,
+            "settledMs": 2369,
+            "expected": {
+              ".ds-stat-value span": [
+                "2,099,976",
+                "91",
+                "5"
+              ],
+              ".ds-count span": [
+                "371,624",
+                "322,078",
+                "496,641",
+                "362,076",
+                "547,557"
+              ]
+            }
+          },
+          "minFooterTextClearance": 18.3125,
+          "minFooterRegionClearance": 4.40625,
+          "s14RoleClearance": 27.078125,
+          "s06Morph": "true",
+          "supervision": [
+            {
+              "tag": "entry",
+              "titleMs": 530.6,
+              "bothCompleteMs": 39.5,
+              "firstReadableMs": 2548.3,
+              "lastReadableMs": 7657,
+              "holdMs": 5153.099999999999,
+              "handoffUnitsMs": 7964.9,
+              "releaseMs": 9105.8,
+              "teamReadyMs": 8775.6,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1920x1080-cinematic-s01-supervision-entry-earliest-diagnostic.png",
+              "decodedReadable": "1920x1080-cinematic-s01-supervision-entry-decoded-readable.png"
+            },
+            {
+              "tag": "replay",
+              "titleMs": 614.4,
+              "bothCompleteMs": 89.9,
+              "firstReadableMs": 2615.3,
+              "lastReadableMs": 7670.3,
+              "holdMs": 5105.4,
+              "handoffUnitsMs": 7997.1,
+              "releaseMs": 9106.7,
+              "teamReadyMs": 8768.4,
+              "earlyTeamImages": 0,
+              "maxUnits": 5,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1920x1080-cinematic-s01-supervision-replay-earliest-diagnostic.png",
+              "decodedReadable": "1920x1080-cinematic-s01-supervision-replay-decoded-readable.png"
+            }
+          ]
+        },
+        {
+          "name": "1440x810-projector-reduced",
+          "width": 1440,
+          "height": 810,
+          "mode": "projector",
+          "motion": "reduce",
+          "pass": true,
+          "slideCases": 14,
+          "passedSlideCases": 14,
+          "failedSlideCases": [],
+          "errors": [],
+          "failures": [],
+          "fullscreen": {
+            "status": "F entered and exited; actual viewport measured",
+            "window": [
+              1440,
+              810
+            ],
+            "visual": [
+              1440,
+              810,
+              1
+            ],
+            "document": [
+              1440,
+              810
+            ],
+            "actual": true
+          },
+          "modeToggle": [
+            {
+              "mode": "cinematic",
+              "status": "Cinematic mode",
+              "sameCanvas": true
+            },
+            {
+              "mode": "projector",
+              "status": "Projector mode",
+              "sameCanvas": true
+            }
+          ],
+          "fridayCounter": {
+            "beforeMs": 161,
+            "settledMs": 163,
+            "expected": {
+              ".ds-stat-value span": [
+                "2,099,976",
+                "91",
+                "5"
+              ],
+              ".ds-count span": [
+                "371,624",
+                "322,078",
+                "496,641",
+                "362,076",
+                "547,557"
+              ]
+            }
+          },
+          "minFooterTextClearance": 13.609375,
+          "minFooterRegionClearance": 2.546875,
+          "s14RoleClearance": 20.078125,
+          "s06Morph": "true",
+          "supervision": [
+            {
+              "tag": "entry",
+              "titleMs": 5.9,
+              "bothCompleteMs": 5.9,
+              "firstReadableMs": 5.9,
+              "lastReadableMs": 4999.4,
+              "holdMs": 4999.200000000001,
+              "releaseMs": 5005.1,
+              "teamReadyMs": 5005.1,
+              "earlyTeamImages": 0,
+              "maxUnits": 0,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1440x810-projector-reduced-s01-supervision-entry-earliest-diagnostic.png",
+              "decodedReadable": "1440x810-projector-reduced-s01-supervision-entry-decoded-readable.png"
+            },
+            {
+              "tag": "replay",
+              "titleMs": 12.5,
+              "bothCompleteMs": 28.8,
+              "firstReadableMs": 28.8,
+              "lastReadableMs": 4995.2,
+              "holdMs": 4973.9,
+              "releaseMs": 5002.7,
+              "teamReadyMs": 5002.7,
+              "earlyTeamImages": 0,
+              "maxUnits": 0,
+              "blankFrames": 1,
+              "blankAtMs": [
+                12.5
+              ],
+              "earliestDiagnostic": "1440x810-projector-reduced-s01-supervision-replay-earliest-diagnostic.png",
+              "decodedReadable": "1440x810-projector-reduced-s01-supervision-replay-decoded-readable.png"
+            }
+          ]
+        },
+        {
+          "name": "1280x720-cinematic-reduced",
+          "width": 1280,
+          "height": 720,
+          "mode": "cinematic",
+          "motion": "reduce",
+          "pass": true,
+          "slideCases": 14,
+          "passedSlideCases": 14,
+          "failedSlideCases": [],
+          "errors": [],
+          "failures": [],
+          "fullscreen": {
+            "status": "F entered and exited; actual viewport measured",
+            "window": [
+              1280,
+              720
+            ],
+            "visual": [
+              1280,
+              720,
+              1
+            ],
+            "document": [
+              1280,
+              720
+            ],
+            "actual": true
+          },
+          "modeToggle": [
+            {
+              "mode": "projector",
+              "status": "Projector mode",
+              "sameCanvas": true
+            },
+            {
+              "mode": "cinematic",
+              "status": "Cinematic mode",
+              "sameCanvas": true
+            }
+          ],
+          "fridayCounter": {
+            "beforeMs": 156,
+            "settledMs": 158,
+            "expected": {
+              ".ds-stat-value span": [
+                "2,099,976",
+                "91",
+                "5"
+              ],
+              ".ds-count span": [
+                "371,624",
+                "322,078",
+                "496,641",
+                "362,076",
+                "547,557"
+              ]
+            }
+          },
+          "minFooterTextClearance": 11.234375,
+          "minFooterRegionClearance": 1.96875,
+          "s14RoleClearance": 17.75,
+          "s06Morph": "true",
+          "supervision": [
+            {
+              "tag": "entry",
+              "titleMs": 7.4,
+              "bothCompleteMs": 7.4,
+              "firstReadableMs": 7.4,
+              "lastReadableMs": 4989.2,
+              "holdMs": 4997.900000000001,
+              "releaseMs": 5005.3,
+              "teamReadyMs": 5005.3,
+              "earlyTeamImages": 0,
+              "maxUnits": 0,
+              "blankFrames": 0,
+              "blankAtMs": [],
+              "earliestDiagnostic": "1280x720-cinematic-reduced-s01-supervision-entry-earliest-diagnostic.png",
+              "decodedReadable": "1280x720-cinematic-reduced-s01-supervision-entry-decoded-readable.png"
+            },
+            {
+              "tag": "replay",
+              "titleMs": 12.6,
+              "bothCompleteMs": 28.8,
+              "firstReadableMs": 28.8,
+              "lastReadableMs": 4995,
+              "holdMs": 4973.9,
+              "releaseMs": 5002.7,
+              "teamReadyMs": 5002.7,
+              "earlyTeamImages": 0,
+              "maxUnits": 0,
+              "blankFrames": 1,
+              "blankAtMs": [
+                12.6
+              ],
+              "earliestDiagnostic": "1280x720-cinematic-reduced-s01-supervision-replay-earliest-diagnostic.png",
+              "decodedReadable": "1280x720-cinematic-reduced-s01-supervision-replay-decoded-readable.png"
+            }
+          ]
+        }
+      ],
+      "passedProfiles": 10,
+      "passedSlideCases": 140,
+      "finalSlideCases": 140,
+      "browserErrors": 0
+    },
+    "temporal": {
+      "profiles": [
+        {
+          "name": "1280x720-projector",
+          "pass": true,
+          "errors": [],
+          "predictionAtMs": 4364.100000000035,
+          "flowAtMs": 4364.100000000035,
+          "conflictingFrames": 0,
+          "legs": [
+            {
+              "intermediatePositions": 17,
+              "largestStepFraction": 0.10986842354770979,
+              "syncTravel": 268.25962829589844,
+              "pathDrawProgress": 0.432454
+            },
+            {
+              "intermediatePositions": 18,
+              "largestStepFraction": 0.10673078906344091,
+              "syncTravel": 195.96240234375,
+              "pathDrawProgress": 0.432057
+            },
+            {
+              "intermediatePositions": 17,
+              "largestStepFraction": 0.10437514147088736,
+              "syncTravel": 203.10333251953125,
+              "pathDrawProgress": 0.540193
+            }
+          ],
+          "reentry": "reset and played to final",
+          "roleClearance": 17.75,
+          "classificationCenterOffset": 0.015625,
+          "railCenterOffset": 19.187530517578125
+        },
+        {
+          "name": "1280x720-cinematic",
+          "pass": true,
+          "errors": [],
+          "predictionAtMs": 4357.599999999977,
+          "flowAtMs": 4357.599999999977,
+          "conflictingFrames": 0,
+          "legs": [
+            {
+              "intermediatePositions": 17,
+              "largestStepFraction": 0.10953957223979977,
+              "syncTravel": 268.1591033935547,
+              "pathDrawProgress": 0.432055
+            },
+            {
+              "intermediatePositions": 16,
+              "largestStepFraction": 0.10673078906344086,
+              "syncTravel": 196.03591918945312,
+              "pathDrawProgress": 0.432253
+            },
+            {
+              "intermediatePositions": 17,
+              "largestStepFraction": 0.10406255817688759,
+              "syncTravel": 203.03167724609375,
+              "pathDrawProgress": 0.539728
+            }
+          ],
+          "reentry": "reset and played to final",
+          "roleClearance": 17.75,
+          "classificationCenterOffset": 0.015625,
+          "railCenterOffset": 19.187530517578125
+        },
+        {
+          "name": "1366x768-projector",
+          "pass": true,
+          "errors": [],
+          "predictionAtMs": 4371.200000000012,
+          "flowAtMs": 4371.200000000012,
+          "conflictingFrames": 0,
+          "legs": [
+            {
+              "intermediatePositions": 15,
+              "largestStepFraction": 0.10986844453668054,
+              "syncTravel": 286.13926696777344,
+              "pathDrawProgress": 0.432132
+            },
+            {
+              "intermediatePositions": 15,
+              "largestStepFraction": 0.16025633828189778,
+              "syncTravel": 196.00839233398438,
+              "pathDrawProgress": 0.432331
+            },
+            {
+              "intermediatePositions": 15,
+              "largestStepFraction": 0.15624980506902864,
+              "syncTravel": 203.87417602539062,
+              "pathDrawProgress": 0.539818
+            }
+          ],
+          "reentry": "reset and played to final",
+          "roleClearance": 18.96875,
+          "classificationCenterOffset": 0.03125,
+          "railCenterOffset": 20.4609375
+        },
+        {
+          "name": "1366x768-cinematic",
+          "pass": true,
+          "errors": [],
+          "predictionAtMs": 4400.700000000012,
+          "flowAtMs": 4400.700000000012,
+          "conflictingFrames": 0,
+          "legs": [
+            {
+              "intermediatePositions": 13,
+              "largestStepFraction": 0.1644736389660283,
+              "syncTravel": 286.1392364501953,
+              "pathDrawProgress": 0.432025
+            },
+            {
+              "intermediatePositions": 15,
+              "largestStepFraction": 0.16025633828189778,
+              "syncTravel": 209.101806640625,
+              "pathDrawProgress": 0.432223
+            },
+            {
+              "intermediatePositions": 16,
+              "largestStepFraction": 0.10406282303960568,
+              "syncTravel": 216.6402587890625,
+              "pathDrawProgress": 0.540388
+            }
+          ],
+          "reentry": "reset and played to final",
+          "roleClearance": 18.96875,
+          "classificationCenterOffset": 0.03125,
+          "railCenterOffset": 20.4609375
+        },
+        {
+          "name": "1440x810-projector",
+          "pass": true,
+          "errors": [],
+          "predictionAtMs": 4367.900000000023,
+          "flowAtMs": 4367.900000000023,
+          "conflictingFrames": 0,
+          "legs": [
+            {
+              "intermediatePositions": 12,
+              "largestStepFraction": 0.1644737332366233,
+              "syncTravel": 301.7920837402344,
+              "pathDrawProgress": 0.431804
+            },
+            {
+              "intermediatePositions": 13,
+              "largestStepFraction": 0.10705116922541183,
+              "syncTravel": 220.45770263671875,
+              "pathDrawProgress": 0.432003
+            },
+            {
+              "intermediatePositions": 10,
+              "largestStepFraction": 0.3125,
+              "syncTravel": 215.02685546875,
+              "pathDrawProgress": 0.540131
+            }
+          ],
+          "reentry": "reset and played to final",
+          "roleClearance": 20.078125,
+          "classificationCenterOffset": 0.015625,
+          "railCenterOffset": 21.59375
+        },
+        {
+          "name": "1440x810-cinematic",
+          "pass": true,
+          "errors": [],
+          "predictionAtMs": 4328.700000000012,
+          "flowAtMs": 4328.700000000012,
+          "conflictingFrames": 0,
+          "legs": [
+            {
+              "intermediatePositions": 13,
+              "largestStepFraction": 0.10986842665561414,
+              "syncTravel": 301.6789245605469,
+              "pathDrawProgress": 0.432037
+            },
+            {
+              "intermediatePositions": 13,
+              "largestStepFraction": 0.1070511692254118,
+              "syncTravel": 206.6480712890625,
+              "pathDrawProgress": 0.43164
+            },
+            {
+              "intermediatePositions": 12,
+              "largestStepFraction": 0.15625,
+              "syncTravel": 215.02691650390625,
+              "pathDrawProgress": 0.432434
+            }
+          ],
+          "reentry": "reset and played to final",
+          "roleClearance": 20.078125,
+          "classificationCenterOffset": 0.015625,
+          "railCenterOffset": 21.59375
+        },
+        {
+          "name": "1920x1080-projector",
+          "pass": true,
+          "errors": [],
+          "predictionAtMs": 4559.899999999965,
+          "flowAtMs": 4559.899999999965,
+          "conflictingFrames": 0,
+          "legs": [
+            {
+              "intermediatePositions": 6,
+              "largestStepFraction": 0.1648026381558858,
+              "syncTravel": 301.60353088378906,
+              "pathDrawProgress": 0.265411
+            },
+            {
+              "intermediatePositions": 6,
+              "largestStepFraction": 0.160256688340359,
+              "syncTravel": 220.40249633789062,
+              "pathDrawProgress": 0.265547
+            },
+            {
+              "intermediatePositions": 7,
+              "largestStepFraction": 0.15656245032022165,
+              "syncTravel": 268.75006103515625,
+              "pathDrawProgress": 0.432333
+            }
+          ],
+          "reentry": "reset and played to final",
+          "roleClearance": 27.078125,
+          "classificationCenterOffset": 0.015625,
+          "railCenterOffset": 28.796905517578125
+        },
+        {
+          "name": "1920x1080-cinematic",
+          "pass": true,
+          "errors": [],
+          "predictionAtMs": 4497.300000000047,
+          "flowAtMs": 4497.300000000047,
+          "conflictingFrames": 0,
+          "legs": [
+            {
+              "intermediatePositions": 8,
+              "largestStepFraction": 0.16480270469130243,
+              "syncTravel": 402.2385559082031,
+              "pathDrawProgress": 0.431792
+            },
+            {
+              "intermediatePositions": 6,
+              "largestStepFraction": 0.2134614291045991,
+              "syncTravel": 257.2281494140625,
+              "pathDrawProgress": 0.431991
+            },
+            {
+              "intermediatePositions": 6,
+              "largestStepFraction": 0.2081252696902252,
+              "syncTravel": 268.857421875,
+              "pathDrawProgress": 0.341551
+            }
+          ],
+          "reentry": "reset and played to final",
+          "roleClearance": 27.078125,
+          "classificationCenterOffset": 0.015625,
+          "railCenterOffset": 28.796905517578125
+        },
+        {
+          "name": "1440x810-projector-reduced",
+          "pass": true,
+          "errors": [],
+          "reentry": "static final state restored",
+          "roleClearance": 20.078125,
+          "classificationCenterOffset": 0.015625,
+          "railCenterOffset": 21.59375
+        },
+        {
+          "name": "1280x720-cinematic-reduced",
+          "pass": true,
+          "errors": [],
+          "reentry": "static final state restored",
+          "roleClearance": 17.75,
+          "classificationCenterOffset": 0.015625,
+          "railCenterOffset": 19.187530517578125
+        }
+      ],
+      "passedProfiles": 10
+    },
+    "copy": {
+      "profiles": [
+        {
+          "name": "1280x720-projector",
+          "errors": [],
+          "cases": [
+            {
+              "slide": 3,
+              "pass": true,
+              "clearance": 22.84375
+            },
+            {
+              "slide": 5,
+              "pass": true,
+              "clearance": 58.552734375
+            },
+            {
+              "slide": 6,
+              "pass": true,
+              "clearance": 57.1700439453125
+            }
+          ]
+        },
+        {
+          "name": "1280x720-cinematic",
+          "errors": [],
+          "cases": [
+            {
+              "slide": 3,
+              "pass": true,
+              "clearance": 22.84375
+            },
+            {
+              "slide": 5,
+              "pass": true,
+              "clearance": 58.5528564453125
+            },
+            {
+              "slide": 6,
+              "pass": true,
+              "clearance": 57.1697998046875
+            }
+          ]
+        },
+        {
+          "name": "1366x768-projector",
+          "errors": [],
+          "cases": [
+            {
+              "slide": 3,
+              "pass": true,
+              "clearance": 28.03125
+            },
+            {
+              "slide": 5,
+              "pass": true,
+              "clearance": 62.6002197265625
+            },
+            {
+              "slide": 6,
+              "pass": true,
+              "clearance": 61.06036376953125
+            }
+          ]
+        },
+        {
+          "name": "1366x768-cinematic",
+          "errors": [],
+          "cases": [
+            {
+              "slide": 3,
+              "pass": true,
+              "clearance": 28.03125
+            },
+            {
+              "slide": 5,
+              "pass": true,
+              "clearance": 62.646484375
+            },
+            {
+              "slide": 6,
+              "pass": true,
+              "clearance": 61.060546875
+            }
+          ]
+        },
+        {
+          "name": "1440x810-projector",
+          "errors": [],
+          "cases": [
+            {
+              "slide": 3,
+              "pass": true,
+              "clearance": 29.109375
+            },
+            {
+              "slide": 5,
+              "pass": true,
+              "clearance": 66.2623291015625
+            },
+            {
+              "slide": 6,
+              "pass": true,
+              "clearance": 64.435546875
+            }
+          ]
+        },
+        {
+          "name": "1440x810-cinematic",
+          "errors": [],
+          "cases": [
+            {
+              "slide": 3,
+              "pass": true,
+              "clearance": 29.109375
+            },
+            {
+              "slide": 5,
+              "pass": true,
+              "clearance": 66.17816162109375
+            },
+            {
+              "slide": 6,
+              "pass": true,
+              "clearance": 64.4354248046875
+            }
+          ]
+        },
+        {
+          "name": "1920x1080-projector",
+          "errors": [],
+          "cases": [
+            {
+              "slide": 3,
+              "pass": true,
+              "clearance": 42.203125
+            },
+            {
+              "slide": 5,
+              "pass": true,
+              "clearance": 89.4014892578125
+            },
+            {
+              "slide": 6,
+              "pass": true,
+              "clearance": 86.376708984375
+            }
+          ]
+        },
+        {
+          "name": "1920x1080-cinematic",
+          "errors": [],
+          "cases": [
+            {
+              "slide": 3,
+              "pass": true,
+              "clearance": 42.203125
+            },
+            {
+              "slide": 5,
+              "pass": true,
+              "clearance": 89.28778076171875
+            },
+            {
+              "slide": 6,
+              "pass": true,
+              "clearance": 86.4183349609375
+            }
+          ]
+        },
+        {
+          "name": "1440x810-projector-reduced",
+          "errors": [],
+          "cases": [
+            {
+              "slide": 3,
+              "pass": true,
+              "clearance": 29.109375
+            },
+            {
+              "slide": 5,
+              "pass": true,
+              "clearance": 66.34375
+            },
+            {
+              "slide": 6,
+              "pass": true,
+              "clearance": 64.625
+            }
+          ]
+        },
+        {
+          "name": "1280x720-cinematic-reduced",
+          "errors": [],
+          "cases": [
+            {
+              "slide": 3,
+              "pass": true,
+              "clearance": 22.84375
+            },
+            {
+              "slide": 5,
+              "pass": true,
+              "clearance": 58.671875
+            },
+            {
+              "slide": 6,
+              "pass": true,
+              "clearance": 57.359375
+            }
+          ]
+        }
+      ],
+      "cases": 30,
+      "passedCases": 30
+    },
+    "centering": [
+      {
+        "name": "1920x1080-projector",
+        "pass": true,
+        "centerBefore": -88.70050048828125,
+        "centerAfter": -59.90362548828125,
+        "resultCenterOffset": -0.015625,
+        "railCenterOffset": 28.796905517578125,
+        "roleClearance": 27.078125,
+        "change": {
+          "centerErrorReduction": 28.796875,
+          "svgShift": 28.796875,
+          "railShift": 28.796875,
+          "footerGapChange": 0,
+          "resultCenterChange": 0
+        }
+      },
+      {
+        "name": "1920x1080-cinematic",
+        "pass": true,
+        "centerBefore": -88.70050048828125,
+        "centerAfter": -59.90362548828125,
+        "resultCenterOffset": -0.015625,
+        "railCenterOffset": 28.796905517578125,
+        "roleClearance": 27.078125,
+        "change": {
+          "centerErrorReduction": 28.796875,
+          "svgShift": 28.796875,
+          "railShift": 28.796875,
+          "footerGapChange": 0,
+          "resultCenterChange": 0
+        }
+      },
+      {
+        "name": "1440x810-projector",
+        "pass": true,
+        "centerBefore": -66.5234375,
+        "centerAfter": -44.9296875,
+        "resultCenterOffset": -0.015625,
+        "railCenterOffset": 21.59375,
+        "roleClearance": 20.078125,
+        "change": {
+          "centerErrorReduction": 21.59375,
+          "svgShift": 21.59375,
+          "railShift": 21.59375,
+          "footerGapChange": 0,
+          "resultCenterChange": 0
+        }
+      },
+      {
+        "name": "1440x810-cinematic",
+        "pass": true,
+        "centerBefore": -66.5234375,
+        "centerAfter": -44.9296875,
+        "resultCenterOffset": -0.015625,
+        "railCenterOffset": 21.59375,
+        "roleClearance": 20.078125,
+        "change": {
+          "centerErrorReduction": 21.59375,
+          "svgShift": 21.59375,
+          "railShift": 21.59375,
+          "footerGapChange": 0,
+          "resultCenterChange": 0
+        }
+      },
+      {
+        "name": "1366x768-projector",
+        "pass": true,
+        "centerBefore": -63.08589680989587,
+        "centerAfter": -42.61714680989587,
+        "resultCenterOffset": -0.03125,
+        "railCenterOffset": 20.4609375,
+        "roleClearance": 18.96875,
+        "change": {
+          "centerErrorReduction": 20.46875,
+          "svgShift": 20.46875,
+          "railShift": 20.46875,
+          "footerGapChange": 0,
+          "resultCenterChange": 0
+        }
+      },
+      {
+        "name": "1366x768-cinematic",
+        "pass": true,
+        "centerBefore": -63.08589680989587,
+        "centerAfter": -42.61714680989587,
+        "resultCenterOffset": -0.03125,
+        "railCenterOffset": 20.4609375,
+        "roleClearance": 18.96875,
+        "change": {
+          "centerErrorReduction": 20.46875,
+          "svgShift": 20.46875,
+          "railShift": 20.46875,
+          "footerGapChange": 0,
+          "resultCenterChange": 0
+        }
+      },
+      {
+        "name": "1280x720-projector",
+        "pass": true,
+        "centerBefore": -59.13240559895837,
+        "centerAfter": -39.94490559895837,
+        "resultCenterOffset": -0.015625,
+        "railCenterOffset": 19.187530517578125,
+        "roleClearance": 17.75,
+        "change": {
+          "centerErrorReduction": 19.1875,
+          "svgShift": 19.1875,
+          "railShift": 19.1875,
+          "footerGapChange": 0,
+          "resultCenterChange": 0
+        }
+      },
+      {
+        "name": "1280x720-cinematic",
+        "pass": true,
+        "centerBefore": -59.13240559895837,
+        "centerAfter": -39.94490559895837,
+        "resultCenterOffset": -0.015625,
+        "railCenterOffset": 19.187530517578125,
+        "roleClearance": 17.75,
+        "change": {
+          "centerErrorReduction": 19.1875,
+          "svgShift": 19.1875,
+          "railShift": 19.1875,
+          "footerGapChange": 0,
+          "resultCenterChange": 0
+        }
+      }
+    ]
+  }
+}

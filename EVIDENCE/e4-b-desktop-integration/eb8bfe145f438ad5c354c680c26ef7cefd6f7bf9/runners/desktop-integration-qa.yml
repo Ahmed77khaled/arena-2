@@ -1,0 +1,165 @@
+name: Exact candidate desktop QA
+
+on:
+  push:
+    branches: [codex/e4-b-desktop-qa]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-integration-qa
+  cancel-in-progress: false
+
+env:
+  SOURCE_SHA: eb8bfe145f438ad5c354c680c26ef7cefd6f7bf9
+  BASELINE_SHA: 32835e658f0403e8d0324644edefae17fd802f68
+
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build and run both static suites
+        run: bash tools/static.sh
+      - name: Sanitize evidence paths
+        if: always()
+        run: node tools/sanitize.mjs evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desktop-qa-static
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
+
+  desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: 1920x1080
+            profiles: 1920x1080-projector,1920x1080-cinematic
+          - name: 1440x810
+            profiles: 1440x810-projector,1440x810-cinematic
+          - name: 1366x768
+            profiles: 1366x768-projector,1366x768-cinematic
+          - name: 1280x720
+            profiles: 1280x720-projector,1280x720-cinematic
+          - name: reduced
+            profiles: 1440x810-projector-reduced,1280x720-cinematic-reduced
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install Playwright Chromium and runtime libraries
+        run: |
+          mkdir -p evidence
+          printf '%s\n' "$SOURCE_SHA" > evidence/candidate-sha.txt
+          npm install --prefix tools --ignore-scripts --no-save playwright-core@1.57.0
+          node tools/node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Play all 14 slides in each profile
+        env:
+          E4B_PROFILE: ${{ matrix.profiles }}
+          E4B_PROFILES: ${{ matrix.profiles }}
+          E4B_SOURCE_SHA: ${{ env.SOURCE_SHA }}
+          E4B_URL: http://127.0.0.1:8790
+        run: bash tools/desktop.sh
+      - name: Sanitize evidence paths
+        if: always()
+        run: node tools/sanitize.mjs evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desktop-qa-browser-${{ matrix.name }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
+
+  centering:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASELINE_SHA }}
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Compare the exact baseline and candidate
+        env:
+          E4B_URL: http://127.0.0.1:8790
+          E4B_BASELINE_URL: http://127.0.0.1:8791
+        run: bash tools/centering.sh
+      - name: Sanitize evidence paths
+        if: always()
+        run: node tools/sanitize.mjs evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desktop-qa-centering
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
+
+  archive:
+    if: always()
+    needs: [static, desktop, centering]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: desktop-qa-*
+          path: assembled
+          merge-multiple: false
+      - name: Record exact source, job outcomes and file inventory
+        env:
+          STATIC_RESULT: ${{ needs.static.result }}
+          DESKTOP_RESULT: ${{ needs.desktop.result }}
+          CENTERING_RESULT: ${{ needs.centering.result }}
+        run: |
+          printf '%s\n' "$SOURCE_SHA" > assembled/candidate-sha.txt
+          printf '%s\n' "$BASELINE_SHA" > assembled/baseline-sha.txt
+          printf 'run=%s\nqa_commit=%s\nstatic=%s\ndesktop=%s\ncentering=%s\n' \
+            "$GITHUB_RUN_ID" "$GITHUB_SHA" "$STATIC_RESULT" "$DESKTOP_RESULT" "$CENTERING_RESULT" \
+            > assembled/actions-status.txt
+          cd assembled
+          find . -type f ! -name inventory.sha256 -print0 | sort -z | xargs -0 sha256sum > inventory.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-integration-eb8bfe145f43
+          path: assembled/
+          if-no-files-found: error
+          retention-days: 30
