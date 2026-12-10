@@ -58,11 +58,10 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S18_HINGE_PREVIEW",
-    "status": "publication_submitted",
-    "source": "8fd833648a06aa7c4a7467376e62469dfc7c0748",
-    "run": 48633330143,
-    "then": "verify live motion and user review; S19 concept approval"
+    "id": "S19_QA",
+    "status": "pending",
+    "source": "3bba61bfe4be2c14cff284ab80c857d1afc29b64",
+    "then": "S18 live verification and S19 isolated QA before preview; no S20"
   },
   "open_browser_qa": [
     {
@@ -2100,12 +2099,17 @@
     "native_pixels": true,
     "hosting_sha": "b27dd3dfdb01d79a20382ee266d95f1705b1cf77",
     "hosting_run": 48633330143,
-    "hosting_status": "in_progress"
+    "hosting_status": "deploy_success_live_in_progress"
   },
   "s19_draft": {
-    "status": "authorized",
+    "status": "implemented_unverified",
     "concept": "A+C request/inference/response",
     "base": "8fd833648a06aa7c4a7467376e62469dfc7c0748",
-    "implementation_evidence": "pending"
+    "implementation_evidence": "pending",
+    "source": "3bba61bfe4be2c14cff284ab80c857d1afc29b64",
+    "branch": "chatgpt/s19-api-journey",
+    "files": 12,
+    "expected_static": 104,
+    "expected_expanded": 113
   }
 }
