@@ -569,3 +569,6 @@ User reviewed published supervision and approved refinement: crop tall portraits
 
 
 Created isolated supervision wide/hold candidate 0c5f111633475962c7cb7697ea404980357820e7 on chatgpt/supervision-wide-hold, exactly 1 ahead/0 behind 4d14e81, four files only: supervision CSS (5:4 crop and synchronized connection fade), projector layout width override, timing constants, static test. Both original WebPs unchanged, no image generation or alterations. Canonical/main/Arena/preview unchanged. Next independent QA uses six profiles, verifies portrait hashes, build and 78 static tests, measures crop geometry, no clipping, actual full readable hold and release, team handoff, screenshots. No integration before QA evidence.
+
+
+Independent wide/hold QA launched on read-only qa/supervision-wide-hold at 0100618994c53fd13bfd36b0463f7378d5df308a; pins candidate 0c5f111, verifies unchanged WebP hashes, expects 78 static tests, six actual browser profiles with 5:4 equal crop/no distortion, focal point, containment, full readable hold measured via animation frames (target ~6s), near-10.1s release, no early team portraits, screenshots at reveal and late hold and team handoff. Run 48505912385 in_progress. No integration/publication yet. No extra Codex needed.
