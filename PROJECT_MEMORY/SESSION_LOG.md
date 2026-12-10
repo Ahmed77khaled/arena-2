@@ -572,3 +572,6 @@ Created isolated supervision wide/hold candidate 0c5f111633475962c7cb7697ea40498
 
 
 Independent wide/hold QA launched on read-only qa/supervision-wide-hold at 0100618994c53fd13bfd36b0463f7378d5df308a; pins candidate 0c5f111, verifies unchanged WebP hashes, expects 78 static tests, six actual browser profiles with 5:4 equal crop/no distortion, focal point, containment, full readable hold measured via animation frames (target ~6s), near-10.1s release, no early team portraits, screenshots at reveal and late hold and team handoff. Run 48505912385 in_progress. No integration/publication yet. No extra Codex needed.
+
+
+Wide/hold QA run 48505912385 completed failure solely at count guard: both portrait hashes OK, build and all 79 tests passed, zero failures; expected count was 78. Browser skipped. Artifact 16384120909 SHA256 7103a78e482672e623518c9baff8fdf6e26d7125696c3b842892412ec89a1c78. User requests latest publication status/continuation. Correct expected count only (78→79), no test removed and no source changes; rerun same candidate and six browser profiles. Published root still 4d14e81; do not claim latest is published until pass and scoped publication. No canonical/main/Arena/preview changes yet.

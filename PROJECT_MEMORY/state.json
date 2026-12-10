@@ -26,12 +26,12 @@
   "current_phase": "E",
   "last_task": {
     "id": "SUPERVISION_WIDE_HOLD_QA",
-    "status": "workflow_committed",
+    "status": "count_guard_retry_authorized",
     "run": 48505912385
   },
   "next_candidate": {
-    "id": "SUPERVISION_WIDE_HOLD_QA_RESULT",
-    "status": "pending"
+    "id": "SUPERVISION_WIDE_HOLD_QA_RETRY",
+    "status": "authorized"
   },
   "open_browser_qa": [
     {
@@ -1562,7 +1562,7 @@
         "scan": 15150,
         "staticHold": 6000
       },
-      "expected_static": 78,
+      "expected_static": 79,
       "expected_profiles": 6,
       "candidate": "0c5f111633475962c7cb7697ea404980357820e7",
       "files": 4,
@@ -1570,9 +1570,19 @@
         "branch": "qa/supervision-wide-hold",
         "sha": "0100618994c53fd13bfd36b0463f7378d5df308a",
         "run": 48505912385,
-        "status": "in_progress",
+        "status": "completed",
         "expected_static": 78,
-        "expected_profiles": 6
+        "expected_profiles": 6,
+        "conclusion": "failure",
+        "job": 149011624856,
+        "static": {
+          "passed": 79,
+          "total": 79,
+          "failed": 0
+        },
+        "guard": "expected 78 vs actual 79",
+        "browser": "skipped",
+        "artifact": 16384120909
       }
     }
   }
