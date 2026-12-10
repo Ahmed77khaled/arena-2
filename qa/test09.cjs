@@ -62,10 +62,10 @@ test('Random Forest has replaying staged animations and a reduced-motion final s
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.rf-tree/);
 });
 
-test('S14 is the next and only new slide, with an independent component and existing navigation', async () => {
+test('S14 retains its position, independent component and existing navigation', async () => {
   const { slides, plannedSlideCount } = await import(pathToFileURL(join(root, 'src/deck.ts')).href);
-  assert.equal(slides.length,14); assert.equal(plannedSlideCount,24);
-  assert.deepEqual(slides.slice(11).map(s=>s.id),['dt','rf','xgb']);
+  assert.equal(slides.length,15); assert.equal(plannedSlideCount,24);
+  assert.deepEqual(slides.slice(11,14).map(s=>s.id),['dt','rf','xgb']);
   assert.match(read('src/scene.tsx'), /<XGBoostSlide active=\{deck\.slide\.id === "xgb"\}/);
   assert.match(read('src/scene.tsx'), /<DeckBar position=\{13\}/);
 });

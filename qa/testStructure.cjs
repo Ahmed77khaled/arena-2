@@ -8,10 +8,10 @@ const folders = [
   '01-opening', '02-team', '03-introduction', '04-problem',
   '05-objectives', '06-architecture', '07-dataset', '08-preprocessing',
   '09-features', '10-imbalance', '11-ml-approach',
-  '12-decision-tree', '13-random-forest', '14-xgboost',
+  '12-decision-tree', '13-random-forest', '14-xgboost', '15-model-comparison',
 ];
 
-test('each of the 14 implemented slides owns its component and local CSS', () => {
+test('each of the 15 implemented slides owns its component and local CSS', () => {
   for (const folder of folders) {
     const dir = join(root, 'slides', folder);
     assert.ok(existsSync(dir), `Missing slide folder: ${folder}`);
@@ -23,7 +23,7 @@ test('each of the 14 implemented slides owns its component and local CSS', () =>
       '07-dataset': 'DatasetSlide', '08-preprocessing': 'PreprocessingSlide',
       '09-features': 'FeaturesSlide', '10-imbalance': 'ImbalanceSlide',
       '11-ml-approach': 'MLApproachSlide', '12-decision-tree': 'DecisionTreeSlide',
-      '13-random-forest': 'RandomForestSlide', '14-xgboost': 'XGBoostSlide',
+      '13-random-forest': 'RandomForestSlide', '14-xgboost': 'XGBoostSlide', '15-model-comparison': 'ModelComparisonSlide',
     }[folder]}.tsx`)), `Missing component: ${folder}`);
   }
 });
@@ -49,7 +49,7 @@ test('slide stylesheet manifest imports every original section in cascade order'
     'shared/styles/featureflow.css', 'slides/09-features/styles.css',
     'slides/10-imbalance/styles.css', 'slides/11-ml-approach/styles.css',
     'slides/12-decision-tree/styles.css', 'slides/13-random-forest/styles.css',
-    'shared/styles/reduced-motion.css', 'shared/styles/mobile.css', 'slides/14-xgboost/styles.css',
+    'shared/styles/reduced-motion.css', 'shared/styles/mobile.css', 'slides/14-xgboost/styles.css', 'slides/15-model-comparison/styles.css',
   ].map(path => './' + path);
   assert.deepEqual(imports.slice(0, expected.length), expected);
   assert.equal(new Set(imports).size, imports.length, 'CSS imports should not repeat');

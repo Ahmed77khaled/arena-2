@@ -24,6 +24,7 @@ import { MLApproachSlide } from "./slides/11-ml-approach/MLApproachSlide";
 import { DecisionTreeSlide } from "./slides/12-decision-tree/DecisionTreeSlide";
 import { RandomForestSlide } from "./slides/13-random-forest/RandomForestSlide";
 import { XGBoostSlide } from "./slides/14-xgboost/XGBoostSlide";
+import { ModelComparisonSlide } from "./slides/15-model-comparison/ModelComparisonSlide";
 import { FeatureFlow } from "./shared/visuals/FeatureFlow";
 import { usePlayback } from "./shared/hooks/usePlayback";
 import { openingAdvance, isOpeningTap } from "./shared/hooks/openingGate";
@@ -413,6 +414,11 @@ function Scene() {
         <SlideCanvas active={deck.slide.id === "xgb"} className="xgb-canvas">
           <XGBoostSlide active={deck.slide.id === "xgb"} />
           <DeckBar position={13} navigate={deck.navigate} fullscreen={fullscreen} />
+        </SlideCanvas>
+
+        <SlideCanvas active={deck.slide.id === "comparison"} className="comparison-canvas">
+          <ModelComparisonSlide active={deck.slide.id === "comparison"} />
+          <DeckBar position={14} navigate={deck.navigate} fullscreen={fullscreen} />
         </SlideCanvas>
 
         {supervision && <SupervisionBridge targets={supervision} />}
