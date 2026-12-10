@@ -1,0 +1,149 @@
+name: S18 narrative and rendered-frame QA
+on:
+  push:
+    branches: [codex/s18-story-clarity-qa]
+permissions:
+  contents: read
+env:
+  SOURCE_SHA: 006bf3525469d1ae1df2e28fe721236cf732aa14
+  BASE_SHA: 97a88e203ad8576de77821bea73d63ea54263257
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: candidate
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build and run both regression suites
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git -C candidate rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git -C candidate rev-parse HEAD^)" = "$BASE_SHA"
+          git -C candidate diff --check "$BASE_SHA" HEAD
+          git -C candidate diff --name-only "$BASE_SHA" HEAD | tee evidence/source-paths.txt
+          test "$(wc -l < evidence/source-paths.txt)" -eq 3
+          if grep -Ev '^(qa/test18.cjs|src/slides/18-model-integration/(ModelIntegrationSlide.tsx|styles.css))$' evidence/source-paths.txt; then exit 1; fi
+          npm --prefix candidate ci | tee evidence/install.log
+          npm --prefix candidate run build | tee evidence/build.log
+          bash tools/static.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s18-static
+          path: evidence/
+          retention-days: 30
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [projector-normal, cinematic-normal, projector-reduced, cinematic-reduced]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        if: endsWith(matrix.profile, '-reduced')
+        with:
+          ref: ${{ env.BASE_SHA }}
+          path: previous
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build exact source and install isolated QA tooling
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git -C candidate rev-parse HEAD)" = "$SOURCE_SHA"
+          npm --prefix candidate ci
+          npm --prefix candidate run build | tee evidence/build.log
+          npm install --prefix tools --ignore-scripts --no-save playwright-core@1.57.0 pngjs@7.0.0
+          node tools/node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Verify final, replay, fullscreen and intermediate frames
+        env:
+          S18_PROFILE: ${{ matrix.profile }}
+          S18_SOURCE_SHA: ${{ env.SOURCE_SHA }}
+        run: |
+          set -euo pipefail
+          source tools/server.sh
+          npm --prefix candidate run preview -- --host 127.0.0.1 --port 8819 --strictPort > evidence/preview.log 2>&1 &
+          candidate=$!
+          trap 'kill "$candidate" ${previous:-} 2>/dev/null || true' EXIT
+          wait_for_preview http://127.0.0.1:8819/
+          extra=()
+          if [[ -d previous ]]; then
+            test "$(git -C previous rev-parse HEAD)" = "$BASE_SHA"
+            npm --prefix previous ci
+            npm --prefix previous run build | tee evidence/previous-build.log
+            npm --prefix previous run preview -- --host 127.0.0.1 --port 8818 --strictPort > evidence/previous-preview.log 2>&1 &
+            previous=$!
+            wait_for_preview http://127.0.0.1:8818/
+            extra+=(http://127.0.0.1:8818/)
+          fi
+          node tools/s18-browser.mjs http://127.0.0.1:8819/ evidence "${extra[@]}" | tee evidence/browser.log
+      - name: Redact runner paths in evidence
+        if: always()
+        run: node tools/sanitize.mjs evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s18-profile-${{ matrix.profile }}
+          path: evidence/
+          retention-days: 30
+  package:
+    needs: [static, chromium]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: s18-*
+          path: combined
+      - name: Index measured evidence
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$SOURCE_SHA" > combined/candidate-sha.txt
+          printf '%s\n' "$BASE_SHA" > combined/base-sha.txt
+          node tools/summarize.mjs combined
+          cd combined
+          find . -type f ! -name inventory.sha256 -print0 | sort -z | xargs -0 sha256sum > inventory.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s18-story-clarity-evidence
+          path: combined/
+          retention-days: 30
+  preserve-evidence:
+    needs: [static, chromium, package]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and attach archive to evidence-only prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/preserve-evidence.sh
