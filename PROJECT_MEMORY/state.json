@@ -59,9 +59,9 @@
   },
   "next_candidate": {
     "id": "S19_ISOLATED_PREVIEW",
-    "status": "approval_pending",
+    "status": "authorized",
     "source": "977a702dea222f2b221b103e75ff5e26de3fb15e",
-    "then": "isolated draft deployment, live QA and user visual review"
+    "then": "live QA and visual review before S20"
   },
   "open_browser_qa": [
     {
@@ -2215,11 +2215,11 @@
       "entries": 105,
       "screenshots_contact_sheet_reviewed": 14,
       "physical_projector": "pending",
-      "deployment": "not_yet_authorized"
+      "deployment": "isolated_preview_authorized"
     }
   },
   "final_chapter_planning": {
-    "status": "approved_stepwise_planning_only",
+    "status": "s20_concept_approved_sequential",
     "order": [
       "S20 Dashboard Interface",
       "S21 System Demonstration",
@@ -2228,12 +2228,13 @@
       "S24 Conclusion"
     ],
     "active_discussion": "S20",
-    "concept": "Cyber Portal reveal + intentional launch of real dashboard; proposed only",
+    "concept": "Cyber Portal automatic reveal + intentional external launch",
     "brief": "PROJECT_MEMORY/S20_SCENARIOS.md",
-    "implementation_authorized": false,
+    "implementation_authorized": true,
     "dashboard_source": "teammate external dashboard, actual UI pending",
     "csv_upload_in_s20": false,
     "external_url": "pending",
-    "demo_fallback": "verified local recording proposed"
+    "demo_fallback": "verified local recording proposed",
+    "implementation_gate": "after S19 live verification and visual review; actual dashboard evidence required for final reveal/launch"
   }
 }
