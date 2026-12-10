@@ -107,3 +107,5 @@ Historical meeting discussion and user preferences were summarized, not copied v
 | D-53 | For every slide: present 2–3 visual/animation scenarios, compare whole-deck continuity, discuss and recommend, obtain explicit concept approval before implementation/Codex, then QA and live review. | User explicitly reasserted; S17 exploration not design-approved. D-52 remains in force. |
 
 | D-54 | Continuous story, non-ML audience comprehension, one plain-language takeaway per slide, purposeful motion and whole-deck narrative review; preserve D-52/D-53. | User explicitly articulated; applies to remaining slides and final review. |
+
+| D-55 | Apply D-54 to all S01–S24; minimal meaningful text, visual explanation, purposeful attractive motion, academic clarity for mixed expertise, support oral delivery. Consult user and obtain explicit approval before any new change or implementation delegation. | Explicitly required by user; documentation only. Existing approved S18 task sent by user; no new changes authorized. |

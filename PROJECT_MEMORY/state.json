@@ -59,10 +59,10 @@
   },
   "next_candidate": {
     "id": "S18_STORY_CLARITY_CODEX",
-    "status": "handoff_prepared_not_executed",
+    "status": "codex_task_sent_by_user_result_pending",
     "source": "97a88e203ad8576de77821bea73d63ea54263257",
     "brief": "PROJECT_MEMORY/CODEX_S18_STORY_CLARITY.md",
-    "then": "independent QA and draft preview review; S19 after acceptance"
+    "then": "review returned evidence, consult user before new changes/integration/publication; S19 only after S18 acceptance"
   },
   "open_browser_qa": [
     {
@@ -2024,7 +2024,7 @@
     "reviewed_screenshots": 12
   },
   "s18_revision": {
-    "status": "approved_codex_handoff_prepared",
+    "status": "user_confirms_codex_task_sent_result_pending",
     "base": "97a88e203ad8576de77821bea73d63ea54263257",
     "recommended": "Open package + train once / reuse",
     "scenarios": "PROJECT_MEMORY/S18_SCENARIOS.md",
@@ -2035,6 +2035,19 @@
     "decision": "D-54",
     "required": true,
     "protocol": "PROJECT_MEMORY/NARRATIVE_FIRST_PROTOCOL.md",
-    "final_review": "pending"
+    "final_review": "pending",
+    "scope": "S01–S24",
+    "minimal_text": true,
+    "spoken_explanation_primary": true,
+    "change_control_decision": "D-55",
+    "explicit_user_approval_before_new_changes": true,
+    "review_not_blanket_redesign": true
+  },
+  "change_control": {
+    "decision": "D-55",
+    "new_changes_authorized": false,
+    "scope": "whole_deck",
+    "existing_s18_task": "previously approved; user sent to Codex; no scope expansion",
+    "documentation_only": true
   }
 }
