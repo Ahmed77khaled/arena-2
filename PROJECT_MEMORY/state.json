@@ -25,11 +25,11 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "SUPERVISION_WIDE_HOLD",
-    "status": "authorized_preflight"
+    "id": "SUPERVISION_WIDE_HOLD_CANDIDATE",
+    "status": "created_verified"
   },
   "next_candidate": {
-    "id": "SUPERVISION_WIDE_HOLD_CANDIDATE",
+    "id": "SUPERVISION_WIDE_HOLD_QA",
     "status": "authorized"
   },
   "open_browser_qa": [
@@ -1541,7 +1541,7 @@
       "visual_acceptance": "user_reviewed_requested_refinement"
     },
     "refinement": {
-      "status": "authorized",
+      "status": "candidate_created",
       "base": "4d14e81f7d66e78fb5907c97315aec030e1a3609",
       "branch": "chatgpt/supervision-wide-hold",
       "aspect_ratio": "5:4",
@@ -1562,7 +1562,9 @@
         "staticHold": 6000
       },
       "expected_static": 78,
-      "expected_profiles": 6
+      "expected_profiles": 6,
+      "candidate": "0c5f111633475962c7cb7697ea404980357820e7",
+      "files": 4
     }
   }
 }
