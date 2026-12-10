@@ -58,11 +58,9 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S18_CLARITY_PREVIEW_VERIFY",
-    "status": "hosting_in_progress",
-    "source": "006bf3525469d1ae1df2e28fe721236cf732aa14",
-    "run": 48625226861,
-    "then": "verify actual live evidence and user review; no S19 without approval"
+    "id": "S18_USER_MOTION_REVIEW",
+    "status": "diagnosis_pending_user_device",
+    "then": "no code edits or S19 without explicit approval"
   },
   "open_browser_qa": [
     {
@@ -1924,18 +1922,18 @@
   "draft_preview": {
     "repository": "Ahmed77khaled/arena-2-draft-preview",
     "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/",
-    "source": "97a88e203ad8576de77821bea73d63ea54263257",
-    "hosting_sha": "2d9a96953bcef21c6092f2cb8f5b62082ebc0b89",
-    "run": 48602798508,
-    "qa_artifact": 16433395697,
-    "live_artifact": 16430718940,
-    "status": "ci_live_pass_user_review_pending",
+    "source": "006bf3525469d1ae1df2e28fe721236cf732aa14",
+    "hosting_sha": "597f02864a49d7cc6458be029d2eb69e3ca2cf5c",
+    "run": 48625226861,
+    "qa_artifact": 16442414565,
+    "live_artifact": 16443803506,
+    "status": "ci_live_reduced_pass_user_motion_review_pending",
     "last_slide": 18,
     "user_accepted": "S15–S17 provisional design",
     "next_source": "006bf3525469d1ae1df2e28fe721236cf732aa14",
     "next_hosting_sha": "597f02864a49d7cc6458be029d2eb69e3ca2cf5c",
     "next_run": 48625226861,
-    "next_status": "in_progress"
+    "next_status": "completed_success"
   },
   "s17_draft": {
     "status": "static_browser_pass_draft_hosting_in_progress",
@@ -2024,7 +2022,7 @@
     "reviewed_screenshots": 12
   },
   "s18_revision": {
-    "status": "authorized_preview_hosting_in_progress",
+    "status": "preview_deployed_ci_live_reduced_pass_user_reports_motion_missing",
     "base": "97a88e203ad8576de77821bea73d63ea54263257",
     "recommended": "Open package + train once / reuse",
     "scenarios": "PROJECT_MEMORY/S18_SCENARIOS.md",
@@ -2042,11 +2040,15 @@
     "expanded": "110/110",
     "browser_profiles": "4/4",
     "min_footer_clearance": 28.53125,
-    "preview_published": false,
+    "preview_published": true,
     "user_visual_accepted": false,
     "preview_approval": true,
     "hosting_sha": "597f02864a49d7cc6458be029d2eb69e3ca2cf5c",
-    "hosting_run": 48625226861
+    "hosting_run": 48625226861,
+    "hosting_conclusion": "success",
+    "live_artifact": 16443803506,
+    "live_motion_profile": "reduced",
+    "user_motion_issue": "unverified on user device; reduced CSS intentionally bypasses lid animation"
   },
   "narrative_first": {
     "decision": "D-54",
