@@ -51,8 +51,8 @@ The comparison measured every rail. Vertical excess fell from 5 CSS px to 0 acro
 | [16453273938 s19-rail-repair-evidence](https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48641898737/artifacts/16453273938) | 26734118 | `2b65bed7c00ad1db34aae5c477977d9f1097fe6f08c27a6158a6f1ec06b4f453` | 2027-01-09T20:41:55Z |
 | [16455125068 s19-rail-comparison](https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48641898737/artifacts/16455125068) | 740 | `192e802fa56edbf05aae76332f52a224a36a478049cfc2bf4d1bd44b7cb3be85` | 2027-01-09T20:42:24Z |
 
-All three Actions archives were downloaded and checked against the API digests, byte sizes and ZIP CRCs. The durable archive upload is in progress. The Windows archive includes the reproducible S17 baseline and candidate finding.
+All three Actions archives were downloaded and checked against the API digests, byte sizes and ZIP CRCs. The durable release stores byte-identical copies. The Windows archive includes the reproducible S17 baseline and candidate finding.
 
-[Evidence downloads](https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48641898737) · [Source diff](https://github.com/Ahmed77khaled/arena-2/compare/bee7dcf1f0b2663b16677e383ccdbc14dcb9031e...977a702dea222f2b221b103e75ff5e26de3fb15e) · [CI run](https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48641898737)
+[Durable evidence downloads](https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/tag/evidence-s19-rail-977a702dea22-48641898737) · [Source diff](https://github.com/Ahmed77khaled/arena-2/compare/bee7dcf1f0b2663b16677e383ccdbc14dcb9031e...977a702dea222f2b221b103e75ff5e26de3fb15e) · [CI run](https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48641898737)
 
 The repaired candidate is ready for coordinator evidence review. Earlier slides, production main, canonical, frozen Arena, and both hosting main refs were verified at their original SHAs. The Notion development tracker was updated. Deployment, merge and S20 remain outside this task. Scientific implementation and rebuilt results remain pending.

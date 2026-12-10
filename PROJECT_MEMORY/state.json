@@ -2194,10 +2194,16 @@
           "url": "https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48641898737/artifacts/16455125068"
         }
       ],
-      "durable_evidence": null,
+      "durable_evidence": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/tag/evidence-s19-rail-977a702dea22-48641898737",
       "notion_tracker_synced": true,
       "deployment": "outside_authorized_scope",
-      "report": "PROJECT_MEMORY/S19_RAIL_DIAGNOSTIC_REPORT.md"
+      "report": "PROJECT_MEMORY/S19_RAIL_DIAGNOSTIC_REPORT.md",
+      "windows_evidence": {
+        "url": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/download/evidence-s19-rail-977a702dea22-48641898737/S19-local-Chromium-evidence.zip",
+        "sha256": "65a1c4e6cca7e7d718ba69e4bb1f16f37e0c06891802f873dc7fa2e6b218f063",
+        "bytes": 38865440,
+        "entries": 162
+      }
     },
     "coordinator_review": {
       "status": "source_diff_ci_logs_report_metadata_checked_zip_review_pending",
