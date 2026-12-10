@@ -58,10 +58,10 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S20_CYBER_PORTAL",
-    "status": "concept_approved_waiting_dashboard_evidence",
+    "id": "S22_LIMITATIONS",
+    "status": "scenario_discussion_pending_concept_approval",
     "base": "977a702dea222f2b221b103e75ff5e26de3fb15e",
-    "then": "review actual updated dashboard UI and URL; alternatively discuss S22 first only if user approves deferral of S20/21"
+    "then": "choose concept and isolated review strategy, record approval before implementation"
   },
   "open_browser_qa": [
     {
@@ -2247,7 +2247,7 @@
     }
   },
   "final_chapter_planning": {
-    "status": "s20_concept_approved_sequential",
+    "status": "revised_execution_order_approved",
     "order": [
       "S20 Dashboard Interface",
       "S21 System Demonstration",
@@ -2255,7 +2255,7 @@
       "S23 Future Work",
       "S24 Conclusion"
     ],
-    "active_discussion": "S20",
+    "active_discussion": "S22",
     "concept": "Cyber Portal automatic reveal + intentional external launch",
     "brief": "PROJECT_MEMORY/S20_SCENARIOS.md",
     "implementation_authorized": true,
@@ -2263,7 +2263,16 @@
     "csv_upload_in_s20": false,
     "external_url": "pending",
     "demo_fallback": "verified local recording proposed",
-    "implementation_gate": "S19 user visual gate satisfied; updated actual dashboard UI/URL pending for S20 final implementation"
+    "implementation_gate": "S19 user visual gate satisfied; updated actual dashboard UI/URL pending for S20 final implementation",
+    "execution_order": [
+      "S22",
+      "S23",
+      "S24",
+      "S20",
+      "S21",
+      "S18 deferred refinement"
+    ],
+    "final_slide_order_unchanged": true
   },
   "design_system": {
     "version": "1.0",
@@ -2291,5 +2300,13 @@
     "details": "not yet specified",
     "implementation_authorized": false,
     "review": "later separately approved checkpoint"
+  },
+  "s22_planning": {
+    "status": "scenario_discussion_pending_concept_approval",
+    "brief": "PROJECT_MEMORY/S22_SCENARIOS.md",
+    "recommended": "B+C evidence boundary with visual mini-examples",
+    "implementation_authorized": false,
+    "scientific_evidence": "rebuilt pending",
+    "preview_strategy": "must agree before code; no false S20 numbering"
   }
 }
