@@ -15,7 +15,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: cfadd446d3fa7d2184c69b84c19c36680eb07d91
+          ref: 4d14e81f7d66e78fb5907c97315aec030e1a3609
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -23,9 +23,9 @@ jobs:
           node-version: '22'
       - name: Verify exact candidate and portrait bytes
         run: |
-          test "$(git -C candidate rev-parse HEAD)" = "cfadd446d3fa7d2184c69b84c19c36680eb07d91"
+          test "$(git -C candidate rev-parse HEAD)" = "4d14e81f7d66e78fb5907c97315aec030e1a3609"
           mkdir -p evidence
-          printf '%s\n' 'cfadd446d3fa7d2184c69b84c19c36680eb07d91' > evidence/candidate-sha.txt
+          printf '%s\n' '4d14e81f7d66e78fb5907c97315aec030e1a3609' > evidence/candidate-sha.txt
           cd candidate/src/slides/01-opening/portraits
           echo 'e9319af6ae0128f6e794ad9a4aa38df0eb434f43402291952394748e0418d374  lamiaa-menshawy.webp' | sha256sum -c
           echo 'a5c4eedd07d4d7d13ca131a1a96b7aa10fa4871ccd4bbd01470ae5447f33f0e3  aml-yasser.webp' | sha256sum -c
