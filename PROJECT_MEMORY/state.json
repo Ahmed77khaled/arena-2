@@ -25,13 +25,13 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "SUPERVISION_WIDE_HOLD_QA_RETRY",
-    "status": "workflow_committed",
+    "id": "SUPERVISION_WIDE_HOLD_QA_RESULT",
+    "status": "passed_evidence_reviewed",
     "run": 48506730939
   },
   "next_candidate": {
-    "id": "SUPERVISION_WIDE_HOLD_QA_RESULT",
-    "status": "pending"
+    "id": "SUPERVISION_WIDE_HOLD_INTEGRATION",
+    "status": "authorized"
   },
   "open_browser_qa": [
     {
@@ -1542,7 +1542,7 @@
       "visual_acceptance": "user_reviewed_requested_refinement"
     },
     "refinement": {
-      "status": "candidate_created",
+      "status": "qa_passed",
       "base": "4d14e81f7d66e78fb5907c97315aec030e1a3609",
       "branch": "chatgpt/supervision-wide-hold",
       "aspect_ratio": "5:4",
@@ -1587,9 +1587,37 @@
       "qa_retry": {
         "sha": "507d275c2a73d6577bae836c1a6c09f460b5d18f",
         "run": 48506730939,
-        "status": "in_progress",
+        "status": "completed",
         "expected_static": 79,
-        "expected_profiles": 6
+        "expected_profiles": 6,
+        "conclusion": "success",
+        "job": 149014415979,
+        "static": {
+          "passed": 79,
+          "total": 79,
+          "failed": 0
+        },
+        "browser": {
+          "passed": 6,
+          "total": 6,
+          "errors": 0,
+          "hold_ms": [
+            6072.9,
+            6083.4
+          ],
+          "release_ms": [
+            10107,
+            10132.3
+          ],
+          "reduced_hold_ms": [
+            6009,
+            6014
+          ]
+        },
+        "artifact": 16385056067,
+        "artifact_bytes": 4936215,
+        "artifact_sha256": "1a796ec7fe525fb16f5cbe82288b23fcb2ec9560936b94cdf01a44bb2d339281",
+        "evidence": "actual_hash_crc_json_and_18_screenshots_reviewed"
       }
     }
   }

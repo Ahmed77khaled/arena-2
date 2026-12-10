@@ -1,3 +1,7 @@
+## Wider portraits and hold QA passed
+
+Wide/hold independent QA run 48506730939 job 149014415979 SUCCESS on exact 0c5f111. Both original WebP hashes match; build, 79/79 static, 6/6 browser, zero errors or early team portraits. Measured animated entry 2476.4–2538ms, fully readable hold 6072.9–6083.4ms, release 10107–10132.3ms, fade-to-release 1505.8–1553.5ms. Reduced hold 6009–6014ms. Equal 5:4 viewports; desktop projector 368.25×294.609375, mobile 158.046875×126.4375; no containment failures. Artifact 16385056067 downloaded, actual 4936215 bytes SHA256 1a796ec7fe525fb16f5cbe82288b23fcb2ec9560936b94cdf01a44bb2d339281 matches, CRC clean, exact candidate marker and six clean JSON results. Reviewed all 18 screenshots via three contact sheets; portraits wider and equal, heads and shoulders visible, backgrounds unchanged, team layout intact. Physical devices untested. Authorized continuation: guarded FF canonical 4d14e81→0c5f111, then scoped preview publication with existing frozen-file preservation and portrait hash gates; no other changes. User visual acceptance pending. No extra Codex.
+
 ## Wide/hold QA retry launched
 
 Wide/hold independent QA retry committed 507d275c2a73d6577bae836c1a6c09f460b5d18f; exact workflow readback, only pass-count guard 78→79. Same candidate 0c5f111, same six profiles and original portrait bytes. Run 48506730939 in_progress. Latest published root remains 4d14e81 until corrected browser evidence passes and publication succeeds.
