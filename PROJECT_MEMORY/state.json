@@ -59,7 +59,7 @@
   },
   "next_candidate": {
     "id": "S15_CONTENT_DESIGN_APPROVAL",
-    "status": "proposal_ready_pending_explicit_approval",
+    "status": "blocked_on_content_strategy_approval_new_ml_evidence_pending",
     "source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6",
     "brief": "PROJECT_MEMORY/S15_MODEL_COMPARISON_PROPOSAL.md",
     "s15_authorized": false
@@ -1853,5 +1853,13 @@
     "blocking_collision": "none obvious at contact-sheet scale",
     "hardware": "untested",
     "live": "web_retry_inaccessible"
+  },
+  "ml_rebuild_evidence": {
+    "status": "user_reported_rebuild_new_repository_pending",
+    "historical_commit": "b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2",
+    "historical_results_current_verified": false,
+    "scope": "reconcile S07–S14 and S15–S24 dependent claims",
+    "proposed_strategy": "isolated placeholder layout, versioned result manifest, final evidence gate",
+    "implementation_authorized": false
   }
 }
