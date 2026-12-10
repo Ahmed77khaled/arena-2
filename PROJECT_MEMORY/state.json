@@ -58,12 +58,10 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S18_USER_LIVE_REVIEW",
-    "status": "pending",
+    "id": "S18_CLARITY_REVISION_APPROVAL",
+    "status": "awaiting_explicit_concept_approval",
     "source": "97a88e203ad8576de77821bea73d63ea54263257",
-    "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/",
-    "parallel_qa": "Future screenshot gate: ancestor + title/stages + rendered pixel validation; no app change needed from S17 investigation",
-    "then": "S19 scenario discussion after user acceptance"
+    "then": "approved revision only, QA, live review; S19 deferred"
   },
   "open_browser_qa": [
     {
@@ -2007,7 +2005,7 @@
     "qa_pixel_gate": "pending_integration"
   },
   "s18_draft": {
-    "status": "ci_live_pass_user_visual_review_pending",
+    "status": "live_review_clarity_revision_requested",
     "base": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
     "source": "97a88e203ad8576de77821bea73d63ea54263257",
     "branch": "chatgpt/s18-hybrid-bc",
@@ -2023,5 +2021,11 @@
     "live_artifact": 16430718940,
     "min_footer_clearance": 28.53125,
     "reviewed_screenshots": 12
+  },
+  "s18_revision": {
+    "status": "awaiting_explicit_concept_approval",
+    "base": "97a88e203ad8576de77821bea73d63ea54263257",
+    "recommended": "Open package + train once / reuse",
+    "scenarios": "PROJECT_MEMORY/S18_SCENARIOS.md"
   }
 }
