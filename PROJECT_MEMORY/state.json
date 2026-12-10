@@ -58,10 +58,12 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S18_HYBRID_IMPLEMENTATION",
-    "status": "authorized",
-    "source": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
-    "then": "S18 QA/live user review; no S19"
+    "id": "S18_DRAFT_LIVE_QA_REVIEW",
+    "status": "pending_hosting_run",
+    "source": "97a88e203ad8576de77821bea73d63ea54263257",
+    "hosting_sha": "2d9a96953bcef21c6092f2cb8f5b62082ebc0b89",
+    "parallel_qa": "Codex S17 visibility prompt sent; result pending",
+    "then": "verify live QA/screenshots, user review, then S19 scenario discussion"
   },
   "open_browser_qa": [
     {
@@ -1865,9 +1867,9 @@
     "final_scientific_release_authorized": false,
     "manifest_path": "src/shared/data/projectResults.ts",
     "manifest_status": "pending_no_current_results",
-    "migration_scope": "S15 comparison, S16 confusion, S17 importance; reconcile all S01–24 on new ML repo",
-    "draft_branch": "chatgpt/s17-hybrid-bc",
-    "draft_sha": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
+    "migration_scope": "S15–S18 evidence-gated drafts; full S01–24 reconciliation required",
+    "draft_branch": "chatgpt/s18-hybrid-bc",
+    "draft_sha": "97a88e203ad8576de77821bea73d63ea54263257",
     "model_research": "teammate shortlist requested; no new model selected; current three IDs provisional"
   },
   "s15_draft": {
@@ -1931,10 +1933,10 @@
     "status": "ci_live_pass_reduced_initial_capture_caveat",
     "last_slide": 17,
     "user_accepted": "S15–S17 provisional design",
-    "next_source": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
-    "next_hosting_sha": "815ddc8b44571b6f01e9f06c213a35d775b91f63",
-    "next_run": 48598413706,
-    "next_status": "success"
+    "next_source": "97a88e203ad8576de77821bea73d63ea54263257",
+    "next_hosting_sha": "2d9a96953bcef21c6092f2cb8f5b62082ebc0b89",
+    "next_run": null,
+    "next_status": "source_pin_updated_run_not_yet_listed"
   },
   "s17_draft": {
     "status": "static_browser_pass_draft_hosting_in_progress",
@@ -1980,15 +1982,28 @@
     "requires_explicit_concept_approval": true
   },
   "s18_discussion": {
-    "status": "hybrid_B_C_explicitly_approved",
+    "status": "approved_implemented",
     "base": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
     "scenarios": "PROJECT_MEMORY/S18_SCENARIOS.md",
     "recommended": "B+C",
-    "implemented": false,
+    "implemented": true,
     "approved": "B+C"
   },
   "s17_visibility_qa": {
     "status": "user_confirms_prompt_sent_results_pending",
     "brief": "PROJECT_MEMORY/CODEX_S17_VISIBILITY_QA.md"
+  },
+  "s18_draft": {
+    "status": "static_pass_hosting_run_not_yet_listed",
+    "base": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
+    "source": "97a88e203ad8576de77821bea73d63ea54263257",
+    "branch": "chatgpt/s18-hybrid-bc",
+    "files": 13,
+    "static_run": 48602506642,
+    "static": "101/101",
+    "expanded": "110/110",
+    "draft_slides": 18,
+    "design_approval": "B+C explicit",
+    "user_visual_accepted": false
   }
 }
