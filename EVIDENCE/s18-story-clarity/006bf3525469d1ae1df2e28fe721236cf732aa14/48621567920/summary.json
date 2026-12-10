@@ -1,0 +1,395 @@
+{
+  "sourceSha": "006bf3525469d1ae1df2e28fe721236cf732aa14",
+  "baseSha": "97a88e203ad8576de77821bea73d63ea54263257",
+  "chromium": "143.0.7499.4",
+  "profiles": [
+    {
+      "name": "cinematic-normal",
+      "width": 1280,
+      "height": 720,
+      "mode": "cinematic",
+      "reducedMotion": "no-preference",
+      "errors": [],
+      "initialPixels": {
+        "title": 1,
+        "training": 1,
+        "package": 1,
+        "model": 1,
+        "inputs": 1,
+        "labels": 1,
+        "prediction": 1,
+        "takeaway": 1
+      },
+      "finalCaptureMs": 5387,
+      "stageOrderMs": {
+        "training": 724.699951171875,
+        "save": 1148.699951171875,
+        "package": 1419.300048828125,
+        "lid": 1648.89990234375,
+        "trainedModel": 2250,
+        "inputRules": 2723.10009765625,
+        "classMapping": 3176.60009765625,
+        "load": 3418,
+        "application": 3548.199951171875,
+        "newTraffic": 3744.89990234375,
+        "savedModel": 4076.800048828125,
+        "prediction": 4412.60009765625,
+        "takeaway": 4750
+      },
+      "openingFrame": {
+        "elapsedMs": 1662.37890625,
+        "approximateLidRatio": 0.6641854394004924
+      },
+      "intermediatePixels": {
+        "closed": {
+          "title": 1,
+          "training": 1,
+          "package": 1,
+          "model": 0,
+          "inputs": 0,
+          "labels": 0,
+          "prediction": 0,
+          "takeaway": 0
+        },
+        "opening": {
+          "title": 1,
+          "training": 1,
+          "package": 1,
+          "model": 0,
+          "inputs": 0,
+          "labels": 0,
+          "prediction": 0,
+          "takeaway": 0
+        },
+        "firstPart": {
+          "title": 1,
+          "training": 1,
+          "package": 1,
+          "model": 1,
+          "inputs": 0,
+          "labels": 0,
+          "prediction": 0,
+          "takeaway": 0
+        }
+      },
+      "replayPixels": {
+        "title": 1,
+        "training": 1,
+        "package": 1,
+        "model": 1,
+        "inputs": 1,
+        "labels": 1,
+        "prediction": 1,
+        "takeaway": 1
+      },
+      "fullscreenViewport": [
+        1280,
+        720
+      ],
+      "fullscreenPixels": {
+        "title": 1,
+        "training": 1,
+        "package": 1,
+        "model": 1,
+        "inputs": 1,
+        "labels": 1,
+        "prediction": 1,
+        "takeaway": 1
+      },
+      "passed": true,
+      "layout": {
+        "clearance": 28.53125,
+        "gaps": [
+          68.984375,
+          68.984375
+        ],
+        "status": "Implementation evidence pending"
+      },
+      "initialEntry": {
+        "parent": 0,
+        "title": 0,
+        "stageMin": 0,
+        "lidRatio": 0.9914830451747727
+      },
+      "replayEntry": {
+        "parent": 0.00904701,
+        "title": 0,
+        "stageMin": 0,
+        "lidRatio": 0.991483233591007
+      }
+    },
+    {
+      "name": "cinematic-reduced",
+      "width": 1280,
+      "height": 720,
+      "mode": "cinematic",
+      "reducedMotion": "reduce",
+      "errors": [],
+      "initialPixels": {
+        "title": 1,
+        "training": 1,
+        "package": 1,
+        "model": 1,
+        "inputs": 1,
+        "labels": 1,
+        "prediction": 1,
+        "takeaway": 1
+      },
+      "finalCaptureMs": 442.199951171875,
+      "stageOrderMs": {
+        "training": 5.599853515625,
+        "save": 5.599853515625,
+        "package": 5.599853515625,
+        "lid": 5.599853515625,
+        "trainedModel": 5.599853515625,
+        "inputRules": 5.599853515625,
+        "classMapping": 5.599853515625,
+        "load": 5.599853515625,
+        "application": 5.599853515625,
+        "newTraffic": 5.599853515625,
+        "savedModel": 5.599853515625,
+        "prediction": 5.599853515625,
+        "takeaway": 5.599853515625
+      },
+      "replayPixels": {
+        "title": 1,
+        "training": 1,
+        "package": 1,
+        "model": 1,
+        "inputs": 1,
+        "labels": 1,
+        "prediction": 1,
+        "takeaway": 1
+      },
+      "fullscreenViewport": [
+        1280,
+        720
+      ],
+      "fullscreenPixels": {
+        "title": 1,
+        "training": 1,
+        "package": 1,
+        "model": 1,
+        "inputs": 1,
+        "labels": 1,
+        "prediction": 1,
+        "takeaway": 1
+      },
+      "passed": true,
+      "layout": {
+        "clearance": 28.53125,
+        "gaps": [
+          68.984375,
+          68.984375
+        ],
+        "status": "Implementation evidence pending"
+      },
+      "initialEntry": {
+        "parent": 1,
+        "title": 1,
+        "stageMin": 1,
+        "lidRatio": 0.0545315515004325
+      },
+      "replayEntry": {
+        "parent": 1,
+        "title": 1,
+        "stageMin": 1,
+        "lidRatio": 0.0545315515004325
+      }
+    },
+    {
+      "name": "projector-normal",
+      "width": 1440,
+      "height": 810,
+      "mode": "projector",
+      "reducedMotion": "no-preference",
+      "errors": [],
+      "initialPixels": {
+        "title": 1,
+        "training": 1,
+        "package": 1,
+        "model": 1,
+        "inputs": 1,
+        "labels": 1,
+        "prediction": 1,
+        "takeaway": 1
+      },
+      "finalCaptureMs": 5362.89990234375,
+      "stageOrderMs": {
+        "training": 668.5,
+        "save": 1069.699951171875,
+        "package": 1377,
+        "lid": 1587.199951171875,
+        "trainedModel": 2187,
+        "inputRules": 2649.599853515625,
+        "classMapping": 3113,
+        "load": 3349.699951171875,
+        "application": 3486.199951171875,
+        "newTraffic": 3693.099853515625,
+        "savedModel": 4012.2998046875,
+        "prediction": 4346.099853515625,
+        "takeaway": 4690.89990234375
+      },
+      "openingFrame": {
+        "elapsedMs": 1625.36279296875,
+        "approximateLidRatio": 0.46156408056358383
+      },
+      "intermediatePixels": {
+        "closed": {
+          "title": 1,
+          "training": 1,
+          "package": 1,
+          "model": 0,
+          "inputs": 0,
+          "labels": 0,
+          "prediction": 0,
+          "takeaway": 0
+        },
+        "opening": {
+          "title": 1,
+          "training": 1,
+          "package": 1,
+          "model": 0,
+          "inputs": 0,
+          "labels": 0,
+          "prediction": 0,
+          "takeaway": 0
+        },
+        "firstPart": {
+          "title": 1,
+          "training": 1,
+          "package": 1,
+          "model": 1,
+          "inputs": 0,
+          "labels": 0,
+          "prediction": 0,
+          "takeaway": 0
+        }
+      },
+      "replayPixels": {
+        "title": 1,
+        "training": 1,
+        "package": 1,
+        "model": 1,
+        "inputs": 1,
+        "labels": 1,
+        "prediction": 1,
+        "takeaway": 1
+      },
+      "fullscreenViewport": [
+        1440,
+        810
+      ],
+      "fullscreenPixels": {
+        "title": 1,
+        "training": 1,
+        "package": 1,
+        "model": 1,
+        "inputs": 1,
+        "labels": 1,
+        "prediction": 1,
+        "takeaway": 1
+      },
+      "passed": true,
+      "layout": {
+        "clearance": 32.21875,
+        "gaps": [
+          77.59375,
+          77.59375
+        ],
+        "status": "Implementation evidence pending"
+      },
+      "initialEntry": {
+        "parent": 0,
+        "title": 0,
+        "stageMin": 0,
+        "lidRatio": 0.9924501965139471
+      },
+      "replayEntry": {
+        "parent": 0.00215289,
+        "title": 0,
+        "stageMin": 0,
+        "lidRatio": 0.9924502292589027
+      }
+    },
+    {
+      "name": "projector-reduced",
+      "width": 1440,
+      "height": 810,
+      "mode": "projector",
+      "reducedMotion": "reduce",
+      "errors": [],
+      "initialPixels": {
+        "title": 1,
+        "training": 1,
+        "package": 1,
+        "model": 1,
+        "inputs": 1,
+        "labels": 1,
+        "prediction": 1,
+        "takeaway": 1
+      },
+      "finalCaptureMs": 521.300048828125,
+      "stageOrderMs": {
+        "training": 1.099853515625,
+        "save": 1.099853515625,
+        "package": 1.099853515625,
+        "lid": 1.099853515625,
+        "trainedModel": 1.099853515625,
+        "inputRules": 1.099853515625,
+        "classMapping": 1.099853515625,
+        "load": 1.099853515625,
+        "application": 1.099853515625,
+        "newTraffic": 1.099853515625,
+        "savedModel": 1.099853515625,
+        "prediction": 1.099853515625,
+        "takeaway": 1.099853515625
+      },
+      "replayPixels": {
+        "title": 1,
+        "training": 1,
+        "package": 1,
+        "model": 1,
+        "inputs": 1,
+        "labels": 1,
+        "prediction": 1,
+        "takeaway": 1
+      },
+      "fullscreenViewport": [
+        1440,
+        810
+      ],
+      "fullscreenPixels": {
+        "title": 1,
+        "training": 1,
+        "package": 1,
+        "model": 1,
+        "inputs": 1,
+        "labels": 1,
+        "prediction": 1,
+        "takeaway": 1
+      },
+      "passed": true,
+      "layout": {
+        "clearance": 32.21875,
+        "gaps": [
+          77.59375,
+          77.59375
+        ],
+        "status": "Implementation evidence pending"
+      },
+      "initialEntry": {
+        "parent": 1,
+        "title": 1,
+        "stageMin": 1,
+        "lidRatio": 0.054584740326766544
+      },
+      "replayEntry": {
+        "parent": 1,
+        "title": 1,
+        "stageMin": 1,
+        "lidRatio": 0.054584740326766544
+      }
+    }
+  ]
+}
