@@ -58,11 +58,12 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S17_DRAFT_LIVE_VERIFICATION",
-    "status": "in_progress",
+    "id": "S17_SCENARIO_DISCUSSION",
+    "status": "awaiting_explicit_concept_approval",
     "source": "407538d16bf9f5204ab9e93f41c791c5e5aed67b",
-    "run": 48596624353,
-    "then": "user S17 design review; S18 Model Integration"
+    "protocol": "PROJECT_MEMORY/SCENARIO_FIRST_DESIGN_PROTOCOL.md",
+    "prior_hosting_run": 48596624353,
+    "then": "implement approved S17 concept, QA, live review; S18 scenario discussion only after acceptance"
   },
   "open_browser_qa": [
     {
@@ -1954,6 +1955,14 @@
     "min_body_footer_clearance": 28.388671875,
     "reviewed_screenshots": 4,
     "draft_slides": 17,
-    "published_slides": 14
+    "published_slides": 14,
+    "design_approval": "not_approved_initial_exploration",
+    "scenario_review": "reopened"
+  },
+  "scenario_first": {
+    "decision": "D-53",
+    "required": true,
+    "protocol": "PROJECT_MEMORY/SCENARIO_FIRST_DESIGN_PROTOCOL.md",
+    "requires_explicit_concept_approval": true
   }
 }

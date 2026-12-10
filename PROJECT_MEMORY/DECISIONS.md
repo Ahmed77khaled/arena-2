@@ -103,3 +103,5 @@ Historical meeting discussion and user preferences were summarized, not copied v
 | D-51 | Codex uses unique isolated task branches and agent-managed online evidence: separate evidence branch, downloadable GitHub Actions artifacts, durable sanitized archive if permitted; user does not relay files. Preserve privacy and report retention/access blockers. | User explicitly requested; next desktop integration prompt prepared. |
 
 | D-52 | Data-driven design-first after ML rebuild; old results historical only; draft S15–24 with pending values, central data source, reconcile all S01–24 claims on new repo receipt, final release evidence gate. | User explicitly approved design work; final evidence and publication pending. |
+
+| D-53 | For every slide: present 2–3 visual/animation scenarios, compare whole-deck continuity, discuss and recommend, obtain explicit concept approval before implementation/Codex, then QA and live review. | User explicitly reasserted; S17 exploration not design-approved. D-52 remains in force. |

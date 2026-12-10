@@ -60,3 +60,8 @@ Codex must use a unique isolated source branch per substantial task, push exact 
 ## D-52 mandatory new ML repository trigger
 
 Read [ML_REBUILD_SYNC_PROTOCOL.md](ML_REBUILD_SYNC_PROTOCOL.md) when the new ML repository is supplied. Design-first drafts authorized; final evidence and publication not authorized by this decision. Reconcile all slides and presenter notes before final release.
+
+
+## D-53 mandatory per-slide design gate
+
+Read [SCENARIO_FIRST_DESIGN_PROTOCOL.md](SCENARIO_FIRST_DESIGN_PROTOCOL.md). General approval to continue does not authorize choosing a slide concept unilaterally. Present scenarios and recommendation, discuss, get specific concept approval, then implement and test. S17 concept discussion reopened.
