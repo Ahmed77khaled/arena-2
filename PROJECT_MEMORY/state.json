@@ -58,11 +58,10 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S18_SCENARIO_APPROVAL",
-    "status": "awaiting_explicit_concept_approval",
+    "id": "S18_HYBRID_IMPLEMENTATION",
+    "status": "authorized",
     "source": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
-    "parallel_qa": "PROJECT_MEMORY/CODEX_S17_VISIBILITY_QA.md",
-    "then": "only implement approved concept"
+    "then": "S18 QA/live user review; no S19"
   },
   "open_browser_qa": [
     {
@@ -1981,14 +1980,15 @@
     "requires_explicit_concept_approval": true
   },
   "s18_discussion": {
-    "status": "awaiting_explicit_concept_approval",
+    "status": "hybrid_B_C_explicitly_approved",
     "base": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
     "scenarios": "PROJECT_MEMORY/S18_SCENARIOS.md",
     "recommended": "B+C",
-    "implemented": false
+    "implemented": false,
+    "approved": "B+C"
   },
   "s17_visibility_qa": {
-    "status": "codex_read_only_handoff_prepared_not_executed",
+    "status": "user_confirms_prompt_sent_results_pending",
     "brief": "PROJECT_MEMORY/CODEX_S17_VISIBILITY_QA.md"
   }
 }
