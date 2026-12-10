@@ -1,0 +1,3521 @@
+{
+  "sourceSha": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
+  "chromium": "143.0.7499.4",
+  "profiles": [
+    {
+      "name": "cinematic-normal",
+      "width": 1280,
+      "height": 720,
+      "mode": "cinematic",
+      "reducedMotion": "no-preference",
+      "cases": [
+        {
+          "name": "opening-end",
+          "navigationKey": "End",
+          "firstCompositorMs": 53.6,
+          "firstVisibleMs": 1588.5,
+          "firstFullyReadableMs": 3072.1,
+          "firstFullyReadableSource": "compositor",
+          "firstFullyReadableBracketMs": null,
+          "previousSampleMs": 3032.2,
+          "meshPreserved": true,
+          "captures": [
+            {
+              "file": "cinematic-normal-opening-end-first-compositor-frame.png",
+              "roles": [
+                "first-compositor-frame"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 53.6
+            },
+            {
+              "file": "cinematic-normal-opening-end-at-or-after-dom-gate.png",
+              "roles": [
+                "at-or-after-dom-gate"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 3113.1
+            },
+            {
+              "file": "cinematic-normal-opening-end-first-visible.png",
+              "roles": [
+                "first-visible"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 1588.5
+            },
+            {
+              "file": "cinematic-normal-opening-end-before-fully-readable.png",
+              "roles": [
+                "before-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 3032.2
+            },
+            {
+              "file": "cinematic-normal-opening-end-first-fully-readable.png",
+              "roles": [
+                "first-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 3072.1
+            }
+          ],
+          "transition": "opacity 0.55s, transform 0.8s cubic-bezier(0.6, 0, 0.2, 1), visibility linear",
+          "atActivation": {
+            "active": true,
+            "slide": "importance",
+            "motion": "transition",
+            "pane": {
+              "opacity": 0,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(0.995, 0, 0, 0.995, 0, 11.52)"
+            },
+            "title": {
+              "opacity": 0,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 14)"
+            },
+            "childMin": 0,
+            "childMax": 0,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 0.3
+          },
+          "gate": {
+            "before": {
+              "pane": {
+                "opacity": 1,
+                "visibility": "visible",
+                "display": "block",
+                "transform": "none"
+              },
+              "transition": "opacity 0.55s, transform 0.8s cubic-bezier(0.6, 0, 0.2, 1), visibility linear",
+              "childMin": 0.992982,
+              "ancestors": [
+                {
+                  "selector": "fi-row fi-stage",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "flex",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-rows",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-chart",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-main",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-body",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-slide",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "slide importance-canvas",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "frame",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "screen",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "DIV",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "BODY",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "HTML",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                }
+              ],
+              "sinceActiveMs": 3093.2
+            },
+            "nextCompositorMs": 3113.1,
+            "pixels": {
+              "maxBright": 1,
+              "minNear": 1,
+              "parts": {
+                "title": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "context": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "flow": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "firstRank": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "lastRank": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "takeaway": {
+                  "bright": 1,
+                  "near": 1
+                }
+              }
+            }
+          },
+          "firstFullyMatchingDom": {
+            "active": true,
+            "slide": "importance",
+            "motion": "focus",
+            "pane": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "none"
+            },
+            "title": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 0)"
+            },
+            "childMin": 0.992982,
+            "childMax": 1,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 3076
+          },
+          "opacityEvents": [
+            {
+              "type": "transitionrun",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 183.9
+            },
+            {
+              "type": "transitionstart",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 184.1
+            },
+            {
+              "type": "transitionend",
+              "property": "opacity",
+              "elapsed": 0.55,
+              "sinceActiveMs": 545.3
+            }
+          ],
+          "comparedFrames": 84
+        },
+        {
+          "name": "s16-next",
+          "navigationKey": "ArrowRight",
+          "firstCompositorMs": 37.7,
+          "firstVisibleMs": 1559.8,
+          "firstFullyReadableMs": 3009.8,
+          "firstFullyReadableSource": "compositor",
+          "firstFullyReadableBracketMs": null,
+          "previousSampleMs": 2981.2,
+          "meshPreserved": true,
+          "captures": [
+            {
+              "file": "cinematic-normal-s16-next-first-compositor-frame.png",
+              "roles": [
+                "first-compositor-frame"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 37.7
+            },
+            {
+              "file": "cinematic-normal-s16-next-at-or-after-dom-gate.png",
+              "roles": [
+                "at-or-after-dom-gate"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 3036
+            },
+            {
+              "file": "cinematic-normal-s16-next-first-visible.png",
+              "roles": [
+                "first-visible"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 1559.8
+            },
+            {
+              "file": "cinematic-normal-s16-next-before-fully-readable.png",
+              "roles": [
+                "before-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 2981.2
+            },
+            {
+              "file": "cinematic-normal-s16-next-first-fully-readable.png",
+              "roles": [
+                "first-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 3009.8
+            }
+          ],
+          "transition": "opacity 0.55s, transform 0.8s cubic-bezier(0.6, 0, 0.2, 1), visibility linear",
+          "atActivation": {
+            "active": true,
+            "slide": "importance",
+            "motion": "transition",
+            "pane": {
+              "opacity": 0,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(0.995, 0, 0, 0.995, 0, 11.52)"
+            },
+            "title": {
+              "opacity": 0,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 14)"
+            },
+            "childMin": 0,
+            "childMax": 0,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 0.2
+          },
+          "gate": {
+            "before": {
+              "pane": {
+                "opacity": 1,
+                "visibility": "visible",
+                "display": "block",
+                "transform": "none"
+              },
+              "transition": "opacity 0.55s, transform 0.8s cubic-bezier(0.6, 0, 0.2, 1), visibility linear",
+              "childMin": 0.992992,
+              "ancestors": [
+                {
+                  "selector": "fi-row fi-stage",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "flex",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-rows",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-chart",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-main",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-body",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-slide",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "slide importance-canvas",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "frame",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "screen",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "DIV",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "BODY",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "HTML",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                }
+              ],
+              "sinceActiveMs": 3028.9
+            },
+            "nextCompositorMs": 3036,
+            "pixels": {
+              "maxBright": 1,
+              "minNear": 1,
+              "parts": {
+                "title": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "context": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "flow": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "firstRank": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "lastRank": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "takeaway": {
+                  "bright": 1,
+                  "near": 1
+                }
+              }
+            }
+          },
+          "firstFullyMatchingDom": {
+            "active": true,
+            "slide": "importance",
+            "motion": "focus",
+            "pane": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "none"
+            },
+            "title": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 0)"
+            },
+            "childMin": 0.992992,
+            "childMax": 1,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 3000.3
+          },
+          "opacityEvents": [
+            {
+              "type": "transitionrun",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 92.7
+            },
+            {
+              "type": "transitionstart",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 92.8
+            },
+            {
+              "type": "transitionend",
+              "property": "opacity",
+              "elapsed": 0.55,
+              "sinceActiveMs": 432.4
+            }
+          ],
+          "comparedFrames": 98
+        },
+        {
+          "name": "replay",
+          "navigationKey": "ArrowRight",
+          "firstCompositorMs": 40.9,
+          "firstVisibleMs": 1563.8,
+          "firstFullyReadableMs": 2963.1,
+          "firstFullyReadableSource": "compositor",
+          "firstFullyReadableBracketMs": null,
+          "previousSampleMs": 2927.4,
+          "meshPreserved": true,
+          "captures": [
+            {
+              "file": "cinematic-normal-replay-first-compositor-frame.png",
+              "roles": [
+                "first-compositor-frame"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 40.9
+            },
+            {
+              "file": "cinematic-normal-replay-at-or-after-dom-gate.png",
+              "roles": [
+                "at-or-after-dom-gate"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 3050.1
+            },
+            {
+              "file": "cinematic-normal-replay-first-visible.png",
+              "roles": [
+                "first-visible"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 1563.8
+            },
+            {
+              "file": "cinematic-normal-replay-before-fully-readable.png",
+              "roles": [
+                "before-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 2927.4
+            },
+            {
+              "file": "cinematic-normal-replay-first-fully-readable.png",
+              "roles": [
+                "first-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 2963.1
+            }
+          ],
+          "transition": "opacity 0.55s, transform 0.8s cubic-bezier(0.6, 0, 0.2, 1), visibility linear",
+          "atActivation": {
+            "active": true,
+            "slide": "importance",
+            "motion": "transition",
+            "pane": {
+              "opacity": 0,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(0.995, 0, 0, 0.995, 0, 11.52)"
+            },
+            "title": {
+              "opacity": 0,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 14)"
+            },
+            "childMin": 0,
+            "childMax": 0,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 0
+          },
+          "gate": {
+            "before": {
+              "pane": {
+                "opacity": 1,
+                "visibility": "visible",
+                "display": "block",
+                "transform": "none"
+              },
+              "transition": "opacity 0.55s, transform 0.8s cubic-bezier(0.6, 0, 0.2, 1), visibility linear",
+              "childMin": 0.993006,
+              "ancestors": [
+                {
+                  "selector": "fi-row fi-stage",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "flex",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-rows",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-chart",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-main",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-body",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-slide",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "slide importance-canvas",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "frame",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "screen",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "DIV",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "BODY",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "HTML",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                }
+              ],
+              "sinceActiveMs": 3023.4
+            },
+            "nextCompositorMs": 3050.1,
+            "pixels": {
+              "maxBright": 1,
+              "minNear": 1,
+              "parts": {
+                "title": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "context": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "flow": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "firstRank": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "lastRank": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "takeaway": {
+                  "bright": 1,
+                  "near": 1
+                }
+              }
+            }
+          },
+          "firstFullyMatchingDom": {
+            "active": true,
+            "slide": "importance",
+            "motion": "focus",
+            "pane": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "none"
+            },
+            "title": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 0)"
+            },
+            "childMin": 0.993006,
+            "childMax": 1,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 3005.4
+          },
+          "opacityEvents": [
+            {
+              "type": "transitionrun",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 132.7
+            },
+            {
+              "type": "transitionstart",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 132.8
+            },
+            {
+              "type": "transitionend",
+              "property": "opacity",
+              "elapsed": 0.55,
+              "sinceActiveMs": 438.1
+            }
+          ],
+          "comparedFrames": 94
+        }
+      ],
+      "errors": [],
+      "passed": true
+    },
+    {
+      "name": "cinematic-reduced",
+      "width": 1280,
+      "height": 720,
+      "mode": "cinematic",
+      "reducedMotion": "reduce",
+      "cases": [
+        {
+          "name": "opening-end",
+          "navigationKey": "End",
+          "firstCompositorMs": 7.8,
+          "firstVisibleMs": 77.4,
+          "firstFullyReadableMs": 77.4,
+          "firstFullyReadableSource": "compositor",
+          "firstFullyReadableBracketMs": null,
+          "previousSampleMs": 57.8,
+          "meshPreserved": true,
+          "captures": [
+            {
+              "file": "cinematic-reduced-opening-end-first-compositor-frame_at-or-after-dom-gate.png",
+              "roles": [
+                "first-compositor-frame",
+                "at-or-after-dom-gate"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 7.8
+            },
+            {
+              "file": "cinematic-reduced-opening-end-first-visible_first-fully-readable.png",
+              "roles": [
+                "first-visible",
+                "first-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 77.4
+            },
+            {
+              "file": "cinematic-reduced-opening-end-before-fully-readable.png",
+              "roles": [
+                "before-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 57.8
+            }
+          ],
+          "transition": "opacity 0.01s, transform 0.01s cubic-bezier(0.6, 0, 0.2, 1), visibility 0.01s linear",
+          "atActivation": {
+            "active": true,
+            "slide": "importance",
+            "motion": "focus",
+            "pane": {
+              "opacity": 0,
+              "visibility": "hidden",
+              "display": "block",
+              "transform": "matrix(0.995, 0, 0, 0.995, 0, 11.52)"
+            },
+            "title": {
+              "opacity": 0,
+              "visibility": "hidden",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 14)"
+            },
+            "childMin": 1,
+            "childMax": 1,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "hidden",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 0.1
+          },
+          "gate": {
+            "before": {
+              "pane": {
+                "opacity": 0,
+                "visibility": "hidden",
+                "display": "block",
+                "transform": "matrix(0.995, 0, 0, 0.995, 0, 11.52)"
+              },
+              "transition": "opacity 0.01s, transform 0.01s cubic-bezier(0.6, 0, 0.2, 1), visibility 0.01s linear",
+              "childMin": 1,
+              "ancestors": [
+                {
+                  "selector": "fi-row fi-stage",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "flex",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-rows",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-chart",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-main",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-body",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-slide",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "slide importance-canvas",
+                  "opacity": 0,
+                  "visibility": "hidden",
+                  "display": "block",
+                  "transform": "matrix(0.995, 0, 0, 0.995, 0, 11.52)"
+                },
+                {
+                  "selector": "frame",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "screen",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "DIV",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "BODY",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "HTML",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                }
+              ],
+              "sinceActiveMs": 6.2
+            },
+            "nextCompositorMs": 7.8,
+            "pixels": {
+              "maxBright": 0.1724376731301939,
+              "minNear": 0,
+              "parts": {
+                "title": {
+                  "bright": 0.1724376731301939,
+                  "near": 0.14993074792243768
+                },
+                "context": {
+                  "bright": 0,
+                  "near": 0
+                },
+                "flow": {
+                  "bright": 0.016042780748663103,
+                  "near": 0
+                },
+                "firstRank": {
+                  "bright": 0.058823529411764705,
+                  "near": 0
+                },
+                "lastRank": {
+                  "bright": 0.07384230287859825,
+                  "near": 0.010012515644555695
+                },
+                "takeaway": {
+                  "bright": 0.001152073732718894,
+                  "near": 0
+                }
+              }
+            }
+          },
+          "firstFullyMatchingDom": {
+            "active": true,
+            "slide": "importance",
+            "motion": "focus",
+            "pane": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "none"
+            },
+            "title": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 0)"
+            },
+            "childMin": 1,
+            "childMax": 1,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 43.9
+          },
+          "opacityEvents": [
+            {
+              "type": "transitionrun",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 43.6
+            },
+            {
+              "type": "transitionstart",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 43.6
+            },
+            {
+              "type": "transitionend",
+              "property": "opacity",
+              "elapsed": 0.01,
+              "sinceActiveMs": 43.6
+            }
+          ],
+          "comparedFrames": 50
+        },
+        {
+          "name": "s16-next",
+          "navigationKey": "ArrowRight",
+          "firstCompositorMs": 8.7,
+          "firstVisibleMs": 70.8,
+          "firstFullyReadableMs": 70.8,
+          "firstFullyReadableSource": "compositor",
+          "firstFullyReadableBracketMs": null,
+          "previousSampleMs": 37.5,
+          "meshPreserved": true,
+          "captures": [
+            {
+              "file": "cinematic-reduced-s16-next-first-compositor-frame_at-or-after-dom-gate.png",
+              "roles": [
+                "first-compositor-frame",
+                "at-or-after-dom-gate"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 8.7
+            },
+            {
+              "file": "cinematic-reduced-s16-next-first-visible_first-fully-readable.png",
+              "roles": [
+                "first-visible",
+                "first-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 70.8
+            },
+            {
+              "file": "cinematic-reduced-s16-next-before-fully-readable.png",
+              "roles": [
+                "before-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 37.5
+            }
+          ],
+          "transition": "opacity 0.01s, transform 0.01s cubic-bezier(0.6, 0, 0.2, 1), visibility 0.01s linear",
+          "atActivation": {
+            "active": true,
+            "slide": "importance",
+            "motion": "focus",
+            "pane": {
+              "opacity": 0,
+              "visibility": "hidden",
+              "display": "block",
+              "transform": "matrix(0.995, 0, 0, 0.995, 0, 11.52)"
+            },
+            "title": {
+              "opacity": 0,
+              "visibility": "hidden",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 14)"
+            },
+            "childMin": 1,
+            "childMax": 1,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "hidden",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 0.1
+          },
+          "gate": {
+            "before": {
+              "pane": {
+                "opacity": 0,
+                "visibility": "hidden",
+                "display": "block",
+                "transform": "matrix(0.995, 0, 0, 0.995, 0, 11.52)"
+              },
+              "transition": "opacity 0.01s, transform 0.01s cubic-bezier(0.6, 0, 0.2, 1), visibility 0.01s linear",
+              "childMin": 1,
+              "ancestors": [
+                {
+                  "selector": "fi-row fi-stage",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "flex",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-rows",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-chart",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-main",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-body",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-slide",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "slide importance-canvas",
+                  "opacity": 0,
+                  "visibility": "hidden",
+                  "display": "block",
+                  "transform": "matrix(0.995, 0, 0, 0.995, 0, 11.52)"
+                },
+                {
+                  "selector": "frame",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "screen",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "DIV",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "BODY",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "HTML",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                }
+              ],
+              "sinceActiveMs": 4.8
+            },
+            "nextCompositorMs": 8.7,
+            "pixels": {
+              "maxBright": 0.50634810710988,
+              "minNear": 0,
+              "parts": {
+                "title": {
+                  "bright": 0.50634810710988,
+                  "near": 0.4455216989843029
+                },
+                "context": {
+                  "bright": 0.13416988416988418,
+                  "near": 0.08011583011583012
+                },
+                "flow": {
+                  "bright": 0.0053475935828877,
+                  "near": 0.0053475935828877
+                },
+                "firstRank": {
+                  "bright": 0.016270337922403004,
+                  "near": 0
+                },
+                "lastRank": {
+                  "bright": 0.006257822277847309,
+                  "near": 0
+                },
+                "takeaway": {
+                  "bright": 0.001152073732718894,
+                  "near": 0
+                }
+              }
+            }
+          },
+          "firstFullyMatchingDom": {
+            "active": true,
+            "slide": "importance",
+            "motion": "focus",
+            "pane": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "none"
+            },
+            "title": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 0)"
+            },
+            "childMin": 1,
+            "childMax": 1,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 39.4
+          },
+          "opacityEvents": [
+            {
+              "type": "transitionrun",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 39.2
+            },
+            {
+              "type": "transitionstart",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 39.3
+            },
+            {
+              "type": "transitionend",
+              "property": "opacity",
+              "elapsed": 0.01,
+              "sinceActiveMs": 39.3
+            }
+          ],
+          "comparedFrames": 5
+        },
+        {
+          "name": "replay",
+          "navigationKey": "ArrowRight",
+          "firstCompositorMs": 10.1,
+          "firstVisibleMs": 69.8,
+          "firstFullyReadableMs": 69.8,
+          "firstFullyReadableSource": "compositor",
+          "firstFullyReadableBracketMs": null,
+          "previousSampleMs": 50.3,
+          "meshPreserved": true,
+          "captures": [
+            {
+              "file": "cinematic-reduced-replay-first-compositor-frame_at-or-after-dom-gate.png",
+              "roles": [
+                "first-compositor-frame",
+                "at-or-after-dom-gate"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 10.1
+            },
+            {
+              "file": "cinematic-reduced-replay-first-visible_first-fully-readable.png",
+              "roles": [
+                "first-visible",
+                "first-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 69.8
+            },
+            {
+              "file": "cinematic-reduced-replay-before-fully-readable.png",
+              "roles": [
+                "before-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 50.3
+            }
+          ],
+          "transition": "opacity 0.01s, transform 0.01s cubic-bezier(0.6, 0, 0.2, 1), visibility 0.01s linear",
+          "atActivation": {
+            "active": true,
+            "slide": "importance",
+            "motion": "focus",
+            "pane": {
+              "opacity": 0,
+              "visibility": "hidden",
+              "display": "block",
+              "transform": "matrix(0.995, 0, 0, 0.995, 0, 11.52)"
+            },
+            "title": {
+              "opacity": 0,
+              "visibility": "hidden",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 14)"
+            },
+            "childMin": 1,
+            "childMax": 1,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "hidden",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 0
+          },
+          "gate": {
+            "before": {
+              "pane": {
+                "opacity": 0,
+                "visibility": "hidden",
+                "display": "block",
+                "transform": "matrix(0.995, 0, 0, 0.995, 0, 11.52)"
+              },
+              "transition": "opacity 0.01s, transform 0.01s cubic-bezier(0.6, 0, 0.2, 1), visibility 0.01s linear",
+              "childMin": 1,
+              "ancestors": [
+                {
+                  "selector": "fi-row fi-stage",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "flex",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-rows",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-chart",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-main",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-body",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-slide",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "slide importance-canvas",
+                  "opacity": 0,
+                  "visibility": "hidden",
+                  "display": "block",
+                  "transform": "matrix(0.995, 0, 0, 0.995, 0, 11.52)"
+                },
+                {
+                  "selector": "frame",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "screen",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "DIV",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "BODY",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "HTML",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                }
+              ],
+              "sinceActiveMs": 4.5
+            },
+            "nextCompositorMs": 10.1,
+            "pixels": {
+              "maxBright": 0.50634810710988,
+              "minNear": 0,
+              "parts": {
+                "title": {
+                  "bright": 0.50634810710988,
+                  "near": 0.4455216989843029
+                },
+                "context": {
+                  "bright": 0.13416988416988418,
+                  "near": 0.08011583011583012
+                },
+                "flow": {
+                  "bright": 0.0053475935828877,
+                  "near": 0.0053475935828877
+                },
+                "firstRank": {
+                  "bright": 0.016270337922403004,
+                  "near": 0
+                },
+                "lastRank": {
+                  "bright": 0.006257822277847309,
+                  "near": 0
+                },
+                "takeaway": {
+                  "bright": 0.001152073732718894,
+                  "near": 0
+                }
+              }
+            }
+          },
+          "firstFullyMatchingDom": {
+            "active": true,
+            "slide": "importance",
+            "motion": "focus",
+            "pane": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "none"
+            },
+            "title": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 0)"
+            },
+            "childMin": 1,
+            "childMax": 1,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 33.3
+          },
+          "opacityEvents": [
+            {
+              "type": "transitionrun",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 33.1
+            },
+            {
+              "type": "transitionstart",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 33.1
+            },
+            {
+              "type": "transitionend",
+              "property": "opacity",
+              "elapsed": 0.01,
+              "sinceActiveMs": 33.1
+            }
+          ],
+          "comparedFrames": 6
+        },
+        {
+          "name": "parent-transition-probe",
+          "navigationKey": "ArrowRight",
+          "firstCompositorMs": 5.2,
+          "firstVisibleMs": 57.8,
+          "firstFullyReadableMs": 57.8,
+          "firstFullyReadableSource": "compositor",
+          "firstFullyReadableBracketMs": null,
+          "previousSampleMs": 32.8,
+          "meshPreserved": true,
+          "captures": [
+            {
+              "file": "cinematic-reduced-parent-transition-probe-first-compositor-frame_at-or-after-dom-gate.png",
+              "roles": [
+                "first-compositor-frame",
+                "at-or-after-dom-gate"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 5.2
+            },
+            {
+              "file": "cinematic-reduced-parent-transition-probe-first-visible_first-fully-readable.png",
+              "roles": [
+                "first-visible",
+                "first-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 57.8
+            },
+            {
+              "file": "cinematic-reduced-parent-transition-probe-before-fully-readable.png",
+              "roles": [
+                "before-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 32.8
+            }
+          ],
+          "transition": "none",
+          "atActivation": {
+            "active": true,
+            "slide": "importance",
+            "motion": "focus",
+            "pane": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "none"
+            },
+            "title": {
+              "opacity": 0,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 14)"
+            },
+            "childMin": 1,
+            "childMax": 1,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 0
+          },
+          "gate": {
+            "before": {
+              "pane": {
+                "opacity": 1,
+                "visibility": "visible",
+                "display": "block",
+                "transform": "none"
+              },
+              "transition": "none",
+              "childMin": 1,
+              "ancestors": [
+                {
+                  "selector": "fi-row fi-stage",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "flex",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-rows",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-chart",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-main",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-body",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-slide",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "slide importance-canvas",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "frame",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "screen",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "DIV",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "BODY",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "HTML",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                }
+              ],
+              "sinceActiveMs": 4.5
+            },
+            "nextCompositorMs": 5.2,
+            "pixels": {
+              "maxBright": 0.50634810710988,
+              "minNear": 0,
+              "parts": {
+                "title": {
+                  "bright": 0.50634810710988,
+                  "near": 0.4455216989843029
+                },
+                "context": {
+                  "bright": 0.13416988416988418,
+                  "near": 0.08011583011583012
+                },
+                "flow": {
+                  "bright": 0.0053475935828877,
+                  "near": 0.0053475935828877
+                },
+                "firstRank": {
+                  "bright": 0.016270337922403004,
+                  "near": 0
+                },
+                "lastRank": {
+                  "bright": 0.006257822277847309,
+                  "near": 0
+                },
+                "takeaway": {
+                  "bright": 0.001152073732718894,
+                  "near": 0
+                }
+              }
+            }
+          },
+          "firstFullyMatchingDom": {
+            "active": true,
+            "slide": "importance",
+            "motion": "focus",
+            "pane": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "none"
+            },
+            "title": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 0)"
+            },
+            "childMin": 1,
+            "childMax": 1,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 30.3
+          },
+          "opacityEvents": [],
+          "comparedFrames": 6
+        }
+      ],
+      "errors": [],
+      "passed": true
+    },
+    {
+      "name": "projector-normal",
+      "width": 1440,
+      "height": 810,
+      "mode": "projector",
+      "reducedMotion": "no-preference",
+      "cases": [
+        {
+          "name": "opening-end",
+          "navigationKey": "End",
+          "firstCompositorMs": 106.2,
+          "firstVisibleMs": 1571.9,
+          "firstFullyReadableMs": 2964,
+          "firstFullyReadableSource": "compositor",
+          "firstFullyReadableBracketMs": null,
+          "previousSampleMs": 2929.3,
+          "meshPreserved": true,
+          "captures": [
+            {
+              "file": "projector-normal-opening-end-first-compositor-frame.png",
+              "roles": [
+                "first-compositor-frame"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 106.2
+            },
+            {
+              "file": "projector-normal-opening-end-at-or-after-dom-gate.png",
+              "roles": [
+                "at-or-after-dom-gate"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 3043.6
+            },
+            {
+              "file": "projector-normal-opening-end-first-visible.png",
+              "roles": [
+                "first-visible"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 1571.9
+            },
+            {
+              "file": "projector-normal-opening-end-before-fully-readable.png",
+              "roles": [
+                "before-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 2929.3
+            },
+            {
+              "file": "projector-normal-opening-end-first-fully-readable.png",
+              "roles": [
+                "first-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 2964
+            }
+          ],
+          "transition": "opacity 0.55s, transform 0.8s cubic-bezier(0.6, 0, 0.2, 1), visibility linear",
+          "atActivation": {
+            "active": true,
+            "slide": "importance",
+            "motion": "transition",
+            "pane": {
+              "opacity": 0,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(0.995, 0, 0, 0.995, 0, 12.96)"
+            },
+            "title": {
+              "opacity": 0,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 14)"
+            },
+            "childMin": 0,
+            "childMax": 0,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 0.3
+          },
+          "gate": {
+            "before": {
+              "pane": {
+                "opacity": 1,
+                "visibility": "visible",
+                "display": "block",
+                "transform": "none"
+              },
+              "transition": "opacity 0.55s, transform 0.8s cubic-bezier(0.6, 0, 0.2, 1), visibility linear",
+              "childMin": 0.999999,
+              "ancestors": [
+                {
+                  "selector": "fi-row fi-stage",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "flex",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-rows",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-chart",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-main",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-body",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-slide",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "slide importance-canvas",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "frame",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "screen",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "DIV",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "BODY",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "HTML",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                }
+              ],
+              "sinceActiveMs": 3012.1
+            },
+            "nextCompositorMs": 3043.6,
+            "pixels": {
+              "maxBright": 1,
+              "minNear": 1,
+              "parts": {
+                "title": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "context": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "flow": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "firstRank": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "lastRank": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "takeaway": {
+                  "bright": 1,
+                  "near": 1
+                }
+              }
+            }
+          },
+          "firstFullyMatchingDom": {
+            "active": true,
+            "slide": "importance",
+            "motion": "focus",
+            "pane": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "none"
+            },
+            "title": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 0)"
+            },
+            "childMin": 0.999999,
+            "childMax": 1,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 3006.8
+          },
+          "opacityEvents": [
+            {
+              "type": "transitionrun",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 111.8
+            },
+            {
+              "type": "transitionstart",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 111.9
+            },
+            {
+              "type": "transitionend",
+              "property": "opacity",
+              "elapsed": 0.55,
+              "sinceActiveMs": 411.9
+            }
+          ],
+          "comparedFrames": 77
+        },
+        {
+          "name": "s16-next",
+          "navigationKey": "ArrowRight",
+          "firstCompositorMs": 56.8,
+          "firstVisibleMs": 1549,
+          "firstFullyReadableMs": 3002.2,
+          "firstFullyReadableSource": "compositor",
+          "firstFullyReadableBracketMs": null,
+          "previousSampleMs": 2961.9,
+          "meshPreserved": true,
+          "captures": [
+            {
+              "file": "projector-normal-s16-next-first-compositor-frame.png",
+              "roles": [
+                "first-compositor-frame"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 56.8
+            },
+            {
+              "file": "projector-normal-s16-next-at-or-after-dom-gate.png",
+              "roles": [
+                "at-or-after-dom-gate"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 3047.6
+            },
+            {
+              "file": "projector-normal-s16-next-first-visible.png",
+              "roles": [
+                "first-visible"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 1549
+            },
+            {
+              "file": "projector-normal-s16-next-before-fully-readable.png",
+              "roles": [
+                "before-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 2961.9
+            },
+            {
+              "file": "projector-normal-s16-next-first-fully-readable.png",
+              "roles": [
+                "first-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 3002.2
+            }
+          ],
+          "transition": "opacity 0.55s, transform 0.8s cubic-bezier(0.6, 0, 0.2, 1), visibility linear",
+          "atActivation": {
+            "active": true,
+            "slide": "importance",
+            "motion": "transition",
+            "pane": {
+              "opacity": 0,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(0.995, 0, 0, 0.995, 0, 12.96)"
+            },
+            "title": {
+              "opacity": 0,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 14)"
+            },
+            "childMin": 0,
+            "childMax": 0,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 0.1
+          },
+          "gate": {
+            "before": {
+              "pane": {
+                "opacity": 1,
+                "visibility": "visible",
+                "display": "block",
+                "transform": "none"
+              },
+              "transition": "opacity 0.55s, transform 0.8s cubic-bezier(0.6, 0, 0.2, 1), visibility linear",
+              "childMin": 0.993033,
+              "ancestors": [
+                {
+                  "selector": "fi-row fi-stage",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "flex",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-rows",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-chart",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-main",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-body",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-slide",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "slide importance-canvas",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "frame",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "screen",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "DIV",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "BODY",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "HTML",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                }
+              ],
+              "sinceActiveMs": 3034
+            },
+            "nextCompositorMs": 3047.6,
+            "pixels": {
+              "maxBright": 1,
+              "minNear": 1,
+              "parts": {
+                "title": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "context": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "flow": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "firstRank": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "lastRank": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "takeaway": {
+                  "bright": 1,
+                  "near": 1
+                }
+              }
+            }
+          },
+          "firstFullyMatchingDom": {
+            "active": true,
+            "slide": "importance",
+            "motion": "focus",
+            "pane": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "none"
+            },
+            "title": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 0)"
+            },
+            "childMin": 0.993033,
+            "childMax": 1,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 3006
+          },
+          "opacityEvents": [
+            {
+              "type": "transitionrun",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 110.8
+            },
+            {
+              "type": "transitionstart",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 110.9
+            },
+            {
+              "type": "transitionend",
+              "property": "opacity",
+              "elapsed": 0.55,
+              "sinceActiveMs": 444.3
+            }
+          ],
+          "comparedFrames": 85
+        },
+        {
+          "name": "replay",
+          "navigationKey": "ArrowRight",
+          "firstCompositorMs": 92.8,
+          "firstVisibleMs": 1530.7,
+          "firstFullyReadableMs": 3016.7,
+          "firstFullyReadableSource": "compositor",
+          "firstFullyReadableBracketMs": null,
+          "previousSampleMs": 2974.4,
+          "meshPreserved": true,
+          "captures": [
+            {
+              "file": "projector-normal-replay-first-compositor-frame.png",
+              "roles": [
+                "first-compositor-frame"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 92.8
+            },
+            {
+              "file": "projector-normal-replay-at-or-after-dom-gate.png",
+              "roles": [
+                "at-or-after-dom-gate"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 3066.8
+            },
+            {
+              "file": "projector-normal-replay-first-visible.png",
+              "roles": [
+                "first-visible"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 1530.7
+            },
+            {
+              "file": "projector-normal-replay-before-fully-readable.png",
+              "roles": [
+                "before-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 2974.4
+            },
+            {
+              "file": "projector-normal-replay-first-fully-readable.png",
+              "roles": [
+                "first-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 3016.7
+            }
+          ],
+          "transition": "opacity 0.55s, transform 0.8s cubic-bezier(0.6, 0, 0.2, 1), visibility linear",
+          "atActivation": {
+            "active": true,
+            "slide": "importance",
+            "motion": "transition",
+            "pane": {
+              "opacity": 0,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(0.995, 0, 0, 0.995, 0, 12.96)"
+            },
+            "title": {
+              "opacity": 0,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 14)"
+            },
+            "childMin": 0,
+            "childMax": 0,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 0.2
+          },
+          "gate": {
+            "before": {
+              "pane": {
+                "opacity": 1,
+                "visibility": "visible",
+                "display": "block",
+                "transform": "none"
+              },
+              "transition": "opacity 0.55s, transform 0.8s cubic-bezier(0.6, 0, 0.2, 1), visibility linear",
+              "childMin": 1,
+              "ancestors": [
+                {
+                  "selector": "fi-row fi-stage",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "flex",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-rows",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-chart",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-main",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-body",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-slide",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "slide importance-canvas",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "frame",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "screen",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "DIV",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "BODY",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "HTML",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                }
+              ],
+              "sinceActiveMs": 3039
+            },
+            "nextCompositorMs": 3066.8,
+            "pixels": {
+              "maxBright": 1,
+              "minNear": 1,
+              "parts": {
+                "title": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "context": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "flow": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "firstRank": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "lastRank": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "takeaway": {
+                  "bright": 1,
+                  "near": 1
+                }
+              }
+            }
+          },
+          "firstFullyMatchingDom": {
+            "active": true,
+            "slide": "importance",
+            "motion": "focus",
+            "pane": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "none"
+            },
+            "title": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 0)"
+            },
+            "childMin": 1,
+            "childMax": 1,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 3026
+          },
+          "opacityEvents": [
+            {
+              "type": "transitionrun",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 100.3
+            },
+            {
+              "type": "transitionstart",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 100.3
+            },
+            {
+              "type": "transitionend",
+              "property": "opacity",
+              "elapsed": 0.55,
+              "sinceActiveMs": 453.7
+            }
+          ],
+          "comparedFrames": 77
+        }
+      ],
+      "errors": [],
+      "passed": true
+    },
+    {
+      "name": "projector-reduced",
+      "width": 1440,
+      "height": 810,
+      "mode": "projector",
+      "reducedMotion": "reduce",
+      "cases": [
+        {
+          "name": "opening-end",
+          "navigationKey": "End",
+          "firstCompositorMs": 12.7,
+          "firstVisibleMs": 66.5,
+          "firstFullyReadableMs": 66.5,
+          "firstFullyReadableSource": "compositor",
+          "firstFullyReadableBracketMs": null,
+          "previousSampleMs": 54.1,
+          "meshPreserved": true,
+          "captures": [
+            {
+              "file": "projector-reduced-opening-end-first-compositor-frame.png",
+              "roles": [
+                "first-compositor-frame"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 12.7
+            },
+            {
+              "file": "projector-reduced-opening-end-at-or-after-dom-gate.png",
+              "roles": [
+                "at-or-after-dom-gate"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 35.2
+            },
+            {
+              "file": "projector-reduced-opening-end-first-visible_first-fully-readable.png",
+              "roles": [
+                "first-visible",
+                "first-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 66.5
+            },
+            {
+              "file": "projector-reduced-opening-end-before-fully-readable.png",
+              "roles": [
+                "before-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 54.1
+            }
+          ],
+          "transition": "opacity 0.01s, transform 0.01s cubic-bezier(0.6, 0, 0.2, 1), visibility 0.01s linear",
+          "atActivation": {
+            "active": true,
+            "slide": "importance",
+            "motion": "focus",
+            "pane": {
+              "opacity": 0,
+              "visibility": "hidden",
+              "display": "block",
+              "transform": "matrix(0.995, 0, 0, 0.995, 0, 12.96)"
+            },
+            "title": {
+              "opacity": 0,
+              "visibility": "hidden",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 14)"
+            },
+            "childMin": 1,
+            "childMax": 1,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "hidden",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 0.1
+          },
+          "gate": {
+            "before": {
+              "pane": {
+                "opacity": 0,
+                "visibility": "hidden",
+                "display": "block",
+                "transform": "matrix(0.995, 0, 0, 0.995, 0, 12.96)"
+              },
+              "transition": "opacity 0.01s, transform 0.01s cubic-bezier(0.6, 0, 0.2, 1), visibility 0.01s linear",
+              "childMin": 1,
+              "ancestors": [
+                {
+                  "selector": "fi-row fi-stage",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "flex",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-rows",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-chart",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-main",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-body",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-slide",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "slide importance-canvas",
+                  "opacity": 0,
+                  "visibility": "hidden",
+                  "display": "block",
+                  "transform": "matrix(0.995, 0, 0, 0.995, 0, 12.96)"
+                },
+                {
+                  "selector": "frame",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "screen",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "DIV",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "BODY",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "HTML",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                }
+              ],
+              "sinceActiveMs": 19.9
+            },
+            "nextCompositorMs": 35.2,
+            "pixels": {
+              "maxBright": 0.1720478868129875,
+              "minNear": 0,
+              "parts": {
+                "title": {
+                  "bright": 0.1720478868129875,
+                  "near": 0.1477417014329766
+                },
+                "context": {
+                  "bright": 0,
+                  "near": 0
+                },
+                "flow": {
+                  "bright": 0,
+                  "near": 0
+                },
+                "firstRank": {
+                  "bright": 0,
+                  "near": 0
+                },
+                "lastRank": {
+                  "bright": 0.0778498609823911,
+                  "near": 0.0018535681186283596
+                },
+                "takeaway": {
+                  "bright": 0.0019249278152069298,
+                  "near": 0
+                }
+              }
+            }
+          },
+          "firstFullyMatchingDom": {
+            "active": true,
+            "slide": "importance",
+            "motion": "focus",
+            "pane": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "none"
+            },
+            "title": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 0)"
+            },
+            "childMin": 1,
+            "childMax": 1,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 42.7
+          },
+          "opacityEvents": [
+            {
+              "type": "transitionrun",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 42.4
+            },
+            {
+              "type": "transitionstart",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 42.4
+            },
+            {
+              "type": "transitionend",
+              "property": "opacity",
+              "elapsed": 0.01,
+              "sinceActiveMs": 42.4
+            }
+          ],
+          "comparedFrames": 38
+        },
+        {
+          "name": "s16-next",
+          "navigationKey": "ArrowRight",
+          "firstCompositorMs": 3.2,
+          "firstVisibleMs": 52.5,
+          "firstFullyReadableMs": 52.5,
+          "firstFullyReadableSource": "compositor",
+          "firstFullyReadableBracketMs": null,
+          "previousSampleMs": 42.7,
+          "meshPreserved": true,
+          "captures": [
+            {
+              "file": "projector-reduced-s16-next-first-compositor-frame.png",
+              "roles": [
+                "first-compositor-frame"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 3.2
+            },
+            {
+              "file": "projector-reduced-s16-next-at-or-after-dom-gate.png",
+              "roles": [
+                "at-or-after-dom-gate"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 22.2
+            },
+            {
+              "file": "projector-reduced-s16-next-first-visible_first-fully-readable.png",
+              "roles": [
+                "first-visible",
+                "first-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 52.5
+            },
+            {
+              "file": "projector-reduced-s16-next-before-fully-readable.png",
+              "roles": [
+                "before-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 42.7
+            }
+          ],
+          "transition": "opacity 0.01s, transform 0.01s cubic-bezier(0.6, 0, 0.2, 1), visibility 0.01s linear",
+          "atActivation": {
+            "active": true,
+            "slide": "importance",
+            "motion": "focus",
+            "pane": {
+              "opacity": 0,
+              "visibility": "hidden",
+              "display": "block",
+              "transform": "matrix(0.995, 0, 0, 0.995, 0, 12.96)"
+            },
+            "title": {
+              "opacity": 0,
+              "visibility": "hidden",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 14)"
+            },
+            "childMin": 1,
+            "childMax": 1,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "hidden",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 0.1
+          },
+          "gate": {
+            "before": {
+              "pane": {
+                "opacity": 0,
+                "visibility": "hidden",
+                "display": "block",
+                "transform": "matrix(0.995, 0, 0, 0.995, 0, 12.96)"
+              },
+              "transition": "opacity 0.01s, transform 0.01s cubic-bezier(0.6, 0, 0.2, 1), visibility 0.01s linear",
+              "childMin": 1,
+              "ancestors": [
+                {
+                  "selector": "fi-row fi-stage",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "flex",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-rows",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-chart",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-main",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-body",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-slide",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "slide importance-canvas",
+                  "opacity": 0,
+                  "visibility": "hidden",
+                  "display": "block",
+                  "transform": "matrix(0.995, 0, 0, 0.995, 0, 12.96)"
+                },
+                {
+                  "selector": "frame",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "screen",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "DIV",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "BODY",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "HTML",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                }
+              ],
+              "sinceActiveMs": 10.3
+            },
+            "nextCompositorMs": 22.2,
+            "pixels": {
+              "maxBright": 0,
+              "minNear": 0,
+              "parts": {
+                "title": {
+                  "bright": 0,
+                  "near": 0
+                },
+                "context": {
+                  "bright": 0,
+                  "near": 0
+                },
+                "flow": {
+                  "bright": 0,
+                  "near": 0
+                },
+                "firstRank": {
+                  "bright": 0,
+                  "near": 0
+                },
+                "lastRank": {
+                  "bright": 0,
+                  "near": 0
+                },
+                "takeaway": {
+                  "bright": 0,
+                  "near": 0
+                }
+              }
+            }
+          },
+          "firstFullyMatchingDom": {
+            "active": true,
+            "slide": "importance",
+            "motion": "focus",
+            "pane": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "none"
+            },
+            "title": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 0)"
+            },
+            "childMin": 1,
+            "childMax": 1,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 25.4
+          },
+          "opacityEvents": [
+            {
+              "type": "transitionrun",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 25.1
+            },
+            {
+              "type": "transitionstart",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 25.2
+            },
+            {
+              "type": "transitionend",
+              "property": "opacity",
+              "elapsed": 0.01,
+              "sinceActiveMs": 25.2
+            }
+          ],
+          "comparedFrames": 6
+        },
+        {
+          "name": "replay",
+          "navigationKey": "ArrowRight",
+          "firstCompositorMs": 5.2,
+          "firstVisibleMs": 55.1,
+          "firstFullyReadableMs": 55.1,
+          "firstFullyReadableSource": "compositor",
+          "firstFullyReadableBracketMs": null,
+          "previousSampleMs": 44,
+          "meshPreserved": true,
+          "captures": [
+            {
+              "file": "projector-reduced-replay-first-compositor-frame.png",
+              "roles": [
+                "first-compositor-frame"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 5.2
+            },
+            {
+              "file": "projector-reduced-replay-at-or-after-dom-gate.png",
+              "roles": [
+                "at-or-after-dom-gate"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 23.1
+            },
+            {
+              "file": "projector-reduced-replay-first-visible_first-fully-readable.png",
+              "roles": [
+                "first-visible",
+                "first-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 55.1
+            },
+            {
+              "file": "projector-reduced-replay-before-fully-readable.png",
+              "roles": [
+                "before-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 44
+            }
+          ],
+          "transition": "opacity 0.01s, transform 0.01s cubic-bezier(0.6, 0, 0.2, 1), visibility 0.01s linear",
+          "atActivation": {
+            "active": true,
+            "slide": "importance",
+            "motion": "focus",
+            "pane": {
+              "opacity": 0,
+              "visibility": "hidden",
+              "display": "block",
+              "transform": "matrix(0.995, 0, 0, 0.995, 0, 12.96)"
+            },
+            "title": {
+              "opacity": 0,
+              "visibility": "hidden",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 14)"
+            },
+            "childMin": 1,
+            "childMax": 1,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "hidden",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 0
+          },
+          "gate": {
+            "before": {
+              "pane": {
+                "opacity": 0,
+                "visibility": "hidden",
+                "display": "block",
+                "transform": "matrix(0.995, 0, 0, 0.995, 0, 12.96)"
+              },
+              "transition": "opacity 0.01s, transform 0.01s cubic-bezier(0.6, 0, 0.2, 1), visibility 0.01s linear",
+              "childMin": 1,
+              "ancestors": [
+                {
+                  "selector": "fi-row fi-stage",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "flex",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-rows",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-chart",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-main",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-body",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-slide",
+                  "opacity": 1,
+                  "visibility": "hidden",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "slide importance-canvas",
+                  "opacity": 0,
+                  "visibility": "hidden",
+                  "display": "block",
+                  "transform": "matrix(0.995, 0, 0, 0.995, 0, 12.96)"
+                },
+                {
+                  "selector": "frame",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "screen",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "DIV",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "BODY",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "HTML",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                }
+              ],
+              "sinceActiveMs": 10.3
+            },
+            "nextCompositorMs": 23.1,
+            "pixels": {
+              "maxBright": 0,
+              "minNear": 0,
+              "parts": {
+                "title": {
+                  "bright": 0,
+                  "near": 0
+                },
+                "context": {
+                  "bright": 0,
+                  "near": 0
+                },
+                "flow": {
+                  "bright": 0,
+                  "near": 0
+                },
+                "firstRank": {
+                  "bright": 0,
+                  "near": 0
+                },
+                "lastRank": {
+                  "bright": 0,
+                  "near": 0
+                },
+                "takeaway": {
+                  "bright": 0,
+                  "near": 0
+                }
+              }
+            }
+          },
+          "firstFullyMatchingDom": {
+            "active": true,
+            "slide": "importance",
+            "motion": "focus",
+            "pane": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "none"
+            },
+            "title": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 0)"
+            },
+            "childMin": 1,
+            "childMax": 1,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 25.6
+          },
+          "opacityEvents": [
+            {
+              "type": "transitionrun",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 25.4
+            },
+            {
+              "type": "transitionstart",
+              "property": "opacity",
+              "elapsed": 0,
+              "sinceActiveMs": 25.5
+            },
+            {
+              "type": "transitionend",
+              "property": "opacity",
+              "elapsed": 0.01,
+              "sinceActiveMs": 25.5
+            }
+          ],
+          "comparedFrames": 6
+        },
+        {
+          "name": "parent-transition-probe",
+          "navigationKey": "ArrowRight",
+          "firstCompositorMs": 2.4,
+          "firstVisibleMs": 52.9,
+          "firstFullyReadableMs": 52.9,
+          "firstFullyReadableSource": "compositor",
+          "firstFullyReadableBracketMs": null,
+          "previousSampleMs": 30.2,
+          "meshPreserved": true,
+          "captures": [
+            {
+              "file": "projector-reduced-parent-transition-probe-first-compositor-frame.png",
+              "roles": [
+                "first-compositor-frame"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 2.4
+            },
+            {
+              "file": "projector-reduced-parent-transition-probe-at-or-after-dom-gate_before-fully-readable.png",
+              "roles": [
+                "at-or-after-dom-gate",
+                "before-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 30.2
+            },
+            {
+              "file": "projector-reduced-parent-transition-probe-first-visible_first-fully-readable.png",
+              "roles": [
+                "first-visible",
+                "first-fully-readable"
+              ],
+              "source": "compositor",
+              "sinceActiveMs": 52.9
+            }
+          ],
+          "transition": "none",
+          "atActivation": {
+            "active": true,
+            "slide": "importance",
+            "motion": "focus",
+            "pane": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "none"
+            },
+            "title": {
+              "opacity": 0,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 14)"
+            },
+            "childMin": 1,
+            "childMax": 1,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 0
+          },
+          "gate": {
+            "before": {
+              "pane": {
+                "opacity": 1,
+                "visibility": "visible",
+                "display": "block",
+                "transform": "none"
+              },
+              "transition": "none",
+              "childMin": 1,
+              "ancestors": [
+                {
+                  "selector": "fi-row fi-stage",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "flex",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-rows",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-chart",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-main",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-body",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "fi-slide",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "slide importance-canvas",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "frame",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "screen",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "grid",
+                  "transform": "none"
+                },
+                {
+                  "selector": "DIV",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "BODY",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                },
+                {
+                  "selector": "HTML",
+                  "opacity": 1,
+                  "visibility": "visible",
+                  "display": "block",
+                  "transform": "none"
+                }
+              ],
+              "sinceActiveMs": 13
+            },
+            "nextCompositorMs": 30.2,
+            "pixels": {
+              "maxBright": 1,
+              "minNear": 0,
+              "parts": {
+                "title": {
+                  "bright": 0,
+                  "near": 0
+                },
+                "context": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "flow": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "firstRank": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "lastRank": {
+                  "bright": 1,
+                  "near": 1
+                },
+                "takeaway": {
+                  "bright": 1,
+                  "near": 1
+                }
+              }
+            }
+          },
+          "firstFullyMatchingDom": {
+            "active": true,
+            "slide": "importance",
+            "motion": "focus",
+            "pane": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "none"
+            },
+            "title": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "block",
+              "transform": "matrix(1, 0, 0, 1, 0, 0)"
+            },
+            "childMin": 1,
+            "childMax": 1,
+            "deckFooter": {
+              "opacity": 1,
+              "visibility": "visible",
+              "display": "flex",
+              "transform": "none"
+            },
+            "sinceActiveMs": 32.2
+          },
+          "opacityEvents": [],
+          "comparedFrames": 6
+        }
+      ],
+      "errors": [],
+      "passed": true
+    }
+  ],
+  "nativeCases": 12,
+  "controlledCases": 2
+}

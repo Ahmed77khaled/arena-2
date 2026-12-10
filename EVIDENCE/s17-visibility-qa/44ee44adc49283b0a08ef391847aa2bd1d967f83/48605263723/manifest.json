@@ -1,0 +1,15 @@
+{
+  "sourceSha": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
+  "hostingSha": "815ddc8b44571b6f01e9f06c213a35d775b91f63",
+  "qaWorkflowSha": "57bfba6096fd73ed37e7f99c899a74e52021de68",
+  "runUrl": "https://github.com/Ahmed77khaled/arena-2/actions/runs/48605263723",
+  "artifact": {
+    "id": 16433413144,
+    "bytes": 35003539,
+    "sha256": "cd745dedd42aba3ca2e079f7aa88e052b79fef3cfb440d7593ac59b0a373f733",
+    "expiresUtc": "2027-01-09T17:33:24Z"
+  },
+  "releaseTag": "evidence-s17-visibility-44ee44adc492-48605263723-1",
+  "releaseUrl": "https://github.com/Ahmed77khaled/arena-2/releases/tag/evidence-s17-visibility-44ee44adc492-48605263723-1",
+  "readOnlyApplication": true
+}
