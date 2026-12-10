@@ -58,11 +58,11 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S18_STORY_CLARITY_CODEX",
-    "status": "codex_task_sent_by_user_result_pending",
-    "source": "97a88e203ad8576de77821bea73d63ea54263257",
-    "brief": "PROJECT_MEMORY/CODEX_S18_STORY_CLARITY.md",
-    "then": "review returned evidence, consult user before new changes/integration/publication; S19 only after S18 acceptance"
+    "id": "S18_CLARITY_PREVIEW_APPROVAL",
+    "status": "awaiting_explicit_user_approval",
+    "source": "006bf3525469d1ae1df2e28fe721236cf732aa14",
+    "base": "97a88e203ad8576de77821bea73d63ea54263257",
+    "then": "if authorized, adapt isolated draft hosting QA, verify publish and user review; S19 discussion after acceptance"
   },
   "open_browser_qa": [
     {
@@ -2024,12 +2024,26 @@
     "reviewed_screenshots": 12
   },
   "s18_revision": {
-    "status": "user_confirms_codex_task_sent_result_pending",
+    "status": "codex_candidate_independently_verified_awaiting_preview_approval",
     "base": "97a88e203ad8576de77821bea73d63ea54263257",
     "recommended": "Open package + train once / reuse",
     "scenarios": "PROJECT_MEMORY/S18_SCENARIOS.md",
     "approved": "Open package + train once / reuse",
-    "brief": "PROJECT_MEMORY/CODEX_S18_STORY_CLARITY.md"
+    "brief": "PROJECT_MEMORY/CODEX_S18_STORY_CLARITY.md",
+    "source": "006bf3525469d1ae1df2e28fe721236cf732aa14",
+    "branch": "codex/s18-story-clarity",
+    "run": 48622789892,
+    "qa_head": "74cc06c1878587677729a28b49739916c7a6ee65",
+    "artifact": 16444291194,
+    "artifact_sha256": "f00164f02d092d73901f20ff8ccd658500a340932a370dd2d54ebd88b3058da2",
+    "artifact_bytes": 8820995,
+    "inventory_verified": 54,
+    "static": "101/101",
+    "expanded": "110/110",
+    "browser_profiles": "4/4",
+    "min_footer_clearance": 28.53125,
+    "preview_published": false,
+    "user_visual_accepted": false
   },
   "narrative_first": {
     "decision": "D-54",
