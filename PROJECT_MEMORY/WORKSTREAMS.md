@@ -2,6 +2,10 @@
 
 ## Latest checkpoint
 
+2026-12-10 — S19 repair QA retry run 48637552454 completed FAILURE. Exact source bee7dcf1f0b2663b16677e383ccdbc14dcb9031e, static 104/104 and 113/113, S15–17 and S18 browser suites 4/4 each; S19 all 4 profiles still fail strict .api-rail overflow despite endpoint-width repair. Normal ordered stages and pulse direction passed, takeaway 5277–5291ms; reduced instant, zero browser errors. Artifact 16452815634 SHA256 f32cfa9c22b2b0a590fda75ca377555b0c765b492a377347ec59e81513e36b17 (20203670 bytes), logs/metadata checked, ZIP not independently inspected. Root cause unresolved; no further speculative CSS or test relaxation. User previously offered Codex assistance and agreed to repair; prepare isolated diagnostic handoff with measured width/height/child/pseudo geometry and screenshots, preserve all gates, no production or preview deploy, no S20. User reports scheduled task unavailable; task get returned 404, so notification availability cannot be confirmed, checked GitHub directly. No source changes this turn.
+
+## Latest checkpoint
+
 2026-12-10 — S19 QA run 48634585385 completed FAILURE: 104/104 and 113/113 static, S15–17 and S18 browser suites 4/4 each, S19 natural stage order/directional pulse checks passed (takeaway ~5264–5265ms), reduced states instant; all four S19 profiles fail layout overflow on the four .api-rail elements only. No browser errors. Artifact 16449314104 SHA256 96963447afb3dbf73d16f418666703acd5499e4f3afbefc80c9b313136ddbcd5, 20309952 bytes; logs/metadata reviewed, ZIP not independently inspected. S19 not published, S18 live unchanged. User explicitly authorizes scoped repair and offers Codex resources. Root-cause hypothesis: arrow pseudo-element rotated beyond rail endpoint and invisible pulse still geometrically extending past rail bounds. Fix with internal endpoint clearance in S19 local CSS only; retain all strict overflow/pixel/motion gates. No change to approved story or S01–18. Codex useful for independent visual debugging if targeted retry fails; do not duplicate active edits. No S20.
 
 ## Latest checkpoint (supersedes historical table below)

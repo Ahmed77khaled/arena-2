@@ -58,11 +58,10 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S19_RAIL_REPAIR_QA",
-    "status": "in_progress",
+    "id": "S19_CODEX_DIAGNOSTIC",
+    "status": "handoff_prepared",
     "source": "bee7dcf1f0b2663b16677e383ccdbc14dcb9031e",
-    "run": 48637552454,
-    "then": "strict QA evidence before preview; no S20"
+    "then": "user forwards brief; verify exact candidate and evidence before preview"
   },
   "open_browser_qa": [
     {
@@ -2112,7 +2111,7 @@
     ]
   },
   "s19_draft": {
-    "status": "repair_qa_submitted",
+    "status": "repair_qa_failed_codex_handoff_prepared",
     "concept": "A+C request/inference/response",
     "base": "8fd833648a06aa7c4a7467376e62469dfc7c0748",
     "implementation_evidence": "pending",
@@ -2130,10 +2129,13 @@
     "build": "success",
     "qa_conclusion": "failure",
     "qa_artifact": 16449314104,
-    "failure": "all 4 S19 profiles rail overflow; S15–18 passed",
+    "failure": "four S19 rail overflow checks still fail after endpoint inset",
     "repair_scope": "S19 rail CSS only",
     "repair_parent": "3bba61bfe4be2c14cff284ab80c857d1afc29b64",
     "repair_qa_sha": "0abe9e4a33ee5ee656620a4ed39d5e3931710f96",
-    "repair_qa_run": 48637552454
+    "repair_qa_run": 48637552454,
+    "repair_qa_conclusion": "failure",
+    "repair_qa_artifact": 16452815634,
+    "codex_brief": "PROJECT_MEMORY/S19_CODEX_RAIL_DIAGNOSTIC.md"
   }
 }
