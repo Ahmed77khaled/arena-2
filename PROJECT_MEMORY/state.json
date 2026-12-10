@@ -1622,6 +1622,17 @@
         "from": "4d14e81f7d66e78fb5907c97315aec030e1a3609",
         "to": "0c5f111633475962c7cb7697ea404980357820e7",
         "method": "guarded_nonforce_fast_forward"
+      },
+      "publication_preflight": {
+        "artifact": 16350919754,
+        "sha256": "c8c7b4c247f526d15789f603e1e883dbe11d3d677a876fe982f82ed447f2c072",
+        "bytes": 1600115,
+        "files": 33,
+        "frozen": 21,
+        "root": 12,
+        "local_crc": "clean",
+        "expires_at": "2026-12-11T00:50:07Z",
+        "status": "verified"
       }
     }
   }

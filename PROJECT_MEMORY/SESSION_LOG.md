@@ -584,3 +584,6 @@ Wide/hold independent QA run 48506730939 job 149014415979 SUCCESS on exact 0c5f1
 
 
 Wide/hold integration completed: guarded non-force fast-forward canonical ChatGPT from 4d14e81f7d66e78fb5907c97315aec030e1a3609 to exact QA-passed 0c5f111633475962c7cb7697ea404980357820e7; 1 ahead/0 behind and four scoped files. Ref readback confirms canonical updated, source main e3efc19, Arena 11ffeb5 and preview main 75c9886 unchanged. Publication authorized by prior user approval and current request; use prior successful Pages artifact 16350919754, preserve all frozen 21 files and exact built portrait hashes, run 79 static tests. Independent live verification and user visual acceptance remain pending.
+
+
+Wide/hold publication baseline verified read-only: Pages artifact 16350919754 downloaded actual 1600115 bytes SHA256 c8c7b4c247f526d15789f603e1e883dbe11d3d677a876fe982f82ed447f2c072, CRC clean, safe tar regular-file inventory 33 (12 active root, 21 frozen); all five source markers match, prior root 4d14e81. Available, expires 2026-12-11T00:50:07Z. Scoped workflow update: pin 0c5f111, previous artifact/digest/root, observed 79 static tests, prior inventory gate 33 (two new WebPs were added in last deployment), keep frozen 21 and built portrait hash checks intact. No inactive rebuild. No publication yet.
