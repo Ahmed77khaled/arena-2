@@ -1,3 +1,7 @@
+## Wide supervision portrait and hold publication succeeded
+
+Wide/hold preview publication CI SUCCESS: run 48508183134, build job 149019334683, deploy job 149019487796. Actual logs confirm 79/79 static, zero fail, previous Pages ZIP SHA256 OK, both built portrait hashes match, 21/21 frozen files unchanged by SHA256 and path, exact root 0c5f111633475962c7cb7697ea404980357820e7. New Pages artifact 16383798346, 1599471 bytes, SHA256 9e11d624ac8b9a960537d33973be046990500cc60461862a153ee7bde13d9a91, expires 2026-12-11T08:49:00Z. No source main/Arena changes, no inactive rebuild. Direct live HTTP verification and user visual acceptance remain pending. User should review refreshed preview. Normal measured readable hold 6.073–6.083s, total 10.107–10.132s; original assets unchanged. No additional Codex usage.
+
 ## Wider portraits and hold publication launched
 
 Wide/hold scoped preview publication workflow committed at preview main c84ac686ccfeb88e9e99fc1d2bb2e68384464f3f (blob 907a4e4bf89c050655797e30408155064eeece45), readback exact. Only seven lines changed: active SHA twice, baseline artifact/digest, prior root, expected 79 tests and verified baseline count 33. All frozen 21 files and built portrait hash gates retained. Run 48508183134 in_progress. No final deployment claim until CI succeeds; source main and Arena unchanged.
