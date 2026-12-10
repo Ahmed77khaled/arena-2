@@ -58,12 +58,11 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S16_REPAIR_AND_ISOLATED_LIVE_REVIEW",
-    "status": "codex_handoff_prepared_not_executed",
-    "source": "79a44c275a7ecbfa279d779f4d852df0198a28b9",
-    "failed_run": 48582558631,
-    "brief": "PROJECT_MEMORY/CODEX_S16_LIVE_REVIEW_HANDOFF.md",
-    "then": "user live review S15/S16 before S17"
+    "id": "S15_S16_USER_LIVE_REVIEW",
+    "status": "pending",
+    "source": "cf4852d8cf1b3c264888224ac0c10636132137cd",
+    "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/",
+    "then": "design feedback or S17 on repaired source"
   },
   "open_browser_qa": [
     {
@@ -1897,7 +1896,7 @@
     "screenshots_reviewed": 8
   },
   "s16_draft": {
-    "status": "browser_fail_layout_repair_required",
+    "status": "repair_ci_pass_evidence_verified_user_review_pending",
     "base": "8ef04e25db2bcb80b6ba2660657e87e7d8310276",
     "source": "79a44c275a7ecbfa279d779f4d852df0198a28b9",
     "branch": "chatgpt/s16-data-driven-draft",
@@ -1910,9 +1909,26 @@
     "browser_status": "failure",
     "draft_slides": 16,
     "published_slides": 14,
-    "browser_profiles": "0/4",
+    "browser_profiles": "4/4",
     "browser_artifact": 16423111328,
     "artifact_sha256": "e791f4b5c1c513808e8dafbe7158cc1d2ecac91ccc40e6598cced0334bc769c7",
-    "failure": "content/footer collision all four profiles; screenshot analysis cards overlap matrix"
+    "failure": "content/footer collision all four profiles; screenshot analysis cards overlap matrix",
+    "repair_sha": "cf4852d8cf1b3c264888224ac0c10636132137cd",
+    "repair_branch": "codex/s16-draft-review-fix",
+    "repair_ci": 48591844000,
+    "min_legend_clearance_css_px": 28.388671875,
+    "reviewed_screenshots": 8
+  },
+  "draft_preview": {
+    "repository": "Ahmed77khaled/arena-2-draft-preview",
+    "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/",
+    "source": "cf4852d8cf1b3c264888224ac0c10636132137cd",
+    "hosting_sha": "81afc4c8d76e9b00855206f5e8ed0b93f0ec5256",
+    "run": 48591844000,
+    "qa_artifact": 16425449908,
+    "live_artifact": 16426314064,
+    "status": "ci_live_pass_coordinator_http_unavailable",
+    "last_slide": 16,
+    "user_accepted": false
   }
 }
