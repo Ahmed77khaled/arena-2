@@ -65,18 +65,18 @@ for(const [name,width,height,mode,reduced] of profiles){
  check(Math.abs(measure.cards[0].portrait.w-measure.cards[1].portrait.w)<1&&Math.abs(measure.cards[0].portrait.h-measure.cards[1].portrait.h)<1,'equal portrait viewports');
  phase='readable hold';
  await page.waitForFunction(()=>window.__supTiming.fullyReadable!==null,null,{timeout:10000});
- await page.waitForTimeout(reduced==='reduce'?4500:5000);
+ await page.waitForTimeout(reduced==='reduce'?3500:4000);
  check(await page.evaluate(()=>!!document.querySelector('.supervision-bridge')&&window.__supTiming.fade===null),'still fully readable at late hold');
  await page.screenshot({path:'../evidence/'+name+'-late-hold.png'});
  phase='team handoff';await page.waitForFunction(()=>{const f=document.querySelector('.frame');return f.dataset.slide==='team'&&f.dataset.supervision==='idle'},null,{timeout:20000});
  await page.waitForFunction(()=>window.__supTiming.release!==null,null,{timeout:10000});
  timing=await page.evaluate(()=>{const t=window.__supTiming;return {...t,entryMs:t.fullyReadable-t.mount,holdMs:t.fade-t.fullyReadable,releaseMs:t.release-t.mount,transitionMs:t.release-t.fade};});
- check(timing.fullyReadable!==null&&timing.holdMs>=5650&&timing.holdMs<=6500,'six-second readable hold');
+ check(timing.fullyReadable!==null&&timing.holdMs>=4650&&timing.holdMs<=5500,'five-second readable hold');
  check(!timing.earlyTeamPortraits,'no team portraits before release');
- if(reduced==='reduce')check(timing.releaseMs>=5650&&timing.releaseMs<=6500,'reduced static release');
+ if(reduced==='reduce')check(timing.releaseMs>=4650&&timing.releaseMs<=5500,'reduced static release');
  else{
   check(timing.entryMs>=2100&&timing.entryMs<=2750,'entry near 2.5 seconds');
-  check(timing.releaseMs>=9750&&timing.releaseMs<=10600,'release near 10.1 seconds');
+  check(timing.releaseMs>=8750&&timing.releaseMs<=9600,'release near 9.1 seconds');
   check(timing.transitionMs>=1200&&timing.transitionMs<=1900,'handoff near 1.6 seconds');
  }
  await page.waitForFunction(()=>document.querySelectorAll('.team-cards li').length===5&&document.querySelectorAll('.team-cards .cp-photo').length===5,null,{timeout:15000});
