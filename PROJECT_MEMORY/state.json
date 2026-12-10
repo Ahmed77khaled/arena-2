@@ -59,9 +59,10 @@
   },
   "next_candidate": {
     "id": "S18_HINGE_PREVIEW",
-    "status": "qa_pass_preview_next",
+    "status": "publication_submitted",
     "source": "8fd833648a06aa7c4a7467376e62469dfc7c0748",
-    "then": "isolated draft only; user review; S19 concept approval"
+    "run": 48633330143,
+    "then": "verify live motion and user review; S19 concept approval"
   },
   "open_browser_qa": [
     {
@@ -2072,7 +2073,7 @@
     "authorized_exception": "isolated draft hosting QA and deployment of exact S18 clarity candidate only"
   },
   "s18_hinge": {
-    "status": "qa_pass_preview_next",
+    "status": "preview_submitted",
     "base": "006bf3525469d1ae1df2e28fe721236cf732aa14",
     "hold_real_ms": 1000,
     "open_real_ms": 1500,
@@ -2096,6 +2097,9 @@
       1481.5,
       1512.9
     ],
-    "native_pixels": true
+    "native_pixels": true,
+    "hosting_sha": "b27dd3dfdb01d79a20382ee266d95f1705b1cf77",
+    "hosting_run": 48633330143,
+    "hosting_status": "in_progress"
   }
 }
