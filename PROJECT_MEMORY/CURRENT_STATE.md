@@ -1,3 +1,7 @@
+## S19 rail repair QA retry submitted
+
+2026-12-10 — S19 repair independent QA retry submitted at hosting QA branch 0abe9e4a33ee5ee656620a4ed39d5e3931710f96, exact source bee7dcf1f0b2663b16677e383ccdbc14dcb9031e. Run 48637552454 in_progress at check. Only candidate and workflow ancestry gate changed; source base S18, original 12-file diff and one-file CSS repair are strictly verified. Identical 104/113 static and all three four-profile browser suites retained, no test tolerance or clipping changes. No deploy jobs. Next inspect completed QA; Codex independent diagnostic only if needed. No S20 or publication.
+
 ## S19 rail repair committed; retry pending
 
 2026-12-10 — S19 rail repair committed and remote readback verified: bee7dcf1f0b2663b16677e383ccdbc14dcb9031e (parent 3bba61bfe4be2c14cff284ab80c857d1afc29b64), chatgpt/s19-api-journey. Only S19 styles.css changed: line width calc(100% - 1.4cqw), centered by existing grid, leaving .7cqw per end for arrowhead/pulse geometry. Hypothesis not yet browser-verified. No clipping, no relaxation of overflow or animation checks. Existing live S18 preserved. Next rerun strict S19 and prior suites pinned to corrected SHA; no S20.

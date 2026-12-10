@@ -59,9 +59,10 @@
   },
   "next_candidate": {
     "id": "S19_RAIL_REPAIR_QA",
-    "status": "pending",
+    "status": "in_progress",
     "source": "bee7dcf1f0b2663b16677e383ccdbc14dcb9031e",
-    "then": "strict QA; no S20"
+    "run": 48637552454,
+    "then": "strict QA evidence before preview; no S20"
   },
   "open_browser_qa": [
     {
@@ -2111,7 +2112,7 @@
     ]
   },
   "s19_draft": {
-    "status": "repair_committed_unverified",
+    "status": "repair_qa_submitted",
     "concept": "A+C request/inference/response",
     "base": "8fd833648a06aa7c4a7467376e62469dfc7c0748",
     "implementation_evidence": "pending",
@@ -2131,6 +2132,8 @@
     "qa_artifact": 16449314104,
     "failure": "all 4 S19 profiles rail overflow; S15–18 passed",
     "repair_scope": "S19 rail CSS only",
-    "repair_parent": "3bba61bfe4be2c14cff284ab80c857d1afc29b64"
+    "repair_parent": "3bba61bfe4be2c14cff284ab80c857d1afc29b64",
+    "repair_qa_sha": "0abe9e4a33ee5ee656620a4ed39d5e3931710f96",
+    "repair_qa_run": 48637552454
   }
 }
