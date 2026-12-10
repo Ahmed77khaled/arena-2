@@ -25,13 +25,13 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "SUPERVISION_CORRECTED_INDEPENDENT_QA",
-    "status": "browser_running_baseline_verified",
+    "id": "SUPERVISION_CORRECTED_QA_RESULT",
+    "status": "passed_evidence_reviewed",
     "run": 48442398444
   },
   "next_candidate": {
-    "id": "SUPERVISION_CORRECTED_QA_RESULT",
-    "status": "pending"
+    "id": "SUPERVISION_INTEGRATION",
+    "status": "authorized"
   },
   "open_browser_qa": [
     {
@@ -1293,7 +1293,7 @@
     "user_visual_acceptance": "positive; first 14 provisionally accepted about 90%, future revisions reserved"
   },
   "supervision_portraits": {
-    "status": "corrected_candidate_local_evidence_reviewed",
+    "status": "corrected_candidate_independent_qa_passed",
     "branch": "assets/supervisor-portraits",
     "sha": "f2568e513591bab69df83960a6a1efb4a17b1418",
     "base": "ac9f2acea188ac991251b8ed01e471d000960cbd",
@@ -1414,14 +1414,31 @@
         "sha": "46c4deb02eca414be15f26e15af4824f519e8056",
         "source": "4d14e81f7d66e78fb5907c97315aec030e1a3609",
         "run": 48442398444,
-        "status": "in_progress",
+        "status": "completed",
         "expected_static": 77,
         "expected_profiles": 6,
         "job": 148797228410,
         "asset_verification": "success",
         "build_static_gate": "success",
         "browser_install": "success",
-        "browser": "in_progress"
+        "browser": {
+          "passed": 6,
+          "total": 6,
+          "errors": 0,
+          "desktop_clearance_px": 113.40625,
+          "cinematic_clearance_px": 100.8125,
+          "mobile_clearance_px": 39.5
+        },
+        "conclusion": "success",
+        "static": {
+          "passed": 77,
+          "total": 77,
+          "failed": 0
+        },
+        "artifact": 16352392392,
+        "artifact_bytes": 3196702,
+        "artifact_sha256": "f33495f1f205cfadbf7844481a295b524b401ca2eeae6c2a1e2d8f336f8670d6",
+        "evidence": "downloaded_hash_crc_json_and_all_12_pngs_reviewed"
       }
     },
     "codex": {
