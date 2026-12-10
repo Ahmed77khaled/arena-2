@@ -25,13 +25,12 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "SUPERVISION_PREVIEW_PUBLICATION",
-    "status": "ci_deploy_success_live_verification_pending",
-    "run": 48443180071
+    "id": "SUPERVISION_WIDE_HOLD",
+    "status": "authorized_preflight"
   },
   "next_candidate": {
-    "id": "SUPERVISION_PREVIEW_LIVE_VERIFY",
-    "status": "pending"
+    "id": "SUPERVISION_WIDE_HOLD_CANDIDATE",
+    "status": "authorized"
   },
   "open_browser_qa": [
     {
@@ -1539,7 +1538,31 @@
       "artifact_sha256": "c8c7b4c247f526d15789f603e1e883dbe11d3d677a876fe982f82ed447f2c072",
       "artifact_expiry": "2026-12-11T00:50:07Z",
       "live_verification": "pending",
-      "visual_acceptance": "pending"
+      "visual_acceptance": "user_reviewed_requested_refinement"
+    },
+    "refinement": {
+      "status": "authorized",
+      "base": "4d14e81f7d66e78fb5907c97315aec030e1a3609",
+      "branch": "chatgpt/supervision-wide-hold",
+      "aspect_ratio": "5:4",
+      "object_position": "50% 30%",
+      "original_assets": "unchanged",
+      "real_timing_ms": {
+        "entry": 2500,
+        "hold": 6000,
+        "handoff": 1600
+      },
+      "logical_timing_ms": {
+        "reveal": 800,
+        "clear": 12750,
+        "decompose": 13150,
+        "distribute": 13850,
+        "team": 14650,
+        "scan": 15150,
+        "staticHold": 6000
+      },
+      "expected_static": 78,
+      "expected_profiles": 6
     }
   }
 }
