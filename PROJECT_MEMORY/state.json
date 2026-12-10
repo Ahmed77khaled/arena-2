@@ -58,11 +58,11 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S15_S16_USER_LIVE_REVIEW",
-    "status": "pending",
-    "source": "cf4852d8cf1b3c264888224ac0c10636132137cd",
-    "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/",
-    "then": "design feedback or S17 on repaired source"
+    "id": "S17_DRAFT_LIVE_VERIFICATION",
+    "status": "in_progress",
+    "source": "407538d16bf9f5204ab9e93f41c791c5e5aed67b",
+    "run": 48596624353,
+    "then": "user S17 design review; S18 Model Integration"
   },
   "open_browser_qa": [
     {
@@ -1866,9 +1866,9 @@
     "final_scientific_release_authorized": false,
     "manifest_path": "src/shared/data/projectResults.ts",
     "manifest_status": "pending_no_current_results",
-    "migration_scope": "S15 comparison and S16 confusion only; S01–24 reconciliation required",
-    "draft_branch": "chatgpt/s16-data-driven-draft",
-    "draft_sha": "79a44c275a7ecbfa279d779f4d852df0198a28b9",
+    "migration_scope": "S15 comparison, S16 confusion, S17 importance; reconcile all S01–24 on new ML repo",
+    "draft_branch": "chatgpt/s17-data-driven-draft",
+    "draft_sha": "407538d16bf9f5204ab9e93f41c791c5e5aed67b",
     "model_research": "teammate shortlist requested; no new model selected; current three IDs provisional"
   },
   "s15_draft": {
@@ -1893,7 +1893,8 @@
       89.39453125,
       100.296875
     ],
-    "screenshots_reviewed": 8
+    "screenshots_reviewed": 8,
+    "user_design_accepted": "provisional_pending_real_data"
   },
   "s16_draft": {
     "status": "repair_ci_pass_evidence_verified_user_review_pending",
@@ -1917,7 +1918,8 @@
     "repair_branch": "codex/s16-draft-review-fix",
     "repair_ci": 48591844000,
     "min_legend_clearance_css_px": 28.388671875,
-    "reviewed_screenshots": 8
+    "reviewed_screenshots": 8,
+    "user_design_accepted": "provisional_pending_real_data"
   },
   "draft_preview": {
     "repository": "Ahmed77khaled/arena-2-draft-preview",
@@ -1929,6 +1931,29 @@
     "live_artifact": 16426314064,
     "status": "ci_live_pass_coordinator_http_unavailable",
     "last_slide": 16,
-    "user_accepted": false
+    "user_accepted": "S15/S16 provisional design only",
+    "next_source": "407538d16bf9f5204ab9e93f41c791c5e5aed67b",
+    "next_hosting_sha": "d8fea203b2410e26c1a344aa171ea4f3e9c59cab",
+    "next_run": 48596624353,
+    "next_status": "in_progress"
+  },
+  "s17_draft": {
+    "status": "static_browser_pass_draft_hosting_in_progress",
+    "source": "407538d16bf9f5204ab9e93f41c791c5e5aed67b",
+    "base": "cf4852d8cf1b3c264888224ac0c10636132137cd",
+    "branch": "chatgpt/s17-data-driven-draft",
+    "files": 12,
+    "static_run": 48596161653,
+    "static": "96/96",
+    "expanded": "105/105",
+    "qa_sha": "1d8c62bd3598b2343acc1506f828d6af76caaf0b",
+    "browser_run": 48596303891,
+    "browser_profiles": "4/4",
+    "artifact": 16427983166,
+    "artifact_sha256": "802895529e2629829a16c52f56ff8d0bc0096842f48592ffeb8f4b07702172bb",
+    "min_body_footer_clearance": 28.388671875,
+    "reviewed_screenshots": 4,
+    "draft_slides": 17,
+    "published_slides": 14
   }
 }
