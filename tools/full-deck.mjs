@@ -438,12 +438,14 @@ async function checkContent(page, spec, reduced, actual) {
         const box = element.getBoundingClientRect();
         return (box.left + box.right) / 2;
       };
-      const frameCenter = center(node.closest(".frame"));
+      const frame = node.closest(".frame");
+      const frameCenter = center(frame);
       return { railOffset: center(node.querySelector(".xgb-rail-back")) - frameCenter,
-        detectedOffset: center(node.querySelector(".xgb-result")) - frameCenter };
+        detectedOffset: center(node.querySelector(".xgb-result")) - frameCenter,
+        expectedRailOffset: frame.getBoundingClientRect().width * .015 };
     });
-    assert.ok(Math.abs(actual.center.railOffset) <= 1 && Math.abs(actual.center.detectedOffset) <= 1,
-      "S14 score rail and class result are centered");
+    assert.ok(Math.abs(actual.center.railOffset - actual.center.expectedRailOffset) <= 1 &&
+      Math.abs(actual.center.detectedOffset) <= 1, "S14 retains the approved assembly shift and centered class result");
   }
   if (spec.id === "preprocessing") {
     assert.equal(actual.ready.filter(node => node.name === "pre-connector").length, 5, "five final preprocessing connections");
@@ -544,7 +546,8 @@ async function recordBridge(page, profile, tag) {
       .filter(({ path }) => /\/(lamiaa-menshawy|aml-yasser)[^/]*\.webp$/.test(path))
       .map(({ entry, path }) => ({ asset: path, startMs: entry.startTime - record.started,
         requestMs: entry.requestStart ? entry.requestStart - record.started : null, responseEndMs: entry.responseEnd - record.started,
-        transferBytes: entry.transferSize, decodedBytes: entry.decodedBodySize, initiator: entry.initiatorType }));
+        status: entry.responseStatus ?? null, transferBytes: entry.transferSize,
+        decodedBytes: entry.decodedBodySize, initiator: entry.initiatorType }));
     return { ...record, resources, appDecodes: appDecodes.map(({ start, end, ...decode }) => ({
       ...decode, startMs: start - record.started, endMs: end - record.started,
     })), persistent: Boolean(network && persistent) };
