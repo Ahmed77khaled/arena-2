@@ -768,3 +768,8 @@ Independent five-second supervision QA launched, read-only branch qa/supervision
 ## S18 hinge refinement — explicit approval
 
 2026-12-10 — User explicitly approves S18-only package motion refinement: visibly closed hold ~1 real second, ~1.5 real seconds hinge-style 3D opening rather than scale collapse, then sequential three contents after complete opening. Preserve visual layout, copy, scientific pending status, reduced-motion accessibility, S01–17, Main, Arena and canonical. Implement on isolated branch from 006bf352; test normal/reduced, replay/fullscreen, actual rendered natural closed/intermediate/open sequence and timing before preview update. No S19 or dashboard changes. User visual acceptance remains open.
+
+
+## S18 hinge refinement — source candidate
+
+2026-12-10 — S18 isolated hinge candidate committed to chatgpt/s18-hinge-refinement at 8fd833648a06aa7c4a7467376e62469dfc7c0748, one commit ahead/zero behind 006bf352. Exact diff verified: S18 TSX, CSS and existing qa/test18.cjs only. Existing 1.5x shared clock retained: package full logical 2.06s, hinge delay 3.56s (1 real second closed hold), duration 2.25 logical seconds (1.5 real seconds), CSS perspective and rotateX(-88deg) around top hinge, first reveal logical 6.02s after hinge ends 5.81s. Remaining application timings shifted to preserve order; reduced motion still final open immediately. Static assertions extended without count increase. No build/browser/visual results yet; no publication, main/Arena/other slides unchanged. Next: isolated QA of this exact SHA, with natural opening pixel evidence and measured hold/travel, no paused still substituted for normal playback.
