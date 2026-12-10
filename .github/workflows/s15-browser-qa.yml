@@ -1,0 +1,48 @@
+name: S15 focused browser QA (read-only)
+on:
+  push:
+    branches: [qa/s15-data-driven-draft]
+permissions:
+  contents: read
+env:
+  SOURCE_SHA: 8ef04e25db2bcb80b6ba2660657e87e7d8310276
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build exact draft and install independent browser tools
+        run: |
+          test "$(git -C candidate rev-parse HEAD)" = "$SOURCE_SHA"
+          mkdir -p evidence
+          printf '%s\n' "$SOURCE_SHA" > evidence/candidate-sha.txt
+          npm --prefix candidate ci
+          npm --prefix candidate run build
+          npm install --prefix tools --ignore-scripts --no-save playwright-core@1.57.0
+          node tools/node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Verify S15 layout, pending state and replay
+        run: |
+          set -euo pipefail
+          source tools/server.sh
+          npm --prefix candidate run preview -- --host 127.0.0.1 --port 8790 --strictPort > evidence/preview.log 2>&1 &
+          preview=$!
+          trap 'kill "$preview" 2>/dev/null || true' EXIT
+          wait_for_preview http://127.0.0.1:8790
+          node tools/s15-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s15-draft-browser-evidence
+          path: evidence/
+          retention-days: 30
