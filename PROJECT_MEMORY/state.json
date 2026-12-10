@@ -58,11 +58,11 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S18_SCENARIO_DISCUSSION",
-    "status": "discussion_only",
+    "id": "S18_SCENARIO_APPROVAL",
+    "status": "awaiting_explicit_concept_approval",
     "source": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
-    "parallel_qa": "S17 reduced-motion initial visibility targeted verification; no code without scope approval",
-    "then": "explicit S18 concept approval before implementation"
+    "parallel_qa": "PROJECT_MEMORY/CODEX_S17_VISIBILITY_QA.md",
+    "then": "only implement approved concept"
   },
   "open_browser_qa": [
     {
@@ -1979,5 +1979,16 @@
     "required": true,
     "protocol": "PROJECT_MEMORY/SCENARIO_FIRST_DESIGN_PROTOCOL.md",
     "requires_explicit_concept_approval": true
+  },
+  "s18_discussion": {
+    "status": "awaiting_explicit_concept_approval",
+    "base": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
+    "scenarios": "PROJECT_MEMORY/S18_SCENARIOS.md",
+    "recommended": "B+C",
+    "implemented": false
+  },
+  "s17_visibility_qa": {
+    "status": "codex_read_only_handoff_prepared_not_executed",
+    "brief": "PROJECT_MEMORY/CODEX_S17_VISIBILITY_QA.md"
   }
 }
