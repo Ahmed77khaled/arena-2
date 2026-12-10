@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import { SUPERVISION_TIMING as T } from "./supervisionTiming";
 import "./SupervisionBridge.css";
 
@@ -41,23 +41,43 @@ const supervisors: Supervisor[] = [
   { name: "Dr. Lamiaa Menshawy", role: "Project Supervisor", color: "gold", portrait: new URL("./portraits/lamiaa-menshawy.webp", import.meta.url).href },
   { name: "Eng. Aml Yasser", role: "Teaching Assistant", color: "cyan", portrait: new URL("./portraits/aml-yasser.webp", import.meta.url).href }
 ];
-// Decode during the opening, before the supervision bridge is mounted.
+// Retain the actual image nodes across bridge unmounts and replays.
+const portraitNodes = new Map<string, HTMLImageElement>();
+function getPortraitNode(src: string) {
+  let image = portraitNodes.get(src);
+  if (!image) {
+    image = new Image();
+    image.alt = "";
+    image.draggable = false;
+    image.loading = "eager";
+    image.decoding = "sync";
+    image.src = src;
+    portraitNodes.set(src, image);
+  }
+  return image;
+}
+// Decode the same nodes that will be displayed, not disposable preload copies.
 export function preloadSupervisionPortraits() {
   for (const person of supervisors) {
-    if (!person.portrait) continue;
-    const image = new Image();
-    image.src = person.portrait;
-    void image.decode().catch(() => {});
+    if (person.portrait) void getPortraitNode(person.portrait).decode().catch(() => {});
   }
 }
 // Source points: two inside each portrait card; the middle one in the connection.
 const origins = [[392,360],[720,486],[1048,360],[392,570],[1048,570]] as const;
 
 function SupervisionCard({person}: {person: Supervisor}) {
+  const portraitRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const host = portraitRef.current;
+    if (!host || !person.portrait) return;
+    const image = getPortraitNode(person.portrait);
+    host.prepend(image);
+    return () => { if (image.parentNode === host) image.remove(); };
+  }, [person.portrait]);
   return <article className="sup-card" data-color={person.color}>
     <div className="sup-card-content">
-      <div className="sup-portrait">
-        {person.portrait ? <img src={person.portrait} alt="" draggable={false} loading="eager" decoding="async" /> :
+      <div className="sup-portrait" ref={portraitRef}>
+        {person.portrait ? null :
           <svg viewBox="0 0 240 250" aria-hidden="true">
             <circle cx="120" cy="82" r="48" fill="currentColor" opacity=".28" />
             <path d="M18 250v-19c0-47 33-83 102-83s102 36 102 83v19Z" fill="currentColor" opacity=".24" />

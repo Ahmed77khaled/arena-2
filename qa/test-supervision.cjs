@@ -68,3 +68,17 @@ test('Supervision has equal wider crops and five seconds of fully readable hold'
  assert.match(css,/sup-photo-in 1550ms ease-out 2200ms/);
  assert.match(css,/sup-heading-in 650ms ease-out 3100ms/);
 });
+
+
+test('Supervision reuses the same decoded portrait nodes across replay mounts',()=>{
+ const bridge=read('slides/01-opening/SupervisionBridge.tsx');
+ assert.match(bridge,/const portraitNodes = new Map<string, HTMLImageElement>\(\)/);
+ assert.match(bridge,/portraitNodes\.get\(src\)/);
+ assert.match(bridge,/portraitNodes\.set\(src, image\)/);
+ assert.match(bridge,/image\.decoding = "sync"/);
+ assert.match(bridge,/getPortraitNode\(person\.portrait\)\.decode\(\)/);
+ assert.match(bridge,/useLayoutEffect\(\(\) => \{/);
+ assert.match(bridge,/host\.prepend\(image\)/);
+ assert.match(bridge,/if \(image\.parentNode === host\) image\.remove\(\)/);
+ assert.doesNotMatch(bridge,/decoding="async"/);
+});
