@@ -59,11 +59,12 @@
   },
   "next_candidate": {
     "id": "S18_DRAFT_LIVE_QA_REVIEW",
-    "status": "pending_hosting_run",
+    "status": "hosting_in_progress",
     "source": "97a88e203ad8576de77821bea73d63ea54263257",
     "hosting_sha": "2d9a96953bcef21c6092f2cb8f5b62082ebc0b89",
     "parallel_qa": "Codex S17 visibility prompt sent; result pending",
-    "then": "verify live QA/screenshots, user review, then S19 scenario discussion"
+    "then": "verify live QA/screenshots, user review, then S19 scenario discussion",
+    "run": 48602798508
   },
   "open_browser_qa": [
     {
@@ -1935,8 +1936,8 @@
     "user_accepted": "S15–S17 provisional design",
     "next_source": "97a88e203ad8576de77821bea73d63ea54263257",
     "next_hosting_sha": "2d9a96953bcef21c6092f2cb8f5b62082ebc0b89",
-    "next_run": null,
-    "next_status": "source_pin_updated_run_not_yet_listed"
+    "next_run": 48602798508,
+    "next_status": "in_progress"
   },
   "s17_draft": {
     "status": "static_browser_pass_draft_hosting_in_progress",
@@ -1994,7 +1995,7 @@
     "brief": "PROJECT_MEMORY/CODEX_S17_VISIBILITY_QA.md"
   },
   "s18_draft": {
-    "status": "static_pass_hosting_run_not_yet_listed",
+    "status": "static_pass_hosting_in_progress",
     "base": "44ee44adc49283b0a08ef391847aa2bd1d967f83",
     "source": "97a88e203ad8576de77821bea73d63ea54263257",
     "branch": "chatgpt/s18-hybrid-bc",

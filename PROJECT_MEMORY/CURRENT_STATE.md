@@ -626,3 +626,6 @@ Combined scoped preview trigger a655685 → 3befe71d082980f8f350660b923fceb27c45
 - Projector and real hardware check, accessibility/reduced motion, mobile landscape, and presenter rehearsal remain open.
 - Compare/select versions belongs to the user, not the assistant.
 - Notion is the human-facing checklist; this GitHub branch is the portable handoff. Keep them aligned where access is available.
+
+
+2026-12-10 — Recovery reconciled: guarded non-force project-memory update succeeded; original and recovery branch readback matched d3caedc. Use original project-memory again. S18 hosting run 48602798508 pinned to 2d9a9695, in_progress at check; no conclusion; latest known prior live is S17 until S18 verification. No S19 approval or implementation.
