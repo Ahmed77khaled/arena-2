@@ -59,9 +59,10 @@
   },
   "next_candidate": {
     "id": "S19_QA",
-    "status": "pending",
+    "status": "in_progress",
     "source": "3bba61bfe4be2c14cff284ab80c857d1afc29b64",
-    "then": "S18 live verification and S19 isolated QA before preview; no S20"
+    "run": 48634585385,
+    "then": "verify build and browser evidence before any S19 preview; no S20"
   },
   "open_browser_qa": [
     {
@@ -1923,12 +1924,12 @@
   "draft_preview": {
     "repository": "Ahmed77khaled/arena-2-draft-preview",
     "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/",
-    "source": "006bf3525469d1ae1df2e28fe721236cf732aa14",
-    "hosting_sha": "597f02864a49d7cc6458be029d2eb69e3ca2cf5c",
-    "run": 48625226861,
-    "qa_artifact": 16442414565,
-    "live_artifact": 16443803506,
-    "status": "ci_live_reduced_pass_user_motion_review_pending",
+    "source": "8fd833648a06aa7c4a7467376e62469dfc7c0748",
+    "hosting_sha": "b27dd3dfdb01d79a20382ee266d95f1705b1cf77",
+    "run": 48633330143,
+    "qa_artifact": 16449467827,
+    "live_artifact": 16448998912,
+    "status": "ci_live_normal_and_reduced_pass_user_review_pending",
     "last_slide": 18,
     "user_accepted": "S15–S17 provisional design",
     "next_source": "006bf3525469d1ae1df2e28fe721236cf732aa14",
@@ -2072,7 +2073,7 @@
     "authorized_exception": "isolated draft hosting QA and deployment of exact S18 clarity candidate only"
   },
   "s18_hinge": {
-    "status": "preview_submitted",
+    "status": "live_verified_user_review_pending",
     "base": "006bf3525469d1ae1df2e28fe721236cf732aa14",
     "hold_real_ms": 1000,
     "open_real_ms": 1500,
@@ -2099,10 +2100,19 @@
     "native_pixels": true,
     "hosting_sha": "b27dd3dfdb01d79a20382ee266d95f1705b1cf77",
     "hosting_run": 48633330143,
-    "hosting_status": "deploy_success_live_in_progress"
+    "hosting_status": "success",
+    "live_artifact": 16448998912,
+    "live_hold_ms": [
+      1010.1,
+      1024.8
+    ],
+    "live_travel_ms": [
+      1498.6,
+      1507.8
+    ]
   },
   "s19_draft": {
-    "status": "implemented_unverified",
+    "status": "qa_in_progress",
     "concept": "A+C request/inference/response",
     "base": "8fd833648a06aa7c4a7467376e62469dfc7c0748",
     "implementation_evidence": "pending",
@@ -2110,6 +2120,9 @@
     "branch": "chatgpt/s19-api-journey",
     "files": 12,
     "expected_static": 104,
-    "expected_expanded": 113
+    "expected_expanded": 113,
+    "qa_branch": "qa/s19-api-journey",
+    "qa_sha": "7a28cfa68d1f81ee563f43eb172593e750106493",
+    "qa_run": 48634585385
   }
 }
