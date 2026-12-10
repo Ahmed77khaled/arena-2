@@ -58,12 +58,11 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S15_DRAFT_BROWSER_REVIEW",
+    "id": "S16_DRAFT_BROWSER_REVIEW",
     "status": "pending",
-    "source": "8ef04e25db2bcb80b6ba2660657e87e7d8310276",
-    "run": 48580813588,
-    "then": "S16 data-driven design draft",
-    "protocol": "PROJECT_MEMORY/ML_REBUILD_SYNC_PROTOCOL.md"
+    "source": "79a44c275a7ecbfa279d779f4d852df0198a28b9",
+    "run": 48582558631,
+    "then": "S17 data-driven design draft"
   },
   "open_browser_qa": [
     {
@@ -1867,12 +1866,13 @@
     "final_scientific_release_authorized": false,
     "manifest_path": "src/shared/data/projectResults.ts",
     "manifest_status": "pending_no_current_results",
-    "migration_scope": "S15 only; S01–24 reconciliation required on new repo",
-    "draft_branch": "chatgpt/s15-data-driven-draft",
-    "draft_sha": "8ef04e25db2bcb80b6ba2660657e87e7d8310276"
+    "migration_scope": "S15 comparison and S16 confusion only; S01–24 reconciliation required",
+    "draft_branch": "chatgpt/s16-data-driven-draft",
+    "draft_sha": "79a44c275a7ecbfa279d779f4d852df0198a28b9",
+    "model_research": "teammate shortlist requested; no new model selected; current three IDs provisional"
   },
   "s15_draft": {
-    "status": "implemented_static_pass_browser_in_progress",
+    "status": "browser_pass_screenshots_reviewed",
     "base": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6",
     "source": "8ef04e25db2bcb80b6ba2660657e87e7d8310276",
     "branch": "chatgpt/s15-data-driven-draft",
@@ -1883,8 +1883,31 @@
     "qa_sha": "22d877cf86e5faa88418c7182800038ed14a7dd9",
     "browser_run": 48580813588,
     "planned_browser_profiles": 4,
-    "browser_status": "in_progress",
+    "browser_status": "success",
     "draft_slides": 15,
+    "published_slides": 14,
+    "browser_profiles": "4/4",
+    "browser_artifact": 16422386994,
+    "artifact_sha256": "c6536cd451a5caaf413f22641a04a70281d242b20407ad6429e51e0a0658ccd6",
+    "clearance_css_px": [
+      89.39453125,
+      100.296875
+    ],
+    "screenshots_reviewed": 8
+  },
+  "s16_draft": {
+    "status": "implemented_static_pass_browser_in_progress",
+    "base": "8ef04e25db2bcb80b6ba2660657e87e7d8310276",
+    "source": "79a44c275a7ecbfa279d779f4d852df0198a28b9",
+    "branch": "chatgpt/s16-data-driven-draft",
+    "files": 11,
+    "static_run": 48582428697,
+    "static": "92/92",
+    "expanded": "101/101",
+    "qa_sha": "ffe7c23cb031f089b00d05f06aba3b3a2f9d9748",
+    "browser_run": 48582558631,
+    "browser_status": "in_progress",
+    "draft_slides": 16,
     "published_slides": 14
   }
 }

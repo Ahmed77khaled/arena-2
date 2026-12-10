@@ -14,3 +14,7 @@ The original ML project was lost and rebuilt. The earlier pinned notebook b1f4bb
 ## Design phase now
 
 S15–24 design-first authorized, step by step. First S15 central results foundation and scorecard, 3 provisional model rows, 4 metric columns, no winners or integrated-model badge while pending. Source module may be TypeScript for type safety rather than JSON; data stays separate from layout. Extend schema as later slides require; migrate earlier hardcoded data on reconciliation, not as an uncontrolled refactor. No fake chart values in user-facing draft. No live demo before evidence. Record each step in GitHub Project Memory and Notion.
+
+## Model shortlist research (2026-12-10)
+
+User delegated candidate research to teammates; this is not an algorithm selection. Require same-data, same-split fair benchmarks, train-only fitted preprocessing, validation-only selection/tuning, macro F1/per-class recall/support and benign false alarm analysis, resource/latency tradeoffs. If model lineup changes, adapt central manifest's provisional 3-model IDs and S11–15 story plus S16+ claims; do not hardcode an unapproved fourth model or claim performance from external datasets. Model selection remains pending new evidence.
