@@ -555,3 +555,6 @@ Snapshot: `2886e39bd2b4a52fcee14dce7302759df81b7310`. 57 reachable commits retri
 | D49 preview deployment | 34737d9 | e2ca65a3f92df1efb31afebead84df29050c5107 | Exact source and baseline refreshed; CI pending |
 
 | D49 publication | e2ca65a | run 48425755377 | SUCCESS; 72/72, frozen 21/21, artifact 16345655266 |
+
+
+Supervision integration completed: guarded non-force fast-forward of canonical ChatGPT branch chatgpt/phase-08-decision-tree-polish from ac9f2acea188ac991251b8ed01e471d000960cbd to exact independently QA-passed 4d14e81f7d66e78fb5907c97315aec030e1a3609. Preflight compared 2 ahead/0 behind, exactly six scoped files; readback canonical and Codex refs match corrected SHA. Source main e3efc19, frozen Arena 11ffeb5 and preview main e2ca65a unchanged. Next authorized scoped publication: use verified D49 baseline artifact 16345655266 and digest 9fdb2f90cdf252203011599ccdd61fb3927905e1345dc8a1c7ee1f9e458da13e, pin corrected SHA, prior root ac9f2ac, include supervision suite (77 tests) and verify built root WebP SHA256 values before deployment; keep all 21 frozen files byte-identical, previous 31-file inventory gate and existing root asset checks. No inactive rebuild, source main or Arena change. User visual review still pending.

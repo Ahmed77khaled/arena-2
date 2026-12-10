@@ -10,7 +10,7 @@
     },
     "chatgpt": {
       "branch": "chatgpt/phase-08-decision-tree-polish",
-      "sha": "ac9f2acea188ac991251b8ed01e471d000960cbd"
+      "sha": "4d14e81f7d66e78fb5907c97315aec030e1a3609"
     },
     "arena": {
       "branch": "arena/readability-review",
@@ -25,12 +25,11 @@
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "SUPERVISION_CORRECTED_QA_RESULT",
-    "status": "passed_evidence_reviewed",
-    "run": 48442398444
+    "id": "SUPERVISION_INTEGRATION",
+    "status": "verified"
   },
   "next_candidate": {
-    "id": "SUPERVISION_INTEGRATION",
+    "id": "SUPERVISION_PREVIEW_PUBLICATION",
     "status": "authorized"
   },
   "open_browser_qa": [
@@ -1293,7 +1292,7 @@
     "user_visual_acceptance": "positive; first 14 provisionally accepted about 90%, future revisions reserved"
   },
   "supervision_portraits": {
-    "status": "corrected_candidate_independent_qa_passed",
+    "status": "integrated_preview_pending",
     "branch": "assets/supervisor-portraits",
     "sha": "f2568e513591bab69df83960a6a1efb4a17b1418",
     "base": "ac9f2acea188ac991251b8ed01e471d000960cbd",
@@ -1494,7 +1493,7 @@
       }
     },
     "publication_preflight": {
-      "status": "baseline_verified_no_publication",
+      "status": "authorized_after_integration",
       "artifact": 16345655266,
       "sha256": "9fdb2f90cdf252203011599ccdd61fb3927905e1345dc8a1c7ee1f9e458da13e",
       "bytes": 773967,
@@ -1506,6 +1505,13 @@
       "preview_sha": "e2ca65a3f92df1efb31afebead84df29050c5107",
       "expected_static": 77,
       "local_verification": true
+    },
+    "integration": {
+      "status": "verified",
+      "from": "ac9f2acea188ac991251b8ed01e471d000960cbd",
+      "to": "4d14e81f7d66e78fb5907c97315aec030e1a3609",
+      "method": "guarded_nonforce_fast_forward",
+      "files": 6
     }
   }
 }
