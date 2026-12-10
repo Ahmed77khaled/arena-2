@@ -59,11 +59,11 @@
   },
   "next_candidate": {
     "id": "S22_INTEGRATION",
-    "status": "measured_legacy_frame_overflow_qa_correction_pending",
+    "status": "qa_scope_correction_submitted",
     "source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
-    "hosting_sha": "2d0fa3d936d4fd08b2c48352aaa8386c591c514a",
-    "run": 48670565329,
-    "then": "inspect frame measurements if failing; repair only measured cause, full QA and isolated live verification before S23"
+    "hosting_sha": "42b56a13fd7195efaffceaf834db2bf9dd284138",
+    "run": 48672009117,
+    "then": "verify full QA, live publication and archive evidence before S23"
   },
   "open_browser_qa": [
     {
@@ -1946,9 +1946,9 @@
     "last_slide": 19,
     "user_accepted": "S15–S17 provisional design; S19 current visual design accepted; S18 refinement deferred",
     "next_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
-    "next_hosting_sha": "2d0fa3d936d4fd08b2c48352aaa8386c591c514a",
-    "next_run": 48670565329,
-    "next_status": "measured_legacy_frame_overflow_qa_correction_pending",
+    "next_hosting_sha": "42b56a13fd7195efaffceaf834db2bf9dd284138",
+    "next_run": 48672009117,
+    "next_status": "qa_scope_correction_submitted",
     "release": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/tag/evidence-s19-api-977a702dea22-48646679778-1",
     "qa_sha256": "5061d1f925e37cbc516aa3ab80fbcb8c694e01357875620891940c45b44f096e",
     "live_sha256": "3f727149158298e9c670c84ccb1b6f7393038d9383c98ac27abb377ad43c854d"
@@ -2475,6 +2475,17 @@
       "contact_sheet_failure_frames_reviewed": 4,
       "visual_overlap": "none obvious at contact sheet scale; not passing QA",
       "cause": "unconfirmed"
+    },
+    "qa_scope_correction": {
+      "hosting_sha": "42b56a13fd7195efaffceaf834db2bf9dd284138",
+      "parent": "2d0fa3d936d4fd08b2c48352aaa8386c591c514a",
+      "run": 48672009117,
+      "status": "queued",
+      "changed_file": "tools/s22-integrated-browser.mjs",
+      "source_unchanged": true,
+      "strict_active_geometry": true,
+      "adjacent_s19_frame_equality": true,
+      "fullscreen_baseline": true
     }
   }
 }
