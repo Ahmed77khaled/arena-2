@@ -114,3 +114,8 @@ Historical meeting discussion and user preferences were summarized, not copied v
 ## S18 hinge refinement — explicit approval
 
 2026-12-10 — User explicitly approves S18-only package motion refinement: visibly closed hold ~1 real second, ~1.5 real seconds hinge-style 3D opening rather than scale collapse, then sequential three contents after complete opening. Preserve visual layout, copy, scientific pending status, reduced-motion accessibility, S01–17, Main, Arena and canonical. Implement on isolated branch from 006bf352; test normal/reduced, replay/fullscreen, actual rendered natural closed/intermediate/open sequence and timing before preview update. No S19 or dashboard changes. User visual acceptance remains open.
+
+
+## S19 hybrid A+C — explicit approval
+
+2026-12-10 — User explicitly approves S19 hybrid A+C API Integration (request/inference/response journey). Implement on isolated ChatGPT source from independently QA-passed S18 hinge 8fd833648a06aa7c4a7467376e62469dfc7c0748. S18 publication run 48633330143 remains in progress; user has authorized S19 work but S18 live/visual acceptance is not inferred. Storyboard: application sends schematic network input along request rail to FastAPI conceptual gateway, validate/prepare according to input contract, pass to already trained model, return predicted label through response rail to application, single takeaway. Use abstract input/prediction tokens, explicit schematic and implementation evidence pending, no actual endpoint/schema/class/latency claims or backend calls. Preserve S01–18 components, shared motion, accessibility, navigation and all protected refs; registration/tests may update slide count. Draft QA only; no S20 or publication without reviewing S18 and S19 evidence. D-52/53/54/55 apply.

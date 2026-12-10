@@ -2101,5 +2101,11 @@
     "hosting_sha": "b27dd3dfdb01d79a20382ee266d95f1705b1cf77",
     "hosting_run": 48633330143,
     "hosting_status": "in_progress"
+  },
+  "s19_draft": {
+    "status": "authorized",
+    "concept": "A+C request/inference/response",
+    "base": "8fd833648a06aa7c4a7467376e62469dfc7c0748",
+    "implementation_evidence": "pending"
   }
 }
