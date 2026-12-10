@@ -58,10 +58,10 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S19_CODEX_DIAGNOSTIC",
-    "status": "handoff_prepared",
-    "source": "bee7dcf1f0b2663b16677e383ccdbc14dcb9031e",
-    "then": "user forwards brief; verify exact candidate and evidence before preview"
+    "id": "S19_CODEX_REPAIR_REVIEW",
+    "status": "exact_candidate_verified",
+    "source": "977a702dea222f2b221b103e75ff5e26de3fb15e",
+    "then": "coordinator reviews the exact commit and archived evidence before any separately approved preview change"
   },
   "open_browser_qa": [
     {
@@ -2111,7 +2111,7 @@
     ]
   },
   "s19_draft": {
-    "status": "repair_qa_failed_codex_handoff_prepared",
+    "status": "codex_rail_repair_verified_awaiting_coordinator_review",
     "concept": "A+C request/inference/response",
     "base": "8fd833648a06aa7c4a7467376e62469dfc7c0748",
     "implementation_evidence": "pending",
@@ -2136,6 +2136,68 @@
     "repair_qa_run": 48637552454,
     "repair_qa_conclusion": "failure",
     "repair_qa_artifact": 16452815634,
-    "codex_brief": "PROJECT_MEMORY/S19_CODEX_RAIL_DIAGNOSTIC.md"
+    "codex_brief": "PROJECT_MEMORY/S19_CODEX_RAIL_DIAGNOSTIC.md",
+    "codex_repair": {
+      "baseline": "bee7dcf1f0b2663b16677e383ccdbc14dcb9031e",
+      "source": "977a702dea222f2b221b103e75ff5e26de3fb15e",
+      "branch": "codex/s19-rail-overflow",
+      "changed_file": "src/slides/19-api-integration/styles.css",
+      "qa_branch": "codex/s19-rail-overflow-qa",
+      "qa_sha": "91b638cc55476cd2ae9fae9558a647b2c06dc057",
+      "qa_run": 48641898737,
+      "qa_conclusion": "success",
+      "build": "success",
+      "static": "104/104",
+      "expanded": "113/113",
+      "browser": {
+        "s15_s17": "4/4",
+        "s18": "4/4",
+        "s19": "4/4"
+      },
+      "windows_s17": "same four existing ranking-row overflow flags on baseline and candidate",
+      "rail_vertical_overflow_css_px": {
+        "baseline": 5,
+        "candidate": 0
+      },
+      "s19_footer_clearance_css_px": {
+        "projector-normal": 32.21875,
+        "cinematic-normal": 28.53125,
+        "projector-reduced": 32.21875,
+        "cinematic-reduced": 28.53125
+      },
+      "artifacts": [
+        {
+          "name": "s19-rail-baseline-evidence",
+          "id": 16453853105,
+          "bytes": 5937084,
+          "sha256": "87a4c864f913b7efbf6af2ca55663d24ec87ddd5b5a9cd4c4810095595ab6085",
+          "expires_utc": "2027-01-09T20:39:00Z",
+          "entries": 30,
+          "url": "https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48641898737/artifacts/16453853105"
+        },
+        {
+          "name": "s19-rail-repair-evidence",
+          "id": 16453273938,
+          "bytes": 26734118,
+          "sha256": "2b65bed7c00ad1db34aae5c477977d9f1097fe6f08c27a6158a6f1ec06b4f453",
+          "expires_utc": "2027-01-09T20:41:55Z",
+          "entries": 105,
+          "url": "https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48641898737/artifacts/16453273938"
+        },
+        {
+          "name": "s19-rail-comparison",
+          "id": 16455125068,
+          "bytes": 740,
+          "sha256": "192e802fa56edbf05aae76332f52a224a36a478049cfc2bf4d1bd44b7cb3be85",
+          "expires_utc": "2027-01-09T20:42:24Z",
+          "entries": 1,
+          "url": "https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48641898737/artifacts/16455125068"
+        }
+      ],
+      "durable_evidence": null,
+      "notion_tracker_synced": true,
+      "deployment": "outside_authorized_scope",
+      "report": "PROJECT_MEMORY/S19_RAIL_DIAGNOSTIC_REPORT.md"
+    }
   }
 }

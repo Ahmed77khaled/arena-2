@@ -2,6 +2,10 @@
 
 ## Latest checkpoint
 
+2026-12-10 — S19 rail repair verified at `977a702dea222f2b221b103e75ff5e26de3fb15e` on `codex/s19-rail-overflow`. Only S19 CSS changed. Chromium isolated 5 CSS px of vertical scroll excess from the rotated arrowhead and pulse and measured 0 px after symmetric rail padding. GitHub Actions passed build, 104/104 required, 113/113 expanded and 4/4 each for S15–17, S18 and S19, with zero browser errors. Minimum S19 footer clearance was 28.53125 CSS px. The same existing S17 ranking-row flags reproduced locally on Windows before and after. Scientific evidence and coordinator review are pending. [Diagnostic report](S19_RAIL_DIAGNOSTIC_REPORT.md) · [CI run](https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48641898737) · [Evidence ZIPs](https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48641898737)
+
+## Latest checkpoint
+
 2026-12-10 — S19 repair QA retry run 48637552454 completed FAILURE. Exact source bee7dcf1f0b2663b16677e383ccdbc14dcb9031e, static 104/104 and 113/113, S15–17 and S18 browser suites 4/4 each; S19 all 4 profiles still fail strict .api-rail overflow despite endpoint-width repair. Normal ordered stages and pulse direction passed, takeaway 5277–5291ms; reduced instant, zero browser errors. Artifact 16452815634 SHA256 f32cfa9c22b2b0a590fda75ca377555b0c765b492a377347ec59e81513e36b17 (20203670 bytes), logs/metadata checked, ZIP not independently inspected. Root cause unresolved; no further speculative CSS or test relaxation. User previously offered Codex assistance and agreed to repair; prepare isolated diagnostic handoff with measured width/height/child/pseudo geometry and screenshots, preserve all gates, no production or preview deploy, no S20. User reports scheduled task unavailable; task get returned 404, so notification availability cannot be confirmed, checked GitHub directly. No source changes this turn.
 
 ## Latest checkpoint

@@ -844,3 +844,10 @@ Independent five-second supervision QA launched, read-only branch qa/supervision
 ## S19 exact branches and independent QA submitted
 
 2026-12-10 — Non-force push and remote readback confirmed source codex/s19-rail-overflow at 977a702dea222f2b221b103e75ff5e26de3fb15e and QA codex/s19-rail-overflow-qa at 91b638cc55476cd2ae9fae9558a647b2c06dc057. [Independent Actions run 48641898737](https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48641898737) is running baseline/candidate checks with the exact original runners. Local S18 was 4/4. The same four S17 pending-row overflow flags reproduced in the unmodified bee7dcf Windows Chromium run, with identical layout clearance and zero browser errors. This pre-existing Windows finding remains outside the approved S19 scope. No deployment or merge.
+
+
+## S19 isolated rail repair verified
+
+2026-12-10 — S19 rail repair verified at `977a702dea222f2b221b103e75ff5e26de3fb15e` on `codex/s19-rail-overflow`. Only S19 CSS changed. Chromium isolated 5 CSS px of vertical scroll excess from the rotated arrowhead and pulse and measured 0 px after symmetric rail padding. GitHub Actions passed build, 104/104 required, 113/113 expanded and 4/4 each for S15–17, S18 and S19, with zero browser errors. Minimum S19 footer clearance was 28.53125 CSS px. The same existing S17 ranking-row flags reproduced locally on Windows before and after. Scientific evidence and coordinator review are pending. [Diagnostic report](S19_RAIL_DIAGNOSTIC_REPORT.md) · [CI run](https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48641898737) · [Evidence ZIPs](https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48641898737)
+
+No deployment or merge. No S01–18 or S20 changes.
