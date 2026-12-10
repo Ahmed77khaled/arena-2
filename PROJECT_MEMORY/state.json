@@ -58,10 +58,10 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S22_LIMITATIONS",
-    "status": "coordinator_reviewed_user_visual_review_pending",
-    "source": "8b992360149475192e0236903d49b7546b7bba4b",
-    "then": "user reviews standalone S22; only then discuss S23, no integration/deployment yet"
+    "id": "S22_INTEGRATION",
+    "status": "authorized",
+    "base": "8b992360149475192e0236903d49b7546b7bba4b",
+    "then": "integrate, strict QA, isolated publication and live review before S23"
   },
   "open_browser_qa": [
     {
@@ -2302,12 +2302,12 @@
     "review": "later separately approved checkpoint"
   },
   "s22_planning": {
-    "status": "coordinator_reviewed_user_visual_review_pending",
+    "status": "user_accepted_integration_authorized",
     "brief": "PROJECT_MEMORY/S22_SCENARIOS.md",
     "recommended": "B+C evidence boundary with visual mini-examples",
     "implementation_authorized": true,
     "scientific_evidence": "rebuilt pending",
-    "preview_strategy": "standalone review entry, true 22/24, no changes to current deck or hosting",
+    "preview_strategy": "sparse deck numbering 22/24, skip planned S20/21, isolated draft publication",
     "concept": "B+C",
     "handoff": "PROJECT_MEMORY/S22_CODEX_IMPLEMENTATION.md",
     "execution": "codex_implemented_and_verified",
@@ -2322,7 +2322,9 @@
       "portable_runtime": "Codex smoke verified; not independently rerun",
       "user_review": "pending",
       "physical_projector": "pending"
-    }
+    },
+    "user_review": "accepted as sufficient; no redesign requested",
+    "integration_authorized": true
   },
   "s22_review": {
     "status": "exact_candidate_verified_pending_coordinator_review",
