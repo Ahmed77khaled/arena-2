@@ -1,0 +1,80 @@
+{
+  "sourceSha": "cf4852d8cf1b3c264888224ac0c10636132137cd",
+  "browser": "143.0.7499.4",
+  "runId": 48591844000,
+  "requiredPassed": 92,
+  "expandedPassed": 101,
+  "profiles": [
+    {
+      "name": "1440-810-projector-no-preference",
+      "passed": true,
+      "errors": [],
+      "baselineFooter": -0.1875,
+      "ciFooter": 32.21875,
+      "localFooter": 32.21875,
+      "columnGap": 40.3125,
+      "legendClearance": 32.21875,
+      "cardsClearance": 80.53125,
+      "replayOpacity": 0,
+      "fullscreen": [
+        1440,
+        810
+      ],
+      "fullscreenDraftNotice": true
+    },
+    {
+      "name": "1280-720-cinematic-no-preference",
+      "passed": true,
+      "errors": [],
+      "baselineFooter": -0.265625,
+      "ciFooter": 28.53125,
+      "localFooter": 28.53125,
+      "columnGap": 35.828125,
+      "legendClearance": 28.53125,
+      "cardsClearance": 71.5,
+      "replayOpacity": 0,
+      "fullscreen": [
+        1280,
+        720
+      ],
+      "fullscreenDraftNotice": true
+    },
+    {
+      "name": "1440-810-projector-reduce",
+      "passed": true,
+      "errors": [],
+      "baselineFooter": -0.1865081787109375,
+      "ciFooter": 32.05769348144531,
+      "localFooter": 32.05769348144531,
+      "columnGap": 40.11090850830078,
+      "legendClearance": 32.05767822265625,
+      "cardsClearance": 80.12860107421875,
+      "replayOpacity": 1,
+      "fullscreen": [
+        1440,
+        810
+      ],
+      "fullscreenDraftNotice": true
+    },
+    {
+      "name": "1280-720-cinematic-reduce",
+      "passed": true,
+      "errors": [],
+      "baselineFooter": -0.2642822265625,
+      "ciFooter": 28.388671875,
+      "localFooter": 28.388671875,
+      "columnGap": 35.64900207519531,
+      "legendClearance": 28.388671875,
+      "cardsClearance": 71.142578125,
+      "replayOpacity": 1,
+      "fullscreen": [
+        1280,
+        720
+      ],
+      "fullscreenDraftNotice": true
+    }
+  ],
+  "liveProfiles": 1,
+  "priorSlidesChanged": 0,
+  "rebuiltResults": "pending"
+}
