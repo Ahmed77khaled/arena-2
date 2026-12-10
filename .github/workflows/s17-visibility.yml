@@ -1,0 +1,129 @@
+name: S17 rendered visibility QA
+on:
+  push:
+    branches: [codex/s17-visibility-qa]
+permissions:
+  contents: read
+env:
+  SOURCE_SHA: 44ee44adc49283b0a08ef391847aa2bd1d967f83
+  HOSTING_SHA: 815ddc8b44571b6f01e9f06c213a35d775b91f63
+  BASE_PATH: /arena-2-draft-preview/
+concurrency:
+  group: s17-visibility-qa
+  cancel-in-progress: false
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [projector-reduced, cinematic-reduced, projector-normal, cinematic-normal]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Ahmed77khaled/arena-2-draft-preview
+          ref: ${{ env.HOSTING_SHA }}
+          path: pinned-hosting
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build the pinned app and original draft wrapper
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          printf '%s\n' "$SOURCE_SHA" > evidence/candidate-sha.txt
+          printf '%s\n' "$HOSTING_SHA" > evidence/hosting-sha.txt
+          test "$(git -C candidate rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git -C pinned-hosting rev-parse HEAD)" = "$HOSTING_SHA"
+          npm --prefix candidate ci | tee evidence/install.log
+          npm --prefix candidate run build -- --base "$BASE_PATH" | tee evidence/build.log
+          node pinned-hosting/tools/stage-draft.mjs candidate/dist "$SOURCE_SHA"
+          sha256sum candidate/dist/index.html candidate/dist/assets/index-* > evidence/build-sha256.txt
+          npm install --prefix tools --ignore-scripts --no-save playwright-core@1.57.0 pngjs@7.0.0
+          node tools/node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Capture and analyze actual Chromium frames
+        env:
+          S17_PROFILE: ${{ matrix.profile }}
+        run: |
+          set -euo pipefail
+          url="http://127.0.0.1:8817${BASE_PATH}"
+          source tools/server.sh
+          npm --prefix candidate run preview -- --host 127.0.0.1 --port 8817 --strictPort --base "$BASE_PATH" > evidence/preview.log 2>&1 &
+          preview=$!
+          trap 'kill "$preview" 2>/dev/null || true' EXIT
+          wait_for_preview "$url"
+          node tools/s17-visibility.mjs "$url" evidence | tee evidence/recording.log
+      - name: Redact runner paths from evidence
+        if: always()
+        run: node tools/sanitize.mjs evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s17-profile-${{ matrix.profile }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
+
+  package:
+    if: always()
+    needs: chromium
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: s17-profile-*
+          path: combined
+      - name: Include the original blank and replay screenshots
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --max-time 45 -o original.zip 'https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/download/evidence-s17-44ee44adc492-48598413706-1/s17-draft-review-evidence.zip'
+          printf '%s  original.zip\n' 2cc163c06fe80081f1a9790c19432fc59e1cc6c9ecd86c812e589cac746505c9 | sha256sum -c
+          test "$(unzip -p original.zip candidate-sha.txt)" = "$SOURCE_SHA"
+          mkdir -p combined/original-qa
+          unzip -j original.zip '*-reduce-s17-final.png' '*-reduce-s17-replay.png' '*-reduce-s17-fullscreen.png' -d combined/original-qa
+      - name: Summarize four profiles and all capture paths
+        env:
+          BROWSER_RESULT: ${{ needs.chromium.result }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$SOURCE_SHA" > combined/candidate-sha.txt
+          printf '%s\n' "$HOSTING_SHA" > combined/hosting-sha.txt
+          printf '%s\n' "$BROWSER_RESULT" > combined/browser-job-status.txt
+          node tools/summarize.mjs combined
+          cd combined
+          find . -type f ! -name inventory.sha256 -print0 | sort -z | xargs -0 sha256sum > inventory.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s17-rendered-visibility-evidence
+          path: combined/
+          if-no-files-found: error
+          retention-days: 30
+
+  verify-and-preserve:
+    needs: [chromium, package]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and preserve the evidence archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/preserve-evidence.sh
