@@ -58,11 +58,10 @@
     "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
   },
   "next_candidate": {
-    "id": "S01_S14_USER_VISUAL_REVIEW",
-    "status": "pending",
+    "id": "S15_CONTENT_DESIGN_APPROVAL",
+    "status": "proposal_ready_pending_explicit_approval",
     "source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6",
-    "preview_run": 48575936083,
-    "live_verification": "pending",
+    "brief": "PROJECT_MEMORY/S15_MODEL_COMPARISON_PROPOSAL.md",
     "s15_authorized": false
   },
   "open_browser_qa": [
@@ -1840,5 +1839,19 @@
         "method": "guarded_nonforce_fast_forward"
       }
     }
+  },
+  "visual_review_s01_s14": {
+    "status": "assistant_sample_review_complete_user_acceptance_pending",
+    "source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6",
+    "artifact": 16419375047,
+    "profiles": [
+      "1440x810-projector",
+      "1280x720-cinematic"
+    ],
+    "final_captures": 28,
+    "contact_sheets": 4,
+    "blocking_collision": "none obvious at contact-sheet scale",
+    "hardware": "untested",
+    "live": "web_retry_inaccessible"
   }
 }
