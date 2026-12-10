@@ -59,10 +59,11 @@
   },
   "next_candidate": {
     "id": "S19_ISOLATED_PREVIEW",
-    "status": "publication_workflow_submitted",
+    "status": "publication_ci_browser_in_progress",
     "source": "977a702dea222f2b221b103e75ff5e26de3fb15e",
     "hosting_sha": "2668d1f41338cff8985dbb532cc90f00182d2e2d",
-    "then": "verify actual Actions run, deployment/live QA and visual review before S20"
+    "then": "verify actual Actions run, deployment/live QA and visual review before S20",
+    "run": 48646679778
   },
   "open_browser_qa": [
     {
@@ -1934,8 +1935,8 @@
     "user_accepted": "S15–S17 provisional design",
     "next_source": "977a702dea222f2b221b103e75ff5e26de3fb15e",
     "next_hosting_sha": "2668d1f41338cff8985dbb532cc90f00182d2e2d",
-    "next_run": null,
-    "next_status": "workflow_submitted_live_pending"
+    "next_run": 48646679778,
+    "next_status": "build_static_pass_browser_in_progress"
   },
   "s17_draft": {
     "status": "static_browser_pass_draft_hosting_in_progress",
