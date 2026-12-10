@@ -2432,7 +2432,25 @@
       "run": 48670565329,
       "status": "in_progress",
       "source_unchanged": true,
-      "strict_gate_unchanged": true
+      "strict_gate_unchanged": true,
+      "latest_check": {
+        "job": 149595181725,
+        "scope": "success",
+        "build_regression": "success",
+        "chromium": "in_progress",
+        "artifact": "not yet available"
+      }
+    },
+    "initial_artifact_review": {
+      "id": 16467382098,
+      "bytes": 29168752,
+      "sha256": "a2ff525165846e19de0f85d719ae44c1983391f4f33a674cfc50de3078999257",
+      "crc": "pass",
+      "entries": 115,
+      "summary_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
+      "contact_sheet_failure_frames_reviewed": 4,
+      "visual_overlap": "none obvious at contact sheet scale; not passing QA",
+      "cause": "unconfirmed"
     }
   }
 }
