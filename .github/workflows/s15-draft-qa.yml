@@ -1,7 +1,7 @@
-name: S17 draft QA (no deployment)
+name: S17 hybrid B+C QA (no deployment)
 on:
   push:
-    branches: [chatgpt/s17-data-driven-draft]
+    branches: [chatgpt/s17-hybrid-bc]
 permissions:
   contents: read
 jobs:

@@ -2,30 +2,60 @@ import type { CSSProperties } from "react";
 import {projectResults, verifiedImportance, rankedImportance, plannedModels, percent, type ImportanceMethod} from "../../shared/data/projectResults";
 const at=(s:number)=>({"--fi-at":s+"s"}) as CSSProperties;
 const methods:Record<ImportanceMethod,string>={gain:"Gain",impurity:"Impurity decrease",split_count:"Split count"};
+const rowAt=(i:number)=>2+i*.45;
+function ImportanceFlow({count}:{count:number}){
+  return <svg className="fi-flow" viewBox="0 0 360 320" preserveAspectRatio="none" role="img" aria-label="Illustrative network flow to global model analysis and ranked feature slots; paths do not encode scores">
+    <g className="fi-stage fi-source" style={at(.6)}>
+      <path d="M15 137 L43 160 L15 183 M15 160 H43" className="fi-wire"/>
+      <circle cx="15" cy="137" r="4"/><circle cx="15" cy="160" r="4"/><circle cx="15" cy="183" r="4"/><circle cx="43" cy="160" r="6"/>
+      <path d="M43 160 H100" className="fi-wire fi-input"/>
+      <circle cx="43" cy="160" r="4" className="fi-packet"/>
+      <text x="48" y="116" textAnchor="middle" className="fi-flow-label"><tspan x="48">NETWORK</tspan><tspan x="48" dy="17">TRAFFIC</tspan></text>
+    </g>
+    <g className="fi-stage" style={at(1)}>
+      <rect x="100" y="126" width="139" height="68" rx="9" className="fi-node"/>
+      <text x="169.5" y="153" textAnchor="middle" className="fi-node-label">MODEL</text>
+      <text x="169.5" y="173" textAnchor="middle" className="fi-node-label">ANALYSIS</text>
+      <circle cx="239" cy="160" r="4"/>
+    </g>
+    <g className="fi-stage" style={at(1.55)}>
+      <path d="M243 160 H273" className="fi-wire fi-draw" pathLength="1"/>
+      <circle cx="273" cy="160" r="5"/>
+    </g>
+    {Array.from({length:count},(_,i)=>{
+      const y=(i+.5)*320/count;
+      return <g key={i} className="fi-stage fi-branch" style={at(rowAt(i))}>
+        <path d={`M273 160 C307 160 289 ${y} 326 ${y} H354`} className="fi-wire fi-draw" pathLength="1"/>
+        <circle cx="354" cy={y} r="4"/>
+      </g>
+    })}
+    <text x="169.5" y="218" textAnchor="middle" className="fi-stage fi-schematic" style={at(1.55)}>ILLUSTRATIVE FLOW</text>
+  </svg>
+}
 export function FeatureImportanceSlide({active}:{active:boolean}){
   const evidence=verifiedImportance(projectResults);
   const rows=evidence?rankedImportance(evidence):[];
   const model=evidence?plannedModels.find(m=>m.id===evidence.modelId)?.label:null;
+  const slots=evidence?rows:[null,null,null,null];
   return <section className="fi-slide" aria-labelledby="fi-heading" data-playing={active} data-verified={!!evidence}>
     <div className="deck-title reveal" style={{"--at":"0.15s"} as CSSProperties}><div className="eyebrow"><em/> MODEL INTERPRETATION</div><h2 id="fi-heading">Feature Importance</h2><p className="deck-subtitle">Which Inputs Matter Most?</p></div>
     <div className="slide-figure reveal" style={{"--at":"0.3s"} as CSSProperties}><span>FIG. 17</span></div>
     <div className="fi-body">
-      <div className="fi-chart">
-        <div className="fi-context fi-stage" style={at(.6)}><strong>{model??"Model & method pending"}</strong><span className="fi-status">{evidence?"VERIFIED IMPORTANCE":"DRAFT · DATA PENDING"}</span></div>
-        <div className="fi-chart-label fi-stage" style={at(.9)}>{evidence?`Top ${rows.length} features · ${methods[evidence.method]} · share of total importance`:"Top feature ranking · awaiting verified scores"}</div>
-        <div className="fi-rows" role="list" aria-label={evidence?"Top feature importance shares":"Four empty ranking slots; no results yet"}>
-          {(evidence?rows:[null,null,null,null]).map((row,i)=><div role="listitem" key={row?.feature??i} className="fi-row fi-stage" style={at(1.15+i*.55)} data-pending={!row}>
-            <div className="fi-row-title"><span className="fi-rank">{String(i+1).padStart(2,"0")}</span><strong>{row?.feature??"Feature pending"}</strong><span className="fi-score">{row?percent(row.share):"Pending"}</span></div>
-            <div className="fi-track" aria-hidden="true">{row&&<div className="fi-bar" style={{"--fi-share":(row.share*100)+"%"} as CSSProperties}/>}</div>
-          </div>)}
+      <div className="fi-context fi-stage" style={at(.6)}><strong>{model??"Model & method pending"}</strong><span className="fi-status">{evidence?"VERIFIED IMPORTANCE":"DRAFT · DATA PENDING"}</span></div>
+      <div className="fi-chart-label fi-stage" style={at(.9)}>{evidence?`Top ${rows.length} features · ${methods[evidence.method]} · share of total importance`:"Global feature ranking · awaiting verified scores"}</div>
+      <div className="fi-main">
+        <ImportanceFlow count={slots.length}/>
+        <div className="fi-chart">
+          <div className="fi-rows" role="list" aria-label={evidence?"Top feature importance shares":"Four empty ranking slots; no results yet"} style={{"--fi-count":slots.length} as CSSProperties}>
+            {slots.map((row,i)=><div role="listitem" key={row?.feature??i} className="fi-row fi-stage" style={at(rowAt(i))} data-pending={!row}>
+              <div className="fi-row-title"><span className="fi-rank">{String(i+1).padStart(2,"0")}</span><strong>{row?.feature??"Feature pending"}</strong><span className="fi-score">{row?percent(row.share):"Pending"}</span></div>
+              <div className="fi-track" aria-hidden="true">{row&&<div className="fi-bar" style={{"--fi-share":(row.share*100)+"%"} as CSSProperties}/>}</div>
+            </div>)}
+          </div>
         </div>
-        <div className="fi-axis fi-stage" style={at(3.35)}>{evidence?<><span>0%</span><span>100% of total</span></>:<span>Ranking and bar lengths will appear after verification.</span>}</div>
       </div>
-      <div className="fi-notes">
-        <div className="fi-note fi-stage" style={at(1.7)}><span className="fi-kicker">WHAT IT SHOWS</span><h3>Global model importance</h3><p>Ranks the features by the selected model's importance method.</p></div>
-        <div className="fi-note fi-stage" style={at(2.6)}><span className="fi-kicker">WHAT IT DOES NOT SHOW</span><h3>Not a causal explanation</h3><p>Importance alone cannot explain a single prediction or prove causality.</p></div>
-        <div className="fi-take fi-stage" style={at(3.7)}>Use the ranking to interpret the model, not to claim why an attack happened.</div>
-      </div>
+      <div className="fi-axis fi-stage" style={at(3.65)}>{evidence?<><span>0%</span><span>100% of total</span></>:<span>Scores and bar lengths pending verification.</span>}</div>
+      <div className="fi-take fi-stage" style={at(4.05)}><strong>Global model importance</strong><span>Not a causal explanation or an explanation of a single prediction.</span></div>
     </div>
   </section>
 }
