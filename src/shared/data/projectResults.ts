@@ -23,6 +23,21 @@ export type FeatureImportanceEvidence = {
   method: ImportanceMethod;
   scores: { feature: string; score: number }[];
 };
+/** Evidence from an independently checked runtime compatibility report, not a load operation. */
+export type IntegrationEvidence = {
+  modelId: ModelId;
+  runId: string;
+  artifactSha256: string;
+  runtimeArtifactSha256: string;
+  trainingContractSha256: string;
+  runtimeContractSha256: string;
+  trainingClassMapSha256: string;
+  runtimeClassMapSha256: string;
+  validationReportSha256: string;
+  featureCount: number;
+  classCount: number;
+  reloadTestPassed: boolean;
+};
 export type ResultsManifest = {
   schemaVersion: 1;
   status: "pending" | "verified";
@@ -38,6 +53,7 @@ export type ResultsManifest = {
   integratedModel: ModelId | null;
   confusionMatrix?: ConfusionEvidence | null;
   featureImportance?: FeatureImportanceEvidence | null;
+  integration?: IntegrationEvidence | null;
 };
 export const projectResults: ResultsManifest = {
   schemaVersion: 1,
@@ -48,6 +64,7 @@ export const projectResults: ResultsManifest = {
   integratedModel: null,
   confusionMatrix: null,
   featureImportance: null,
+  integration: null,
 };
 // Fail closed: partial, unverified, malformed, or incomparable results are never displayed.
 export function verifiedComparison(m: ResultsManifest): Record<ModelId, ModelMetrics> | null {
@@ -114,4 +131,19 @@ export function rankedImportance(e: FeatureImportanceEvidence) {
   const sum=e.scores.reduce((a,s)=>a+s.score,0);
   return e.scores.map((s,index)=>({...s,index,share:s.score/sum}))
     .sort((a,b)=>b.score-a.score||a.index-b.index).slice(0,4);
+}
+
+/** Display reported, reconciled compatibility only; no claim that this frontend executed a model. */
+export function verifiedIntegration(m: ResultsManifest): IntegrationEvidence | null {
+  const c=verifiedComparison(m), e=m.integration, p=m.provenance, d=m.dataset;
+  if(!c || !e || !p || !d || e.modelId!==m.integratedModel ||
+    !plannedModels.some(x=>x.id===e.modelId) || e.runId!==p.runId ||
+    e.featureCount!==d.featureCount || e.classCount!==d.classCount ||
+    e.reloadTestPassed!==true) return null;
+  const hashes=[e.artifactSha256,e.runtimeArtifactSha256,e.trainingContractSha256,e.runtimeContractSha256,e.trainingClassMapSha256,e.runtimeClassMapSha256,e.validationReportSha256];
+  if(!hashes.every(x=>typeof x==="string" && /^[a-f0-9]{64}$/i.test(x)))return null;
+  if(e.artifactSha256.toLowerCase()!==e.runtimeArtifactSha256.toLowerCase() ||
+     e.trainingContractSha256.toLowerCase()!==e.runtimeContractSha256.toLowerCase() ||
+     e.trainingClassMapSha256.toLowerCase()!==e.runtimeClassMapSha256.toLowerCase())return null;
+  return e;
 }

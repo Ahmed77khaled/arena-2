@@ -27,6 +27,7 @@ import { XGBoostSlide } from "./slides/14-xgboost/XGBoostSlide";
 import { ModelComparisonSlide } from "./slides/15-model-comparison/ModelComparisonSlide";
 import { ConfusionMatrixSlide } from "./slides/16-confusion-matrix/ConfusionMatrixSlide";
 import { FeatureImportanceSlide } from "./slides/17-feature-importance/FeatureImportanceSlide";
+import { ModelIntegrationSlide } from "./slides/18-model-integration/ModelIntegrationSlide";
 import { FeatureFlow } from "./shared/visuals/FeatureFlow";
 import { usePlayback } from "./shared/hooks/usePlayback";
 import { openingAdvance, isOpeningTap } from "./shared/hooks/openingGate";
@@ -431,6 +432,11 @@ function Scene() {
         <SlideCanvas active={deck.slide.id === "importance"} className="importance-canvas">
           <FeatureImportanceSlide active={deck.slide.id === "importance"} />
           <DeckBar position={16} navigate={deck.navigate} fullscreen={fullscreen} />
+        </SlideCanvas>
+
+        <SlideCanvas active={deck.slide.id === "integration"} className="integration-canvas">
+          <ModelIntegrationSlide active={deck.slide.id === "integration"} />
+          <DeckBar position={17} navigate={deck.navigate} fullscreen={fullscreen} />
         </SlideCanvas>
 
         {supervision && <SupervisionBridge targets={supervision} />}
