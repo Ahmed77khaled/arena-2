@@ -19,7 +19,7 @@
   .frame .sup-title h2 { font-size: 4.35cqw; margin-top: .75cqw; }
   .frame .sup-pair { left: 9%; right: 9%; top: 28%; height: 58%; gap: 7%; }
   .frame .sup-card-content { width: 92%; height: 94%; }
-  .frame .sup-portrait { width: 76%; height: 67%; }
+  .frame .sup-portrait { width: auto; height: 67%; max-width: 84%; }
   .frame .sup-card h3 { font-size: 2.65cqw; margin: .55cqw 0 .38cqw; }
   .frame .sup-role { font-size: 1.35cqw; letter-spacing: .045em; }
   .frame .sup-connection { left: 46.5%; right: 46.5%; }

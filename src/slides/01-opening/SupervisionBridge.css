@@ -13,12 +13,13 @@
 .sup-card::before { top:.8cqw; left:.8cqw; border-width:1px 0 0 1px; }
 .sup-card::after { bottom:.8cqw; right:.8cqw; border-width:0 1px 1px 0; }
 .sup-card-content { width:88%; height:94%; display:flex; flex-direction:column; align-items:center; justify-content:center; animation:sup-out 800ms ease-in var(--sup-clear) forwards; }
-.sup-portrait { position:relative; overflow:hidden; width:64%; height:67%; color:var(--accent); mask-image:linear-gradient(to top,transparent,#000 12%); animation:sup-photo-in 1550ms ease-out 2200ms both; }
+.sup-portrait { position:relative; overflow:hidden; width:auto; height:67%; aspect-ratio:5/4; max-width:84%; flex-shrink:0; color:var(--accent); mask-image:linear-gradient(to top,transparent,#000 12%); animation:sup-photo-in 1550ms ease-out 2200ms both; }
 .sup-portrait img,.sup-portrait svg { width:100%; height:100%; object-fit:contain; object-position:center bottom; display:block; }
+.sup-portrait img { object-fit:cover; object-position:50% 30%; }
 .sup-light { position:absolute; inset:0; background:linear-gradient(112deg,transparent 24%,#ffffff22 50%,transparent 76%); transform:translateX(-125%); animation:sup-light 1500ms ease-out 2200ms both; mix-blend-mode:screen; }
 .sup-card h3 { color:#edf8ff; font-size:2.05cqw; font-weight:600; text-align:center; margin:.7cqw 0 .45cqw; animation:sup-heading-in 650ms ease-out 3100ms both; }
 .sup-role { color:var(--accent); font:600 .87cqw "Courier New",monospace; text-transform:uppercase; letter-spacing:.12em; text-align:center; animation:sup-heading-in 650ms ease-out 3100ms both; }
-.sup-connection { position:absolute; left:46%; right:46%; top:50%; height:1px; background:linear-gradient(90deg,#d9bb80,#70d9ef); animation:sup-heading-in 600ms ease 3800ms both,sup-out 600ms ease 5000ms forwards; }
+.sup-connection { position:absolute; left:46%; right:46%; top:50%; height:1px; background:linear-gradient(90deg,#d9bb80,#70d9ef); animation:sup-heading-in 600ms ease 3800ms both,sup-out 600ms ease var(--sup-decompose) forwards; }
 .sup-units { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
 .sup-unit { transform-origin:0 0; opacity:0; color:#70d9ef; animation:sup-unit var(--sup-unit-duration) cubic-bezier(.35,.05,.2,1) var(--sup-decompose) both; }
 .sup-unit[data-origin="gold"] { color:#d9bb80; animation-name:sup-unit-gold; }
