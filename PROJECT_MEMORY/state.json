@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_date": "2026-12-09",
+  "checkpoint_date": "2026-12-10",
   "repo": "Ahmed77khaled/arena-2",
   "preview_repo": "Ahmed77khaled/arena-2-preview",
   "refs": {
@@ -26,12 +26,12 @@
   "current_phase": "E",
   "last_task": {
     "id": "SUPERVISION_FIVE_SECOND_QA",
-    "status": "workflow_committed",
+    "status": "passed",
     "run": 48509854931
   },
   "next_candidate": {
-    "id": "SUPERVISION_FIVE_SECOND_QA_RESULT",
-    "status": "pending"
+    "id": "SUPERVISION_FIVE_SECOND_INTEGRATION",
+    "status": "authorized_pending"
   },
   "open_browser_qa": [
     {
@@ -801,7 +801,7 @@
       "scope": "S14 mobile role/footer clearance + local browser visual QA"
     },
     "priority_sprint": {
-      "status": "prompt_prepared_user_handoff_required",
+      "status": "user_confirms_prompt_sent_remote_branch_not_yet_observed",
       "base": "0c5f111633475962c7cb7697ea404980357820e7",
       "branch": "codex/e4-b-centering-qa",
       "prompt": "PROJECT_MEMORY/CODEX_E4_B_FINAL_14_SPRINT.md",
@@ -1674,7 +1674,7 @@
       }
     },
     "final_hold": {
-      "status": "candidate_created",
+      "status": "qa_passed",
       "base": "0c5f111633475962c7cb7697ea404980357820e7",
       "branch": "chatgpt/supervision-five-second-hold",
       "real_timing_ms": {
@@ -1698,9 +1698,37 @@
         "branch": "qa/supervision-five-second-hold",
         "sha": "661a7c6ad050ae6e3ba3f15313e91f246d06dc85",
         "run": 48509854931,
-        "status": "in_progress",
+        "status": "completed",
         "expected_static": 79,
-        "expected_profiles": 6
+        "expected_profiles": 6,
+        "conclusion": "success",
+        "job": 149025051710,
+        "static": {
+          "passed": 79,
+          "total": 79,
+          "failed": 0
+        },
+        "browser": {
+          "passed": 6,
+          "total": 6,
+          "errors": 0,
+          "hold_ms": [
+            5071.7,
+            5082.9
+          ],
+          "release_ms": [
+            9108.5,
+            9126.1
+          ],
+          "reduced_hold_ms": [
+            5007.5,
+            5009.9
+          ]
+        },
+        "artifact": 16385209344,
+        "artifact_bytes": 4922888,
+        "artifact_sha256": "fc50a45c90eaad65dd9b34fb30d5522328ba2f6e3cd6303991c2eb090bb5f756",
+        "evidence": "actual_hash_crc_candidate_marker_and_18_screenshots_reviewed"
       }
     }
   }
