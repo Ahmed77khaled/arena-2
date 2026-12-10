@@ -18,9 +18,9 @@ grep -Eq '^a5c4eedd07d4d7d13ca131a1a96b7aa10fa4871ccd4bbd01470ae5447f33f0e3  dis
 required=(qa/test08.cjs qa/test09.cjs qa/testTouch.cjs qa/testStructure.cjs qa/testOpeningGate.cjs qa/testModelLayout.cjs qa/test-supervision.cjs)
 expanded=(qa/test-display-mode.cjs qa/test-motion-timing.cjs qa/test-team-display.cjs)
 node --test --test-reporter tap "${required[@]}" 2>&1 | tee "$output/required.log"
-grep -Fxq '# pass 81' "$output/required.log"
+grep -Fxq '# pass 83' "$output/required.log"
 node --test --test-reporter tap "${required[@]}" "${expanded[@]}" 2>&1 | tee "$output/expanded.log"
-grep -Fxq '# pass 90' "$output/expanded.log"
+grep -Fxq '# pass 92' "$output/expanded.log"
 
 for number in 04 05 06 07; do
   set +e

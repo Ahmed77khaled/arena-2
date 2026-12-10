@@ -574,7 +574,9 @@ async function recordBridge(page, profile, tag) {
         frames: run.blankFrames, earliest: run.firstBlankFrame, latest: run.lastBlankFrame, firstReadable: run.firstReadable,
       }));
   }
+  assert.equal(run.blankFrames, 0, "no visible missing portrait samples on entry or replay");
   const reduced = profile.motion === "reduce";
+  if (reduced && tag === "replay") assert.ok(run.firstReadable <= 35, "reduced replay portrait readiness <=35ms: " + run.firstReadable);
   assert.ok(holdMs >= approval.holdMin && holdMs <= approval.holdMax, "supervision readable hold near five seconds: " + holdMs);
   assert.ok(run.team >= 0 && run.team <= run.removed + 30, "team handoff precedes overlay removal");
   if (reduced) {
@@ -804,7 +806,7 @@ const report = {
     "Screenshots use the real browser clock. Mid captures show timed samples; the report records bounds around screenshot acquisition.",
     "Signed clearance values are in CSS pixels. Text rectangles, media geometry and CSS clipping require visual review of reported findings; decorative SVG and container-only box geometry are diagnostic.",
     "Earliest supervision images are diagnostic snapshots bracketed with state samples. rAF observes readiness before paint; screenshots do not prove an exact first-paint timestamp.",
-    "Readable supervision images require two successful DOM portrait decodes, visible readiness in the samples before and after the PNG, and two intervening animation frames. Entry allows zero visible missing-image samples; replay permits one only if both portraits become readable within 35 ms.",
+    "Readable supervision images require two successful DOM portrait decodes, visible readiness in the samples before and after the PNG, and two intervening animation frames. Entry and replay require zero visible missing-image samples; reduced-motion replay also retains the 35 ms readiness gate.",
     "Reduced motion profiles show static final states. They have no animated intermediate frame.",
   ],
   profiles: [],
