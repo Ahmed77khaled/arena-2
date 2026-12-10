@@ -14,7 +14,7 @@ const icons: ReactNode[] = [
     <path d="M15.4 15.4 20.5 20.5" />
     <path d="M7.3 11.6 9.2 8.6l1.9 4 2.1-4.6 1.7 3.6" />
   </>,
-  // 02 Extract — funnel
+  // 02 Prepare — funnel
   <path d="M4 5h16l-6 7v6.5l-4-2.2V12z" />,
   // 03 Train — decision tree
   <>
@@ -38,9 +38,9 @@ const icons: ReactNode[] = [
 
 const stages = [
   { n: "01", title: "Analyze", desc: "Study real-world traffic records (CIC-IDS2017)." },
-  { n: "02", title: "Extract", desc: "Use 84 measurements to describe each flow." },
+  { n: "02", title: "Prepare", desc: "Use 84 measurements to describe each flow." },
   { n: "03", title: "Train", desc: "Compare three machine learning models." },
-  { n: "04", title: "Detect", desc: "Identify normal traffic or one of 26 attack types." },
+  { n: "04", title: "Detect", desc: "27 classes: BENIGN and 26 attack-related classes." },
   { n: "05", title: "Deliver", desc: "Show predictions in an easy-to-use dashboard." },
 ];
 
@@ -90,7 +90,7 @@ export function ObjectivesSlide() {
         ))}
       </ol>
       <div className="obj-takeaway reveal" style={at(3.8)}>
-        <strong>From raw network data to a clear security decision.</strong>
+        <strong>From network flow records to a predicted class.</strong>
       </div>
     </section>
   );

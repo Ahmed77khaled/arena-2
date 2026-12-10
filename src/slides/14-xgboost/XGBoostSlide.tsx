@@ -3,6 +3,7 @@ import { CORRECTIONS, SCORE_STEPS, EXAMPLE_CLASS, signedScore } from "./boostDem
 
 const at = (seconds: number) => ({ "--xgb-at": `${seconds}s` }) as CSSProperties;
 const STAGE_TIMES = [2.5, 4.05, 5.6] as const;
+const PREDICTION_AT = 6.55;
 const SCORE_TIMES = [7.0, 8.15, 9.25, 10.35] as const;
 // A single inference clock drives tree illumination, connection and score travel.
 const CONTRIBUTION_TIMES = [7.45, 8.55, 9.65] as const;
@@ -41,7 +42,7 @@ function GradientBridge({ x, index }: { x:number; index:number }) {
 export function XGBoostSlide({ active }: { active: boolean }) {
   return (
     <section className="xgb-slide" aria-labelledby="xgb-heading" aria-describedby="xgb-description" data-playing={active}>
-      <p id="xgb-description" className="xgb-sr-only">From Error to Detection. During training each new tree fits loss gradients to improve the ensemble. After training, a new network flow is evaluated using fixed tree scores. Each already-trained tree lights up as its contribution is added to the illustrative Portscan raw score: minus 1.0, minus 0.2, plus 0.4, plus 1.0. This example is not probabilities or actual X-IDS results; contributions need not always be positive. The toy final class scores are Benign minus 1 and Portscan plus 1. XGBoost is the deployed classifier; probabilities can support confidence estimates.</p>
+      <p id="xgb-description" className="xgb-sr-only">From Error to Detection. During training each new tree fits loss gradients to improve the ensemble. After training, a new network flow is evaluated using fixed tree scores. Each already-trained tree lights up as its contribution is added to the illustrative Portscan raw score: minus 1.0, minus 0.2, plus 0.4, plus 1.0. This example is not probabilities or actual X-IDS results; contributions need not always be positive. The toy final class scores are Benign minus 1 and Portscan plus 1. XGBoost is the integrated classifier. The CSV application uses model probabilities to report confidence.</p>
       <div className="deck-title reveal" style={{ "--at": "0.15s" } as CSSProperties}>
         <div className="eyebrow"><em /> GRADIENT BOOSTING</div>
         <h2 id="xgb-heading">XGBoost</h2>
@@ -49,9 +50,13 @@ export function XGBoostSlide({ active }: { active: boolean }) {
       </div>
       <div className="slide-figure reveal" style={{ "--at": "0.3s" } as CSSProperties}><span>FIG. 14</span></div>
       <div className="xgb-training xgb-stage" style={at(.65)}>
-        <strong>TRAINING</strong><span className="xgb-story-caption"><span className="xgb-caption-first">Learn from Errors</span><span className="xgb-caption-second">Improve Step by Step</span><span className="xgb-caption-third">Detect the Attack</span></span>
+        <strong className="xgb-phase-title" aria-hidden="true" style={at(PREDICTION_AT)}>
+          <span className="xgb-phase-training">TRAINING</span>
+          <span className="xgb-phase-prediction">PREDICTION</span>
+        </strong>
+        <span className="xgb-story-caption"><span className="xgb-caption-first">Learn from Errors</span><span className="xgb-caption-second">Improve Step by Step</span><span className="xgb-caption-third">Detect the Attack</span></span>
       </div>
-      <svg className="xgb-training-viz" viewBox="0 0 1296 286" role="img" aria-label="Three trained trees are reused for prediction. Each tree illuminates and sends its contribution to the centered score rail.">
+      <svg className="xgb-training-viz" viewBox="0 0 1296 286" role="img" aria-label="Three trained trees are reused for prediction. Each tree illuminates and sends its contribution to the shared score rail.">
         <g className="xgb-baseline xgb-stage" style={at(1.05)}>
           {[0,1,2,3,4,5,6,7].map(i=><g className={[2,4,7].includes(i)?"xgb-error":"xgb-correct"} key={i} transform={`translate(${74+i%4*35} ${44+Math.floor(i/4)*34})`}><circle r="11"/><path d={[2,4,7].includes(i)?"M-4 -4L4 4M4 -4L-4 4":"M-5 0L-1 4L6 -4"}/></g>)}
           <text x="126" y="114" textAnchor="middle">Initial Errors</text>
@@ -60,7 +65,7 @@ export function XGBoostSlide({ active }: { active: boolean }) {
         <TrainingTree index={0} x={TREE_X[0]}/><GradientBridge index={0} x={499}/>
         <TrainingTree index={1} x={TREE_X[1]}/><GradientBridge index={1} x={797}/>
         <TrainingTree index={2} x={TREE_X[2]}/>
-        <g className="xgb-flow-label xgb-stage" style={at(6.55)}>
+        <g className="xgb-flow-label xgb-stage" style={at(PREDICTION_AT)}>
           <text x="65" y="186" className="xgb-phase-label">PREDICTION</text>
           <path className="xgb-input-wave" d="M65 209H84L91 196L100 220L110 201L118 209H144"/>
           <text x="65" y="241" className="xgb-live-label">New Flow</text>
@@ -88,7 +93,7 @@ export function XGBoostSlide({ active }: { active: boolean }) {
         <div className="xgb-comparison xgb-stage" style={at(11.25)}><h3>Limitations</h3><p>Harder to interpret</p></div>
       </div>
       <div className="xgb-disclaimer xgb-stage" style={at(7.0)}>Illustrative scores only · not real results or probabilities.</div>
-      <div className="xgb-role xgb-stage" style={at(11.8)}><strong>X-IDS Deployed Model</strong></div>
+      <div className="xgb-role xgb-stage" style={at(11.8)}><strong>X-IDS Integrated Model</strong></div>
     </section>
   );
 }
