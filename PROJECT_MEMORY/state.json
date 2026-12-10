@@ -59,9 +59,11 @@
   },
   "next_candidate": {
     "id": "S22_INTEGRATION",
-    "status": "authorized",
-    "base": "8b992360149475192e0236903d49b7546b7bba4b",
-    "then": "integrate, strict QA, isolated publication and live review before S23"
+    "status": "publication_ci_in_progress",
+    "source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
+    "hosting_sha": "dea0eb79b443fa8935b685cc5a4d563370ec17f0",
+    "run": 48669015995,
+    "then": "inspect actual CI, deployment and live verification before S23 discussion"
   },
   "open_browser_qa": [
     {
@@ -1943,10 +1945,10 @@
     "status": "live_verified_s19_user_accepted_s18_refinement_deferred",
     "last_slide": 19,
     "user_accepted": "S15–S17 provisional design; S19 current visual design accepted; S18 refinement deferred",
-    "next_source": "977a702dea222f2b221b103e75ff5e26de3fb15e",
-    "next_hosting_sha": "2668d1f41338cff8985dbb532cc90f00182d2e2d",
-    "next_run": 48646679778,
-    "next_status": "completed_success",
+    "next_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
+    "next_hosting_sha": "dea0eb79b443fa8935b685cc5a4d563370ec17f0",
+    "next_run": 48669015995,
+    "next_status": "s22_integration_publication_in_progress",
     "release": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/tag/evidence-s19-api-977a702dea22-48646679778-1",
     "qa_sha256": "5061d1f925e37cbc516aa3ab80fbcb8c694e01357875620891940c45b44f096e",
     "live_sha256": "3f727149158298e9c670c84ccb1b6f7393038d9383c98ac27abb377ad43c854d"
@@ -2302,7 +2304,7 @@
     "review": "later separately approved checkpoint"
   },
   "s22_planning": {
-    "status": "user_accepted_integration_authorized",
+    "status": "integrated_source_pushed_publication_ci_in_progress",
     "brief": "PROJECT_MEMORY/S22_SCENARIOS.md",
     "recommended": "B+C evidence boundary with visual mini-examples",
     "implementation_authorized": true,
@@ -2324,7 +2326,10 @@
       "physical_projector": "pending"
     },
     "user_review": "accepted as sufficient; no redesign requested",
-    "integration_authorized": true
+    "integration_authorized": true,
+    "integrated_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
+    "hosting_sha": "dea0eb79b443fa8935b685cc5a4d563370ec17f0",
+    "publication_run": 48669015995
   },
   "s22_review": {
     "status": "exact_candidate_verified_pending_coordinator_review",
