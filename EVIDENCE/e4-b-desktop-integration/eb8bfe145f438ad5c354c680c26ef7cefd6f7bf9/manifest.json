@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "task": "e4-b-desktop-integration",
+  "source": {
+    "sha": "eb8bfe145f438ad5c354c680c26ef7cefd6f7bf9",
+    "branch": "codex/e4-b-desktop-integration",
+    "canonicalParent": "32835e658f0403e8d0324644edefae17fd802f68",
+    "e4bCherryPick": "d07735f7036152d0dd7c9596465f64044954e8e8",
+    "commonBase": "0c5f111633475962c7cb7697ea404980357820e7",
+    "branchUrl": "https://github.com/Ahmed77khaled/arena-2/tree/codex/e4-b-desktop-integration",
+    "commitUrl": "https://github.com/Ahmed77khaled/arena-2/commit/eb8bfe145f438ad5c354c680c26ef7cefd6f7bf9"
+  },
+  "evidence": {
+    "branch": "codex/qa-evidence",
+    "contentCommit": "1f098a6e2bc230d3edf7c81c5fa5d93cd28e1eaf",
+    "contentCommitUrl": "https://github.com/Ahmed77khaled/arena-2/commit/1f098a6e2bc230d3edf7c81c5fa5d93cd28e1eaf",
+    "report": "REPORT.md",
+    "reportSha256": "30123effbc78512a83a662e004f06af3e82c133bbea2474c7e6b977e6b06eeb6",
+    "summary": "summary.json",
+    "summarySha256": "2914a539a210e0e396fa9243b56dbf2eeec2620aa3babd619b1d949ed63f79db",
+    "storyboard": "PROPOSED-S15-S24.md"
+  },
+  "actions": {
+    "qaCommit": "30d8b6009be58e776cbea9f6ebdb7a64f63e0b22",
+    "qaBranch": "codex/e4-b-desktop-qa",
+    "runId": 48527332598,
+    "runUrl": "https://github.com/Ahmed77khaled/arena-2/actions/runs/48527332598",
+    "artifactId": 16396477688,
+    "artifactName": "desktop-integration-eb8bfe145f43",
+    "artifactUrl": "https://github.com/Ahmed77khaled/arena-2/actions/runs/48527332598/artifacts/16396477688",
+    "downloadApi": "https://api.github.com/repos/Ahmed77khaled/arena-2/actions/artifacts/16396477688/zip",
+    "expiresUtc": "2027-01-09T10:47:00Z",
+    "retentionDays": 30,
+    "bytes": 161214068,
+    "sha256": "c24443d68ed0d23889c61d2f7fbc2aee483c021b765184691f52b0c1336adf4d",
+    "entries": 392,
+    "checksumInventoryEntries": 391,
+    "numberedFinalPngs": 140,
+    "inventory": "actions-inventory.sha256",
+    "candidateMarker": "candidate-sha.txt",
+    "authenticatedDownloadVerified": true
+  },
+  "durable": {
+    "releaseTag": "evidence-e4-b-desktop-integration-eb8bfe145f43",
+    "releaseUrl": "https://github.com/Ahmed77khaled/arena-2/releases/tag/evidence-e4-b-desktop-integration-eb8bfe145f43",
+    "prerelease": true,
+    "latest": false,
+    "actionsArchive": {
+      "name": "desktop-integration-actions.zip",
+      "bytes": 161214068,
+      "sha256": "c24443d68ed0d23889c61d2f7fbc2aee483c021b765184691f52b0c1336adf4d",
+      "url": "https://github.com/Ahmed77khaled/arena-2/releases/download/evidence-e4-b-desktop-integration-eb8bfe145f43/desktop-integration-actions.zip"
+    },
+    "localArchive": {
+      "name": "desktop-integration-windows.zip",
+      "bytes": 180260952,
+      "sha256": "69be840626711ad65961d61723d646e857de1bb5b434506f09f426f57174c6c3",
+      "url": "https://github.com/Ahmed77khaled/arena-2/releases/download/evidence-e4-b-desktop-integration-eb8bfe145f43/desktop-integration-windows.zip"
+    },
+    "historicalE4bArchive": {
+      "name": "e4-b-centering-evidence-public.zip",
+      "bytes": 49850713,
+      "sha256": "c8afbbe4e15c0ca415be622c3e54ca2b985d939f37cf97bc3e95c906445e74e3",
+      "url": "https://github.com/Ahmed77khaled/arena-2/releases/download/evidence-e4-b-desktop-integration-eb8bfe145f43/e4-b-centering-evidence-public.zip"
+    }
+  },
+  "outcome": {
+    "localDesktopProfilesPassed": 9,
+    "localDesktopProfilesFailed": 1,
+    "ciDesktopProfilesPassed": 10,
+    "ciDesktopProfilesFailed": 0,
+    "localNumberedSlidesPassed": 140,
+    "ciNumberedSlidesPassed": 140,
+    "historicalPuppeteerBlockedPerEnvironment": 4,
+    "deferredMobile": true,
+    "physicalHardwareTested": false
+  }
+}
