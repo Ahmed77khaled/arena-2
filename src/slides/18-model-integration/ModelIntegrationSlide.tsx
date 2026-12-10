@@ -4,9 +4,9 @@ import { projectResults, verifiedIntegration } from "../../shared/data/projectRe
 const at = (seconds: number) => ({ "--mi-at": `${seconds}s` }) as CSSProperties;
 
 const parts = [
-  { label: "Trained Model", description: "Keeps the patterns learned in training", reveal: 2.95 },
-  { label: "Input Rules", description: "Prepare new inputs the same way", reveal: 3.65 },
-  { label: "Class Mapping", description: "Gives the model’s output a readable label", reveal: 4.35 },
+  { label: "Trained Model", description: "Keeps the patterns learned in training", reveal: 6.02 },
+  { label: "Input Rules", description: "Prepare new inputs the same way", reveal: 6.72 },
+  { label: "Class Mapping", description: "Gives the model’s output a readable label", reveal: 7.42 },
 ];
 
 function TrainingFlow() {
@@ -79,22 +79,22 @@ export function ModelIntegrationSlide({ active }: { active: boolean }) {
             <small className="mi-schematic-note">These parts may be stored together or separately.</small>
           </div>
 
-          <div className="mi-link mi-stage" style={at(4.72)} aria-hidden="true">
+          <div className="mi-link mi-stage" style={at(7.85)} aria-hidden="true">
             <span>Load</span><span className="mi-rail" /><span className="mi-packet" />
           </div>
 
-          <div className="mi-domain mi-runtime mi-stage" style={at(4.9)}>
+          <div className="mi-domain mi-runtime mi-stage" style={at(8.03)}>
             <span className="mi-kicker">Application</span>
             <h3>Reuse for new traffic</h3>
             <ol className="mi-inference" aria-label="How a new prediction is made">
-              <li className="mi-stage" style={at(5.2)}>New traffic</li>
-              <li className="mi-stage" style={at(5.7)}>Saved model</li>
-              <li className="mi-stage" style={at(6.2)}>Prediction</li>
+              <li className="mi-stage" style={at(8.33)}>New traffic</li>
+              <li className="mi-stage" style={at(8.83)}>Saved model</li>
+              <li className="mi-stage" style={at(9.33)}>Prediction</li>
             </ol>
           </div>
         </div>
 
-        <div className="mi-take mi-stage" style={at(6.72)}>
+        <div className="mi-take mi-stage" style={at(9.85)}>
           <strong>Train once. Reuse for new predictions.</strong>
           <span>Next, how the application serves predictions.</span>
         </div>

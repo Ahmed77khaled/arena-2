@@ -63,6 +63,8 @@
   display:grid;
   place-items:center;
   transform-origin:center top;
+  transform:perspective(65cqw) rotateX(0deg);
+  backface-visibility:hidden;
   border:1px solid #82d8e5;
   border-radius:.28cqw;
   background:repeating-linear-gradient(135deg,#164053 0 10px,#14394c 10px 20px);
@@ -91,12 +93,13 @@
 
 .mi-stage { opacity:0; }
 .slide[data-active="true"] .mi-stage { animation:mi-reveal .36s ease-out var(--mi-at,0s) both; }
-.slide[data-active="true"] .mi-lid { animation:mi-open .64s cubic-bezier(.2,.7,.25,1) 2.16s both; }
+/* Logical clock runs at 1.5x: 1s closed hold after full package reveal, 1.5s real hinge travel. */
+.slide[data-active="true"] .mi-lid { animation:mi-open 2.25s cubic-bezier(.42,0,.58,1) 3.56s both; }
 .slide[data-active="true"] .mi-packet { animation:mi-transfer .51s ease-out calc(var(--mi-at) + .11s) both; }
 @keyframes mi-reveal { from {opacity:0} to {opacity:1} }
 @keyframes mi-open {
-  from { transform:none; }
-  to { transform:translateY(-.36cqw) skewX(-8deg) scaleY(.055); }
+  from { transform:perspective(65cqw) rotateX(0deg); }
+  to { transform:perspective(65cqw) rotateX(-88deg); }
 }
 @keyframes mi-transfer {
   0% { left:0; opacity:0; }
@@ -108,6 +111,6 @@
   .slide.integration-canvas { transition:none !important; }
   .slide[data-active="true"] .mi-stage,
   .slide[data-active="true"] .mi-slide .reveal { animation:none !important; opacity:1 !important; transform:none !important; }
-  .slide[data-active="true"] .mi-lid { animation:none !important; transform:translateY(-.36cqw) skewX(-8deg) scaleY(.055); }
+  .slide[data-active="true"] .mi-lid { animation:none !important; transform:perspective(65cqw) rotateX(-88deg); }
   .slide[data-active="true"] .mi-packet{animation:none!important;opacity:0!important}
 }
