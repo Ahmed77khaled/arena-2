@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_date": "2026-12-10",
+  "checkpoint_date": "2026-12-11",
   "repo": "Ahmed77khaled/arena-2",
   "preview_repo": "Ahmed77khaled/arena-2-preview",
   "refs": {
@@ -59,9 +59,10 @@
   },
   "next_candidate": {
     "id": "S22_LIMITATIONS",
-    "status": "codex_handoff_ready",
+    "status": "verified_isolated_candidate_ready_for_review",
     "base": "977a702dea222f2b221b103e75ff5e26de3fb15e",
-    "then": "user forwards scoped task; verify candidate and browser evidence before isolated review"
+    "source": "8b992360149475192e0236903d49b7546b7bba4b",
+    "then": "coordinator and user review the isolated S22 candidate and evidence before any separately approved next step"
   },
   "open_browser_qa": [
     {
@@ -2302,7 +2303,7 @@
     "review": "later separately approved checkpoint"
   },
   "s22_planning": {
-    "status": "concept_approved_codex_handoff_ready",
+    "status": "isolated_candidate_verified_awaiting_review",
     "brief": "PROJECT_MEMORY/S22_SCENARIOS.md",
     "recommended": "B+C evidence boundary with visual mini-examples",
     "implementation_authorized": true,
@@ -2310,6 +2311,81 @@
     "preview_strategy": "standalone review entry, true 22/24, no changes to current deck or hosting",
     "concept": "B+C",
     "handoff": "PROJECT_MEMORY/S22_CODEX_IMPLEMENTATION.md",
-    "execution": "not_started_by_coordinator"
+    "execution": "codex_implemented_and_verified"
+  },
+  "s22_review": {
+    "status": "exact_candidate_verified_pending_coordinator_review",
+    "concept": "B+C",
+    "base": "977a702dea222f2b221b103e75ff5e26de3fb15e",
+    "source": "8b992360149475192e0236903d49b7546b7bba4b",
+    "source_branch": "codex/s22-limitations-review",
+    "added_files": [
+      "qa/test22.cjs",
+      "s22-review.html",
+      "src/s22-review.tsx",
+      "src/slides/22-limitations/LimitationsSlide.tsx",
+      "src/slides/22-limitations/styles.css",
+      "vite.s22.config.ts"
+    ],
+    "qa_branch": "codex/s22-limitations-qa",
+    "qa_sha": "d5450a35c0f20a94741882aae8fcbc8689cb7db5",
+    "qa_run": 48661929076,
+    "qa_conclusion": "success",
+    "static": {
+      "required": "104/104",
+      "expanded": "113/113",
+      "s22": "3/3"
+    },
+    "chromium": {
+      "s22": "4/4",
+      "s15_s17": "4/4",
+      "s18": "4/4",
+      "s19": "4/4"
+    },
+    "footer_clearance_css_px": {
+      "projector-normal": 29.375,
+      "cinematic-normal": 26.015625,
+      "projector-reduced": 29.375,
+      "cinematic-reduced": 26.015625
+    },
+    "normal_takeaway_entry_replay_ms_at_90_percent": [
+      5460.399999999994,
+      5506.799999999988
+    ],
+    "artifacts": [
+      {
+        "name": "s22-existing-deck-regression",
+        "artifact_id": 16463531523,
+        "bytes": 22841351,
+        "sha256": "74b1ede32a6701605c2faf401dafa880f7a5b2214a1e6cdd96da2ccee6e7a99e",
+        "entries": 84,
+        "expires_utc": "2027-01-09T22:29:00Z",
+        "download_url": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/download/evidence-s22-limitations-8b9923601494-48661929076-1/s22-existing-deck-regression.zip"
+      },
+      {
+        "name": "s22-local-review-build",
+        "artifact_id": 16464375685,
+        "bytes": 73768,
+        "sha256": "b01af63a919792217f947a682a75cb2643c55a18ee5a3656dc57e2caeaafbf45",
+        "entries": 5,
+        "expires_utc": "2027-01-09T22:25:10Z",
+        "download_url": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/download/evidence-s22-limitations-8b9923601494-48661929076-1/s22-local-review-build.zip"
+      },
+      {
+        "name": "s22-review-evidence",
+        "artifact_id": 16464595334,
+        "bytes": 16606275,
+        "sha256": "f19037df6b4437e413de859869d3fd197a4c05d3c9e6275871faa83c9a295794",
+        "entries": 50,
+        "expires_utc": "2027-01-09T22:25:09Z",
+        "download_url": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/download/evidence-s22-limitations-8b9923601494-48661929076-1/s22-review-evidence.zip"
+      }
+    ],
+    "evidence_release": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/tag/evidence-s22-limitations-8b9923601494-48661929076-1",
+    "portable_review": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/download/evidence-s22-limitations-8b9923601494-48661929076-1/s22-local-review-build.zip",
+    "notion_tracker_synced": true,
+    "scientific_evidence": "rebuilt pending",
+    "deployment": "outside_authorized_scope",
+    "report": "PROJECT_MEMORY/S22_IMPLEMENTATION_REPORT.md"
   }
 }

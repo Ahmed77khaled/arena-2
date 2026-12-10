@@ -923,3 +923,10 @@ No deployment or merge. No S01–18 or S20 changes.
 ## S22 exact source and QA refs pushed
 
 2026-12-11 — Remote readback verified codex/s22-limitations-review at 8b992360149475192e0236903d49b7546b7bba4b and codex/s22-limitations-qa at d5450a35c0f20a94741882aae8fcbc8689cb7db5. [Independent no-deployment CI run 48661929076](https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48661929076) tests both the standalone S22 and the 19-slide application. The exact source built using the default application config as well. Full-size local frames were inspected through the natural entry and settled states. S18 and S19 original browser suites passed 4/4 locally on the byte-identical original app build. The Windows S15–17 suite repeated the known S17 four-row overflow finding on its same four profiles, with zero browser errors. Ubuntu regression and downloadable offline review package verification are in progress.
+
+
+## S22 B+C implemented and verified in isolated review
+
+2026-12-11 — Exact candidate `8b992360149475192e0236903d49b7546b7bba4b` on `codex/s22-limitations-review`, six added S22 reviewer, slide and test files from `977a702dea222f2b221b103e75ff5e26de3fb15e`. Builds passed, 104/104 required, 113/113 expanded, 3/3 new S22 tests, and 4/4 each for S22, S15–17, S18 and S19 in independent Chromium with zero errors. S22 is 22 / 24, with six natural beats, all-visible reduced first frame, replay and fullscreen. Minimum footer clearance 26.01562 CSS px. Existing live S19 preserved. Rebuilt evidence and coordinator review pending. [Report](S22_IMPLEMENTATION_REPORT.md) · [CI](https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48661929076) · [Download review and evidence](https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/tag/evidence-s22-limitations-8b9923601494-48661929076-1)
+
+All three Actions archives and the public review ZIP were verified. Notion synced. No production, hosting or previous slide changes, deployment, merge or S23 work.
