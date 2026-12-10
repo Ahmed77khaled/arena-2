@@ -1,0 +1,15 @@
+{
+  "sourceSha": "006bf3525469d1ae1df2e28fe721236cf732aa14",
+  "baseSha": "97a88e203ad8576de77821bea73d63ea54263257",
+  "qaWorkflowSha": "74cc06c1878587677729a28b49739916c7a6ee65",
+  "runUrl": "https://github.com/Ahmed77khaled/arena-2/actions/runs/48622789892",
+  "artifact": {
+    "id": 16444291194,
+    "bytes": 8820995,
+    "sha256": "f00164f02d092d73901f20ff8ccd658500a340932a370dd2d54ebd88b3058da2",
+    "expiresUtc": "2027-01-09T19:01:41Z"
+  },
+  "releaseTag": "evidence-s18-story-clarity-006bf3525469-48622789892-1",
+  "releaseUrl": "https://github.com/Ahmed77khaled/arena-2/releases/tag/evidence-s18-story-clarity-006bf3525469-48622789892-1",
+  "qaOnlyWorkflow": true
+}
