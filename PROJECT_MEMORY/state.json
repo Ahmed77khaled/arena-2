@@ -18,19 +18,20 @@
     },
     "preview": {
       "branch": "main",
-      "sha": "e2ca65a3f92df1efb31afebead84df29050c5107"
+      "sha": "75c988602a28c54f359c961bd1cb6b30bf26891f"
     }
   },
   "planned_slides": 24,
   "implemented_slides": 14,
   "current_phase": "E",
   "last_task": {
-    "id": "SUPERVISION_INTEGRATION",
-    "status": "verified"
+    "id": "SUPERVISION_PREVIEW_PUBLICATION",
+    "status": "workflow_committed",
+    "run": 48443180071
   },
   "next_candidate": {
-    "id": "SUPERVISION_PREVIEW_PUBLICATION",
-    "status": "authorized"
+    "id": "SUPERVISION_PUBLICATION_RESULT",
+    "status": "pending"
   },
   "open_browser_qa": [
     {
@@ -1512,6 +1513,18 @@
       "to": "4d14e81f7d66e78fb5907c97315aec030e1a3609",
       "method": "guarded_nonforce_fast_forward",
       "files": 6
+    },
+    "publication": {
+      "status": "workflow_committed",
+      "source": "4d14e81f7d66e78fb5907c97315aec030e1a3609",
+      "preview_sha": "75c988602a28c54f359c961bd1cb6b30bf26891f",
+      "workflow_blob": "1b77aa076704b0851fd793978d42071ea3613f83",
+      "baseline_artifact": 16345655266,
+      "run": 48443180071,
+      "run_status": "in_progress",
+      "expected_static": 77,
+      "expected_frozen": 21,
+      "built_portrait_hash_gate": true
     }
   }
 }
