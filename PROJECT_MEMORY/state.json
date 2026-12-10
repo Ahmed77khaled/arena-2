@@ -26,7 +26,7 @@
   "current_phase": "E",
   "last_task": {
     "id": "SUPERVISION_CORRECTED_INDEPENDENT_QA",
-    "status": "workflow_committed",
+    "status": "browser_running_baseline_verified",
     "run": 48442398444
   },
   "next_candidate": {
@@ -1416,7 +1416,12 @@
         "run": 48442398444,
         "status": "in_progress",
         "expected_static": 77,
-        "expected_profiles": 6
+        "expected_profiles": 6,
+        "job": 148797228410,
+        "asset_verification": "success",
+        "build_static_gate": "success",
+        "browser_install": "success",
+        "browser": "in_progress"
       }
     },
     "codex": {
@@ -1470,6 +1475,20 @@
         "behind": 0,
         "files": 6
       }
+    },
+    "publication_preflight": {
+      "status": "baseline_verified_no_publication",
+      "artifact": 16345655266,
+      "sha256": "9fdb2f90cdf252203011599ccdd61fb3927905e1345dc8a1c7ee1f9e458da13e",
+      "bytes": 773967,
+      "expires_at": "2026-12-10T22:58:39Z",
+      "zip_crc": "clean",
+      "prior_root": "ac9f2acea188ac991251b8ed01e471d000960cbd",
+      "files": 31,
+      "frozen": 21,
+      "preview_sha": "e2ca65a3f92df1efb31afebead84df29050c5107",
+      "expected_static": 77,
+      "local_verification": true
     }
   }
 }
