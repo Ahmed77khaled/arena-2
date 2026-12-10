@@ -22,6 +22,15 @@ test "$(stat -c%s "$ci_name")" = "$ci_size"
 printf '%s  %s\n' "$ci_digest" "$ci_name" | sha256sum -c
 test "$(unzip -p "$ci_name" candidate-sha.txt)" = "$candidate"
 
+if [[ ${1:-} == ci ]]; then
+  gh release upload "$tag" --repo "$repo" "$ci_name"
+  gh api "repos/$repo/releases/$release/assets?per_page=100" |
+    jq -e --arg name "$ci_name" --arg digest "sha256:$ci_digest" --argjson size "$ci_size" \
+      'any(.[]; .name == $name and .state == "uploaded" and .size == $size and .digest == $digest)' >/dev/null
+  printf 'Verified and attached the exact Actions archive.\n'
+  exit 0
+fi
+
 gh api "repos/$repo/releases/$release/assets?per_page=100" > assets.json
 jq -rc '.[]' ../chunks.json | while IFS= read -r pack; do
   name=$(jq -r .archive <<< "$pack")
@@ -42,7 +51,7 @@ jq -rc '.[]' ../chunks.json | while IFS= read -r pack; do
   printf '%s  %s\n' "$digest" "$name" | sha256sum -c
 done
 
-gh release upload "$tag" --repo "$repo" "$ci_name" desktop-integration-windows.zip e4-b-centering-evidence-public.zip
+gh release upload "$tag" --repo "$repo" desktop-integration-windows.zip e4-b-centering-evidence-public.zip
 gh api "repos/$repo/releases/$release/assets?per_page=100" > uploaded.json
 for name in "$ci_name" desktop-integration-windows.zip e4-b-centering-evidence-public.zip; do
   digest=$(sha256sum "$name" | cut -d' ' -f1)
