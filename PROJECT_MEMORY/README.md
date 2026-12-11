@@ -1,5 +1,9 @@
 # X-IDS | Project Memory — START HERE
 
+## 2026-12-12 — S16 scientific audit complete; master v1.3
+
+Read exact S16 TSX/CSS, manifest, tests and S17 successor on d974ced4. D-52 remains pending. Saved V4 matrix recomputed: 27×27, 419996 total, 419629 correct, 367 errors; accuracy 99.9126%, macro F1 88.6905%; all 27 class reports matched. Largest errors 142/100 reciprocal Portscan/Infiltration-Portscan, 36 XSS-Attempted→Brute Force-Attempted; two zero-recall supported labels (1 and 7). Historical study evidence only. Current matrix gate checks shape/split/total/accuracy, not macro metrics or independent class-map/run binding. Projector labels/count scale need attention before populated display. Recommend A retain layout with guided read, class key/legend and rare-class support; approval pending. Exact prior CI 48882600481 logs confirm 4 S16 static tests in 120/120 and 132/132; browser scope S15 only. Prior S16 repair component/CSS identical, old preview CI 48591844000 success; shared manifest/tests changed. No new browser/build/training/source/deploy/Codex. S10 published, S15 isolated, S11 QA pending; Main/Arena unchanged at preflight. [Audit](S16_CONFUSION_MATRIX_AUDIT.md). Next user review A; no S17 until direction.
+
 ## 2026-12-12 — S16 read-only audit scope
 
 User requests continuation. Rechecked memory 85f43afa, Main e3efc191, Arena 11ffeb515, legacy preview 350f174d, stable branch f1990ae7, live host c4f8944f (run 48880893504 success), S15 isolated d974ced4 (run 48882600481 success), S11 isolated c1f6a1e9. Authorized next step: scientific/read-only review of S16 on exact combined candidate; compare saved scientific evidence but keep D-52 pending gate. Extend master explanation, record findings and propose corrections if needed. No source changes, deployment, retraining, new design approval or Codex dispatch. Arena remains frozen under D-47.

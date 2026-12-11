@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "S24 original shield candidate committed; S01 scientific review complete, academic credits pending",
+  "last_task": "S16 scientific audit complete; master v1.3; recommendation A pending",
   "next_candidate": {
     "id": "combined_original_shield_review",
     "status": "live_verified_combined_original_shield_review",
@@ -3806,5 +3806,31 @@
       "published": false
     },
     "master_version": "1.2"
+  },
+  "s16_scientific_audit": {
+    "status": "audit_complete_recommendation_pending",
+    "source": "d974ced467f9a30a3566ba5b26deabc05660a569",
+    "scientific_ref": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+    "manifest": "pending",
+    "saved_v4": {
+      "classes": 27,
+      "total": 419996,
+      "correct": 419629,
+      "errors": 367,
+      "accuracy": 0.9991261821541157,
+      "macro_f1": 0.8869046615127296,
+      "per_class_report_mismatch": 0,
+      "zero_recall_supported": 2
+    },
+    "static_ci": 48882600481,
+    "static_required": "120/120",
+    "static_expanded": "132/132",
+    "s16_browser_rerun": false,
+    "prior_repair_ci": 48591844000,
+    "recommendation": "A guided reading, retain existing layout",
+    "approval": "pending",
+    "source_edits": false,
+    "publication": false,
+    "master_version": "1.3"
   }
 }
