@@ -10,3 +10,5 @@ test("S05 distinguishes V4 model inputs from generic flow or API inputs",()=>{
  const s=read("src/slides/05-objectives/ObjectivesSlide.tsx");
  for(const phrase of ["Study labeled CIC-IDS2017 network-flow records.","Prepare 84 numeric inputs for XGBoost V4.","Compare three machine learning models.","27 classes: BENIGN and 26 attack-related classes.","Show predictions in an easy-to-use dashboard."])assert.ok(s.includes(phrase),phrase);
 });
+
+test("S06 labels the development and integration lifecycle without changing nine-node topology",()=>{const s=read("src/slides/06-architecture/ArchitectureSlide.tsx");for(const phrase of ["CIC-IDS2017 Flow Dataset","Saved Inference Artifacts","03 · APPLICATION / INFERENCE","SYSTEM LIFECYCLE","System lifecycle in numbered order"])assert.ok(s.includes(phrase),phrase);assert.equal((s.match(/zone: "(ml|app)"/g)||[]).length,9);assert.doesNotMatch(s,/Enhanced CIC-IDS2017|Saved Model \+ Encoder|SYSTEM PIPELINE/);});
