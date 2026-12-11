@@ -30,14 +30,14 @@
   "last_task": "S22 integration, four-profile browser QA, Draft Pages deployment, live source/assets/navigation verification and evidence archive completed",
   "next_candidate": {
     "id": "S23_Beyond_the_Evidence_Boundary",
-    "status": "first_pass_committed_ci_running",
+    "status": "static_ci_passed_rendered_qa_running",
     "source_branch": "chatgpt/s23-beyond-evidence-boundary",
     "base_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
     "implementation_authorized": true,
     "deployment_authorized": false,
-    "source_commit": "10a9d4a5834ad110659de9cd4fe54d2cd962e50f",
-    "qa_run": 48756633017
+    "source_commit": "99155285cf3ab361a93b06c47bc67ba699fb8186",
+    "qa_run": 48757354254
   },
   "open_browser_qa": [
     {
@@ -2546,7 +2546,7 @@
   },
   "status": "s22_integrated_draft_live_verified",
   "s23_planning": {
-    "status": "implementation_first_pass_committed_ci_running",
+    "status": "static_ci_passed_rendered_browser_qa_running",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
     "proposed_tracks": [
       "Test on New Networks",
@@ -2566,7 +2566,7 @@
     "source_branch": "chatgpt/s23-beyond-evidence-boundary",
     "base_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
     "deployment_authorized": false,
-    "source_commit": "10a9d4a5834ad110659de9cd4fe54d2cd962e50f",
+    "source_commit": "99155285cf3ab361a93b06c47bc67ba699fb8186",
     "first_ci": {
       "run": 48756213230,
       "result": "failure",
@@ -2577,6 +2577,25 @@
       "status": "in_progress",
       "build": "passed",
       "required_tests": "running"
+    },
+    "static_ci": {
+      "run": 48756863468,
+      "build": "passed",
+      "required": "112/112",
+      "expanded": "121/121"
+    },
+    "rendered_qa": {
+      "run": 48757354254,
+      "status": "in_progress",
+      "profiles": [
+        "1440x810 normal",
+        "1280x720 normal",
+        "844x390 landscape normal",
+        "1440x810 reduced",
+        "1280x720 reduced",
+        "844x390 landscape reduced"
+      ],
+      "artifact": "s23-browser-evidence"
     }
   }
 }
