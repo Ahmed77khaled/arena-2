@@ -1,3 +1,5 @@
+> **HISTORICAL APPROVED SCRIPT — NOT THE CURRENT WORKFLOW TEMPLATE.** S01 v1.0 was explicitly approved earlier and is retained as a record. Current work is slide explanations only; no new per-slide scripts unless later requested after allocation.
+
 # Presenter 01 — S01 Opening & Academic Supervision — speaking pack v1.0
 Date: 2026-12-11. Status: exact revised spoken script approved by user on 2026-12-11; rehearsal remains pending. Content baseline 20200818fbdfd6bfa37799f91c8ade1a61644bb2; S01–06 frozen by user approval. Scientific baseline amrelref3iy/SentinalAI at 9d825580ac4653cfb84d9c61ed8dffd2db54b848. Presenter: Abdul Rahman Nasr Aboelhamayel. Egyptian Arabic with English technical terms is the provisional delivery choice.
 

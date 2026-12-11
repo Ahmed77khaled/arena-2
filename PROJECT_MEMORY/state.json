@@ -916,10 +916,10 @@
   },
   "presenter_preparation": {
     "decision": "D-43",
-    "status": "first_speaker_s01_approved_s02_draft_review_pending",
+    "status": "explanation_first_s01_explanation_review_pending",
     "parallel": true,
-    "phase1": "Audit every visible and spoken claim against pinned current SentinalAI source; fix and validate slide before script",
-    "phase2": "Four speaker scripts, defense notes and timed rehearsal after content lock",
+    "phase1": "Audit each existing slide against the exact reviewed presentation source and pinned scientific/application repository; reconcile unpublished copy changes before explaining.",
+    "phase2": "Create one detailed explanation per slide in a single persistent file per presenter. Defer spoken scripts until final allocation is fixed and the user requests a segment-specific script.",
     "sources": {
       "presentation": "Network_Intrusion_Detection_MLll.pptx (available in library; documented claims, not independent training verification)",
       "training_notebook": "notebooks/notebooks/01_data_preprocessing.ipynb",
@@ -1021,7 +1021,7 @@
       "build": "passed",
       "regressions": "129/129",
       "browser": "6/6",
-      "next": "review S02 before drafting S03",
+      "next": "review S01 explanation v0.1, then prepare S02 explanation in the same presenter file",
       "parallel_with_codex": true,
       "artifact": {
         "id": 16556949449,
@@ -1050,7 +1050,7 @@
     },
     "speaking_packs": {
       "s01": {
-        "status": "approved_v1.0",
+        "status": "legacy_approved_v1.0_retained_not_template",
         "document": "PROJECT_MEMORY/PRESENTER_01_S01_SPEAKING_PACK.md",
         "presentation_sha": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
         "language": "proposed Egyptian Arabic with English technical terms",
@@ -1058,7 +1058,7 @@
         "user_approved": true
       },
       "s02": {
-        "status": "draft_v0.1_user_review_pending",
+        "status": "superseded_by_explanation_first_workflow",
         "document": "PROJECT_MEMORY/PRESENTER_01_S02_SPEAKING_PACK.md",
         "presentation_sha": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
         "user_approved": false,
@@ -1072,7 +1072,7 @@
           "speaker": "Abdul Rahman Nasr Aboelhamayel",
           "range": "S01–S06",
           "path": "PROJECT_MEMORY/PRESENTERS/01-Abdul-Rahman-Nasr.md",
-          "status": "s01_approved_s02_draft_review_pending"
+          "status": "explanation_first_s01_review_pending"
         },
         {
           "speaker": "Ahmed Khaled Elfalah",
@@ -1093,6 +1093,63 @@
           "status": "scaffold_only"
         }
       ]
+    },
+    "workflow": {
+      "mode": "explanation_first",
+      "per_slide_scripts": "deferred_until_final_allocation_and_explicit_request",
+      "single_file_per_presenter": true,
+      "explanation_sections": [
+        "visible content",
+        "meaning and scientific explanation",
+        "definitions and examples",
+        "accuracy caveats",
+        "likely understanding questions",
+        "source references"
+      ],
+      "source_candidate": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
+      "published_shield_source": "d0afa2810445f45cc42fe69fa5fb633cdfe89e33",
+      "research_source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848"
+    },
+    "content_audit": {
+      "document": "PROJECT_MEMORY/PRESENTER_01_CONTENT_AUDIT.md",
+      "scope": "S01-S06",
+      "status": "read_only_audit_complete",
+      "candidate_sha": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
+      "candidate_run": 48848001770,
+      "candidate_tests": "129/129",
+      "candidate_chromium": "6/6",
+      "published_shield_sha": "d0afa2810445f45cc42fe69fa5fb633cdfe89e33",
+      "published_shield_has_S04_S06_corrections": false,
+      "slides": {
+        "s01": "verified_with_X_name_note",
+        "s02": "verified_five_members_four_presenters_topics_not_contributions",
+        "s03": "verified_conceptual_not_live_capture",
+        "s04": "verified_on_candidate_75_4_test_benign_share_not_accuracy",
+        "s05": "verified_on_candidate_84_numeric_V4_vs_88_API_fields",
+        "s06": "verified_on_candidate_lifecycle_not_runtime_direction"
+      }
+    },
+    "explanations": {
+      "s01": {
+        "status": "draft_v0.1_user_review_pending",
+        "document": "PROJECT_MEMORY/PRESENTERS/01-Abdul-Rahman-Nasr.md",
+        "source_sha": "20200818fbdfd6bfa37799f91c8ade1a61644bb2"
+      },
+      "s02": {
+        "status": "not_started"
+      },
+      "s03": {
+        "status": "not_started"
+      },
+      "s04": {
+        "status": "not_started"
+      },
+      "s05": {
+        "status": "not_started"
+      },
+      "s06": {
+        "status": "not_started"
+      }
     }
   },
   "system_design_review": {

@@ -1,3 +1,5 @@
+> **SUPERSEDED — DO NOT USE AS AN APPROVED SCRIPT.** This v0.1 draft was superseded by the user's explanation-first workflow decision on 2026-12-11. Keep only as historical draft; no per-slide scripts will be prepared unless later requested for a finalized speaker allocation.
+
 # Presenter 01 — S02 Our Team — speaking pack v0.1
 Date: 2026-12-11. Status: draft, pending user approval. Locked presentation source 20200818fbdfd6bfa37799f91c8ade1a61644bb2. S01 v1.0 approved. This pack introduces team members and speaking topics, not independently verified individual implementation contributions.
 

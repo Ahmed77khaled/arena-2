@@ -2,22 +2,56 @@
 
 **النطاق:** S01–S06
 
-**الحالة:** قيد إعداد السكريبت؛ S01 v1.0 معتمد؛ S02 v0.1 في انتظار الاعتماد
+**الحالة:** شرح تفصيلي لكل سلايد؛ S01 شرح v0.1 للمراجعة؛ S01 script v1.0 محفوظ كسجل تاريخي فقط
 
-لكل سلايد: النص المنطوق، إشارات الأنيميشن، شرح الفكرة، أسئلة المناقشة وإجاباتها، المراجع، ثم حالة الاعتماد والبروفة. لا يُعد النص نهائيًا إلا بعد اعتماده، ولا تُضاف نتائج غير متحققة.
+طريقة العمل الحالية: تدقيق المحتوى أولًا، ثم شرح تفصيلي لكل سلايد داخل هذا الملف. لا نكتب سكريبتات منفصلة الآن؛ نؤجلها حتى تثبيت تقسيم المتحدثين وطلب سكريبت لجزء محدد.
 
 ## خريطة العمل
 
-| السلايد | السكريبت | الاعتماد | البروفة |
+| السلايد | الشرح | تدقيق المحتوى | الحالة |
 |---|---|---|---|
-| S01 Opening + Academic Supervision | v1.0 | معتمد | لم تتم |
-| S02 Our Team | v0.1 جاهزة للمراجعة | بانتظار الموافقة | لم تتم |
-| S03 Introduction | لم يبدأ | لم يعتمد | لم تتم |
-| S04 Problem Statement | لم يبدأ | لم يعتمد | لم تتم |
-| S05 Project Objectives | لم يبدأ | لم يعتمد | لم تتم |
-| S06 System Architecture | لم يبدأ | لم يعتمد | لم تتم |
+| S01 Opening + Academic Supervision | v0.1 للمراجعة | مدقق | بانتظار اعتماد الشرح |
+| S02 Our Team | لم يبدأ | مدقق | التالي |
+| S03 Introduction | لم يبدأ | مدقق | لاحقًا |
+| S04 Problem Statement | لم يبدأ | مدقق على QA candidate | لاحقًا؛ دمج النسخة المصححة معلّق |
+| S05 Project Objectives | لم يبدأ | مدقق على QA candidate | لاحقًا؛ دمج النسخة المصححة معلّق |
+| S06 System Architecture | لم يبدأ | مدقق على QA candidate | لاحقًا؛ دمج النسخة المصححة معلّق |
 
 ## S01 — Opening & Academic Supervision
+
+### S01 — Opening & Academic Supervision: detailed explanation v0.1
+
+**هدف السلايد**
+تعريف الجمهور بهوية المشروع ومجاله وطريقة عمله على مستوى عام، ثم توضيح الإشراف الأكاديمي. هذه سلايد افتتاحية وليست سلايد نتائج أو إثبات أداء.
+
+**شرح العناصر الظاهرة**
+- **CYBERSECURITY RESEARCH:** يحدد المجال العام للمشروع: الأمن السيبراني.
+- **X-IDS:** اسم المشروع. الجزء IDS اختصار لـ Intrusion Detection System؛ لا يوجد في المستودع تعريف موثق للحرف X، لذلك لا نخترع له معنى.
+- **Network Intrusion Detection System Using Machine Learning:** يوضح أن المشروع نظام أكاديمي للكشف/التصنيف باستخدام تعلم الآلة.
+- **Intelligent Network Traffic Classification and Cyber Attack Detection:** يشرح الفكرة العامة: تحليل سجلات تدفق الشبكة وتصنيفها إلى BENIGN أو فئة مرتبطة بهجوم.
+- **Academic credits:** المشرفة د. لمياء المنشاوي، المعهد العالي للهندسة والتكنولوجيا بالمنزلة، العام 2025–2026، والمهندسة أمل ياسر بصفتها Teaching Assistant. البيانات الإدارية دي أكدها المستخدم.
+- **Academic Supervision bridge:** يعرض بطاقتي المشرفة والمعيدة ثم ينتقل بصريًا إلى الفريق؛ هذا انتقال بصري/تعريفي، وليس خطوة من خطوات تشغيل النموذج.
+
+**الفكرة العلمية ببساطة**
+بدل ما نفحص كل packet منفردة، المشروع يتعامل مع network-flow record يلخص اتصالًا/تدفقًا بمجموعة قياسات، مثل مدة التدفق، عدد الحزم، أحجام الحزم، ومعدلات البايتات والحزم. نموذج Machine Learning يتعلم من أمثلة labeled ثم يتنبأ بفئة السجل الجديد. كلمة “Detection” هنا تعني تصنيفًا أو إشارة لاحتمال نشاط مشبوه؛ ليست تأكيدًا أن اختراقًا حدث بالفعل.
+
+**حدود لازم تكون واضحة**
+- IDS يكتشف/يبلغ عن أنماط مشبوهة؛ IPS يتدخل لمنع أو تقييد المرور. مشروعنا الحالي لا ينفذ IPS ولا يحظر حركة الشبكة.
+- التطبيق الحالي يحلل CSV مرفوعًا؛ لا يلتقط live packets ولا يراقب الشبكة مباشرة.
+- حركة الشبكة والدرع في الافتتاح animation توضيحي، وليست packet capture أو prediction حقيقيًا.
+- لا نذكر accuracy أو نتائج أداء في هذه السلايد؛ مكانها في سلايدات النتائج لاحقًا.
+
+**أسئلة فهم محتملة**
+1. What does IDS stand for? — Intrusion Detection System.
+2. Is IDS the same as IPS? — No. IDS detects/reports; IPS can prevent or restrict traffic.
+3. Does X-IDS inspect live packets? — No. The current application classifies uploaded CSV network-flow records.
+4. What is a network flow? — A summary of a communication flow using measurements such as duration, packet counts, lengths and rates.
+5. Does a predicted attack label prove an attack occurred? — No. It is a model prediction that needs context and analyst validation.
+
+**مصدر التحقق:** OpeningSlide.tsx وSupervisionBridge.tsx وtraffic feature metadata في عرض X-IDS عند `20200818fbdfd6bfa37799f91c8ade1a61644bb2`، مع README وfeature_metadata.json وmodel_service.py في SentinalAI عند `9d825580ac4653cfb84d9c61ed8dffd2db54b848`.
+
+**ملاحظة توثيقية:** السكريبت v1.0 المعتمد سابقًا موجود في سجل منفصل، لكنه ليس قالب العمل الحالي. يوجد فيه تعبير يقول إن X-IDS اختصار كامل؛ المصدر لا يعرّف X، لذلك الشرح العلمي هنا يلتزم بأن IDS فقط هو الاختصار. لا نغيّر النص المعتمد السابق دون طلب.
+
 
 Date: 2026-12-11. Status: exact revised spoken script approved by user on 2026-12-11; rehearsal remains pending. Content baseline 20200818fbdfd6bfa37799f91c8ade1a61644bb2; S01–06 frozen by user approval. Scientific baseline amrelref3iy/SentinalAI at 9d825580ac4653cfb84d9c61ed8dffd2db54b848. Presenter: Abdul Rahman Nasr Aboelhamayel. Egyptian Arabic with English technical terms is the provisional delivery choice.
 
