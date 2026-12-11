@@ -22,3 +22,13 @@ test("Closing card is an unnumbered, explicit navigation stop sharing the S24 sh
  assert.match(read("src/shared/hooks/usePresentation.ts"),/case 'end':navigate\(closingPosition-1\)/);
  assert.doesNotMatch(c+close,/setTimeout|setInterval|navigate\(/);
 });
+
+test("Full-circle ending restores the actual persistent opening world instead of a duplicate",()=>{
+ const css=read("src/slides/24-conclusion/styles.css");
+ assert.match(css,/\.frame\[data-slide="closing"\]\[data-display-mode\] \.network-layer \.network-mesh\{opacity:1\}/);
+ assert.match(css,/\.frame\[data-slide="closing"\] \.focus-veil\{opacity:0\}/);
+ assert.match(css,/\.frame\[data-slide="closing"\] \.shield-wrap\{opacity:1;transform:none/);
+ const scene=read("src/scene.tsx");
+ assert.equal((scene.match(/<PersistentNetworkBackground /g)||[]).length,1);
+ assert.equal((scene.match(/<OpeningShieldSequence /g)||[]).length,1);
+});

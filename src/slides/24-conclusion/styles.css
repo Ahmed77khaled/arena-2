@@ -112,3 +112,19 @@
  .cv-slide[data-closing="true"] .cv-shield-shell{opacity:1!important;animation:none!important}
 }
 @media(orientation:landscape){.screen > .frame[data-slide="closing"] ~ .portrait{display:none!important}}
+
+/* Full-circle closing: restore the actual, still-mounted opening world.
+   Keep S24's moving shield for the handoff, then crossfade into the original
+   opening shield + its pedestal, which is already frozen at the finished pose. */
+.frame[data-slide="closing"][data-display-mode] .network-layer .network-mesh{opacity:1}
+.frame[data-slide="closing"] .focus-veil{opacity:0}
+.frame[data-slide="closing"] .cv-vignette{opacity:0;transition:opacity .9s ease}
+.frame[data-slide="closing"] .shield-wrap{opacity:1;transform:none;transition:opacity .65s ease 2.05s,transform 0s linear}
+.cv-core{transition:transform 2.1s cubic-bezier(.24,.72,.22,1),opacity .55s ease}
+.cv-slide[data-closing="true"] .cv-core{transform:translate(20.833333cqw,5.295833cqw) scale(1.86);opacity:0;transition:transform 2.1s cubic-bezier(.24,.72,.22,1),opacity .65s ease 2.05s}
+@media(max-width:950px) and (orientation:landscape){
+ .cv-slide[data-closing="true"] .cv-core{transform:translate(20.833333cqw,7.263889cqw) scale(1.95)}
+}
+@media(prefers-reduced-motion:reduce){
+ .frame[data-slide="closing"] .shield-wrap,.cv-slide[data-closing="true"] .cv-core,.frame[data-slide="closing"] .cv-vignette{transition:none!important}
+}
