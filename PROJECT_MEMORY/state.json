@@ -2737,7 +2737,7 @@
     "scope": "initial read-only source review; runtime and complete audit pending"
   },
   "s24_alternate": {
-    "status": "qa_passed_visual_review_publication_in_progress",
+    "status": "live_verified_awaiting_user_comparison",
     "branch": "chatgpt/s24-evidence-finale",
     "head": "744b87bd9dd1dfec1be290b3db5fd02b58c69688",
     "run": 48786783979,
@@ -2749,10 +2749,15 @@
     "artifact_id": 16523384830,
     "artifact_sha256": "bc632cfb3b90c7b0991d2903983527dd3a1b091e0073a02612f14cdae197d411",
     "review": {
-      "status": "publication_in_progress",
+      "status": "live_verified",
       "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/s24b-review/",
       "hosting_sha": "6ae99c9d8c93160329c95fd88fe684c9362349a6",
-      "run": 48787153279
+      "run": 48787153279,
+      "jobs": {
+        "prepare": "success",
+        "deploy": "success",
+        "verify": "success"
+      }
     }
   },
   "final_model_scope": "XGBoost V4 Group-Aware; original/V2/V3 internal experiments only"
