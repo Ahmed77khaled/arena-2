@@ -1,8 +1,8 @@
 # X-IDS — Presentation Explanation
 # الشرح العلمي الكامل للعرض
 
-**الإصدار:** 0.3 — 11 ديسمبر 2026  
-**المحتوى الحالي:** S01 إلى S08، ثمانية أقسام شرح علمي؛ S08 يحتاج تصحيح العرض قبل المطابقة البصرية.  
+**الإصدار:** 0.4 — 11 ديسمبر 2026  
+**المحتوى الحالي:** S01 إلى S08، ثمانية أقسام شرح علمي؛ S08 معتمد دون تعديل، مع تنبيه بشأن توثيق مسار تدريب V4.  
 **الهدف:** مرجع واحد متجدد لجميع أعضاء الفريق، مستقل عن تقسيم المتحدثين. هذا ليس سكريبت إلقاء ولا نصًا للحفظ. يمكن لاحقًا استخراج أي نطاق متتالٍ، مثل S03–S12، لإعداد سكريبت خاص بالمتحدث الذي سيقدمه.
 
 ## طريقة استخدام المرجع
@@ -18,7 +18,7 @@
 | دليل الاختبارات للنسخة المصححة | [CI 48848001770](https://github.com/Ahmed77khaled/arena-2/actions/runs/48848001770): Build، 129/129، 6/6 Chromium |
 | تقرير التدقيق التفصيلي | [PRESENTER_01_CONTENT_AUDIT.md](PRESENTER_01_CONTENT_AUDIT.md) |
 
-**تنبيه النسخ:** دمج S04–S06 على المصدر f1990ae7d0e12f7fa405bc08b351804235122a6d منشور وفق [CI 48860933943](https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48860933943) الناجح بما فيه خطوة التحقق من الملفات الحية والمتصفح. لم نجر اختبارًا حيًا مستقلًا هنا. S08 ما زال يحمل الأرقام التاريخية؛ الشرح المصحح أدناه لا يعني أن السلايد تم تعديله. [خطة الدمج للرابط الثابت](STABLE_PRESENTATION_HANDOFF.md). لا يعني التدقيق إعادة تدريب النماذج أو تشغيل التطبيق فعليًا أو إثبات الأداء على شبكة حقيقية.
+**تنبيه النسخ:** دمج S04–S06 على المصدر f1990ae7d0e12f7fa405bc08b351804235122a6d منشور وفق [CI 48860933943](https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48860933943) الناجح بما فيه خطوة التحقق من الملفات الحية والمتصفح. لم نجر اختبارًا حيًا مستقلًا هنا. S08 معتمد كما هو وفق إفادة الفريق ودليل التنظيف الأصلي؛ لا نخلط ذلك مع أرقام تقسيم V4 المحفوظة. [خطة الدمج للرابط الثابت](STABLE_PRESENTATION_HANDOFF.md). لا يعني التدقيق إعادة تدريب النماذج أو تشغيل التطبيق فعليًا أو إثبات الأداء على شبكة حقيقية.
 
 ## الفهرس وحالة الإنجاز
 
@@ -31,7 +31,7 @@
 | [S05](#s05--project-objectives) | Project Objectives | مكتمل — مطابق للنسخة المصححة |
 | [S06](#s06--system-architecture) | System Architecture | مكتمل — مطابق للنسخة المصححة |
 | [S07](#s07--dataset-overview) | Dataset Overview | مكتمل — الأرقام مدققة؛ ملاحظة تسمية غير مطبقة |
-| [S08](#s08--data-preprocessing) | Data Preprocessing | شرح مصحح؛ العرض يحتاج تعديل الأرقام القديمة |
+| [S08](#s08--data-preprocessing) | Data Preprocessing | معتمد كما هو؛ شرح مطابق للجدول الأصلي، ربط V4 غير محسوم |
 | S09–S19 | السلايدات الموجودة التالية | لم يبدأ التدقيق التفصيلي في هذا المرجع |
 | S20–S21 | غير منفذة في العرض الحالي | لا نختلق محتوى غير موجود |
 | S22–S24 + Closing | السلايدات الموجودة الأخيرة | لم يبدأ التدقيق التفصيلي في هذا المرجع |
@@ -355,61 +355,62 @@ Notebook 04 وfeature_metadata.json يوثقان stratified split بنسبة ا�
 
 ## S08 — Data Preprocessing
 
-**الحالة: الشرح العلمي مصحح، لكن نص وأرقام السلايد الحالي تحتاج تعديلًا قبل الاعتماد البصري.** العرض الحالي يشرح تنظيف النسخة الأقدم من المشروع. الأرقام القديمة صحيحة في سياقها، ولكن لا يجوز استخدامها على أنها نتائج SentinalAI الحالية.
+**الحالة: المستخدم اعتمد الإبقاء على السلايد الحالي دون تعديل.** في 11 ديسمبر 2026 أكد المستخدم بعد الرجوع لزميله المسؤول عن البيانات أن حذف التكرارات والسجل المتعارض تم بالفعل، واعتمد عرض مجموعة البيانات بعد إسقاط المعرّفات وتنظيفها: 2,084,722 سجلًا و85 عمودًا (84 feature + Label). هذه الأرقام لها دليل مباشر في Notebook النسخة الأصلية، لكن لا توجد حتى الآن مخرجات جديدة في SentinalAI تثبت إعادة تنفيذ الخطوة أو استخدام نفس الصفوف في V4. يجب إبقاء الفرق واضحًا، وعدم خلط مقامات التقييم.
 
-### 1. الهدف
-بعد S07 عرفنا حجم البيانات، والآن نوضح كيف نهيئ سجلات الـNetwork Flow حتى تصبح صالحة للتحليل والتعلم. البيانات قد تحتوي أسماء أعمدة غير موحدة، صفوفًا مكررة، قيمًا غير رقمية صالحة للحساب أو Label مفقودًا. التنظيف يعالج هذه المشكلات بطريقة موثقة مع المحافظة على الملفات الأصلية. لا يعني التنظيف حذف عدد معين من السجلات بالضرورة.
+### 1. هدف السلايد
+بعد التعرف على حجم المصدر في S07، نوضح كيف نحول البيانات الخام إلى جدول منظم للتحليل والتعلم. توحيد أسماء الأعمدة، معالجة القيم غير الصالحة والناقصة، استبعاد المعرّفات غير المناسبة، إزالة التكرارات، ومعالجة تعارض التصنيف تساعد على تحسين جودة المدخلات وتقليل بعض مخاطر التسرب والتعلم من أمثلة متكررة. لا يعني التنظيف أن النموذج أصبح مثاليًا.
 
-### 2. ما يظهر حاليًا وما يخص النسخة الأقدم
-السلايد يبدأ بخمسة CSV ومجموع 2,099,976 سجلًا و91 عمودًا، وهذه الأرقام صحيحة للنسختين. ثم يعرض Fix Infinity، Fill Gaps (median/mode)، Select & Merge (85 columns)، Remove Copies (−15,253)، Fix Conflict (−1)، Cleaned Data (2,084,722). راجعنا الـnotebook القديم مباشرة: بعد اختيار 84 feature وLabel، كان هناك 15,253 تكرارًا تامًا، ثم مجموعة واحدة لها نفس الميزات مع Label مختلف، وحُذف سجل Infiltration - Portscan وأُبقي Portscan يدويًا. الحساب صحيح: 2,099,976 − 15,253 − 1 = 2,084,722. لكنه يخص تجربة Network-Intrusion-Detection القديمة؛ ولا يثبت أن الـLabel الذي تم الإبقاء عليه صحيح. **لا تستخدم هذا العدد في شرح pipeline الحالي لـSentinalAI.** الاختبار القديم 416,945، بينما الحالي 419,996.
+### 2. المراحل الظاهرة في السلايد
+| Step | المعنى العلمي |
+|---|---|
+| 01 — Fix Infinity | استبدال ±∞ بقيمة NaN، وليس صفرًا، حتى يمكن التعامل مع القيم غير الصالحة |
+| 02 — Fill Gaps | Median للأعمدة الرقمية، وMode للأعمدة الفئوية في الـnotebook الأصلي؛ طريقة SentinalAI اللاحقة مختلفة كما هو موضح أدناه |
+| 03 — Select & Merge | دمج الملفات الخمسة بعد اختيار 84 ميزة رقمية وإبقاء Label، أي 85 عمودًا |
+| 04 — Remove Copies | حذف 15,253 صفًا متطابقًا في جدول 85 عمودًا وفق مخرجات النسخة الأصلية |
+| 05 — Fix Conflict | معالجة مجموعة لها قيم الميزات نفسها وتصنيفان مختلفان بحذف سجل واحد |
+| 06 — Cleaned Data | 2,084,722 سجلًا في الجدول المنظف المعروض |
 
-### 3. مراحل التنظيف في SentinalAI الحالية (Notebook 02)
-- **Normalize Columns:** إزالة المسافات الزائدة من أسماء الأعمدة وتوحيد المسافات الداخلية، لمنع عدم تطابق أسماء الحقول.
-- **Check Duplicates:** البحث عن الصفوف المتطابقة داخل كل CSV على جميع أعمدة المصدر قبل إسقاط المعرّفات. مخرجات التشغيل المحفوظ أظهرت صفر صف مكرر محذوف من كل ملف. هذا لا يثبت عدم وجود تكرار بين الملفات أو بعد إسقاط المعرّفات.
-- **Fix Infinity:** استبدال +∞ و−∞ بقيمة NaN في الأعمدة الرقمية. مثال تعليمي: معدل packets/s إذا كانت مدة التدفق صفرًا قد ينتج قيمة غير منتهية؛ NaN تعني أن القيمة غير متاحة/غير صالحة، وليست صفرًا. لا نحذف الصف لمجرد استبدال القيمة.
-- **Validate Labels:** حذف الصف الذي لا يملك Target عند وجود عمود هدف معروف، ثم Notebook 04 يتحقق من Label ويزيل الفراغات والأسماء الفارغة. الأعداد المحفوظة ظلت نفسها، فلا ندعي حذف صفوف في التشغيل الحالي.
-- **Save cleaned files:** حفظ خمس نسخ منفصلة دون تعديل الخام. الدمج الفعلي في Notebook 04 يجمعها بنفس ترتيب الأعمدة إلى مصفوفة 2,099,976 × 91.
+### 3. ما معنى Infinity وNaN وImputation؟
+قد تنتج قيمة غير منتهية في حساب معدل عندما تكون مدة التدفق صفرًا (مثال تعليمي). NaN تعني أن القيمة ناقصة أو غير صالحة، بينما الصفر قيمة رقمية فعلية. تحويل infinity إلى NaN لا يحذف الصف بذاته.
 
-| File | Original rows | Cleaned rows | Duplicates removed | Missing cells remaining |
-|---|---:|---:|---:|---:|
-| Monday | 371,624 | 371,624 | 0 | 6 |
-| Tuesday | 322,078 | 322,078 | 0 | 0 |
-| Wednesday | 496,641 | 496,641 | 0 | 2 |
-| Thursday | 362,076 | 362,076 | 0 | 2 |
-| Friday | 547,557 | 547,557 | 0 | 0 |
-| Total | 2,099,976 | 2,099,976 | 0 | 10 |
+**Median** هو الوسيط؛ في المثال [2, 4, 100] الوسيط 4. **Mode** هو القيمة الأكثر تكرارًا؛ مثل [TCP, TCP, UDP] يكون TCP هو المنوال. **Constant imputation** تعوض القيم الناقصة برمز ثابت مثل __MISSING__ بدل اختيار أكثر قيمة شيوعًا.
 
-العشرة هنا **خلايا ناقصة وليست بالضرورة عشرة صفوف**. Notebook 04 يحدد 5 قيم ناقصة في Flow Bytes/s و5 في Flow Packets/s. لا نقول إن البيانات أصبحت خالية من القيم الناقصة في نهاية Notebook 02.
+الـnotebook الأصلي (الخليتان 9 و12 بالترقيم من صفر) ينفذ median وmode لكل ملف، ويدل على صحة النص الظاهر في السلايد في سياق هذا المسار. SentinalAI Notebook 04 cell 16 ينفذ median رقميًا بعد التقسيم، ويتعامل مع البيانات الفئوية بواسطة constant __MISSING__ وOrdinalEncoder (unknown=-1). المستخدم لم يؤكد أي استراتيجية فئوية في التشغيل الإضافي الذي أشار إليه؛ فلا ننسب mode أو constant إلى تشغيل جديد غير موثق.
 
-### 4. مرحلة إعداد الميزات ومعالجة القيم الناقصة (Notebook 04)
-بعد الدمج والتحقق من الـLabel، يتم فصل الهدف واستبعاد id وAttempted Category، فيتبقى 88 مدخلًا: 84 رقمية و4 سياقية. فحص الأعمدة الثابتة أو الخالية بالكامل لم يسفر عن حذف أعمدة إضافية في التشغيل المحفوظ.
-- تقسيم stratified 80/20 (random_state=42): 1,679,980 training-partition rows و419,996 test rows؛ كل 27 فئة موجودة في القسمين.
-- **Median imputation:** تعلم القيمة الوسيطة لكل feature رقمية من training split فقط ثم استخدامها في transform لكل من train وtest. المثال التعليمي [2, 4, 100] وسيطه 4؛ يعوض به القيمة الناقصة بدل الصفر أو المتوسط شديد التأثر بالقيمة المتطرفة. المثال ليس بيانات المشروع.
-- **Categorical imputation:** استخدام الرمز الثابت __MISSING__، وليس mode في النسخة الحالية. ثم OrdinalEncoder يحول الفئات إلى أرقام، ويعطي الفئة غير المعروفة −1. الأربع حقول السياقية موجودة في schema لكن V4 يستخدم فقط الـ84 الرقمية.
-- المخرجات المحفوظة بعد هذه التحويلات: train (1,679,980 ×88)، test (419,996 ×88)، وصفر NaN وصفر infinite values في مصفوفتَي المدخلات. هذا لا يعني أن القيم الأصلية كانت كلها سليمة.
+### 4. الفرق بين 91 و85 و88 و84
+91 هو عدد أعمدة المصدر. في مسار التنظيف الأصلي يتم استبعاد id وFlow ID وSrc IP وDst IP وTimestamp وAttempted Category من الجدول المختار، مع الاحتفاظ بـLabel؛ الناتج 85 عمودًا = 84 مدخلًا رقميًا + Label. بعد فصل الهدف، X له 84 عمودًا وy هو Label.
 
-### 5. لماذا fit على التدريب فقط؟
-إذا استخرجنا median أو mapping من بيانات الاختبار قبل التقييم، فنحن نستخدم معلومات عن مجموعة يفترض أن تبقى غير مرئية أثناء التعلم. هذا أحد أشكال data leakage المحتملة. تعلم التحويل على التدريب فقط يقلل هذا الخطر، ولكنه ليس إثباتًا لغياب جميع أشكال التسرب أو استقلال التدفقات. التقييم العشوائي stratified ليس اختبارًا على شبكة مختلفة تلقائيًا. V4 config يوثق group-aware validation داخل العينة (400,000 fit و100,000 validation)، وإعادة تدريب نهائية 500,000 صف، ولا يساوي ذلك كامل قسم التدريب. لا نخلط بين الخطوات هنا والـfit النهائي.
+في SentinalAI، الـschema يحتفظ بـ88 حقل إدخال (84 رقمية + 4 سياقية)، مع أن V4 يستخدم الـ84 الرقمية فقط. لا نقول إن 85 هو عدد الميزات، ولا إن 85 و88 وصف لنفس الجدول. إزالة المعرّفات تساعد على الحد من التسرب، ولا تثبت القضاء عليه تمامًا.
 
-### 6. العلاقة بالتطبيق
-وقت التنبؤ، backend/app/services/model_service.py يحول المدخلات الرقمية غير المنتهية إلى NaN ويطبق numeric_imputer المحفوظ من adapter؛ يستخدم التحويلات الفئوية ثم ترتيب ميزات V4 المحفوظ. الهدف هو الاتساق بين تدريب النموذج وطريقة تجهيز البيانات عند الاستخدام. لسنا بصدد إعادة تدريب النموذج لكل CSV يرفعه المستخدم. لم نفك ملفات joblib أو نشغل inference في هذا التدقيق.
+### 5. Duplicate rows وConflicting labels
+الـduplicate التام يعني أن كل قيم الأعمدة المختارة، بما فيها Label، متطابقة. وقد يكون صفان مختلفين في Flow ID أو Timestamp في الجدول الخام ثم يصبحان متطابقين بعد إسقاط تلك الحقول. لذلك فحص كل CSV بــ91 عمودًا لا يعادل فحص الجدول المدمج ذي 85 عمودًا.
 
-### 7. التعديل المقترح على العرض (غير مطبق)
-نحتفظ بالتصميم العام والملفات الخمسة ونبدل القصة الرقمية القديمة: Normalize Columns → Check Duplicates (0 removed per file) → Fix Infinity (±∞ → NaN) → Validate Labels → Merge 5 CSV (2,099,976 ×91) → Cleaned Data (2,099,976 rows · 10 missing cells). العداد لا ينخفض في التشغيل الحالي. ننقل شرح imputation لمرحلة إعداد الميزات بعد split؛ لا نظهر رقم 2,084,722 على أنه نتيجة النسخة الحالية. تفاصيل الاقتراح ومصدر التعارض في [S08 audit](S08_PREPROCESSING_AUDIT.md).
+في الـnotebook الأصلي cells 22,24,26–32، يظهر الجدول المدمج 2,099,976 ×85، ثم 15,253 duplicate row محذوفًا، ويتبقى 2,084,723. وُجدت مجموعة واحدة فيها نفس قيم 84 feature لكن Label مختلف: Infiltration - Portscan وPortscan. حُذف سجل Infiltration - Portscan وأُبقي Portscan. هذا اختيار معالجة يدوي موثق، وليس دليلًا مستقلًا على أن Label المتبقي هو الحقيقة. الناتج النهائي:
 
-### 8. أسئلة محتملة للمناقشة
-- **Did you remove 15,253 duplicate rows in the current version?** — No. That number belongs to the historical projected dataset. The current per-file cleaning reports show zero removed duplicates.
-- **How many rows remain after current cleaning?** — 2,099,976 rows with 91 source columns, across five files.
-- **What is the difference between NaN and zero?** — NaN means missing or invalid; zero is a numerical value.
-- **How many missing values remained before feature preparation?** — Ten missing cells, five in each of two rate features; not necessarily ten records.
-- **How did you handle missing values?** — Numeric median learned on training data; categorical constant marker and ordinal encoding.
-- **Why fit the imputer only on train?** — To avoid using test-set statistics in preparation.
-- **Are 85 columns the current model dataset?** — That was the older 84-feature-plus-label table. Current saved schema has 88 inputs; V4 uses 84 numeric features.
-- **Does zero removed duplicates mean all flows are unique?** — No. Only the documented per-file full-row check is established.
+**2,099,976 − 15,253 − 1 = 2,084,722 records.**
 
-**حدود التحقق:** قرأنا الكود والمخرجات المحفوظة والـmetadata وراجعنا المصدر القديم مباشرة. لا ملفات CSV خام متاحة لإعادة التشغيل، ولم نعد التدريب أو نختبر أداء التطبيق أو السلايد بصريًا في هذه المهمة. الشرح الحالي مرجع مصحح؛ مطابقة العرض تنتظر تعديل S08 واعتماده.
+المخرجات الأصلية تؤكد 85 عمودًا و27 فئة وصفر missing/duplicate في هذا الجدول. عداد السلايد يوضح هذه العملية، وليس تشغيلًا حيًا على البيانات.
 
-**المراجع:** [S08 slide source](https://github.com/Ahmed77khaled/arena-2/blob/f1990ae7d0e12f7fa405bc08b351804235122a6d/src/slides/08-preprocessing/PreprocessingSlide.tsx)؛ [Notebook 02](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/02_Data_Cleaning.ipynb)؛ [Notebook 04](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/04_Feature_Engineering.ipynb)؛ [backend preprocessing](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/backend/app/services/model_service.py)؛ [historical notebook](https://github.com/amrelref3iy/Network-Intrusion-Detection/blob/b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2/notebooks/notebooks/01_data_preprocessing.ipynb)؛ [S08 audit](S08_PREPROCESSING_AUDIT.md).
+### 6. العلاقة بالنسخة الحالية والتقييم
+المستخدم أكد حصول الحذف بعد الرجوع لعضو الفريق، ولذلك أبقينا S08 كما هو. لكن ملفات SentinalAI المثبتة عند 9d825580 تعرض في Notebook 02 خمسة ملفات بعد التنظيف الأولي، بإجمالي 2,099,976 ×91، وصفر تكرارات تامة محذوفة لكل ملف و10 خلايا ناقصة. Notebook 04 يعرض الدمج بنفس العدد، ثم 88 مدخلًا و1,679,980 صف تدريب و419,996 صف اختبار، وصفر NaN/inf بعد التحويل. أما التقسيم المحفوظ للجدول الأصلي ذي 2,084,722 صفًا فهو 1,667,777 / 416,945.
+
+إذن قد تكون مرحلة الإسقاط وإزالة التكرار الإضافية مختلفة عن التنظيف الأولي، لكن **ربط الجدول ذي 2,084,722 صفًا فعليًا بتدريب وتقييم V4 يحتاج Notebook أو log محدثًا**. لا نجمع عدد صفوف التنظيف الأصلي مع تقسيم SentinalAI على أنهما ناتجان متتاليان في تشغيل واحد. أرقام V4 المحفوظة تظل على test 419,996 وrefit 500,000؛ لا نعيد حسابها بالتخمين.
+
+في التطبيق، backend يطبق التحويلات المحفوظة وترتيب الميزات قبل inference، وليس إعادة تدريب عند كل upload. تدريب التحويلات على train فقط يقلل تسرب معلومات test، ولا يعني أن جميع أشكال التسرب أزيلت. الـnotebook الأصلي يعوض القيم لكل ملف قبل split؛ لا ننسب train-only imputation لذلك المسار.
+
+### 7. أسئلة المناقشة
+- **Why did the data shrink?** — In the documented 85-column cleaning run, 15,253 exact duplicates and one conflicting record were removed.
+- **Why 85 columns?** — 84 numeric features plus one target Label, not 85 model inputs.
+- **How many rows were left?** — 2,084,722 in the cleaning run shown on S08.
+- **What is a conflicting label?** — Identical feature values assigned to different target labels.
+- **Median vs Mode?** — Median is the middle numerical value; mode is the most frequent value. The original notebook uses both.
+- **Is the categorical strategy the same in SentinalAI?** — The committed later notebook uses a constant marker; the strategy in any additional team-reported run is not yet documented.
+- **Did V4 use exactly 2,084,722 rows for its train/test split?** — The available V4 evidence reports a different split total. We should not claim that until the training lineage is confirmed.
+
+### 8. حدود التحقق
+تم اعتماد السلايد من المستخدم وفق إفادة زميل الفريق، وراجعنا الدليل المباشر للنسخة الأصلية. لا يوجد في المواد الجديدة المقروءة تشغيل مستقل يثبت أن الجدول المنظف نفسه هو أساس V4؛ ولا توجد إعادة عد من CSV أو إعادة تدريب في هذه المهمة. اقتراح تغيير السلايد السابق مرفوض، لا تعديل للكود أو الأنيميشن. يرجع لأي أرقام لاحقة إلى مصدرها المحدد.
+
+**المراجع:** [S08 component](https://github.com/Ahmed77khaled/arena-2/blob/f1990ae7d0e12f7fa405bc08b351804235122a6d/src/slides/08-preprocessing/PreprocessingSlide.tsx)؛ [original notebook](https://github.com/amrelref3iy/Network-Intrusion-Detection/blob/b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2/notebooks/notebooks/01_data_preprocessing.ipynb)؛ [SentinalAI Notebook 02](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/02_Data_Cleaning.ipynb)؛ [Notebook 04](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/04_Feature_Engineering.ipynb)؛ [S08 audit](S08_PREPROCESSING_AUDIT.md).
 
 ---
 
@@ -423,8 +424,12 @@ Notebook 04 وfeature_metadata.json يوثقان stratified split بنسبة ا�
 | 88 | حقول upload/API schema، تشمل 4 context fields |
 | 2,099,976 | إجمالي التدفقات في ملفات المصدر الخمسة |
 | 91 | عدد أعمدة المصدر |
-| 0 | الصفوف المكررة المحذوفة لكل ملف في SentinalAI الحالية |
-| 10 | الخلايا الناقصة بعد التنظيف وقبل إعداد الميزات |
+| 15,253 | التكرارات المحذوفة في الجدول المختار المعروض في S08 (الدليل الأصلي) |
+| 1 | السجل المتعارض المحذوف في نفس المسار |
+| 2,084,722 | الصفوف النهائية في مسار S08 المعتمد؛ لا تخلطها مع تقسيم V4 المحفوظ |
+| 85 | 84 feature + Label في مسار S08 |
+| 0 | التكرارات المحذوفة لكل ملف في فحص SentinalAI ذي 91 عمودًا |
+| 10 | الخلايا الناقصة بعد هذا الفحص وقبل إعداد الميزات |
 | 5 | عدد ملفات الأيام |
 | 1,679,980 | حجم قسم التدريب، لا عدد صفوف fit النهائي |
 | 500,000 | عدد صفوف V4 refit وفق الإعداد المحفوظ |
@@ -442,4 +447,5 @@ Notebook 04 وfeature_metadata.json يوثقان stratified split بنسبة ا�
 - 2026-12-11 — S06: شرح العقد التسع والفرق بين lifecycle ومسار inference الحقيقي.
 - 2026-12-11 — S07: مطابقة الأعداد وتوضيح الفرق بين train partition وV4 refit، وتسجيل ملاحظة Enhanced دون تغيير العرض.
 - 2026-12-11 — S08: اكتشاف أن أرقام التنظيف الحالية في العرض تخص النسخة القديمة، وتوثيق الشرح الصحيح واقتراح التصحيح دون تغيير المصدر.
-- **الخطوة التالية:** اعتماد تصحيح S08 ثم مراجعة عرضه؛ S09 بعد التوجيه.
+- 2026-12-11 — المستخدم اعتمد S08 كما هو بعد إفادة الفريق؛ أُلغي اقتراح التعديل، وأضيف شرح مطابق للعرض مع حفظ اختلاف أدلة V4.
+- **الخطوة التالية:** S09 بعد التوجيه؛ توثيق lineage لتدريب V4 عند توفر دليل جديد.

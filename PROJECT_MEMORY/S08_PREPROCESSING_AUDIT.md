@@ -1,4 +1,8 @@
 # S08 — Data Preprocessing | scientific audit
+
+## 2026-12-11 — D-59: user decision supersedes correction proposal
+User explicitly keeps S08 unchanged after consulting the data teammate, who reported that duplicate and conflict removal had indeed been performed but omitted in the explanation. Adopt the displayed 2,084,722 rows and 85 columns (84 features + Label) for the slide's documented cleaning run. Historical notebook directly supports all counts and median/mode (cells 9,12,22,24,26–32 zero-based); SentinalAI Notebook 04 independently documents constant categorical imputation. The strategy of any additional team-reported run is unconfirmed. The current repository still reports the larger train/test split and does not establish that the 2,084,722-row table fed V4. Do not overwrite verified evidence or claim independent reproduction. The earlier visual correction proposal below is rejected, retained for audit history only. No slide, source, hosting or model changes; revise the scientific explanation to match the user-approved slide with evidence boundaries.
+
 Date: 2026-12-11. User accepted Nasr S01–06 handoff and asked to continue the next slide while Codex handles publication. Scope: scientific audit and master explanation only; no source edit or deployment.
 
 ## Pinned evidence
