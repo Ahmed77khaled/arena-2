@@ -29,6 +29,7 @@ import { ConfusionMatrixSlide } from "./slides/16-confusion-matrix/ConfusionMatr
 import { FeatureImportanceSlide } from "./slides/17-feature-importance/FeatureImportanceSlide";
 import { ModelIntegrationSlide } from "./slides/18-model-integration/ModelIntegrationSlide";
 import { LimitationsSlide } from "./slides/22-limitations/LimitationsSlide";
+import { FutureWorkSlide } from "./slides/23-future-work/FutureWorkSlide";
 import { ApiIntegrationSlide } from "./slides/19-api-integration/ApiIntegrationSlide";
 import { FeatureFlow } from "./shared/visuals/FeatureFlow";
 import { usePlayback } from "./shared/hooks/usePlayback";
@@ -449,6 +450,11 @@ function Scene() {
         <SlideCanvas active={deck.slide.id === "limitations"} className="limitations-canvas">
           <LimitationsSlide active={deck.slide.id === "limitations"} />
           <DeckBar position={19} navigate={deck.navigate} fullscreen={fullscreen} />
+        </SlideCanvas>
+
+        <SlideCanvas active={deck.slide.id === "future-work"} className="future-work-canvas">
+          <FutureWorkSlide active={deck.slide.id === "future-work"} />
+          <DeckBar position={20} navigate={deck.navigate} fullscreen={fullscreen} />
         </SlideCanvas>
 
         {supervision && <SupervisionBridge targets={supervision} />}
