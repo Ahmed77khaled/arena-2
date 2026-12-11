@@ -59,11 +59,11 @@
   },
   "next_candidate": {
     "id": "S22_INTEGRATION",
-    "status": "strict_no_regression_comparator_submitted",
+    "status": "draft_deployed_live_verification_in_progress",
     "source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
     "hosting_sha": "fb0233a61bb0fb1cb78057a041283e80bd299240",
     "run": 48749221794,
-    "then": "verify full build/static/browser gates, deploy isolated draft only if all pass, verify live exact marker and archive before S23"
+    "then": "finish exact live verification and inspect evidence/archive; only then close S22 and begin S23 research-first"
   },
   "open_browser_qa": [
     {
@@ -1948,7 +1948,7 @@
     "next_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
     "next_hosting_sha": "fb0233a61bb0fb1cb78057a041283e80bd299240",
     "next_run": 48749221794,
-    "next_status": "strict_no_regression_comparator_submitted",
+    "next_status": "draft_deployed_live_verification_in_progress",
     "release": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/tag/evidence-s19-api-977a702dea22-48646679778-1",
     "qa_sha256": "5061d1f925e37cbc516aa3ab80fbcb8c694e01357875620891940c45b44f096e",
     "live_sha256": "3f727149158298e9c670c84ccb1b6f7393038d9383c98ac27abb377ad43c854d"
@@ -2488,10 +2488,11 @@
       "fullscreen_baseline": true
     },
     "latest_run": {
-      "id": 48672009117,
-      "status": "failure",
-      "hosting_sha": "42b56a13fd7195efaffceaf834db2bf9dd284138",
+      "id": 48749221794,
+      "status": "in_progress",
+      "hosting_sha": "fb0233a61bb0fb1cb78057a041283e80bd299240",
       "source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
+      "build": "success",
       "static": {
         "required": "104/104",
         "expanded": "113/113",
@@ -2499,43 +2500,39 @@
       },
       "browser": {
         "projector_normal": "pass",
-        "cinematic_normal": "fail_exact_frame_scroll_equality",
+        "cinematic_normal": "pass",
         "projector_reduced": "pass",
         "cinematic_reduced": "pass"
       },
-      "failure": {
-        "profile": "cinematic-normal",
-        "candidate_frame_scroll": [
-          1381,
-          730
-        ],
-        "s19_baseline_frame_scroll": [
-          1381,
-          732
-        ],
-        "difference_px": 2,
-        "active_canvas_overflow": [
-          0,
-          0
-        ],
-        "document_overflow": [
-          0,
-          0
-        ],
-        "frame_clip": [
-          "hidden",
-          "hidden"
-        ],
+      "regression": {
+        "s18_profiles": "4/4",
+        "s19_playback_profiles": "4/4",
+        "traffic_visualization": "4/4"
+      },
+      "s22": {
+        "takeaway_ms": {
+          "projector": 5508,
+          "cinematic": 5481.9
+        },
+        "replay_takeaway_ms": {
+          "projector": 5477.1,
+          "cinematic": 5481.9
+        },
+        "footer_clearance_css_px": {
+          "projector": 29.375,
+          "cinematic": 26.015625
+        },
         "browser_errors": 0
       },
-      "footer_clearance_css_px": 26.015625,
-      "takeaway_ms": 5516.5,
-      "deployment": "skipped",
-      "next_hosting_sha": "fb0233a61bb0fb1cb78057a041283e80bd299240",
-      "next_run": 48749221794,
-      "next_status": "queued"
+      "deployment": "draft_pages_success",
+      "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/",
+      "live_verification": "in_progress",
+      "artifacts": {
+        "s22_evidence": 16501359986,
+        "github_pages": 16503215481
+      }
     },
-    "next_action": "Review run 48749221794. Candidate frame scroll must not exceed same-profile S19 baseline; retain strict active-canvas zero overflow, clipped frame and zero document overflow. If full QA passes, deploy and live-verify exact source before S23."
+    "next_action": "Wait for verify-live job in run 48749221794; verify exact SHA, assets and navigation; review archive; do not start S23 until live verification passes."
   },
   "research_first_design": {
     "decision": "D-56",
