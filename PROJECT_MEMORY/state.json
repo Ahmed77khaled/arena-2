@@ -2630,6 +2630,49 @@
     "merged": false,
     "deployed": false,
     "scientific_evidence": "rebuilt model evidence remains pending",
-    "s24": "not implemented"
+    "s24": "not implemented",
+    "coordinator_review": {
+      "status": "assistant_screenshot_review_complete_user_visual_approval_pending",
+      "reviewed_at": "2026-12-11",
+      "source_branch": "chatgpt/s23-beyond-evidence-boundary",
+      "source_commit": "8081998c4c0cbde6e3d7a9e6f4795f358d253f50",
+      "base_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
+      "compare": {
+        "ahead_by": 15,
+        "behind_by": 0,
+        "changed_files": 15,
+        "added_files": 5,
+        "modified_files": 10
+      },
+      "workflow_run": 48760104673,
+      "workflow_conclusion": "success",
+      "artifact_id": 16510516507,
+      "artifact_bytes": 1624542,
+      "artifact_sha256": "c324e721c2cfc59d2a1b1466afc8bf72e2f6558e1154b6fe9647902fe97a9b94",
+      "artifact_entries": 13,
+      "screenshot_count": 6,
+      "screenshot_review": "No obvious clipping or collision in final-state captures; origin boundary, three research paths, conditional IPS endpoint, takeaway and footer visually distinct.",
+      "footer_clearance_css_px": {
+        "projector_1440x810": 19.25,
+        "cinematic_1280x720": 17.02,
+        "phone_landscape_844x390": 7.28
+      },
+      "document_overflow": 0,
+      "browser_errors": 0,
+      "review_limitations": [
+        "final-state screenshots only; not frame-by-frame video review",
+        "physical projector and real-device testing remain pending"
+      ],
+      "user_visual_approval": "pending",
+      "pr_exists": false,
+      "merged": false,
+      "deployed": false,
+      "canonical_main": "e3efc1913f73d83e19ec174ec329634b2df2e7b9",
+      "frozen_arena_preview_main": "350f174d37a19a30cbcdcfff6fece2c92a5f2545",
+      "s22_draft_preview_main": "fb0233a61bb0fb1cb78057a041283e80bd299240",
+      "next_action": "User visual review; then separate explicit authorization for S22 draft integration or preview publication.",
+      "s24": "not implemented",
+      "scientific_evidence": "rebuilt model evidence remains pending"
+    }
   }
 }
