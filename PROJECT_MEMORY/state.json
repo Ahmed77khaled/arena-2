@@ -30,10 +30,11 @@
   "last_task": "S22 integration, four-profile browser QA, Draft Pages deployment, live source/assets/navigation verification and evidence archive completed",
   "next_candidate": {
     "id": "S23_RESEARCH_FIRST_SCENARIO",
-    "status": "ready_for_research",
+    "status": "research_authorized_step_1",
     "first_step": "research specific best communication approaches for Future Work before drafting 2–3 original scenarios",
     "approval_gate": "user selects/approves scenario before implementation",
-    "protocol": "PROJECT_MEMORY/RESEARCH_FIRST_DESIGN_PROTOCOL.md"
+    "protocol": "PROJECT_MEMORY/RESEARCH_FIRST_DESIGN_PROTOCOL.md",
+    "scope": "content analysis and focused external research only"
   },
   "open_browser_qa": [
     {
@@ -2228,7 +2229,7 @@
       "S23 Future Work",
       "S24 Conclusion"
     ],
-    "active_discussion": "S22",
+    "active_discussion": "S23",
     "concept": "Cyber Portal automatic reveal + intentional external launch",
     "brief": "PROJECT_MEMORY/S20_SCENARIOS.md",
     "implementation_authorized": true,
