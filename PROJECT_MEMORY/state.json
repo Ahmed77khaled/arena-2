@@ -1224,7 +1224,7 @@
       "readback_verified": true,
       "final_timing": null,
       "script_finalized": false,
-      "notion_outcome_sync": "pending_after_commit",
+      "notion_outcome_sync": "verified_readback",
       "supersedes": "D-57 mandatory coaching sequence; historical v1 retained",
       "nasr_pack_blob": "791e7da11b9ef33ccd1832121a135e185becd4c3",
       "nasr_pack_chars": 26378,
