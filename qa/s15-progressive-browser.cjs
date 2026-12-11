@@ -30,6 +30,8 @@ async function readStages(page){
       recall:many('td[data-metric="recallMacro"]'),
       f1Header:opacity('th[data-metric="f1Macro"]'),
       f1:many('td[data-metric="f1Macro"]'),
+      reducedMotion:window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      delays:[...document.querySelectorAll(".mc-stage")].slice(0,8).map(e=>({className:e.className,delay:getComputedStyle(e).animationDelay,animation:getComputedStyle(e).animationName,opacity:getComputedStyle(e).opacity})),
     };
   });
 }
@@ -62,6 +64,8 @@ async function runProfile(browser,profile){
     if(!profile.reduced){
       await page.waitForTimeout(2150);
       const modelFirst=await readStages(page);
+      await page.screenshot({path:path.join(output,`s15-${profile.name}-early.png`),fullPage:false});
+      process.stdout.write("S15 EARLY "+profile.name+" "+JSON.stringify(modelFirst)+"\\n");
       assert.ok(modelFirst.context>.98,"context must appear first");
       assert.ok(modelFirst.modelHeading>.98,"Model heading must appear before metric columns");
       assert.ok(modelFirst.modelRows.every(v=>v>.9),"model names must appear before metric values");
