@@ -1293,7 +1293,7 @@
       "order_match": true,
       "api_fields": 88,
       "source_modified": false,
-      "notion_outcome_sync": "pending"
+      "notion_outcome_sync": "verified_readback"
     }
   },
   "system_design_review": {
@@ -3530,11 +3530,29 @@
       "host": "ba1b8f8998eaa6a74a0dec37b71b58656adffafc",
       "parent": "15b907677223103eb70212c17c9902e13beef4ca",
       "run": 48866275483,
-      "status": "queued",
+      "status": "in_progress",
       "conclusion": null,
       "expected_changed_file": "final-shield-review/index.html",
       "preserve_provenance": true,
-      "app_source_unchanged": true
+      "app_source_unchanged": true,
+      "jobs": [
+        {
+          "name": "prepare",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "publish",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ],
+      "notion_sync": "verified_readback"
     }
   }
 }
