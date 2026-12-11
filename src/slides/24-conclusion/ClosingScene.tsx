@@ -1,4 +1,4 @@
-// Unnumbered, presenter-triggered closing card. The shield lives in the shared S24 canvas.
+// Unnumbered, presenter-triggered closing card. The shield is the persistent original opening SVG in the presentation world.
 export function ClosingScene({visible}:{visible:boolean}) {
   return <div className="cv-ending" aria-hidden={!visible} inert={!visible}>
     <div className="cv-ending-brand"><i/> X-IDS · CYBERSECURITY RESEARCH</div>
