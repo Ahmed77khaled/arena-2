@@ -228,7 +228,7 @@
 .frame[data-slide="limitations"] .shield-wrap{
   z-index:1;pointer-events:none;opacity:1;
   transform-origin:70.833333% 46.913580%;
-  transform:translate(-20.833333cqw,-5.861111cqw) scale(.39);
+  transform:translate(-20.833333cqw,-5.361111cqw) scale(.39);
   transition:transform 2.1s cubic-bezier(.24,.72,.22,1),opacity .6s ease;
 }
 .frame[data-slide="limitations"] .shield-layer > g:first-child{visibility:hidden}
