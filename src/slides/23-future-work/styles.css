@@ -398,7 +398,7 @@
   .fw-origin-content svg { width: max(20px, 3cqw); }
   .fw-origin-content strong { font-size: max(12px, 1.55cqw); }
   .fw-origin-content span { font-size: max(8px, .9cqw); }
-  .fw-origin-tag { font-size: max(6px, .72cqw); }
+  .fw-origin-tag { font-size: max(7px, .8cqw); }
   .fw-lane {
     left: 38.5%;
     grid-template-columns: minmax(0, 1fr) minmax(8cqw, 15cqw);
@@ -408,15 +408,15 @@
   .fw-lane-network { top: 3%; }
   .fw-lane-rare { top: 33%; }
   .fw-lane-monitor { top: 63%; }
-  .fw-lane h3 { font-size: max(10px, 1.35cqw); line-height: 1.08; }
-  .fw-lane p { font-size: max(8px, .95cqw); margin-top: .22cqw; }
+  .fw-lane h3 { font-size: max(11px, 1.6cqw); line-height: 1.08; }
+  .fw-lane p { font-size: max(9px, 1.05cqw); margin-top: .22cqw; }
   .fw-glyph { max-width: 15cqw; max-height: 5.2cqw; }
   .fw-ips { left: 76%; top: 85%; height: 13%; gap: .4cqw; }
   .fw-ips-kicker { display: none; }
   .fw-ips-pill { gap: .4cqw; padding: .38cqw .55cqw; }
   .fw-ips-pill strong { font-size: max(8px, .95cqw); }
   .fw-ips-pill small { font-size: max(7px, .75cqw); }
-  .fw-takeaway { bottom: 13.8%; font-size: max(13px, 2cqw); gap: .45cqw; }
+  .fw-takeaway { bottom: 16.5%; font-size: max(14px, 2.1cqw); gap: .45cqw; }
   .fw-takeaway::before, .fw-takeaway::after { width: 5cqw; }
 }
 
