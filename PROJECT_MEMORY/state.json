@@ -3075,7 +3075,7 @@
     "report": "PROJECT_MEMORY/ORIGINAL_SHIELD_REVIEW_PUBLICATION.md"
   },
   "final_shield_followup": {
-    "status": "s22_midpoint_repair_committed_qa_pending",
+    "status": "midpoint_build_regressions_pass_browser_pending_publication_preflight",
     "branch": "chatgpt/final-shield-continuity",
     "base": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
     "scope": [
@@ -3087,16 +3087,28 @@
     "published": false,
     "head": "d0afa2810445f45cc42fe69fa5fb633cdfe89e33",
     "run": 48845808832,
-    "build": "pending_for_new_sha",
-    "required": "pending_for_new_sha",
-    "expanded": "pending_for_new_sha",
-    "browser": "pending_for_new_sha",
+    "build": "passed",
+    "required": "step_passed",
+    "expanded": "step_passed",
+    "browser": "in_progress",
     "overlap_px": 2.28662109375,
     "previous_run": 48844818925,
     "top_protrusion_px": 2.144012451171875,
     "label_gap_px": 25.180511474609375,
     "artifact": 16556090543,
-    "next": "S22 lower 0.5cqw only; full QA before separate preview",
-    "notion_pre_repair_synced": true
+    "next": "await complete rendered QA; separate review publication only after pass",
+    "notion_pre_repair_synced": true,
+    "publication_preflight": {
+      "host": "2a0f1a52c652087d07a42bc4573b8c577591ceba",
+      "baseline_run": 48840946584,
+      "artifact": 16553269705,
+      "expired": false,
+      "sha256": "cb906ea878bb38db158240597e6aa93c2062494833722513b076522f825afed2",
+      "expected_prior_files": 117,
+      "expected_prior_routes": 9,
+      "proposed_route": "final-shield-review/",
+      "brief": "PROJECT_MEMORY/FINAL_SHIELD_PUBLICATION_HANDOFF.md",
+      "published": false
+    }
   }
 }

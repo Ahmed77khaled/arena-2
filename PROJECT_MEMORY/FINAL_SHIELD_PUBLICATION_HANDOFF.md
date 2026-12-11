@@ -1,0 +1,16 @@
+# Final shield review — conditional publication handoff
+
+User has authorized completion of the S22–24 shield review and a separate preview publication, not a production merge. Do not deploy on a failed or unfinished source QA run.
+
+## Exact refs
+- Source repository Ahmed77khaled/arena-2, branch chatgpt/final-shield-continuity, candidate d0afa2810445f45cc42fe69fa5fb633cdfe89e33; parent 56b6e530f76dc4c5ff6728a8d84f35080cacb0ca.
+- Source Actions run 48845808832: build/regression steps succeeded at preflight; rendered QA in progress. Recheck final result before proceeding. If failure, return exact measured cause and preserve all previews; do not silently fix or weaken tests.
+- Host Ahmed77khaled/arena-2-draft-preview main 2a0f1a52c652087d07a42bc4573b8c577591ceba. Proposed new route /final-shield-review/; verify vacancy. Existing /original-shield-review/ must remain unchanged.
+- Source Main e3efc1913f73d83e19ec174ec329634b2df2e7b9, Arena 11ffeb515b207154a11bbc0770ce4f26fc38e267, presenter branch a79ef5185598a2edb270b7733ee80c666d9cf6af are protected.
+
+## Publication gates
+1. Verify candidate and successful run; require build, 118/118 required and 127/127 expanded, full six-profile S22–24/closing browser suite, and rerun three supervisor/S03 profiles. Inspect captured screenshots and per-profile JSON; confirm boundary and label clearance, same original shield, 27 equal ring segments, enlarged ring, normal/reduced motion, forward/reverse navigation, restored closing pedestal and zero errors. Do not change source merely for publication.
+2. Restore exact prior successful Pages archive from run 48840946584, artifact 16553269705. Outer ZIP size 9738538 and SHA256 cb906ea878bb38db158240597e6aa93c2062494833722513b076522f825afed2; expires 2026-12-12T17:55:37Z. Verify ZIP CRC and inner tar hash, safe extraction and full inventory; previous checked local copy verified-pages-48840946584.zip may be used if identical and available. If unavailable, stop rather than rebuild existing routes.
+3. Use the prior host commit's publication implementation as a reference, not rerun its hard-pinned old workflow. Preserve all 117 existing regular files (104 + 13 per prior report; verify actual inventory) across nine routes, byte-for-byte, including previous original-shield-review. Require zero changes outside new route. Use an isolated route-specific deployment with exact pinned source, not a moving branch or old route. Recheck host main before publish; stop on concurrent changes.
+4. Build at new route base, include exact source marker and clear review banner. Stage and run browser smoke on the actual route: supervisor name, approved S03 wording, S22 and S23 contained original shield, S24 larger ring, fullscreen, same original shield through closing and return; no errors. Verify old/new source markers and archive hash manifest before deploy. Verify live HTTP and browser after deploy and compare previous route files.
+5. Report exact source/host commits, CI and deploy IDs, evidence artifacts (IDs, hashes, expiry), preservation counts, actual geometry minima and remaining caveats. Update Project Memory and Notion; verify readback. Do not publish secrets or private material. Do not mark final user visual approval or physical projector testing done. Do not proceed to presenter work or modify Main/Arena.
