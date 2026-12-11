@@ -916,7 +916,7 @@
   },
   "presenter_preparation": {
     "decision": "D-43",
-    "status": "master_explanation_authorized_s01_s06",
+    "status": "master_s01_s06_explanations_complete_review_pending",
     "parallel": true,
     "phase1": "Audit each existing slide against the exact reviewed presentation source and pinned scientific/application repository; reconcile unpublished copy changes before explaining.",
     "phase2": "Create one detailed explanation per slide in a single persistent file per presenter. Defer spoken scripts until final allocation is fixed and the user requests a segment-specific script.",
@@ -1021,7 +1021,7 @@
       "build": "passed",
       "regressions": "129/129",
       "browser": "6/6",
-      "next": "write verified S01–06 master sections; Codex stable link integration",
+      "next": "review master S01–06 and Codex integration result; then audit S07",
       "parallel_with_codex": true,
       "artifact": {
         "id": 16556949449,
@@ -1133,25 +1133,56 @@
     },
     "explanations": {
       "s01": {
-        "status": "draft_v0.1_user_review_pending",
-        "document": "PROJECT_MEMORY/PRESENTERS/01-Abdul-Rahman-Nasr.md",
-        "source_sha": "20200818fbdfd6bfa37799f91c8ade1a61644bb2"
+        "status": "complete_method_user_approved",
+        "document": "PROJECT_MEMORY/PRESENTATION_EXPLANATION.md",
+        "source_sha": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
+        "research_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848"
       },
       "s02": {
-        "status": "not_started"
+        "status": "complete_review_pending",
+        "document": "PROJECT_MEMORY/PRESENTATION_EXPLANATION.md",
+        "source_sha": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
+        "research_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848"
       },
       "s03": {
-        "status": "not_started"
+        "status": "complete_review_pending",
+        "document": "PROJECT_MEMORY/PRESENTATION_EXPLANATION.md",
+        "source_sha": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
+        "research_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848"
       },
       "s04": {
-        "status": "not_started"
+        "status": "complete_review_pending",
+        "document": "PROJECT_MEMORY/PRESENTATION_EXPLANATION.md",
+        "source_sha": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
+        "research_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848"
       },
       "s05": {
-        "status": "not_started"
+        "status": "complete_review_pending",
+        "document": "PROJECT_MEMORY/PRESENTATION_EXPLANATION.md",
+        "source_sha": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
+        "research_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848"
       },
       "s06": {
-        "status": "not_started"
+        "status": "complete_review_pending",
+        "document": "PROJECT_MEMORY/PRESENTATION_EXPLANATION.md",
+        "source_sha": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
+        "research_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848"
       }
+    },
+    "master_explanation": {
+      "document": "PROJECT_MEMORY/PRESENTATION_EXPLANATION.md",
+      "version": "0.1",
+      "complete_slides": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source_sha": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
+      "research_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+      "next_slide": 7
     }
   },
   "system_design_review": {

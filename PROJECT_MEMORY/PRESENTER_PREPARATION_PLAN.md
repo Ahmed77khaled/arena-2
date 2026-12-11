@@ -1,3 +1,5 @@
+> **المرجع الحالي الموحد:** [Presentation Explanation](PRESENTATION_EXPLANATION.md) مستقل عن تقسيم المتحدثين ويضم S01–S06. الملفات الفردية والخطط القديمة محفوظة للتاريخ، ولا نكتب سكريبتات جديدة الآن.
+
 > **2026-12-11 workflow update:** This explanation-first method supersedes the script-centric steps below. Audit each slide against source, then add a detailed explanation to the single file for its presenter. Do not draft one script per slide. Scripts are deferred until final presenter allocation is fixed and the user explicitly requests one for a chosen segment. The prior S01 script remains an approved historical artifact; S02 v0.1 is superseded.
 
 # Presentation preparation — evidence-first plan (2026-12-11)
