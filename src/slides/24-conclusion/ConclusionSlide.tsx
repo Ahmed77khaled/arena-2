@@ -1,33 +1,41 @@
 import type { CSSProperties } from "react";
 import { MOTION_RATE } from "../../shared/hooks/motionTiming";
 import { Mark } from "../../shared/visuals/Mark";
-import { conclusionEvidence } from "./evidence";
 
-const at = (s: number) => ({ "--ef-at": `${s * MOTION_RATE}s` }) as CSSProperties;
-const pct = (v: number) => (100*v).toFixed(2)+"%";
+const at = (s: number) => ({ "--fv-at": `${s * MOTION_RATE}s` }) as CSSProperties;
+const chapters = [
+  { question: "What did we build?", answer: "An IDS prototype", detail: "CSV-based network-flow analysis", glyph: "M10 4h22l9 9v27H10z M32 4v10h9 M16 21h19 M16 28h19 M16 35h13", tone: "build" },
+  { question: "What did we achieve?", answer: "27-class classification", detail: "XGBoost V4 Group-Aware", glyph: "M24 6v10 M24 16L10 28 M24 16l14 12 M10 28v10 M38 28v10 M24 16v22", tone: "achieve" },
+  { question: "What comes next?", answer: "Real-world validation", detail: "Test on unseen networks", glyph: "M6 24h12l8-13 9 26 8-13h5 M24 4v4 M24 40v4", tone: "next" },
+] as const;
 
 export function ConclusionSlide({active}: {active: boolean}) {
-  return <section className="ef-slide" data-playing={active} aria-labelledby="ef-title">
-    <div className="ef-kicker ef-stage" style={at(0)}><i/> CONCLUSION / 24</div>
-    <div className="ef-meta ef-stage" style={at(.3)}>X-IDS · RESEARCH PROTOTYPE</div>
-    <svg className="ef-trace" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
-      <g className="ef-quiet" fill="none">
-        <path d="M0 100H120L210 185H315L410 235H665M0 220H135L210 185M0 340H120L210 255L315 185M315 185L410 135H665"/>
-        <circle cx="210" cy="185" r="5"/><circle cx="315" cy="185" r="5"/><circle cx="410" cy="235" r="4"/>
+  return <section className="fv-slide" data-playing={active} aria-labelledby="fv-title">
+    <div className="fv-kicker fv-stage" style={at(0)}><i/> CONCLUSION / 24</div>
+    <div className="fv-meta fv-stage" style={at(0)}>RESEARCH PROTOTYPE</div>
+    <svg className="fv-network" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+      <g className="fv-network-quiet">
+        <path d="M0 90L120 160 255 105 385 190M0 330L120 260 255 315 385 230M120 160V260M255 105V315M1200 90L1080 160 945 105 815 190M1200 330L1080 260 945 315 815 230M1080 160V260M945 105V315"/>
+        {[ [120,160],[120,260],[255,105],[255,315],[1080,160],[1080,260],[945,105],[945,315] ].map(([x,y])=><circle key={x+":"+y} cx={x} cy={y} r="4"/>)}
       </g>
-      <path className="ef-line" pathLength="1" d="M0 220H135L210 185H315L410 235H675V405" />
+      <g className="fv-converge">
+        <path pathLength="1" className="fv-route" d="M0 90L120 160 255 105 385 190 600 210"/>
+        <path pathLength="1" className="fv-route" d="M0 330L120 260 255 315 385 230 600 210"/>
+        <path pathLength="1" className="fv-route" d="M1200 90L1080 160 945 105 815 190 600 210"/>
+        <path pathLength="1" className="fv-route" d="M1200 330L1080 260 945 315 815 230 600 210"/>
+      </g>
     </svg>
-    <div className="ef-story">
-      <div className="ef-brand ef-stage" style={at(.6)}><Mark/><span>X-<b>IDS</b></span><small>NETWORK INTRUSION<br/>DETECTION SYSTEM</small></div>
-      <h2 id="ef-title" className="ef-headline ef-stage" style={at(1.3)}>Detection is more<br/>than <em>accuracy.</em></h2>
-      <p className="ef-context ef-stage" style={at(2.1)}>XGBoost V4 Group-Aware<br/><span>27 traffic classes · CSV-based IDS prototype</span></p>
+    <div className="fv-hero fv-stage" style={at(5)}>
+      <div className="fv-brand"><Mark/><h2 id="fv-title">X-<b>IDS</b></h2></div>
+      <p className="fv-thesis">From research to an IDS prototype.</p>
+      <p className="fv-qualifier">Benchmark results do not establish real-world reliability.</p>
     </div>
-    <div className="ef-evidence" aria-label="Saved evaluation on the fixed held-out CIC-IDS2017 test set">
-      <div className="ef-evidence-label ef-stage" style={at(2.5)}>HELD-OUT BENCHMARK <span>419,996 flows</span></div>
-      <div className="ef-metric ef-stage" style={at(3)}><strong>{pct(conclusionEvidence.accuracy)}</strong><div>Accuracy<small>Overall correct classifications</small></div></div>
-      <div className="ef-metric ef-macro ef-stage" style={at(3.9)}><strong>{pct(conclusionEvidence.macroF1)}</strong><div>Macro F1<small>Equal weight across classes</small></div></div>
-      <div className="ef-boundary ef-stage" style={at(4.7)}><i/> Rare attacks remain challenging.<br/><span>Real-world validation remains essential.</span></div>
+    <div className="fv-chapters" aria-label="Project contribution, achievement and next step">
+      {chapters.map((c,i)=><article key={c.tone} className={"fv-chapter fv-stage fv-"+c.tone} style={at(.7+i*1.15)}>
+        <div className="fv-glyph" aria-hidden="true"><svg viewBox="0 0 48 48"><path d={c.glyph}/></svg></div>
+        <div className="fv-copy"><span className="fv-question">{c.question}</span><h3>{c.answer}</h3><p>{c.detail}</p></div>
+      </article>)}
     </div>
-    <div className="ef-close ef-stage" style={at(5.5)}><span>Questions &amp; Discussion</span><small>Strong benchmark evidence is not proof of real-world reliability.</small></div>
+    <div className="fv-close fv-stage" style={at(5.8)}><span/>Questions &amp; Discussion<span/></div>
   </section>;
 }
