@@ -59,11 +59,11 @@
   },
   "next_candidate": {
     "id": "S22_INTEGRATION",
-    "status": "qa_scope_correction_submitted",
+    "status": "qa_comparator_2px_baseline_mismatch",
     "source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
     "hosting_sha": "42b56a13fd7195efaffceaf834db2bf9dd284138",
     "run": 48672009117,
-    "then": "verify full QA, live publication and archive evidence before S23"
+    "then": "adjust strict frame comparator to candidate <= S19 baseline, retain active-canvas and document zero-overflow gates, rerun full QA; deploy only after all pass"
   },
   "open_browser_qa": [
     {
@@ -1948,7 +1948,7 @@
     "next_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
     "next_hosting_sha": "42b56a13fd7195efaffceaf834db2bf9dd284138",
     "next_run": 48672009117,
-    "next_status": "qa_scope_correction_submitted",
+    "next_status": "s22_qa_comparator_adjustment_required",
     "release": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/tag/evidence-s19-api-977a702dea22-48646679778-1",
     "qa_sha256": "5061d1f925e37cbc516aa3ab80fbcb8c694e01357875620891940c45b44f096e",
     "live_sha256": "3f727149158298e9c670c84ccb1b6f7393038d9383c98ac27abb377ad43c854d"
@@ -2486,7 +2486,53 @@
       "strict_active_geometry": true,
       "adjacent_s19_frame_equality": true,
       "fullscreen_baseline": true
-    }
+    },
+    "latest_run": {
+      "id": 48672009117,
+      "status": "failure",
+      "hosting_sha": "42b56a13fd7195efaffceaf834db2bf9dd284138",
+      "source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
+      "static": {
+        "required": "104/104",
+        "expanded": "113/113",
+        "integration": "4/4"
+      },
+      "browser": {
+        "projector_normal": "pass",
+        "cinematic_normal": "fail_exact_frame_scroll_equality",
+        "projector_reduced": "pass",
+        "cinematic_reduced": "pass"
+      },
+      "failure": {
+        "profile": "cinematic-normal",
+        "candidate_frame_scroll": [
+          1381,
+          730
+        ],
+        "s19_baseline_frame_scroll": [
+          1381,
+          732
+        ],
+        "difference_px": 2,
+        "active_canvas_overflow": [
+          0,
+          0
+        ],
+        "document_overflow": [
+          0,
+          0
+        ],
+        "frame_clip": [
+          "hidden",
+          "hidden"
+        ],
+        "browser_errors": 0
+      },
+      "footer_clearance_css_px": 26.015625,
+      "takeaway_ms": 5516.5,
+      "deployment": "skipped"
+    },
+    "next_action": "QA-only compare candidate frame scroll <= S19 same-profile baseline; keep strict active-canvas zero overflow, zero document overflow and clipping; rerun all tests"
   },
   "research_first_design": {
     "decision": "D-56",
