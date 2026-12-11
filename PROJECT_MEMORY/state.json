@@ -2689,6 +2689,20 @@
       "user_approval": "pending",
       "integration_authorized": false,
       "temporary": true
+    },
+    "user_feedback": {
+      "status": "provisionally_acceptable_refinement_deferred",
+      "final_approval": false,
+      "integration_authorized": false,
+      "progress_to_s24_planning": true,
+      "notes": "User wants stronger scenarios later and a whole-deck review from the beginning."
     }
+  },
+  "s24_planning": {
+    "status": "research_and_scenarios_complete_awaiting_concept_approval",
+    "document": "PROJECT_MEMORY/S24_RESEARCH_AND_SCENARIOS.md",
+    "source_base": "8081998c4c0cbde6e3d7a9e6f4795f358d253f50",
+    "recommended": "A+B Full Circle / The Final Signal",
+    "implemented": false
   }
 }
