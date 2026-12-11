@@ -122,13 +122,13 @@
   transform:translate(-20.833333cqw,-5.295139cqw) scale(.55);
   transition:transform 2.1s cubic-bezier(.24,.72,.22,1),opacity 1.1s ease 2.8s;
 }
-.frame[data-slide="conclusion"] .shield-layer > g:first-child{opacity:0;transition:opacity .6s ease}
+.frame[data-slide="conclusion"] .shield-layer > g:first-child{visibility:hidden}
 .frame[data-slide="closing"] .shield-wrap{
   opacity:1;
   transform:none;
   transition:transform 2.1s cubic-bezier(.24,.72,.22,1),opacity .3s ease;
 }
-.frame[data-slide="closing"] .shield-layer > g:first-child{opacity:1;transition:opacity .65s ease 1.45s}
+.frame[data-slide="closing"] .shield-layer > g:first-child{visibility:visible;transition:visibility 0s linear 1.45s}
 .frame[data-slide="closing"][data-display-mode] .network-layer .network-mesh{opacity:1}
 .frame[data-slide="closing"] .focus-veil{opacity:0}
 .frame[data-slide="closing"] .cv-vignette{opacity:0;transition:opacity .9s ease}

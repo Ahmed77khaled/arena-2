@@ -23,7 +23,7 @@ jobs:
       - name: Install Chromium for rendered QA
         run: |
           npm install --no-save --no-package-lock playwright@1.57.0
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
       - name: S24 browser and visual QA
         run: node qa/s24-browser.cjs
       - name: Upload S24 rendered evidence
