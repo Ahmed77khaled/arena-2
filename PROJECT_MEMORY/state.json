@@ -3075,7 +3075,7 @@
     "report": "PROJECT_MEMORY/ORIGINAL_SHIELD_REVIEW_PUBLICATION.md"
   },
   "final_shield_followup": {
-    "status": "midpoint_build_regressions_pass_browser_pending_publication_preflight",
+    "status": "source_qa_passed_codex_publication_handoff",
     "branch": "chatgpt/final-shield-continuity",
     "base": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
     "scope": [
@@ -3088,15 +3088,15 @@
     "head": "d0afa2810445f45cc42fe69fa5fb633cdfe89e33",
     "run": 48845808832,
     "build": "passed",
-    "required": "step_passed",
-    "expanded": "step_passed",
-    "browser": "in_progress",
+    "required": "118/118",
+    "expanded": "127/127",
+    "browser": "6/6",
     "overlap_px": 2.28662109375,
     "previous_run": 48844818925,
     "top_protrusion_px": 2.144012451171875,
     "label_gap_px": 25.180511474609375,
     "artifact": 16556090543,
-    "next": "await complete rendered QA; separate review publication only after pass",
+    "next": "Codex separate preview publication and live verification; no production merge",
     "notion_pre_repair_synced": true,
     "publication_preflight": {
       "host": "2a0f1a52c652087d07a42bc4573b8c577591ceba",
@@ -3109,6 +3109,13 @@
       "proposed_route": "final-shield-review/",
       "brief": "PROJECT_MEMORY/FINAL_SHIELD_PUBLICATION_HANDOFF.md",
       "published": false
+    },
+    "minimum_s24_footer_clearance_px": 18.916229248046875,
+    "success_artifact": {
+      "id": 16555966869,
+      "bytes": 18473241,
+      "sha256": "991b271c2f506b3ea3428db43910641ca8552c4b74eff8a3b74a71b515241d21",
+      "expires": "2026-12-25T18:22:13Z"
     }
   }
 }
