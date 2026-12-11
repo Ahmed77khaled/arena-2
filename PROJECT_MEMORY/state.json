@@ -983,21 +983,25 @@
       "run": 48837439767
     },
     "s04": {
-      "status": "approved_isolated_implementation_authorized",
+      "status": "approved_copy_implemented_qa_pending",
       "source_sha": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
       "ml_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
       "total": 419996,
       "actual_benign": 316514,
       "rounded_benign_pct": 75.4,
       "attack_related_labels": 26,
-      "document": "PROJECT_MEMORY/PRESENTER_01_S04_REVIEW.md"
+      "document": "PROJECT_MEMORY/PRESENTER_01_S04_REVIEW.md",
+      "candidate_sha": "59685bef436ddef19b0a3bae7c790d14140c5148",
+      "run": 48840649661
     },
     "s05": {
-      "status": "exact_copy_user_approved",
+      "status": "approved_copy_implemented_qa_pending",
       "document": "PROJECT_MEMORY/PRESENTER_01_S05_REVIEW.md",
       "numeric_features": 84,
       "api_fields": 88,
-      "labels": 27
+      "labels": 27,
+      "candidate_sha": "59685bef436ddef19b0a3bae7c790d14140c5148",
+      "run": 48840649661
     },
     "s06": {
       "status": "focused_evidence_audit_complete_copy_approval_pending",
@@ -1008,7 +1012,9 @@
     "continuation": {
       "branch": "chatgpt/presenter01-s04-s05",
       "base": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
-      "status": "authorized"
+      "status": "source_committed_qa_pending",
+      "head": "59685bef436ddef19b0a3bae7c790d14140c5148",
+      "run": 48840649661
     }
   },
   "system_design_review": {
