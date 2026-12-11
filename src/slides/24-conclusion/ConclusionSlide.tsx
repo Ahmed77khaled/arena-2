@@ -1,55 +1,33 @@
 import type { CSSProperties } from "react";
 import { MOTION_RATE } from "../../shared/hooks/motionTiming";
 import { Mark } from "../../shared/visuals/Mark";
+import { conclusionEvidence } from "./evidence";
 
-const at = (s: number) => ({ "--fs-at": `${s * MOTION_RATE}s` }) as CSSProperties;
+const at = (s: number) => ({ "--ef-at": `${s * MOTION_RATE}s` }) as CSSProperties;
+const pct = (v: number) => (100*v).toFixed(2)+"%";
 
 export function ConclusionSlide({active}: {active: boolean}) {
-  return <section className="fs-slide" data-playing={active} aria-labelledby="fs-title">
-    <div className="fs-heading fs-stage" style={at(0)}>
-      <span>RESEARCH / CONCLUSION</span>
-      <h2 id="fs-title">Conclusion</h2>
+  return <section className="ef-slide" data-playing={active} aria-labelledby="ef-title">
+    <div className="ef-kicker ef-stage" style={at(0)}><i/> CONCLUSION / 24</div>
+    <div className="ef-meta ef-stage" style={at(.3)}>X-IDS · RESEARCH PROTOTYPE</div>
+    <svg className="ef-trace" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+      <g className="ef-quiet" fill="none">
+        <path d="M0 100H120L210 185H315L410 235H665M0 220H135L210 185M0 340H120L210 255L315 185M315 185L410 135H665"/>
+        <circle cx="210" cy="185" r="5"/><circle cx="315" cy="185" r="5"/><circle cx="410" cy="235" r="4"/>
+      </g>
+      <path className="ef-line" pathLength="1" d="M0 220H135L210 185H315L410 235H675V405" />
+    </svg>
+    <div className="ef-story">
+      <div className="ef-brand ef-stage" style={at(.6)}><Mark/><span>X-<b>IDS</b></span><small>NETWORK INTRUSION<br/>DETECTION SYSTEM</small></div>
+      <h2 id="ef-title" className="ef-headline ef-stage" style={at(1.3)}>Detection is more<br/>than <em>accuracy.</em></h2>
+      <p className="ef-context ef-stage" style={at(2.1)}>XGBoost V4 Group-Aware<br/><span>27 traffic classes · CSV-based IDS prototype</span></p>
     </div>
-    <div className="fs-meta fs-stage" style={at(.2)}>ACADEMIC PROTOTYPE</div>
-    <div className="fs-story" aria-label="Illustrative classification of uploaded network-flow data into predicted labels">
-      <svg className="fs-routes" viewBox="0 0 1000 210" preserveAspectRatio="none" aria-hidden="true">
-        <path className="fs-route" pathLength="1" d="M186 85 H420" style={at(1.5)}/>
-        <path className="fs-route fs-out" pathLength="1" d="M580 85 H795" style={at(3.5)}/>
-        <path className="fs-arrow fs-stage" d="m407 77 13 8-13 8" style={at(2.3)}/>
-        <path className="fs-arrow fs-stage" d="m782 77 13 8-13 8" style={at(4.2)}/>
-        <circle className="fs-signal fs-in" cx="186" cy="85" r="5"/>
-        <circle className="fs-signal fs-return" cx="580" cy="85" r="5"/>
-      </svg>
-      <div className="fs-node fs-stage" style={at(1)}>
-        <svg viewBox="0 0 160 105" aria-hidden="true" className="fs-flow">
-          <g fill="#102c40" stroke="#78ddec" strokeWidth="1.7">
-            <rect x="18" y="12" width="124" height="22" rx="4"/><rect x="18" y="42" width="124" height="22" rx="4"/><rect x="18" y="72" width="124" height="22" rx="4"/>
-          </g>
-          <g stroke="#a1efff" strokeWidth="2" fill="none"><path d="M31 23h17m10 0h22m10 0h37M31 53h17m10 0h22m10 0h37M31 83h17m10 0h22m10 0h37"/></g>
-        </svg>
-        <h3>Flow data</h3><p>Uploaded CSV records</p>
-      </div>
-      <div className="fs-node fs-core fs-stage" style={at(2.5)}>
-        <svg viewBox="0 0 160 105" aria-hidden="true">
-          <circle cx="80" cy="52" r="49" className="fs-orbit"/>
-          <path d="M80 10 116 25v24c0 22-14 39-36 49-22-10-36-27-36-49V25Z" className="fs-shield"/>
-          <path d="M60 37 80 51 100 37M80 51 61 68m19-17 19 17" className="fs-graph"/>
-          <g fill="#a1efff"><circle cx="60" cy="37" r="4"/><circle cx="100" cy="37" r="4"/><circle cx="80" cy="51" r="6"/><circle cx="61" cy="68" r="4"/><circle cx="99" cy="68" r="4"/></g>
-        </svg>
-        <h3>ML classification</h3><p>XGBoost V4 Group-Aware</p>
-      </div>
-      <div className="fs-node fs-stage" style={at(4.2)}>
-        <div className="fs-label-visual" aria-hidden="true">
-          <span><i/>BENIGN</span><span><i/>Attack class</span>
-        </div>
-        <h3>Predicted labels</h3><p>Possible outputs</p>
-      </div>
+    <div className="ef-evidence" aria-label="Saved evaluation on the fixed held-out CIC-IDS2017 test set">
+      <div className="ef-evidence-label ef-stage" style={at(2.5)}>HELD-OUT BENCHMARK <span>419,996 flows</span></div>
+      <div className="ef-metric ef-stage" style={at(3)}><strong>{pct(conclusionEvidence.accuracy)}</strong><div>Accuracy<small>Overall correct classifications</small></div></div>
+      <div className="ef-metric ef-macro ef-stage" style={at(3.9)}><strong>{pct(conclusionEvidence.macroF1)}</strong><div>Macro F1<small>Equal weight across classes</small></div></div>
+      <div className="ef-boundary ef-stage" style={at(4.7)}><i/> Rare attacks remain challenging.<br/><span>Real-world validation remains essential.</span></div>
     </div>
-    <div className="fs-final fs-stage" style={at(5.5)}>
-      <div className="fs-brand"><Mark/><span>X-<b>IDS</b></span></div>
-      <h3>From network flows to attack predictions.</h3>
-      <p>Real-world validation remains essential.</p>
-    </div>
-    <div className="fs-discussion fs-stage" style={at(6.5)}>Questions &amp; Discussion</div>
+    <div className="ef-close ef-stage" style={at(5.5)}><span>Questions &amp; Discussion</span><small>Strong benchmark evidence is not proof of real-world reliability.</small></div>
   </section>;
 }
