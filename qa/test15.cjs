@@ -46,7 +46,7 @@ test("comparison fails closed for pending status, absent provenance, bad split o
     {...fixture(),status:"pending"},
     {...fixture(),provenance:null},
     {...fixture(),dataset:{...fixture().dataset,testRows:3}},
-    {...fixture(),comparison:{...fixture().comparison,dt:{...fixture().comparison.dt,accuracy:1.1}},
+    {...fixture(),comparison:{...fixture().comparison,dt:{...fixture().comparison.dt,accuracy:1.1}}},
   ]) assert.equal(m.verifiedComparison(v),null);
 });
 test("verified comparison formats scores and marks all visible ties",async()=>{
