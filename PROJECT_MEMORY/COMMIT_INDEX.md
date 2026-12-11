@@ -861,3 +861,7 @@ Remote presenter branch verified at 20200818fbdfd6bfa37799f91c8ade1a61644bb2 (pa
 - 394088c897d0c73761820946666f2665c78a6e88: S08 historical/current evidence audit and proposed correction.
 - e326a19848d238af7cba6d8e36c0badc1722ac76: cumulative master v0.3, S01–07 preserved, S08 explanation added.
 - Codex independent integration: f1990ae7d0e12f7fa405bc08b351804235122a6d source, 15b907677223103eb70212c17c9902e13beef4ca host, run 48860933943 success including verify job.
+
+
+## 2026-12-11 — D-59
+- ddf2cc82fdb5a69aaf786a11bc643303563682d4: master v0.4 and S08 audit addendum; no source change.
