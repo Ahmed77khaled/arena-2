@@ -836,3 +836,7 @@ Exact candidate d0afa2810445f45cc42fe69fa5fb633cdfe89e33 on chatgpt/final-shield
 
 ## 2026-12-11 — presenter QA diagnostic runner committed
 Remote presenter branch verified at 20200818fbdfd6bfa37799f91c8ade1a61644bb2 (parent a79ef5185598a2edb270b7733ee80c666d9cf6af); exact commit changes only qa/presenter01-copy-browser.cjs. Added key and frame-state trace, explicit post-opening React/effect settle (two animation frames + 100ms), confirmed supervisor name/visibility, console error capture, per-profile partial JSON and failure screenshots, and S05→S06 morph flag assertion. Existing S04/S05/S06 content/containment checks and all six profiles retained. Race remains a hypothesis, no confirmed fix yet. Push triggered run 48848001770, in progress at check; no new build, regression or rendered QA success claimed. No production source, Main/Arena, shield branch, hosting, or script changes. Inspect actual CI evidence next; keep Codex publication independent.
+
+
+## 2026-12-11 — S07 docs only
+- 0e46eb35458d3905301b9608e76cf36485cc8aa6 scope; 88a4efa8e501d1458b342f28d6befab616319974 master; f8824c50b2f6454edab3c45941701f4dfe2ae13d audit. No source or hosting commit.

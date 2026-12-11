@@ -916,7 +916,7 @@
   },
   "presenter_preparation": {
     "decision": "D-43",
-    "status": "master_s01_s06_explanations_complete_review_pending",
+    "status": "master_s01_s07_explanations_complete_review_pending",
     "parallel": true,
     "phase1": "Audit each existing slide against the exact reviewed presentation source and pinned scientific/application repository; reconcile unpublished copy changes before explaining.",
     "phase2": "Create one detailed explanation per slide in a single persistent file per presenter. Defer spoken scripts until final allocation is fixed and the user requests a segment-specific script.",
@@ -934,7 +934,7 @@
       "retrained": false,
       "raw_dataset_available": false
     },
-    "scope": "S01–06 exclusively; ten gates, D-55 exact correction approval, no other presenter until first prepared",
+    "scope": "Cumulative master S01–07, independent of presenter allocation; no scripts; S08 not started.",
     "source_repo": "amrelref3iy/SentinalAI",
     "source_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "presentation_sha": "8da7684eec96d821be4b29be6087ca67b237ff4a",
@@ -1170,19 +1170,43 @@
       }
     },
     "master_explanation": {
-      "document": "PROJECT_MEMORY/PRESENTATION_EXPLANATION.md",
-      "version": "0.1",
-      "complete_slides": [
+      "path": "PROJECT_MEMORY/PRESENTATION_EXPLANATION.md",
+      "version": "0.2",
+      "completed_slides": [
         1,
         2,
         3,
         4,
         5,
-        6
+        6,
+        7
       ],
-      "source_sha": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
-      "research_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
-      "next_slide": 7
+      "next": "Review S07 and reconcile Codex result; S08 upon user direction."
+    },
+    "s07": {
+      "status": "numeric_content_verified_copy_proposal_pending",
+      "document": "PROJECT_MEMORY/S07_DATASET_AUDIT.md",
+      "scientific_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+      "source_sha": "d0afa2810445f45cc42fe69fa5fb633cdfe89e33",
+      "component_blob": "2e6aa0b7c4fdedf02116d75ee478e5ae9a7273ac",
+      "total": 2099976,
+      "columns": 91,
+      "files": 5,
+      "daily": [
+        371624,
+        322078,
+        496641,
+        362076,
+        547557
+      ],
+      "train_partition": 1679980,
+      "test_partition": 419996,
+      "v4_refit_rows": 500000,
+      "source_modified": false,
+      "raw_recount": false,
+      "new_qa": false,
+      "notion_scope_verified": true,
+      "notion_final_sync": "pending_after_commit"
     }
   },
   "system_design_review": {
