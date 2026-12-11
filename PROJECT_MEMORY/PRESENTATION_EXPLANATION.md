@@ -1,8 +1,8 @@
 # X-IDS — Presentation Explanation
 # الشرح العلمي الكامل للعرض
 
-**الإصدار:** 0.5 — 11 ديسمبر 2026  
-**المحتوى الحالي:** S01 إلى S09، تسعة أقسام شرح علمي؛ S08 معتمد دون تعديل، مع تنبيه بشأن توثيق مسار تدريب V4.  
+**الإصدار:** 0.6 — 11 ديسمبر 2026  
+**المحتوى الحالي:** S01 إلى S10، عشرة أقسام شرح علمي؛ S08 معتمد دون تعديل، مع تنبيه بشأن توثيق مسار تدريب V4.  
 **الهدف:** مرجع واحد متجدد لجميع أعضاء الفريق، مستقل عن تقسيم المتحدثين. هذا ليس سكريبت إلقاء ولا نصًا للحفظ. يمكن لاحقًا استخراج أي نطاق متتالٍ، مثل S03–S12، لإعداد سكريبت خاص بالمتحدث الذي سيقدمه.
 
 ## طريقة استخدام المرجع
@@ -33,7 +33,8 @@
 | [S07](#s07--dataset-overview) | Dataset Overview | مكتمل — الأرقام مدققة؛ ملاحظة تسمية غير مطبقة |
 | [S08](#s08--data-preprocessing) | Data Preprocessing | معتمد كما هو؛ شرح مطابق للجدول الأصلي، ربط V4 غير محسوم |
 | [S09](#s09--feature-engineering-features-x-and-target-y) | Features (X) and Target (y) | مدقق؛ 84 اسمًا فريدًا مطابقًا، دون تعديل |
-| S10–S19 | السلايدات الموجودة التالية | لم يبدأ التدقيق التفصيلي في هذا المرجع |
+| [S10](#s10--class-imbalance-target-classes-and-imbalance) | Target Classes and Imbalance | شرح مدقق؛ قرار نسخة الاختبار المعروضة معلق |
+| S11–S19 | السلايدات الموجودة التالية | لم يبدأ التدقيق التفصيلي في هذا المرجع |
 | S20–S21 | غير منفذة في العرض الحالي | لا نختلق محتوى غير موجود |
 | S22–S24 + Closing | السلايدات الموجودة الأخيرة | لم يبدأ التدقيق التفصيلي في هذا المرجع |
 
@@ -483,7 +484,89 @@ X مصفوفة المدخلات: كل row يمثل flow، وكل column يمثل
 
 ---
 
-## ملخص الأرقام الثابتة في أول تسع سلايدات
+## S10 — Class Imbalance: Target Classes and Imbalance
+
+**الحالة:** الشرح العلمي مكتمل؛ كل أرقام السلايد الحالي صحيحة بالنسبة للاختبار الأصلي ذي 416,945 سجلًا. لكنها ليست جميعها أرقام اختبار V4 الحالي ذي 419,996 سجلًا. التعديل المقترح لتوحيد S10 مع S04 يحتاج اعتماد المستخدم؛ لا تغيير للكود أو التصميم في هذه المهمة.
+
+### 1. هدف السلايد
+في S09 حددنا X وy. الآن ندرس توزيع الـy: هل كل class عندها نفس عدد الأمثلة؟ الإجابة لا. Class Imbalance يعني وجود فئات كثيرة الأمثلة وأخرى نادرة جدًا. نموذج يتعلم من بيانات غير متوازنة قد يحقق Accuracy مرتفعة رغم ضعف اكتشاف بعض الفئات النادرة. في الأمن السيبراني فقدان هجوم نادر قد يكون مهمًا حتى لو أثره على المتوسط العام صغيرًا.
+
+### 2. معنى الأرقام الظاهرة ومصدرها
+السلايد يعرض test counts حقيقية (ليست عدد التوقعات الصحيحة أو توزيع التدريب) لعشر فئات مختارة فقط من إجمالي 27 label، منها BENIGN و26 label مرتبطة بالهجمات والمحاولات. جميع القيم الحالية تطابق Notebook الأصلي cell 34 (zero-based). وأعدنا حساب القيم الأحدث من مجموع كل صف من مصفوفة V4 وقارنا كل الـ27 مع Notebook 04 cell 14؛ تطابق كامل.
+
+| Class | الاختبار الأصلي (المعروض) | SentinalAI / V4 test |
+|---|---:|---:|
+| BENIGN | 314,095 | 316,514 |
+| Portscan | 31,812 | 31,813 |
+| DoS Hulk | 31,694 | 31,694 |
+| DDoS | 19,029 | 19,029 |
+| Infiltration - Portscan | 13,724 | 14,354 |
+| DoS GoldenEye | 1,513 | 1,514 |
+| Botnet - Attempted | 813 | 813 |
+| FTP-Patator | 794 | 794 |
+| Heartbleed | 2 | 2 |
+| SQLi - Attempted | 1 | 1 |
+| إجمالي كل فئات الاختبار الـ27 (ليس مجموع الصفوف العشرة المعروضة) | 416,945 | 419,996 |
+| BENIGN share | 75.33248% ≈ 75.3% | 75.36119% ≈ 75.4% |
+
+SQLi - Attempted هو اختصار اسم الفئة الكامل Web Attack - SQL Injection - Attempted، وليس فئة إضافية. كلمة Attempted هنا جزء من التسمية الموثقة وليست نتيجة تخمين من النموذج. الأرقام الأربعة المختلفة والنسبة لا تعني أن القيم القديمة غير صحيحة؛ الفرق في مصدر الاختبار. S08 معتمد كمسار تنظيف الجدول الأصلي، بينما S04 يعرض بالفعل النسبة الحالية؛ لا نجمع المقامين وكأنهما تجربة واحدة.
+
+### 3. لماذا Logarithmic Scale؟
+الفئات تمتد من مئات الآلاف من السجلات حتى سجل واحد. إذا استخدمنا Linear Scale، قد تصبح أشرطة الفئات النادرة غير مرئية. لذلك نستخدم log10: كل خطوة على المحور ×10، وليس إضافة عدد ثابت. المثال 1 → 10 → 100 → 1K → 10K → 100K → 1M. يبدأ المحور في السلايد عند 0.1 باعتباره حدًا موجبًا للرسم اللوغاريتمي، لا يعني وجود 0.1 flow ولا أن عدد السجلات كسري. طول الشريط يتناسب مع لوغاريتم العدد لا العدد مباشرةً؛ الأعداد المكتوبة هي عدد السجلات الفعلي. اللون يبرز BENIGN والفئتين النادرتين المعروضتين، وليس خطورة الهجوم أو نتيجة التصنيف.
+
+### 4. ما هي Rare Classes؟
+في هذا السلايد اختير تعريف عملي: أقل من 20 عينة اختبار. 10 من أصل 27 فئة تحقق الشرط في كلا الاختبارين المحفوظين؛ لا يعني ذلك أن الرسم يعرض كل العشر النادرة. القائمة الكاملة المشتركة:
+
+| Class | Test support |
+|---|---:|
+| DoS GoldenEye - Attempted | 16 |
+| Web Attack - Brute Force | 15 |
+| Infiltration - Attempted | 9 |
+| Infiltration | 7 |
+| SSH-Patator - Attempted | 5 |
+| Web Attack - XSS | 4 |
+| Web Attack - SQL Injection | 3 |
+| FTP-Patator - Attempted | 2 |
+| Heartbleed | 2 |
+| Web Attack - SQL Injection - Attempted | 1 |
+
+أقل من 20 هنا تعريف توضيحي لندرة عينات الاختبار، وليس threshold عالميًا ولا وزنًا يستخدمه النموذج تلقائيًا. Support هو عدد الأمثلة الفعلية من الفئة. في اختبار به مثال واحد، التوقع الصحيح يعطي recall=100% والخطأ يعطي 0%؛ لا نستطيع استنتاج أن النموذج ينجح دائمًا أو يفشل دائمًا من هذه العينة الصغيرة. وفي فئة بها مثالان، كل خطأ يغير recall بمقدار 50 نقطة مئوية.
+
+### 5. لماذا Accuracy وحدها لا تكفي؟
+Accuracy = عدد التوقعات الصحيحة / إجمالي العينات. إذا توقع نموذج افتراضي BENIGN لكل تدفق في اختبار V4، سيحصل على 316,514 / 419,996 ≈ 75.4% Accuracy، لكنه لن يصنف أي فئة هجوم تصنيفًا صحيحًا. هذا baseline تعليمي محسوب من التوزيع وليس نتيجة نموذج مدرب.
+
+لكل فئة في multiclass نحسب TP/FP/FN باعتبارها الفئة الإيجابية مقابل باقي الفئات (one-vs-rest):
+- Precision = TP/(TP+FP): من التوقعات التي قال النموذج إنها الفئة، كم توقعًا صحيحًا؟
+- Recall = TP/(TP+FN): من العينات الفعلية لهذه الفئة، كم اكتشف النموذج بشكل صحيح؟
+- F1 = 2 × Precision × Recall / (Precision+Recall): يوازن بينهما؛ عند عدم تعريف المقام تُذكر سياسة الحساب، والمثال الموثق يستخدم zero_division=0.
+
+Macro Precision/Recall/F1 = المتوسط الحسابي لمقياس كل فئة على حدة على الفئات الـ27، دون وزن بعدد العينات. Macro F1 هو متوسط F1 لكل فئة وليس F1 محسوبًا من Macro Precision وMacro Recall. Weighted F1 يزن كل فئة حسب support، وقد يهيمن عليه أداء الفئات الكبيرة. لهذا عبارة السلايد "High accuracy can hide missed rare attacks" صحيحة، لكن macro ليس وحده ضمانًا للأمان؛ نحتاج كذلك per-class metrics وconfusion matrix وsupport.
+
+### 6. كيف تعامل المشروع مع عدم التوازن؟
+الـstratified split في Notebook 04 يحافظ تقريبًا على توزيع الفئات في train/test، لكنه لا يجعل الأعداد متساوية. Notebook الأصلي يتضمن أوزان الفئات في DT/RF (تُراجع تفاصيلها مع S11). V4 config الحالي يسجل selected_candidate=no_id84_sqrt8_400_d6 وweighting=sqrt_cap8، أي سياسة وزن مسماة بهذا الاسم؛ لا نخترع معادلتها الدقيقة دون كودها. لا نقول استخدمنا SMOTE أو oversampling أو أن مشكلة الندرة انتهت ما لم يوجد دليل تشغيل واضح. الـgroup-aware validation له دور في تقييم الاختيار، وليس إثبات اختبار مستقل على كل الشبكات.
+
+### 7. دليل فعلي على أهمية المقاييس
+ملف V4 final comparison يسجل Accuracy=99.912618%، Macro Recall=87.676582%، Macro F1=88.690466%، Weighted F1=99.911342% على اختبار 419,996. مصفوفة V4 تظهر Infiltration: 0/7 صحيحًا وSQLi - Attempted: 0/1 صحيحًا، وHeartbleed: 2/2 صحيحًا. هذه أرقام محفوظة، ليست إعادة تدريب؛ توضح بالفعل أن المتوسط العام قد يكون عاليًا بينما بعض الفئات لا تُلتقط بشكل صحيح. لا نستخدم نتائج V4 كتقييم لنموذج النسخة القديمة أو كضمان على شبكة حقيقية.
+
+### 8. أسئلة المناقشة
+- **What is class imbalance?** — Unequal representation of classes in the dataset.
+- **Why use a logarithmic axis?** — To display very large and very small counts together; each step is ×10.
+- **How many rare classes are there?** — Ten of 27 have fewer than 20 test samples in both documented splits.
+- **Does 75.3% or 75.4% mean accuracy?** — No, these are BENIGN shares in two different test sets.
+- **Why macro F1?** — It gives equal weight to each class's F1, including rare classes.
+- **Does stratification balance the classes?** — No; it approximately preserves class proportions.
+- **Can we trust a perfect recall with two examples?** — It describes those two examples only, not reliable generalization.
+- **Did you solve imbalance completely?** — No. We use documented preparation, weighting and per-class evaluation; rare-class limitations remain.
+
+### 9. التوصية بشأن السلايد
+نحافظ على نفس الـlog chart والأنيميشن والتصميم. إذا اختار المستخدم توحيد أرقام S10 مع اختبار V4 الحالي وS04، نغيّر خمس قيم فقط: BENIGN 316,514، Portscan 31,813، Infiltration - Portscan 14,354، DoS GoldenEye 1,514، وBENIGN share 75.4%. يمكن توضيح المقام في العنوان الفرعي أو الشرح. إذا أراد الاحتفاظ بأرقام المسار الأصلي الموافق لـS08، يجب ذكر أنه اختبار أصلي 416,945 وليس اختبار V4. لا يلزم تغيير 10/27 أو بقية الرسم. الاقتراح غير مطبق حتى الاعتماد.
+
+**حدود التحقق:** قرأنا المصادر المثبتة ومخرجات الاختبار وحسبنا row sums والنسب وrare counts. لا إعادة عد للـCSV الخام أو إعادة تدريب أو اختبار بصري جديد لـS10. 
+**المراجع:** [S10 source](https://github.com/Ahmed77khaled/arena-2/blob/f1990ae7d0e12f7fa405bc08b351804235122a6d/src/slides/10-imbalance/ImbalanceSlide.tsx)؛ [original notebook](https://github.com/amrelref3iy/Network-Intrusion-Detection/blob/b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2/notebooks/notebooks/01_data_preprocessing.ipynb)؛ [Notebook 03](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/03_EDA.ipynb)؛ [Notebook 04](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/04_Feature_Engineering.ipynb)؛ [V4 confusion matrix](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/models/evaluation/xgboost_v4_group_aware_cm_xgboost_v4.csv)؛ [V4 comparison](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/models/evaluation/xgboost_v4_group_aware_final_comparison.csv)؛ [V4 config](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/models/xgboost/xgboost_v4_group_aware_config.json)؛ [S10 audit](S10_CLASS_IMBALANCE_AUDIT.md).
+
+---
+
+## ملخص الأرقام الثابتة في أول عشر سلايدات
 
 | الرقم | التفسير الصحيح |
 |---|---|
@@ -506,7 +589,9 @@ X مصفوفة المدخلات: كل row يمثل flow، وكل column يمثل
 | 500,000 | عدد صفوف V4 refit وفق الإعداد المحفوظ |
 | 419,996 | سجلات الاختبار |
 | 316,514 | actual BENIGN في مصفوفة V4 المحفوظة |
-| 75.4% | نسبة BENIGN من الاختبار، لا accuracy |
+| 75.4% | نسبة BENIGN من اختبار V4 الحالي، لا accuracy |
+| 75.3% | نسبة BENIGN في اختبار النسخة الأصلية (314,095 / 416,945) |
+| 10/27 | عدد الفئات ذات support أقل من 20 في كلا الاختبارين |
 
 ## سجل الشرح
 
@@ -520,4 +605,5 @@ X مصفوفة المدخلات: كل row يمثل flow، وكل column يمثل
 - 2026-12-11 — S08: اكتشاف أن أرقام التنظيف الحالية في العرض تخص النسخة القديمة، وتوثيق الشرح الصحيح واقتراح التصحيح دون تغيير المصدر.
 - 2026-12-11 — المستخدم اعتمد S08 كما هو بعد إفادة الفريق؛ أُلغي اقتراح التعديل، وأضيف شرح مطابق للعرض مع حفظ اختلاف أدلة V4.
 - 2026-12-11 — S09: تحقق كامل من أسماء الـ84 feature وترتيبها وتوزيعها على تسع مجموعات؛ شرح علمي دون تغيير السلايد.
-- **الخطوة التالية:** S10 بعد التوجيه؛ توثيق lineage لتدريب V4 عند توفر دليل جديد.
+- 2026-12-11 — S10: مطابقة كل الأعداد المعروضة مع الاختبار الأصلي، وإعادة جمع مصفوفة V4 ومطابقتها مع توزيع Notebook 04؛ توثيق الفرق واقتراح توحيد النسخة.
+- **الخطوة التالية:** اعتماد قرار أرقام S10 ثم S11 بعد التوجيه؛ توثيق lineage لتدريب V4 عند توفر دليل جديد.
