@@ -1021,7 +1021,7 @@
       "build": "passed",
       "regressions": "129/129",
       "browser": "6/6",
-      "next": "review S01 script before drafting S02",
+      "next": "explicit S01 script approval, then S02 in individual file",
       "parallel_with_codex": true,
       "artifact": {
         "id": 16556949449,
@@ -1056,6 +1056,35 @@
         "language": "proposed Egyptian Arabic with English technical terms",
         "rehearsed": false
       }
+    },
+    "individual_files": {
+      "index": "PROJECT_MEMORY/PRESENTERS/README.md",
+      "files": [
+        {
+          "speaker": "Abdul Rahman Nasr Aboelhamayel",
+          "range": "S01–S06",
+          "path": "PROJECT_MEMORY/PRESENTERS/01-Abdul-Rahman-Nasr.md",
+          "status": "s01_draft_review_pending"
+        },
+        {
+          "speaker": "Ahmed Khaled Elfalah",
+          "range": "S07–S11 (provisional)",
+          "path": "PROJECT_MEMORY/PRESENTERS/02-Ahmed-Khaled-Elfalah.md",
+          "status": "scaffold_only"
+        },
+        {
+          "speaker": "Amr Yasser Elrefaiy",
+          "range": "S12–S17 (provisional)",
+          "path": "PROJECT_MEMORY/PRESENTERS/03-Amr-Yasser-Elrefaiy.md",
+          "status": "scaffold_only"
+        },
+        {
+          "speaker": "Amr Hossam Elmowafy",
+          "range": "S18–S24 + unnumbered closing (provisional)",
+          "path": "PROJECT_MEMORY/PRESENTERS/04-Amr-Hossam-Elmowafy.md",
+          "status": "scaffold_only"
+        }
+      ]
     }
   },
   "system_design_review": {
@@ -3105,7 +3134,7 @@
     "report": "PROJECT_MEMORY/ORIGINAL_SHIELD_REVIEW_PUBLICATION.md"
   },
   "final_shield_followup": {
-    "status": "source_qa_passed_codex_publication_handoff",
+    "status": "published_verified_user_visual_acceptance_pending",
     "branch": "chatgpt/final-shield-continuity",
     "base": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
     "scope": [
@@ -3114,7 +3143,7 @@
       "S24 enlarged ring"
     ],
     "ring_outer_radius": 166,
-    "published": false,
+    "published": true,
     "head": "d0afa2810445f45cc42fe69fa5fb633cdfe89e33",
     "run": 48845808832,
     "build": "passed",
@@ -3126,7 +3155,7 @@
     "top_protrusion_px": 2.144012451171875,
     "label_gap_px": 25.180511474609375,
     "artifact": 16556090543,
-    "next": "Codex separate preview publication and live verification; no production merge",
+    "next": "user visual acceptance and physical projector check; no production merge",
     "notion_pre_repair_synced": true,
     "publication_preflight": {
       "host": "2a0f1a52c652087d07a42bc4573b8c577591ceba",
@@ -3138,7 +3167,7 @@
       "expected_prior_routes": 9,
       "proposed_route": "final-shield-review/",
       "brief": "PROJECT_MEMORY/FINAL_SHIELD_PUBLICATION_HANDOFF.md",
-      "published": false
+      "published": true
     },
     "minimum_s24_footer_clearance_px": 18.916229248046875,
     "success_artifact": {
@@ -3146,6 +3175,19 @@
       "bytes": 18473241,
       "sha256": "991b271c2f506b3ea3428db43910641ca8552c4b74eff8a3b74a71b515241d21",
       "expires": "2026-12-25T18:22:13Z"
+    },
+    "publication": {
+      "source": "d0afa2810445f45cc42fe69fa5fb633cdfe89e33",
+      "host": "2ffd1ada2829ee7c8fa9903229c0fab48fb93603",
+      "run": 48848460713,
+      "deployment": 8479918211,
+      "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/",
+      "preserved_files": 117,
+      "previous_routes": 9,
+      "total_live_files": 130,
+      "report": "PROJECT_MEMORY/FINAL_SHIELD_PUBLICATION_REPORT.md",
+      "user_visual_acceptance": false,
+      "physical_projector_tested": false
     }
   },
   "final_shield_publication": {
