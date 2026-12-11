@@ -903,10 +903,10 @@
   },
   "presenter_preparation": {
     "decision": "D-43",
-    "status": "primary_source_reviewed_ready_for_study_notes",
+    "status": "first_speaker_source_audit_complete_corrections_pending",
     "parallel": true,
-    "phase1": "Scientific study notes and anticipated defense questions for stable slides; provisional allocation only",
-    "phase2": "Final scripts and timing, final presenter assignments, transitions and rehearsal after 24 slides and final variant approval",
+    "phase1": "Audit every visible and spoken claim against pinned current SentinalAI source; fix and validate slide before script",
+    "phase2": "Four speaker scripts, defense notes and timed rehearsal after content lock",
     "sources": {
       "presentation": "Network_Intrusion_Detection_MLll.pptx (available in library; documented claims, not independent training verification)",
       "training_notebook": "notebooks/notebooks/01_data_preprocessing.ipynb",
@@ -921,7 +921,38 @@
       "retrained": false,
       "raw_dataset_available": false
     },
-    "scope": "No source edits or S15; do not conflict with active Codex/Arena S14 tasks"
+    "scope": "No source edits or S15; do not conflict with active Codex/Arena S14 tasks",
+    "source_repo": "amrelref3iy/SentinalAI",
+    "source_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+    "presentation_sha": "f3dd9d78e5294d456d8e76fb0f13819ee1ca3d94",
+    "plan": "PROJECT_MEMORY/PRESENTER_PREPARATION_PLAN.md",
+    "first_audit": "PROJECT_MEMORY/PRESENTER_01_EVIDENCE_AUDIT.md",
+    "allocation_status": "proposed_ranges_user_fixed_order",
+    "allocation": [
+      {
+        "speaker": "Abdul Rahman Nasr Aboelhamayel",
+        "range": "01–06"
+      },
+      {
+        "speaker": "Ahmed Khaled Elfalah",
+        "range": "07–11"
+      },
+      {
+        "speaker": "Amr Yasser Elrefaiy",
+        "range": "12–17"
+      },
+      {
+        "speaker": "Amr Hossam Elmowafy",
+        "range": "18–24 + closing"
+      }
+    ],
+    "script_written": false,
+    "corrections_pending": [
+      "S01 academic spelling/year confirmation",
+      "S04 percentage and label terminology",
+      "S05 model-specific input count and benchmark wording",
+      "S06 artifact bundle and offline/runtime flow"
+    ]
   },
   "system_design_review": {
     "status": "documentation_complete_external_implementation_pending",
@@ -2821,13 +2852,15 @@
     },
     "user_feedback": "strong_positive_restore_original_opening_network",
     "full_circle": {
-      "status": "implemented_qa_pending",
+      "status": "settle_wait_correction_qa_pending",
       "branch": "chatgpt/last-signal-full-circle",
       "base": "f3dd9d78e5294d456d8e76fb0f13819ee1ca3d94",
-      "head": "f7d9c4abd276fbc9ab932e2d42f83f1f7e64d25b",
-      "run": 48830685973,
+      "head": "8da7684eec96d821be4b29be6087ca67b237ff4a",
+      "run": 48831203902,
       "document": "PROJECT_MEMORY/LAST_SIGNAL_FULL_CIRCLE.md",
-      "prior_review_preserved": true
+      "prior_review_preserved": true,
+      "previous_run": 48830685973,
+      "previous_failure": "strict opacity equality before transition settled"
     }
   },
   "creative_reference_pack": {
