@@ -916,7 +916,7 @@
   },
   "presenter_preparation": {
     "decision": "D-43",
-    "status": "first_speaker_copy_implemented_visual_gate_open",
+    "status": "first_speaker_technical_review_pass_user_acceptance_pending",
     "parallel": true,
     "phase1": "Audit every visible and spoken claim against pinned current SentinalAI source; fix and validate slide before script",
     "phase2": "Four speaker scripts, defense notes and timed rehearsal after content lock",
@@ -961,9 +961,8 @@
     ],
     "script_written": false,
     "corrections_pending": [
-      "S01 academic year and remaining credits confirmation",
-      "S04–S06 rendered QA",
-      "user visual acceptance"
+      "S01 academic year/institute/TA credits confirmation",
+      "user visual acceptance and content freeze"
     ],
     "s01": {
       "status": "corrected_name_browser_pass",
@@ -986,7 +985,7 @@
       "run": 48837439767
     },
     "s04": {
-      "status": "build_129_regressions_pass_browser_navigation_timeout",
+      "status": "rendered_qa_6_of_6_pass_user_review_pending",
       "source_sha": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
       "ml_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
       "total": 419996,
@@ -994,39 +993,48 @@
       "rounded_benign_pct": 75.4,
       "attack_related_labels": 26,
       "document": "PROJECT_MEMORY/PRESENTER_01_S04_REVIEW.md",
-      "candidate_sha": "a79ef5185598a2edb270b7733ee80c666d9cf6af",
-      "run": 48842117574
+      "candidate_sha": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
+      "run": 48848001770
     },
     "s05": {
-      "status": "build_129_regressions_pass_browser_navigation_timeout",
+      "status": "rendered_qa_6_of_6_pass_user_review_pending",
       "document": "PROJECT_MEMORY/PRESENTER_01_S05_REVIEW.md",
       "numeric_features": 84,
       "api_fields": 88,
       "labels": 27,
-      "candidate_sha": "a79ef5185598a2edb270b7733ee80c666d9cf6af",
-      "run": 48842117574
+      "candidate_sha": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
+      "run": 48848001770
     },
     "s06": {
-      "status": "build_129_regressions_pass_browser_navigation_timeout",
+      "status": "rendered_qa_6_of_6_pass_user_review_pending",
       "document": "PROJECT_MEMORY/PRESENTER_01_S06_REVIEW.md",
       "source_sha": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
       "ml_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
-      "candidate_sha": "a79ef5185598a2edb270b7733ee80c666d9cf6af",
-      "run": 48842117574
+      "candidate_sha": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
+      "run": 48848001770
     },
     "continuation": {
       "branch": "chatgpt/presenter01-s04-s05",
       "base": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
-      "status": "diagnostic_runner_committed_qa_pending",
+      "status": "rendered_qa_pass_evidence_inspected",
       "head": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
       "run": 48848001770,
       "previous_run": 48842117574,
       "prior_run": 48841945408,
-      "build": "pending_for_new_sha",
-      "regressions": "pending_for_new_sha",
-      "browser": "pending_for_new_sha",
-      "next": "inspect actual CI and trace; repair only measured defect",
-      "parallel_with_codex": true
+      "build": "passed",
+      "regressions": "129/129",
+      "browser": "6/6",
+      "next": "user screenshot review and academic credit confirmation before content freeze/script",
+      "parallel_with_codex": true,
+      "artifact": {
+        "id": 16556949449,
+        "bytes": 5542152,
+        "sha256": "7bc5f3da76149416a44a7fb600a63e537c7be863bc1ad09dd02b0aa2ea2dce3b",
+        "crc": "passed",
+        "png": 24,
+        "json": 7,
+        "expires": "2027-03-11T18:30:24Z"
+      }
     }
   },
   "system_design_review": {
