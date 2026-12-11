@@ -78,7 +78,7 @@ test("S15 registration and integration badge remain evidence-gated",async()=>{
   assert.match(c,/DRAFT · RESULTS PENDING/);
   assert.match(c,/results \? percent\(results\[id\]\[k\]\) : "Pending"/);
   assert.match(c,/verifiedIntegration\(projectResults\)/);
-  assert.match(c,/integration\?\.modelId===id/);
+  assert.match(c,/integration\?\.modelId\s*===\s*id/);
   assert.doesNotMatch(c,/integrated===id/);
   assert.match(read("src/scene.tsx"),/<DeckBar position=\{14\}/);
 });
