@@ -1,8 +1,8 @@
 # X-IDS — Presentation Explanation
 # الشرح العلمي الكامل للعرض
 
-**الإصدار:** 0.4 — 11 ديسمبر 2026  
-**المحتوى الحالي:** S01 إلى S08، ثمانية أقسام شرح علمي؛ S08 معتمد دون تعديل، مع تنبيه بشأن توثيق مسار تدريب V4.  
+**الإصدار:** 0.5 — 11 ديسمبر 2026  
+**المحتوى الحالي:** S01 إلى S09، تسعة أقسام شرح علمي؛ S08 معتمد دون تعديل، مع تنبيه بشأن توثيق مسار تدريب V4.  
 **الهدف:** مرجع واحد متجدد لجميع أعضاء الفريق، مستقل عن تقسيم المتحدثين. هذا ليس سكريبت إلقاء ولا نصًا للحفظ. يمكن لاحقًا استخراج أي نطاق متتالٍ، مثل S03–S12، لإعداد سكريبت خاص بالمتحدث الذي سيقدمه.
 
 ## طريقة استخدام المرجع
@@ -32,7 +32,8 @@
 | [S06](#s06--system-architecture) | System Architecture | مكتمل — مطابق للنسخة المصححة |
 | [S07](#s07--dataset-overview) | Dataset Overview | مكتمل — الأرقام مدققة؛ ملاحظة تسمية غير مطبقة |
 | [S08](#s08--data-preprocessing) | Data Preprocessing | معتمد كما هو؛ شرح مطابق للجدول الأصلي، ربط V4 غير محسوم |
-| S09–S19 | السلايدات الموجودة التالية | لم يبدأ التدقيق التفصيلي في هذا المرجع |
+| [S09](#s09--feature-engineering-features-x-and-target-y) | Features (X) and Target (y) | مدقق؛ 84 اسمًا فريدًا مطابقًا، دون تعديل |
+| S10–S19 | السلايدات الموجودة التالية | لم يبدأ التدقيق التفصيلي في هذا المرجع |
 | S20–S21 | غير منفذة في العرض الحالي | لا نختلق محتوى غير موجود |
 | S22–S24 + Closing | السلايدات الموجودة الأخيرة | لم يبدأ التدقيق التفصيلي في هذا المرجع |
 
@@ -414,13 +415,83 @@ Notebook 04 وfeature_metadata.json يوثقان stratified split بنسبة ا�
 
 ---
 
-## ملخص الأرقام الثابتة في أول ثماني سلايدات
+## S09 — Feature Engineering: Features (X) and Target (y)
+
+**الحالة:** تدقيق المحتوى مكتمل؛ السلايد الحالي صحيح في الأعداد والتقسيم، ولا يحتاج تعديل تصميم أو كود. تم التحقق من أسماء الـ84 feature وترتيبها في أحدث ملفات المشروع، وليس مجرد جمع الأعداد.
+
+### 1. الهدف
+بعد تنظيف البيانات في S08، نحدد ما الذي يدخل للنموذج وما الذي يتعلم توقعه. الـFeature Engineering مصطلح واسع يشمل اختيار/إعداد/تحويل المدخلات. في هذا المشروع القياسات موجودة بالفعل في ملفات network-flow CSV؛ لا ندعي أن التطبيق يستخرجها من packets حية. السلايد يعرض Feature Space وليس Feature Importance.
+
+### 2. ماذا تعني الأعداد على الشاشة؟
+| العدد | التفسير |
+|---:|---|
+| 91 | أعمدة المصدر، قبل استبعاد الحقول أو فصل الهدف |
+| 84 | القياسات الرقمية التي تدخل XGBoost V4 |
+| 6 | أعمدة غير مستخدمة كمدخلات مباشرة في V4 |
+| 1 | Label، الهدف y |
+| 85 | جدول 84 feature + Label في مسار S08 الأصلي المعتمد |
+| 88 | 84 رقمية + 4 سياقية في schema الاستقبال الأحدث، ليست كلها مدخلات V4 |
+
+المعادلة 91 = 84 + 6 + 1 صحيحة للمدخلات الرقمية النهائية. Notebook 04 يستبعد id وAttempted Category ويفصل Label، ويحتفظ مؤقتًا بالأربعة السياقية ضمن 88 حقلًا. V4 config وmetadata يثبتان أن feature_order هو نفس قائمة 84 numeric_features بالترتيب. لا نقول إن النسخة الحديثة حذفت الستة من كل ملف خام أو من واجهة API.
+
+### 3. X وy
+X مصفوفة المدخلات: كل row يمثل flow، وكل column يمثل قياسًا مثل Flow Duration أو عدد الحزم. y متجه التصنيفات الحقيقية أثناء التدريب مثل BENIGN وPortscan. نريد أن يتعلم النموذج العلاقة X → y؛ أثناء التنبؤ نعطي X فقط، ونتلقى predicted label. مثال تعليمي: لو سجل فيه Protocol=6 وDst Port=443 ومدة وعدد حزم معلوم، لا يكفي رقم المنفذ وحده للحكم على الهجوم. هذه أمثلة وليست سجلات مأخوذة من تجربة المشروع. Label ليس feature؛ إدخاله يكشف الإجابة للنموذج.
+
+### 4. الأعمدة المستبعدة الستة
+- id: معرّف السجل، لا يصف سلوك التدفق في ذاته.
+- Flow ID: معرّف تدفق، قد يحمل ارتباطات بهوية أو جلسة بعينها.
+- Src IP وDst IP: عنوانا المصدر والوجهة، قد يسمحان للنموذج بحفظ شبكات أو أجهزة بعينها بدل تعميم السلوك.
+- Timestamp: وقت التدفق، قد يرتبط بجدول التجارب والأيام.
+- Attempted Category: بيانات مرتبطة بالتصنيف قد تسبب تسربًا للهدف، وليست مدخلًا رقميًا ضمن V4.
+
+الـ4 السياقية (Flow ID, Src IP, Dst IP, Timestamp) محفوظة في API schema ويمكن أن تستخدم في أغراض السياق؛ V4 config يوثق استخدام Src IP/Dst IP مع المنافذ والبروتوكول في grouping للـvalidation. لا تدخل هذه الأربعة مباشرةً إلى classifier V4. هذا يقلل بعض مخاطر leakage، لكنه ليس إثباتًا لإزالة التسرب بالكامل.
+
+### 5. المجموعات التسع في الدائرة
+| المجموعة | العدد | معناها وأمثلة |
+|---|---:|---|
+| Ports & protocol | 3 | منافذ المصدر والوجهة والبروتوكول: Src Port, Dst Port, Protocol |
+| IAT | 14 | Inter-Arrival Time: الزمن بين وصول الحزم، إجمالي/متوسط/انحراف/حدود التباعد في التدفق أو الاتجاهات |
+| TCP flags | 14 | مؤشرات التحكم مثل SYN, ACK, FIN, RST, PSH, URG, CWR, ECE وإحصاءات اتجاهية |
+| Bulk | 6 | إحصاءات مجموعات نقل البيانات في الاتجاهين: متوسط bytes/packets per bulk ومعدل bulk |
+| Rates /s | 4 | سرعة التدفق: Flow Bytes/s, Flow Packets/s, Fwd Packets/s, Bwd Packets/s |
+| Active/idle | 8 | إحصاءات فترات النشاط والخمول: mean, std, max, min لكل منهما |
+| Volume | 8 | إجمالي الحزم والبايتات في الاتجاهين وإحصاءات subflow |
+| Packet length | 16 | أحجام الحزم/segments وتوزيعها: max, min, mean, std, variance وغيرها |
+| Other | 11 | Flow Duration, header length, Down/Up Ratio, initial windows, ICMP Code/Type وقياسات أخرى |
+| Total | 84 | 84 اسمًا فريدًا، لا تكرار ولا نقص |
+
+هذه المجموعات تقسيم توضيحي من إعداد العرض وليس خوارزمية clustering أو اختيار ميزات داخل النموذج. طابقنا جميع الأسماء الـ84 في خريطة E2 مع V4 feature_order وnumeric_features؛ zero missing/extra/duplicate. مساحة القوس تتناسب مع **عدد الميزات** في المجموعة، لا أهميتها ولا نسبة الهجمات ولا accuracy. IAT يعني Inter-Arrival Time؛ Fwd/Bwd تعني الاتجاه الأمامي والعكسي كما هو مسجل في بيانات التدفق. الـTCP flags ليست وحدها دليلًا على هجوم، والمنافذ والبروتوكول ليست تعريفًا قاطعًا للتطبيق.
+
+### 6. هل نفذنا Feature Selection؟
+العبارة الحالية "84 numeric inputs; no model-based feature selection. Exclusions help reduce leakage risk." صحيحة بخصوص المدخل النهائي: لم يتم تقليص قائمة الـ84 حسب ranking للأهمية إلى مجموعة أصغر؛ V4 feature_order يضم كل الـ84 المحفوظة. لكن توجد عملية استبعاد حقول بناء على طبيعتها واختيار مجموعة numeric-only في V4؛ لذلك لا نقول "لم يحدث أي اختيار أو استبعاد مطلقًا". كما لا نخلط feature importance بعد التدريب مع اختيار المدخلات قبل التدريب. الحلقات التسع تصنيف تعليمي ولا تعرض feature importance.
+
+### 7. العلاقة بالمعالجة والتطبيق
+في Notebook 04 تم fit للـnumeric median على train فقط، وconstant marker للفئات ثم OrdinalEncoder للفئات السياقية. في V4 config يوجد group-aware validation واختيار candidate no_id84؛ backend model_service.py يستخدم preprocessing adapter ويختار ترتيب المدخلات المحدد. النموذج يتعلم من الميزات الرقمية الـ84؛ schema التطبيق يستقبل 88 حقلًا. عدد الصفوف المستخدمة في تدريب V4 النهائي بحسب config هو 500,000 وليس عدد صفوف المصدر أو الجدول الأصلي. يحافظ S08 على عرضه المعتمد، لكن lineage بين عدد صفوفه وsplit V4 غير مثبت بعد.
+
+### 8. أسئلة محتملة
+- **What are X and y?** — X contains input features and y contains the target labels.
+- **Why 91 columns but 84 model inputs?** — Six fields are excluded from direct V4 input and one is the target Label.
+- **Are 85 or 88 the model feature count?** — No. 85 is the original table with Label; 88 is the newer input schema. V4 uses 84 numeric inputs.
+- **What is IAT?** — Inter-Arrival Time, the time between packet arrivals.
+- **Which group is most important?** — The chart cannot answer this. It displays counts, not importance.
+- **Why exclude IPs and timestamps?** — To reduce dependence on identities and scenario-specific context; not a guarantee of no leakage.
+- **Did you perform model-based feature selection?** — We retain all 84 prepared numeric inputs; metadata exclusions and candidate selection are distinct from ranking-based reduction.
+- **What is Label?** — One ground-truth class per training flow; 27 labels include BENIGN and 26 attack-related labels.
+
+**حدود التحقق:** مطابقة الكود والـmetadata والتقسيم التوضيحي والمصادر المحفوظة، لا تشغيل تدريب جديد ولا تقييم حي ولا اختبار عرض S09 مستقل. لا تعديلات للسلايد. 
+**المراجع:** [S09 component](https://github.com/Ahmed77khaled/arena-2/blob/f1990ae7d0e12f7fa405bc08b351804235122a6d/src/slides/09-features/FeaturesSlide.tsx)؛ [E2 grouping map](SCIENTIFIC_AUDIT_E2.md)؛ [feature metadata](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/dataset/processed/feature_engineering/feature_metadata.json)؛ [Notebook 04](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/04_Feature_Engineering.ipynb)؛ [V4 config](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/models/xgboost/xgboost_v4_group_aware_config.json)؛ [S09 audit](S09_FEATURE_ENGINEERING_AUDIT.md).
+
+---
+
+## ملخص الأرقام الثابتة في أول تسع سلايدات
 
 | الرقم | التفسير الصحيح |
 |---|---|
 | 27 | عدد الـlabels الكلي |
 | 26 | labels مرتبطة بالهجمات، منها محاولات |
 | 84 | عدد المدخلات الرقمية المرتبة لـXGBoost V4 |
+| 9 | مجموعات توضيحية للـ84 feature، ليست أهمية الميزات |
+| 6 | الحقول المستبعدة من المدخلات المباشرة لـV4، بجانب Label |
 | 88 | حقول upload/API schema، تشمل 4 context fields |
 | 2,099,976 | إجمالي التدفقات في ملفات المصدر الخمسة |
 | 91 | عدد أعمدة المصدر |
@@ -448,4 +519,5 @@ Notebook 04 وfeature_metadata.json يوثقان stratified split بنسبة ا�
 - 2026-12-11 — S07: مطابقة الأعداد وتوضيح الفرق بين train partition وV4 refit، وتسجيل ملاحظة Enhanced دون تغيير العرض.
 - 2026-12-11 — S08: اكتشاف أن أرقام التنظيف الحالية في العرض تخص النسخة القديمة، وتوثيق الشرح الصحيح واقتراح التصحيح دون تغيير المصدر.
 - 2026-12-11 — المستخدم اعتمد S08 كما هو بعد إفادة الفريق؛ أُلغي اقتراح التعديل، وأضيف شرح مطابق للعرض مع حفظ اختلاف أدلة V4.
-- **الخطوة التالية:** S09 بعد التوجيه؛ توثيق lineage لتدريب V4 عند توفر دليل جديد.
+- 2026-12-11 — S09: تحقق كامل من أسماء الـ84 feature وترتيبها وتوزيعها على تسع مجموعات؛ شرح علمي دون تغيير السلايد.
+- **الخطوة التالية:** S10 بعد التوجيه؛ توثيق lineage لتدريب V4 عند توفر دليل جديد.
