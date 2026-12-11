@@ -48,7 +48,7 @@
     "published": true,
     "combined_qa": "passed",
     "host_sha": "2a0f1a52c652087d07a42bc4573b8c577591ceba",
-    "preview_observed": "live_verified_user_visual_acceptance_pending",
+    "preview_observed": "user_visual_acceptance_original_shield_review",
     "hosting_run_observed": 48840946584,
     "hosting_head_observed": "2a0f1a52c652087d07a42bc4573b8c577591ceba",
     "hosting_observed_status": "success",
@@ -2963,7 +2963,8 @@
       "required_tests": "117/117",
       "expanded_tests": "126/126",
       "previous_head": "96de8dfdfaf5a18d8fce7df3a43bc5e35603d95b",
-      "previous_run": 48835420855
+      "previous_run": 48835420855,
+      "user_visual_accepted": true
     }
   },
   "creative_reference_pack": {
@@ -3072,5 +3073,17 @@
     },
     "notion_synced": true,
     "report": "PROJECT_MEMORY/ORIGINAL_SHIELD_REVIEW_PUBLICATION.md"
+  },
+  "final_shield_followup": {
+    "status": "user_authorized_scoped",
+    "branch": "chatgpt/final-shield-continuity",
+    "base": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
+    "scope": [
+      "S22 original shield",
+      "S23 original shield",
+      "S24 enlarged ring"
+    ],
+    "ring_outer_radius": 166,
+    "published": false
   }
 }
