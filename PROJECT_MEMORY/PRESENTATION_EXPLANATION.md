@@ -33,7 +33,7 @@
 | [S07](#s07--dataset-overview) | Dataset Overview | مكتمل — الأرقام مدققة؛ ملاحظة تسمية غير مطبقة |
 | [S08](#s08--data-preprocessing) | Data Preprocessing | معتمد كما هو؛ شرح مطابق للجدول الأصلي، ربط V4 غير محسوم |
 | [S09](#s09--feature-engineering-features-x-and-target-y) | Features (X) and Target (y) | مدقق؛ 84 اسمًا فريدًا مطابقًا، دون تعديل |
-| [S10](#s10--class-imbalance-target-classes-and-imbalance) | Target Classes and Imbalance | شرح مدقق؛ قرار نسخة الاختبار المعروضة معلق |
+| [S10](#s10--class-imbalance-target-classes-and-imbalance) | Target Classes and Imbalance | شرح مدقق؛ توحيد V4 معتمد، التنفيذ قيد التحقق |
 | S11–S19 | السلايدات الموجودة التالية | لم يبدأ التدقيق التفصيلي في هذا المرجع |
 | S20–S21 | غير منفذة في العرض الحالي | لا نختلق محتوى غير موجود |
 | S22–S24 + Closing | السلايدات الموجودة الأخيرة | لم يبدأ التدقيق التفصيلي في هذا المرجع |
@@ -486,7 +486,7 @@ X مصفوفة المدخلات: كل row يمثل flow، وكل column يمثل
 
 ## S10 — Class Imbalance: Target Classes and Imbalance
 
-**الحالة:** الشرح العلمي مكتمل؛ كل أرقام السلايد الحالي صحيحة بالنسبة للاختبار الأصلي ذي 416,945 سجلًا. لكنها ليست جميعها أرقام اختبار V4 الحالي ذي 419,996 سجلًا. التعديل المقترح لتوحيد S10 مع S04 يحتاج اعتماد المستخدم؛ لا تغيير للكود أو التصميم في هذه المهمة.
+**الحالة:** المستخدم اعتمد توحيد S10 مع اختبار V4 الحالي (419,996 سجلًا) وS04. السلايد المنشور وقت الفحص ما زال بالأرقام الأصلية؛ تنفيذ التعديل واختباره مع Codex ينتظر دليلًا. الجدول التالي يحفظ الفرق بين المصدرين.
 
 ### 1. هدف السلايد
 في S09 حددنا X وy. الآن ندرس توزيع الـy: هل كل class عندها نفس عدد الأمثلة؟ الإجابة لا. Class Imbalance يعني وجود فئات كثيرة الأمثلة وأخرى نادرة جدًا. نموذج يتعلم من بيانات غير متوازنة قد يحقق Accuracy مرتفعة رغم ضعف اكتشاف بعض الفئات النادرة. في الأمن السيبراني فقدان هجوم نادر قد يكون مهمًا حتى لو أثره على المتوسط العام صغيرًا.
@@ -559,7 +559,7 @@ Macro Precision/Recall/F1 = المتوسط الحسابي لمقياس كل فئ
 - **Did you solve imbalance completely?** — No. We use documented preparation, weighting and per-class evaluation; rare-class limitations remain.
 
 ### 9. التوصية بشأن السلايد
-نحافظ على نفس الـlog chart والأنيميشن والتصميم. إذا اختار المستخدم توحيد أرقام S10 مع اختبار V4 الحالي وS04، نغيّر خمس قيم فقط: BENIGN 316,514، Portscan 31,813، Infiltration - Portscan 14,354، DoS GoldenEye 1,514، وBENIGN share 75.4%. يمكن توضيح المقام في العنوان الفرعي أو الشرح. إذا أراد الاحتفاظ بأرقام المسار الأصلي الموافق لـS08، يجب ذكر أنه اختبار أصلي 416,945 وليس اختبار V4. لا يلزم تغيير 10/27 أو بقية الرسم. الاقتراح غير مطبق حتى الاعتماد.
+نحافظ على نفس الـlog chart والأنيميشن والتصميم. إذا اختار المستخدم توحيد أرقام S10 مع اختبار V4 الحالي وS04، نغيّر خمس قيم فقط: BENIGN 316,514، Portscan 31,813، Infiltration - Portscan 14,354، DoS GoldenEye 1,514، وBENIGN share 75.4%. يمكن توضيح المقام في العنوان الفرعي أو الشرح. إذا أراد الاحتفاظ بأرقام المسار الأصلي الموافق لـS08، يجب ذكر أنه اختبار أصلي 416,945 وليس اختبار V4. لا يلزم تغيير 10/27 أو بقية الرسم. اعتمد المستخدم الاقتراح الأول؛ التنفيذ والنشر لم يتم التحقق منهما بعد.
 
 **حدود التحقق:** قرأنا المصادر المثبتة ومخرجات الاختبار وحسبنا row sums والنسب وrare counts. لا إعادة عد للـCSV الخام أو إعادة تدريب أو اختبار بصري جديد لـS10. 
 **المراجع:** [S10 source](https://github.com/Ahmed77khaled/arena-2/blob/f1990ae7d0e12f7fa405bc08b351804235122a6d/src/slides/10-imbalance/ImbalanceSlide.tsx)؛ [original notebook](https://github.com/amrelref3iy/Network-Intrusion-Detection/blob/b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2/notebooks/notebooks/01_data_preprocessing.ipynb)؛ [Notebook 03](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/03_EDA.ipynb)؛ [Notebook 04](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/04_Feature_Engineering.ipynb)؛ [V4 confusion matrix](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/models/evaluation/xgboost_v4_group_aware_cm_xgboost_v4.csv)؛ [V4 comparison](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/models/evaluation/xgboost_v4_group_aware_final_comparison.csv)؛ [V4 config](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/models/xgboost/xgboost_v4_group_aware_config.json)؛ [S10 audit](S10_CLASS_IMBALANCE_AUDIT.md).
@@ -606,4 +606,5 @@ Macro Precision/Recall/F1 = المتوسط الحسابي لمقياس كل فئ
 - 2026-12-11 — المستخدم اعتمد S08 كما هو بعد إفادة الفريق؛ أُلغي اقتراح التعديل، وأضيف شرح مطابق للعرض مع حفظ اختلاف أدلة V4.
 - 2026-12-11 — S09: تحقق كامل من أسماء الـ84 feature وترتيبها وتوزيعها على تسع مجموعات؛ شرح علمي دون تغيير السلايد.
 - 2026-12-11 — S10: مطابقة كل الأعداد المعروضة مع الاختبار الأصلي، وإعادة جمع مصفوفة V4 ومطابقتها مع توزيع Notebook 04؛ توثيق الفرق واقتراح توحيد النسخة.
-- **الخطوة التالية:** اعتماد قرار أرقام S10 ثم S11 بعد التوجيه؛ توثيق lineage لتدريب V4 عند توفر دليل جديد.
+- 2026-12-11 — اعتماد توحيد S10 مع V4؛ تسليم نطاق التنفيذ لـCodex، لا نشر مؤكد.
+- **الخطوة التالية:** S11 بالتوازي مع مهمة Codex.

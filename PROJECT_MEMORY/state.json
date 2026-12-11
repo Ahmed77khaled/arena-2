@@ -916,7 +916,7 @@
   },
   "presenter_preparation": {
     "decision": "D-43",
-    "status": "master_s01_s10_explanation_complete_s10_test_version_decision_pending",
+    "status": "s10_v4_update_approved_s11_audit_in_scope",
     "parallel": true,
     "phase1": "Audit each existing slide against the exact reviewed presentation source and pinned scientific/application repository; reconcile unpublished copy changes before explaining.",
     "phase2": "Create one detailed explanation per slide in a single persistent file per presenter. Defer spoken scripts until final allocation is fixed and the user requests a segment-specific script.",
@@ -1297,7 +1297,7 @@
       "notion_outcome_sync": "verified_readback"
     },
     "s10": {
-      "status": "both_test_distributions_verified_user_decision_pending",
+      "status": "v4_update_approved_execution_unverified",
       "document": "PROJECT_MEMORY/S10_CLASS_IMBALANCE_AUDIT.md",
       "source_sha": "f1990ae7d0e12f7fa405bc08b351804235122a6d",
       "scientific_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
@@ -1312,7 +1312,10 @@
       "all_matrix_rows_match_notebook": true,
       "changed_counts_proposed": 4,
       "source_modified": false,
-      "notion_outcome_sync": "verified_readback"
+      "notion_outcome_sync": "verified_readback",
+      "decision": "D-61",
+      "handoff": "PROJECT_MEMORY/S10_CODEX_HANDOFF.md",
+      "codex_dispatch_verified": false
     }
   },
   "system_design_review": {
