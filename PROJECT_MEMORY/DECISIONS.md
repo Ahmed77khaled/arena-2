@@ -178,3 +178,7 @@ User selected best of their three Flow videos as inspiration and explicitly appr
 ## D selected; S24 refinement and Last Signal closing — 2026-12-11
 
 User strongly approved D design direction, requests larger logo and shared-element move into Thank You, delegates final design. Implemented isolated candidate d15700bdd5d864160a200aa0f771df1481117dd3 on chatgpt/s24d-last-signal. S24 scientific content unchanged; shield +14%, wordmark +10–11%. New unnumbered manual closing, same SVG shield travels toward S01 right-side pose, academic wings/rings retire, Thank You / Questions & Discussion appears. End still targets S24; right arrow advances into closing; return supported. Source QA 48798464009 pending. See S24D_LAST_SIGNAL_CLOSING.md for research, options, exact change and tests. Preserve original D/B/C reviews; A excluded. No final release or protected source changes.
+
+
+## Presenter 01 priority — 2026-12-11 19:10 Africa/Cairo
+User confirms S01–06 Abdul Rahman first, ten-gate preparation workflow, no next speaker until first complete. D-55 exact correction approval, evidence and rendered QA before script, Main/Arena protections remain. Later speaker ranges provisional.

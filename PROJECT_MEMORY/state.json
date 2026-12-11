@@ -22,25 +22,26 @@
     },
     "canonical_main": "e3efc1913f73d83e19ec174ec329634b2df2e7b9",
     "arena_main": "350f174d37a19a30cbcdcfff6fece2c92a5f2545",
-    "draft_preview_main": "fb0233a61bb0fb1cb78057a041283e80bd299240",
+    "draft_preview_main": "19b159a71338da6daa12025820f25794abe2f3a4",
     "s23": {
       "branch": "chatgpt/s23-beyond-evidence-boundary",
       "sha": "8081998c4c0cbde6e3d7a9e6f4795f358d253f50",
       "base": "chatgpt/s22-integrated-draft",
       "base_sha": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95"
+    },
+    "full_circle": {
+      "branch": "chatgpt/last-signal-full-circle",
+      "sha": "8da7684eec96d821be4b29be6087ca67b237ff4a"
     }
   },
   "planned_slides": 24,
-  "implemented_slides": 21,
+  "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "S23 Future Work implementation and six-profile Chromium QA passed on isolated ChatGPT branch; awaiting user review, no merge/deployment",
+  "last_task": "Full Circle review live verified; Presenter 01 priority, source recheck and correction proposal recorded",
   "next_candidate": {
-    "id": "S20_Runtime_Evidence",
-    "status": "source_review_complete_runtime_pending",
-    "repository": "amrelref3iy/SentinalAI",
-    "source_commit": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
-    "design": "Cyber Portal",
-    "note": "Actual dashboard/API runtime required; no source modifications or public backend."
+    "id": "Presenter_01_S01_S06",
+    "status": "correction_proposals_awaiting_specific_approval",
+    "note": "No source changes or final script before approved corrections and rendered QA; S20 runtime deferred for this focus"
   },
   "open_browser_qa": [
     {
@@ -903,7 +904,7 @@
   },
   "presenter_preparation": {
     "decision": "D-43",
-    "status": "first_speaker_source_audit_complete_corrections_pending",
+    "status": "first_speaker_priority_current_source_rechecked_correction_proposal_pending",
     "parallel": true,
     "phase1": "Audit every visible and spoken claim against pinned current SentinalAI source; fix and validate slide before script",
     "phase2": "Four speaker scripts, defense notes and timed rehearsal after content lock",
@@ -921,13 +922,13 @@
       "retrained": false,
       "raw_dataset_available": false
     },
-    "scope": "No source edits or S15; do not conflict with active Codex/Arena S14 tasks",
+    "scope": "S01–06 exclusively; ten gates, D-55 exact correction approval, no other presenter until first prepared",
     "source_repo": "amrelref3iy/SentinalAI",
     "source_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
-    "presentation_sha": "f3dd9d78e5294d456d8e76fb0f13819ee1ca3d94",
+    "presentation_sha": "8da7684eec96d821be4b29be6087ca67b237ff4a",
     "plan": "PROJECT_MEMORY/PRESENTER_PREPARATION_PLAN.md",
     "first_audit": "PROJECT_MEMORY/PRESENTER_01_EVIDENCE_AUDIT.md",
-    "allocation_status": "proposed_ranges_user_fixed_order",
+    "allocation_status": "first_speaker_01_06_confirmed_other_ranges_provisional",
     "allocation": [
       {
         "speaker": "Abdul Rahman Nasr Aboelhamayel",
@@ -948,10 +949,11 @@
     ],
     "script_written": false,
     "corrections_pending": [
-      "S01 academic spelling/year confirmation",
-      "S04 percentage and label terminology",
-      "S05 model-specific input count and benchmark wording",
-      "S06 artifact bundle and offline/runtime flow"
+      "S01 credits confirmation",
+      "S03 optional wording",
+      "S04 75.4% and terminology",
+      "S05 84 V4 vs 88 API",
+      "S06 lifecycle versus runtime and saved artifacts"
     ]
   },
   "system_design_review": {
@@ -2578,7 +2580,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "s22_integrated_draft_live_verified",
+  "status": "full_circle_review_live_verified_presenter01_priority",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -2852,7 +2854,7 @@
     },
     "user_feedback": "strong_positive_restore_original_opening_network",
     "full_circle": {
-      "status": "qa_passed_publication_started",
+      "status": "live_verified_awaiting_user_visual_review",
       "branch": "chatgpt/last-signal-full-circle",
       "base": "f3dd9d78e5294d456d8e76fb0f13819ee1ca3d94",
       "head": "8da7684eec96d821be4b29be6087ca67b237ff4a",
@@ -2865,11 +2867,19 @@
       "artifact_id": 16547770798,
       "artifact_sha256": "fb02c0fb164bc02e06b0e1db103a9c46ec063dc869d96f01f9393d4d4450a986",
       "review": {
-        "status": "publication_pending_verification",
+        "status": "live_verified",
         "hosting_sha": "19b159a71338da6daa12025820f25794abe2f3a4",
         "run": 48832061796,
-        "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/full-circle-review/"
-      }
+        "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/full-circle-review/",
+        "jobs": {
+          "prepare": "success",
+          "deploy": "success",
+          "verify": "success"
+        },
+        "markers_verified": 8
+      },
+      "required_tests": "116/116",
+      "expanded_tests": "125/125"
     }
   },
   "creative_reference_pack": {
