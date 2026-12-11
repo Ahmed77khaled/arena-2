@@ -6,7 +6,7 @@ import { TEACHING_MOTION_RATE } from "../../shared/hooks/motionTiming";
 const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
 
 export function ProblemSlide({ active }: { active: boolean }) {
-  const benignShare = useCountUp(active, 75.3, 1, 700, 1200, undefined, TEACHING_MOTION_RATE);
+  const benignShare = useCountUp(active, 75.4, 1, 700, 1200, undefined, TEACHING_MOTION_RATE);
   const attackClasses = useCountUp(active, 26, 0, 1450, 1100, undefined, TEACHING_MOTION_RATE);
   return (
     <section className="problem-slide" aria-labelledby="problem-heading">
@@ -31,18 +31,18 @@ export function ProblemSlide({ active }: { active: boolean }) {
       <article className="traffic-panel benign reveal" style={at(0.5)} aria-labelledby="benign-heading">
         <div className="panel-stat">
           <span className="stat-value" aria-hidden="true">
-            <span ref={benignShare}>75.3</span>
+            <span ref={benignShare}>75.4</span>
             <small>%</small>
           </span>
-          <span className="sr-only">75.3%</span>
+          <span className="sr-only">75.4%</span>
           <span className="stat-label">of the test set</span>
         </div>
         <div className="panel-text">
           <h3 id="benign-heading">Normal Traffic (BENIGN)</h3>
           <ul>
             <li>Everyday user activity.</li>
-            <li>75.3% of test traffic.</li>
-            <li>Avoid false alarms.</li>
+            <li>75.4% of test traffic.</li>
+            <li>Minimize false alarms.</li>
           </ul>
         </div>
       </article>
@@ -53,20 +53,20 @@ export function ProblemSlide({ active }: { active: boolean }) {
             <span ref={attackClasses}>26</span>
           </span>
           <span className="sr-only">26</span>
-          <span className="stat-label">attack classes</span>
+          <span className="stat-label">attack-related labels</span>
         </div>
         <div className="panel-text">
           <h3 id="malicious-heading">Malicious Traffic</h3>
           <ul>
             <li>Floods, scans and botnets.</li>
             <li>Break-in attempts and web attacks.</li>
-            <li>Identify the attack type.</li>
+            <li>Predict the traffic class.</li>
           </ul>
         </div>
       </article>
 
       <p className="challenge reveal" style={at(2.7)}>
-        <span className="challenge-label">Challenge:</span> Detect harmful traffic without flagging normal users.
+        <span className="challenge-label">Challenge:</span> Identify attack-related traffic while minimizing false alarms.
       </p>
       <div className="slide-figure reveal" style={at(0.3)}>
         <span>FIG. 04</span> &nbsp;/&nbsp; CONCEPTUAL SPLIT
