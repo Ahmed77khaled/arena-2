@@ -1210,7 +1210,7 @@
       "memory_commit": "1bf61386f9687085159026e028f3afd7c1ef0d52"
     },
     "ai_coach": {
-      "status": "approved_nasr_pack_pending",
+      "status": "nasr_pack_ready_verified",
       "decision": "D-57",
       "prompt": "PROJECT_MEMORY/AI_PRESENTATION_COACH_PROMPT.md",
       "stages": [
@@ -1222,7 +1222,15 @@
       ],
       "nasr_scope": "S01–S06",
       "visual_cues": "add to master after scientific coverage; use verified sequence/timing only",
-      "other_packs": "pending confirmed scope and scientific content"
+      "other_packs": "pending confirmed scope and scientific content",
+      "nasr_pack": "PROJECT_MEMORY/PRESENTERS/NASR_S01_S06_AI_PACK.md",
+      "nasr_pack_commit": "50100c5d48a37da34ec94988ad164fd12155a075",
+      "master_blob": "8cf999d5d23022394e9dbeafb32d3f17faebcc9e",
+      "scope_verified": true,
+      "readback_verified": true,
+      "final_timing": null,
+      "script_finalized": false,
+      "notion_outcome_sync": "pending_after_commit"
     }
   },
   "system_design_review": {
