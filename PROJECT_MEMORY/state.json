@@ -47,7 +47,8 @@
     "source_presenter": "97707d187c2f96f278db383108eb5233e855c422",
     "published": false,
     "combined_qa": "not_run",
-    "host_sha": "19b159a71338da6daa12025820f25794abe2f3a4"
+    "host_sha": "19b159a71338da6daa12025820f25794abe2f3a4",
+    "preview_observed": "user_404_no_new_host_run_verified"
   },
   "open_browser_qa": [
     {
@@ -982,7 +983,7 @@
       "run": 48837439767
     },
     "s04": {
-      "status": "focused_evidence_audit_complete_approval_pending",
+      "status": "exact_corrections_user_approved_implementation_pending_publication_handoff",
       "source_sha": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
       "ml_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
       "total": 419996,
@@ -990,6 +991,13 @@
       "rounded_benign_pct": 75.4,
       "attack_related_labels": 26,
       "document": "PROJECT_MEMORY/PRESENTER_01_S04_REVIEW.md"
+    },
+    "s05": {
+      "status": "evidence_reviewed_copy_approval_pending",
+      "document": "PROJECT_MEMORY/PRESENTER_01_S05_REVIEW.md",
+      "numeric_features": 84,
+      "api_fields": 88,
+      "labels": 27
     }
   },
   "system_design_review": {

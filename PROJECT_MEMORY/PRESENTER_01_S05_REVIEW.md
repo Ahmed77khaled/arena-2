@@ -1,0 +1,6 @@
+# S05 evidence review
+
+## 2026-12-11 — S04 approval and preview 404
+User approved the exact S04 corrections in PRESENTER_01_S04_REVIEW.md. User screenshot shows GitHub Pages 404 for proposed /original-shield-review/; hosting recent-run check still lists 48832061796 as latest verified old Full Circle. Direct marker check inaccessible. Do not present the new URL as live. Publication handoff remains with Codex; no source changes or deployment in this checkpoint. S04 is approved, implementation pending publication handoff. S05 read-only audit confirms Analyze and Prepare refinements: “Study labeled CIC-IDS2017 network-flow records.” and “Prepare 84 numeric inputs for XGBoost V4.” Retain Train, Detect, Deliver and existing animations. 88 API fields vs 84 V4 numeric features, 27 labels; source SentinalAI 9d825580ac4653cfb84d9c61ed8dffd2db54b848 README, feature_metadata.json, model_service.py. No new model run or runtime verification. S05 exact changes pending approval.
+
+Analyze: labeled flow records, not production live traffic. Prepare: exact 84 ordered numeric V4 inputs; API accepts 88 fields including four context fields excluded from V4. Train: Decision Tree, Random Forest, XGBoost. Detect: 27 output labels, not independently confirmed incidents. Deliver: CSV prediction dashboard; usability is an objective, not a measured study. No source edit.
