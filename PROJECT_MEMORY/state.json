@@ -37,12 +37,12 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "Full Circle review live verified; Presenter 01 priority, source recheck and correction proposal recorded",
+  "last_task": "S24 original shield candidate committed; S01 scientific review complete, academic credits pending",
   "next_candidate": {
     "id": "S24_original_shield_continuity",
-    "status": "authorized_scoped_implementation_no_publication",
-    "base": "8da7684eec96d821be4b29be6087ca67b237ff4a",
-    "parallel_presenter": "S01 scientific review complete; credits pending"
+    "status": "candidate_qa_pending",
+    "source": "96de8dfdfaf5a18d8fce7df3a43bc5e35603d95b",
+    "run": 48835420855
   },
   "open_browser_qa": [
     {
@@ -2886,6 +2886,14 @@
       },
       "required_tests": "116/116",
       "expanded_tests": "125/125"
+    },
+    "original_shield_continuity": {
+      "branch": "chatgpt/s24-original-shield-continuity",
+      "base": "8da7684eec96d821be4b29be6087ca67b237ff4a",
+      "head": "96de8dfdfaf5a18d8fce7df3a43bc5e35603d95b",
+      "run": 48835420855,
+      "status": "qa_pending",
+      "published": false
     }
   },
   "creative_reference_pack": {
