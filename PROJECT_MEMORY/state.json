@@ -1255,7 +1255,7 @@
       "source_modified": false,
       "raw_recount": false,
       "new_visual_qa": false,
-      "notion_outcome_sync": "pending_after_commit",
+      "notion_outcome_sync": "verified_readback",
       "decision": "D-59",
       "prior_correction_proposal": "rejected",
       "displayed_cleaned_rows": 2084722,
