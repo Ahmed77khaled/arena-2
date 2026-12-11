@@ -916,7 +916,7 @@
   },
   "presenter_preparation": {
     "decision": "D-43",
-    "status": "master_s01_s07_explanations_complete_review_pending",
+    "status": "master_s01_s08_explanation_s08_visual_correction_pending",
     "parallel": true,
     "phase1": "Audit each existing slide against the exact reviewed presentation source and pinned scientific/application repository; reconcile unpublished copy changes before explaining.",
     "phase2": "Create one detailed explanation per slide in a single persistent file per presenter. Defer spoken scripts until final allocation is fixed and the user requests a segment-specific script.",
@@ -934,7 +934,7 @@
       "retrained": false,
       "raw_dataset_available": false
     },
-    "scope": "Cumulative master S01–07, independent of presenter allocation; no scripts; S08 not started.",
+    "scope": "S01–S08 scientific master; Nasr S01–06 handoff approved; S08 correction proposal awaiting approval.",
     "source_repo": "amrelref3iy/SentinalAI",
     "source_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "presentation_sha": "8da7684eec96d821be4b29be6087ca67b237ff4a",
@@ -1171,7 +1171,7 @@
     },
     "master_explanation": {
       "path": "PROJECT_MEMORY/PRESENTATION_EXPLANATION.md",
-      "version": "0.2",
+      "version": "0.3",
       "completed_slides": [
         1,
         2,
@@ -1179,9 +1179,12 @@
         4,
         5,
         6,
-        7
+        7,
+        8
       ],
-      "next": "Review S07 and reconcile Codex result; S08 upon user direction."
+      "next": "Approve S08 content correction and visual QA; S09 upon direction.",
+      "master_commit": "e326a19848d238af7cba6d8e36c0badc1722ac76",
+      "s08_visual_match": false
     },
     "s07": {
       "status": "numeric_content_verified_copy_proposal_pending",
@@ -1229,7 +1232,30 @@
       "nasr_pack_blob": "791e7da11b9ef33ccd1832121a135e185becd4c3",
       "nasr_pack_chars": 26378,
       "scientific_sections_preserved": true,
-      "screenshots": "optional; supplied by user if desired"
+      "screenshots": "optional; supplied by user if desired",
+      "nasr_user_accepted": true,
+      "nasr_status": "approved_ready_to_distribute"
+    },
+    "s08": {
+      "status": "historical_data_mismatch_corrected_explanation_source_fix_pending",
+      "document": "PROJECT_MEMORY/S08_PREPROCESSING_AUDIT.md",
+      "audit_commit": "394088c897d0c73761820946666f2665c78a6e88",
+      "scientific_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+      "source_sha": "f1990ae7d0e12f7fa405bc08b351804235122a6d",
+      "component_blob": "d29064c9fd71d8add22f6bf5ecec584e45930c53",
+      "historical_sha": "b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2",
+      "current_rows": 2099976,
+      "raw_columns": 91,
+      "per_file_removed_duplicates": 0,
+      "remaining_missing_cells": 10,
+      "legacy_removed_duplicates": 15253,
+      "legacy_conflict_removed": 1,
+      "legacy_rows": 2084722,
+      "legacy_columns": 85,
+      "source_modified": false,
+      "raw_recount": false,
+      "new_visual_qa": false,
+      "notion_outcome_sync": "pending_after_commit"
     }
   },
   "system_design_review": {
@@ -3393,7 +3419,7 @@
     "report": "PROJECT_MEMORY/FINAL_SHIELD_PUBLICATION_REPORT.md"
   },
   "stable_presentation": {
-    "status": "stable_live_verified_pending_user_visual_review",
+    "status": "hosting_ci_publish_and_live_verify_success_observed",
     "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/",
     "current_live_source": "f1990ae7d0e12f7fa405bc08b351804235122a6d",
     "source_branch": "codex/stable-presentation-integration",
@@ -3457,6 +3483,8 @@
     "production_merge": false,
     "physical_projector_verified": false,
     "user_visual_approval": "pending",
-    "notion_synced": true
+    "notion_synced": true,
+    "run": 48860933943,
+    "verification": "GitHub Actions prepare/publish/verify jobs success; no independent browser check this task"
   }
 }
