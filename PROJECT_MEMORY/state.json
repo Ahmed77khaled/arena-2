@@ -1007,7 +1007,7 @@
       "run": 48840905336
     },
     "s06": {
-      "status": "focused_evidence_audit_complete_copy_approval_pending",
+      "status": "exact_copy_user_approved",
       "document": "PROJECT_MEMORY/PRESENTER_01_S06_REVIEW.md",
       "source_sha": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
       "ml_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848"
@@ -1015,7 +1015,7 @@
     "continuation": {
       "branch": "chatgpt/presenter01-s04-s05",
       "base": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
-      "status": "browser_recheck_pending",
+      "status": "s06_authorized_s04_s05_browser_navigation_recheck",
       "head": "7f95149d71d214c129c8e0ace2ee288c61f2b09f",
       "run": 48840905336,
       "previous_run": 48840649661

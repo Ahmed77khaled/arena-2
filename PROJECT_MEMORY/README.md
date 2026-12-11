@@ -1,5 +1,9 @@
 # X-IDS | Project Memory — START HERE
 
+## S06 exact copy approved; S04/S05 QA correction
+User approved S06 four exact label changes only. Apply them on the independent presenter continuation at 7f95149d71d214c129c8e0ace2ee288c61f2b09f. Keep all nine nodes, order, layout, morph, timings, and no extra runtime diagram. Update accessible figure terminology consistently. S04/S05 run 48840905336 build/regressions passed; browser timed out at intro navigation after reduced-motion supervision handoff (line 8 col 367). Use previously successful normal-motion supervision traversal, explicit frame slide ID and wait for React state/animation, then switch requested motion profile. No production navigation change. Codex hosting 48840946584 prepare passed, publish in progress; no new live claim yet. Preserve concurrent Codex docs.
+
+
 ## S04/S05 QA follow-up and active hosting run
 Initial run 48840649661 build and 128/128 regression tests passed. Browser stopped at case-sensitive innerText assertion: actual displayed “ATTACK-RELATED LABELS” is correct uppercase styling; first-profile containment and final 75.4 counter passed. Corrected test only to compare exact .hostile .stat-label textContent; no production changes. Candidate 7f95149d71d214c129c8e0ace2ee288c61f2b09f, run 48840905336 build/regressions passed; browser recheck pending. Concurrent Codex documentation commit 5296a121 retained; new hosting run 48840946584 at 2a0f1a52c652087d07a42bc4573b8c577591ceba in progress, combined regression step passed, original Chromium suite rerunning. New interactive URL still not verified live. Do not duplicate Codex publication. No release merge.
 
