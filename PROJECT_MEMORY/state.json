@@ -980,6 +980,16 @@
       "document": "PROJECT_MEMORY/PRESENTER_01_S03_REVIEW.md",
       "candidate_sha": "97707d187c2f96f278db383108eb5233e855c422",
       "run": 48837439767
+    },
+    "s04": {
+      "status": "focused_evidence_audit_complete_approval_pending",
+      "source_sha": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
+      "ml_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+      "total": 419996,
+      "actual_benign": 316514,
+      "rounded_benign_pct": 75.4,
+      "attack_related_labels": 26,
+      "document": "PROJECT_MEMORY/PRESENTER_01_S04_REVIEW.md"
     }
   },
   "system_design_review": {
