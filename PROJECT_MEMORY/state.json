@@ -2789,15 +2789,22 @@
     "user_feedback": "positive_provisional"
   },
   "closing_card": {
-    "status": "implemented_qa_pending",
+    "status": "reverse_correction_qa_pending",
     "concept": "Last Signal shared shield, unnumbered manual end card",
     "branch": "chatgpt/s24d-last-signal",
-    "head": "d15700bdd5d864160a200aa0f771df1481117dd3",
+    "head": "f3dd9d78e5294d456d8e76fb0f13819ee1ca3d94",
     "base": "9b0a4064d23abffe99d3c18e3b20aea3f6552b90",
-    "run": 48798464009,
+    "run": 48798806234,
     "document": "PROJECT_MEMORY/S24D_LAST_SIGNAL_CLOSING.md",
     "implemented": true,
-    "final_release": false
+    "final_release": false,
+    "initial_attempt": {
+      "head": "d15700bdd5d864160a200aa0f771df1481117dd3",
+      "run": 48798464009,
+      "required_tests": "115/115",
+      "expanded_tests": "124/124",
+      "browser": "failed_reverse_shield_restart"
+    }
   },
   "creative_reference_pack": {
     "filename": "X-IDS_Creative_Reference_Pack.zip",
