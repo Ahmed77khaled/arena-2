@@ -62,14 +62,16 @@ async function runProfile(browser, profile) {
   await page.keyboard.press("End");
   await page.waitForFunction(
     () => document.querySelector(".frame")?.dataset.slide === "future-work",
-    null,\n    { timeout: 10000 },
+    null,
+    { timeout: 10000 },
   );
   await page.waitForFunction(
     () => {
       const takeaway = document.querySelector(".fw-takeaway");
       return takeaway && Number.parseFloat(getComputedStyle(takeaway).opacity) > 0.98;
     },
-    undefined,\n    { timeout: profile.reduced ? 5000 : 16000 },
+    null,
+    { timeout: profile.reduced ? 5000 : 16000 },
   );
   await page.waitForTimeout(120);
 
