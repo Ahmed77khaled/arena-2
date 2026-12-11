@@ -38,7 +38,7 @@ import { openingAdvance, isOpeningTap } from "./shared/hooks/openingGate";
 import { usePresentation } from "./shared/hooks/usePresentation";
 import { swipeDirection } from "./shared/utils/touchNavigation";
 import { ControlIcon } from "./shared/components/ControlIcon";
-import { plannedSlideCount, slides, slideNumber, slideNumbers } from "./deck";
+import { plannedSlideCount, slides, slideNumber, slideNumbers, closingPosition } from "./deck";
 import "./shared/styles/identity.css";
 import "./slides/01-opening/styles.css";
 import "./shared/styles/presentation.css";
@@ -123,7 +123,7 @@ function DeckBar({
       <button
         className="nav"
         aria-label="Next slide"
-        disabled={position === slides.length - 1}
+        disabled={position === closingPosition}
         onClick={() => navigate(position + 1)}
       >
         <ControlIcon name="skip" />
@@ -268,11 +268,11 @@ function Scene() {
         </div>
         <header>
           <div className="edition">
-            TECHNICAL PRESENTATION <i />
-            <b>
+            {deck.slide.id === "closing" ? "PRESENTATION COMPLETE" : "TECHNICAL PRESENTATION"} <i />
+            {deck.slide.id !== "closing" && <b>
               {pad(slideNumber(deck.index))}
               <span className="sr-only"> of {plannedSlideCount}</span>
-            </b>
+            </b>}
           </div>
         </header>
 
@@ -458,9 +458,15 @@ function Scene() {
           <DeckBar position={20} navigate={deck.navigate} fullscreen={fullscreen} />
         </SlideCanvas>
 
-        <SlideCanvas active={deck.slide.id === "conclusion"} className="conclusion-canvas">
-          <ConclusionSlide active={deck.slide.id === "conclusion"} />
-          <DeckBar position={21} navigate={deck.navigate} fullscreen={fullscreen} />
+        <SlideCanvas active={deck.slide.id === "conclusion" || deck.slide.id === "closing"} className="conclusion-canvas">
+          <ConclusionSlide active={deck.slide.id === "conclusion" || deck.slide.id === "closing"} closing={deck.slide.id === "closing"} />
+          <div className="cv-numbered-controls" inert={deck.slide.id === "closing"} aria-hidden={deck.slide.id === "closing"}>
+            <DeckBar position={21} navigate={deck.navigate} fullscreen={fullscreen} />
+          </div>
+          <div className="cv-ending-controls" inert={deck.slide.id !== "closing"} aria-hidden={deck.slide.id !== "closing"}>
+            <button className="nav" aria-label="Previous slide" onClick={()=>deck.navigate(closingPosition-1)}><ControlIcon name="back"/></button>
+            <button className="full" aria-label="Toggle fullscreen" onClick={fullscreen}><ControlIcon name="full"/></button>
+          </div>
         </SlideCanvas>
 
         {supervision && <SupervisionBridge targets={supervision} />}

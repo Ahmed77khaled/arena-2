@@ -1,6 +1,6 @@
 import { motionMs, isArchitectureMorph, ARCHITECTURE_MORPH_MS } from './motionTiming';
 import {useEffect,useRef,useState} from 'react';
-import {slides} from '../../deck';
+import {presentationSlides as slides, closingPosition} from '../../deck';
 export function usePresentation(leaveOpening:()=>void, fullscreen:()=>void, allowOpeningAdvance:(target:number)=>boolean, allowNavigation:()=>boolean=()=>true, toggleDisplayMode:()=>void=()=>{}){
  const [index,setIndex]=useState(0),[transitioning,setTransitioning]=useState(false);
  const [architectureMorph,setArchitectureMorph]=useState(false);
@@ -33,7 +33,7 @@ export function usePresentation(leaveOpening:()=>void, fullscreen:()=>void, allo
      case 'arrowright':navigate(index+1);break;
      case 'arrowleft':navigate(index-1);break;
      case 'home':navigate(0);break;
-     case 'end':navigate(slides.length-1);break;
+     case 'end':navigate(closingPosition-1);break; // Keep End on the last numbered academic slide.
      case 'p':toggleDisplayMode();break;
      case 'f':fullscreen();break;
      case 'escape':if(document.fullscreenElement)fullscreen();break;

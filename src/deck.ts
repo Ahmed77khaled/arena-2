@@ -25,6 +25,9 @@ export const slides = [
 ] as const;
 
 // Draft navigation visits built slides only; retain final numbering across gaps.
+// The closing card is a navigation stop, not a numbered academic slide.
+export const presentationSlides = [...slides, {id:'closing',title:'Thank You',transition:'gather'}] as const;
+export const closingPosition = presentationSlides.length - 1;
 export const slideNumbers = slides.map((slide, index) => 'number' in slide ? slide.number : index + 1);
 export function slideNumber(position: number) { return slideNumbers[position]; }
 

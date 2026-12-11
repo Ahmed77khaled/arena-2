@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { MOTION_RATE } from "../../shared/hooks/motionTiming";
 import { outline, facPts, tris } from "../../shared/data/geometry";
 import { conclusionEvidence as evidence } from "./evidence";
+import { ClosingScene } from "./ClosingScene";
 
 const at = (seconds: number) => ({ "--cv-at": `${seconds * MOTION_RATE}s` }) as CSSProperties;
 const pct = (v: number) => (100 * v).toFixed(2) + "%";
@@ -19,7 +20,7 @@ const routes = angles.map((a,i)=>{
 });
 
 function CoreShield(){
-  return <g className="cv-shield" transform="scale(.57)">
+  return <g className="cv-shield" transform="scale(.65)">
     <path d={outline} fill="none" stroke="#158ddd" strokeWidth="12" opacity=".30"/>
     {[9,5].map((x,i)=><path key={x} d={outline} transform={`translate(${x} ${x*.28})`} fill="#093451" stroke={i?"#3896c4":"#0a507e"} strokeWidth="2"/>)}
     <path d={outline} fill="url(#cv-metal)" stroke="#a9faff" strokeWidth="1.4"/>
@@ -31,12 +32,10 @@ function CoreShield(){
   </g>;
 }
 
-export function ConclusionSlide({active}: {active:boolean}) {
-  return <section className="cv-slide" data-playing={active} aria-labelledby="cv-title">
-    <div className="cv-kicker cv-stage" style={at(0)}><i/> CONCLUSION / 24</div>
-    <div className="cv-meta cv-stage" style={at(0)}>RESEARCH PROTOTYPE</div>
+export function ConclusionSlide({active,closing=false}: {active:boolean;closing?:boolean}) {
+  return <section className="cv-slide" data-playing={active} data-closing={closing} aria-labelledby={closing?"cv-ending-title":"cv-title"}>
     <div className="cv-vignette" aria-hidden="true"/>
-    <div className="cv-core" role="img" aria-label="Opening shield geometry surrounded by 27 equally sized cyan segments representing traffic classes and a separate open amber arc representing future real-world validation. This is an illustration, not a performance gauge.">
+    <div className="cv-core" role="img" aria-label={closing?"X-IDS opening shield":"Opening shield geometry surrounded by 27 equally sized cyan segments representing traffic classes and a separate open amber arc representing future real-world validation. This is an illustration, not a performance gauge."}>
       <svg className="cv-emblem" viewBox="-850 -225 1700 450" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <defs>
           <linearGradient id="cv-metal" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#b3ffff"/><stop offset=".16" stopColor="#57dcff"/><stop offset=".32" stopColor="#0e73ad"/><stop offset=".53" stopColor="#58daff"/><stop offset=".8" stopColor="#166dbe"/><stop offset="1" stopColor="#6beaff"/></linearGradient>
@@ -44,20 +43,23 @@ export function ConclusionSlide({active}: {active:boolean}) {
           <linearGradient id="cv-x" x1="0" y1="0" x2=".9" y2="1"><stop stopColor="#e3ffff"/><stop offset=".4" stopColor="#86f5ff"/><stop offset="1" stopColor="#1bb7ff"/></linearGradient>
           <radialGradient id="cv-halo"><stop stopColor="#34baff" stopOpacity=".20"/><stop offset="1" stopColor="#34baff" stopOpacity="0"/></radialGradient>
         </defs>
-        <g className="cv-filaments">
+        <g className="cv-retire"><g className="cv-filaments">
           {routes.map(({d},i)=><path key={i} className="cv-trail" d={d} pathLength="1" style={at(.3+i*.055)}/>)}
           {routes.map(({d},i)=><path key={i} className="cv-pulse" d={d} pathLength="1" style={at(.4+i*.055)}/>)}
         </g>
-        <circle className="cv-halo" r="181" fill="url(#cv-halo)"/>
+        <circle className="cv-halo" r="181" fill="url(#cv-halo)"/></g>
         <g className="cv-shield-shell"><CoreShield/></g>
-        <circle className="cv-ring-guide" r="142" fill="none"/>
+        <g className="cv-retire"><circle className="cv-ring-guide" r="142" fill="none"/>
         <g className="cv-class-ring" data-class-count={evidence.classes}>
           {Array.from({length:evidence.classes},(_,i)=><path key={i} data-class-segment={i} d={segment(i)} className="cv-segment" style={at(3.15+i*.047)}/>)}
         </g>
         <path className="cv-boundary" d={arc(174,-126,175)} pathLength="1"/>
-        <circle className="cv-boundary-dot" cx={polar(174,175)[0]} cy={polar(174,175)[1]} r="3"/>
+        <circle className="cv-boundary-dot" cx={polar(174,175)[0]} cy={polar(174,175)[1]} r="3"/></g>
       </svg>
     </div>
+    <div className="cv-academic" aria-hidden={closing} inert={closing}>
+    <div className="cv-kicker cv-stage" style={at(0)}><i/> CONCLUSION / 24</div>
+    <div className="cv-meta cv-stage" style={at(0)}>RESEARCH PROTOTYPE</div>
     <div className="cv-wing cv-classes cv-stage" style={at(4.5)}>
       <span className="cv-overline">CLASSIFICATION</span>
       <strong>{evidence.classes}</strong><h3>Traffic classes</h3><p>XGBoost V4 Group-Aware</p>
@@ -73,5 +75,7 @@ export function ConclusionSlide({active}: {active:boolean}) {
       <p>From research to an IDS prototype.</p>
     </div>
     <div className="cv-close cv-stage" style={at(7.1)}><span className="cv-open-arc" aria-hidden="true"/> Real-world validation remains essential.</div>
+    </div>
+    <ClosingScene visible={closing}/>
   </section>;
 }
