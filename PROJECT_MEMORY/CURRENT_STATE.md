@@ -1,3 +1,7 @@
+## S23 interactive visual review — requested 2026-12-11
+
+User requested the real animated website before deciding on S23, not approval or integration. The exact candidate `8081998c4c0cbde6e3d7a9e6f4795f358d253f50` is being staged under a separate `/s23-review/` path on the existing draft host. Hosting-only commit `85d647f30f5f3b3b3e15462787d2268c8a7cf017`, [workflow 48781043869](https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48781043869). It restores the exact S22 Pages artifact `16503215481` from successful run `48749221794`, checks all original file hashes after adding the candidate, builds the pinned S23 source with a subpath base, and labels it unapproved. Restore and build succeeded; production browser smoke and deployment/live verification are not yet confirmed at this checkpoint. Intended review URL: https://ahmed77khaled.github.io/arena-2-draft-preview/s23-review/. Original root stays S22; no source merge, no changes to canonical Main or frozen Arena, no S23 approval, no S24 implementation. The review subpath is temporary; subsequent root releases may remove it. Full integration regression remains required after approval.
+
 ## S23 coordinator review checkpoint — 2026-12-11
 
 - Re-read the project handoff and reconciled the live repository refs. S23 remains isolated on `chatgpt/s23-beyond-evidence-boundary` at `8081998c4c0cbde6e3d7a9e6f4795f358d253f50`, based on S22 integrated source `f3c4cd29aa755d87df867d26ea0a3a8eab17db95`.
