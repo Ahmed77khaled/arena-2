@@ -1,7 +1,7 @@
 # X-IDS — Presentation Explanation
 # الشرح العلمي الكامل للعرض
 
-**الإصدار:** 1.1 — 11 ديسمبر 2026  
+**الإصدار:** 1.2 — 12 ديسمبر 2026  
 **المحتوى الحالي:** S01 إلى S15، خمسة عشر قسم شرح علمي؛ S08 معتمد دون تعديل، مع تنبيه بشأن توثيق مسار تدريب V4.  
 **الهدف:** مرجع واحد متجدد لجميع أعضاء الفريق، مستقل عن تقسيم المتحدثين. هذا ليس سكريبت إلقاء ولا نصًا للحفظ. يمكن لاحقًا استخراج أي نطاق متتالٍ، مثل S03–S12، لإعداد سكريبت خاص بالمتحدث الذي سيقدمه.
 
@@ -33,12 +33,12 @@
 | [S07](#s07--dataset-overview) | Dataset Overview | مكتمل — الأرقام مدققة؛ ملاحظة تسمية غير مطبقة |
 | [S08](#s08--data-preprocessing) | Data Preprocessing | معتمد كما هو؛ شرح مطابق للجدول الأصلي، ربط V4 غير محسوم |
 | [S09](#s09--feature-engineering-features-x-and-target-y) | Features (X) and Target (y) | مدقق؛ 84 اسمًا فريدًا مطابقًا، دون تعديل |
-| [S10](#s10--class-imbalance-target-classes-and-imbalance) | Target Classes and Imbalance | شرح مدقق؛ توحيد V4 معتمد، التنفيذ قيد التحقق |
+| [S10](#s10--class-imbalance-target-classes-and-imbalance) | Target Classes and Imbalance | شرح مدقق؛ تحديث V4 منشور ومتحقق |
 | [S11](#s11--machine-learning-approach) | Machine Learning Approach | شرح مدقق؛ تحديث مسار التدريب مقترح |
 | [S12](#s12--decision-tree) | Decision Tree | مدقق؛ دون تعديل |
 | [S13](#s13--random-forest) | Random Forest | مدقق؛ دون تعديل |
 | [S14](#s14--xgboost) | XGBoost | مدقق؛ دون تعديل |
-| [S15](#s15--model-comparison) | Model Comparison | مدقق؛ النتائج Pending وفق D-52؛ السيناريو البصري بانتظار الاعتماد |
+| [S15](#s15--model-comparison) | Model Comparison | مدقق؛ A معتمد ومختبر على مرشح مستقل؛ النتائج Pending وفق D-52 |
 | S16–S19 | السلايدات الموجودة التالية | موجودة؛ لم يبدأ التدقيق التفصيلي |
 | S20–S21 | غير منفذة في العرض الحالي | لا نختلق محتوى غير موجود |
 | S22–S24 + Closing | السلايدات الموجودة الأخيرة | لم يبدأ التدقيق التفصيلي في هذا المرجع |
@@ -779,7 +779,7 @@ S12: شجرة واحدة. S13: مجموعة أشجار. S14: أشجار Boosting
 
 على commit 8ef04e25 نجح Build، والاختبار المطلوب 88/88، والموسع 97/97 (run 48580483003). Browser QA منفصل على المصدر نفسه نجح 4/4 حالات: 1440×810 و1280×720، normal وreduced motion؛ لم تظهر أخطاء أو overflow أو scroll، وأقل مسافة بين المحتوى والـfooter كانت 89.3945 CSS px. كل الحالات أكدت 12 خلية Pending، صفر خلايا Best، وعدم ظهور Integrated model. تم تنزيل artifact 16422386994 والتحقق من SHA256: c6536cd451a5caaf413f22641a04a70281d242b20407ad6429e51e0a0658ccd6، ومراجعة لقطات final الأربع بصريًا. هذه اختبارات سطح مكتب فقط؛ لا توجد mobile profile. وبسبب تغير manifest والاختبار بعد commit QA، لا ندّعي أن f1990 نفسه حصل على إعادة تشغيل S15 CI/Browser QA كاملة.
 
-### 7. البحث البصري والسيناريوهات المقترحة — غير معتمدة بعد
+### 7. البحث البصري والسيناريوهات المقترحة — A معتمد لاحقًا
 البحث يؤكد أن Macro هو المتوسط غير الموزون للفئات، وأن weighted يزن بحسب support؛ لذا يجب ألا نخلط الاسمين أو نختزل التقييم في Accuracy. في العرض، الجدول يعطي قراءة دقيقة للقيم، بينما heatmap يساعد على رؤية الأنماط بسرعة لكنه يحتاج مقياسًا ثابتًا وأرقامًا ظاهرة حتى لا يبالغ بصريًا في فروق صغيرة. [Scikit-learn: model evaluation and averaging](https://scikit-learn.org/stable/modules/model_evaluation.html)؛ [Systematic review of ML output visualisation](https://www.mdpi.com/2813-2203/5/3/24).
 
 **A — جدول تدريجي محسّن (الأقرب للاستمرار الحالي):** تظهر أسماء النماذج أولًا، ثم المقاييس عمودًا بعد عمود، مع إبراز هادئ لعمود Macro F1 ووسم أفضل قيمة لكل مقياس بعد اكتمال الجدول. نحافظ على عبارة “Same held-out test set” فقط بعد التحقق، ونبقي الشارة المنفصلة للتكامل رهينة verifiedIntegration. الميزة: أرقام دقيقة ومقارنة مباشرة، ويكمل انتقال S12–S14 دون تغيير مفاجئ في الهوية. العيب: الجدول أقل سرعة في إظهار النمط من visualization رسومية.
@@ -801,6 +801,9 @@ S12: شجرة واحدة. S13: مجموعة أشجار. S14: أشجار Boosting
 **المراجع:** [S15 component](https://github.com/Ahmed77khaled/arena-2/blob/f1990ae7d0e12f7fa405bc08b351804235122a6d/src/slides/15-model-comparison/ModelComparisonSlide.tsx)، [S15 CSS](https://github.com/Ahmed77khaled/arena-2/blob/f1990ae7d0e12f7fa405bc08b351804235122a6d/src/slides/15-model-comparison/styles.css)، [central results manifest](https://github.com/Ahmed77khaled/arena-2/blob/f1990ae7d0e12f7fa405bc08b351804235122a6d/src/shared/data/projectResults.ts)، [S15 tests](https://github.com/Ahmed77khaled/arena-2/blob/f1990ae7d0e12f7fa405bc08b351804235122a6d/qa/test15.cjs)، [S16 next slide](https://github.com/Ahmed77khaled/arena-2/blob/f1990ae7d0e12f7fa405bc08b351804235122a6d/src/slides/16-confusion-matrix/ConfusionMatrixSlide.tsx)، [Build and tests run 48580483003](https://github.com/Ahmed77khaled/arena-2/actions/runs/48580483003)، [Browser run 48580813588](https://github.com/Ahmed77khaled/arena-2/actions/runs/48580813588).
 
 ---
+
+### 9. تحديث التنفيذ المعتمد — 12 ديسمبر 2026
+المستخدم اعتمد A. المرشح المستقل [d974ced4](https://github.com/Ahmed77khaled/arena-2/tree/d974ced467f9a30a3566ba5b26deabc05660a569) يحتفظ بتصحيح S10 المنشور ويغير خمسة ملفات فقط مقارنة بالمصدر المنشور. أسماء النماذج أولًا، ثم أعمدة المقاييس، مع إبراز Macro F1. شارة Integrated model أصبحت مشروطة بـverifiedIntegration؛ ملاحظة البوابة في القسم 4 تخص المصدر السابق، وقد عولجت في المرشح. Build و120/120 و132/132 و4/4 Desktop Chromium ناجحة في [CI 48882600481](https://github.com/Ahmed77khaled/arena-2/actions/runs/48882600481). لا نتائج حقيقية مدخلة أو نشر للمرشح؛ الشرح العلمي ثابت، ومراجعة الهاتف والقيم الفعلية بعد توافرها لازمة. [التقرير](S15_PROGRESSIVE_IMPLEMENTATION_REPORT.md).
 
 ## ملخص الأرقام الثابتة في أول خمس عشرة سلايد
 
@@ -851,4 +854,5 @@ S12: شجرة واحدة. S13: مجموعة أشجار. S14: أشجار Boosting
 - 2026-12-11 — S13: مراجعة Random Forest، المعاملات والنتائج والتصويت التعليمي؛ لا تعديل للسلايد.
 - 2026-12-11 — S14: شرح Gradient Boosting وV4 والمعاملات وraw scores مقابل probabilities؛ لا تعديل للسلايد.
 - 2026-12-11 — S15: تدقيق مصدر المقارنة وmanifest والاختبارات؛ القيم Pending وفق D-52. تم بحث ثلاثة سيناريوهات بصرية، والتوصية A بانتظار اعتماد المستخدم. لا تعديل للمصدر.
-- **الخطوة التالية:** اعتماد تصور S15 وتوفير دليل إعادة بناء ML؛ بعدها S16، مع بقاء S10/S11 في مسار QA منفصل.
+- 2026-12-12 — S10 منشور وفق CI 48880893504؛ S15 A معتمد ومرشح d974ced4 مختبر، دون نشر. S11 منفصل.
+- **الخطوة التالية:** S16 تدقيق قراءة فقط، مع انتظار اعتماد نشر المرشح ودليل إعادة بناء ML.

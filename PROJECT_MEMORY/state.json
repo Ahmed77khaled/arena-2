@@ -3604,8 +3604,8 @@
       "notion_sync": "verified_readback",
       "verified_live_clean_stage": true
     },
-    "current_host": "ba1b8f8998eaa6a74a0dec37b71b58656adffafc",
-    "current_hosting_run": 48866275483,
+    "current_host": "c4f8944f0a57a2b9c065bda9725d0e5f3c7137d1",
+    "current_hosting_run": 48880893504,
     "s10_v4": {
       "decision": "D-61",
       "source": "9ac5f5eddf1dad73c2492f3e1e6cd84947a0b48c",
@@ -3753,12 +3753,12 @@
     "next": "S15 on direction; reconcile S10/S11 QA"
   },
   "s15_scientific_audit": {
-    "status": "completed_read_only_pending_rebuild_and_design_approval",
+    "status": "audit_complete_approved_candidate_verified_pending_data_and_publication",
     "source": "f1990ae7d0e12f7fa405bc08b351804235122a6d",
     "main": "e3efc1913f73d83e19ec174ec329634b2df2e7b9",
     "scientific_ref": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "results_manifest": "pending",
-    "design_approval": "pending",
+    "design_approval": "A approved",
     "source_edits": false,
     "draft_branch": "8ef04e25db2bcb80b6ba2660657e87e7d8310276",
     "qa_branch": "22d877cf86e5faa88418c7182800038ed14a7dd9",
@@ -3779,12 +3779,32 @@
     "exact_current_source_qa": false,
     "manifest_pending": true,
     "historical_metrics_used": false,
-    "open_issue": "integratedModel badge bypasses verifiedIntegration gate",
+    "open_issue": "badge gate corrected on isolated candidate",
     "design_scenarios": [
       "A progressive table",
       "B 3x4 heatmap",
       "C Macro F1 hero"
     ],
-    "recommended": "A with Macro F1 emphasis"
+    "recommended": "A with Macro F1 emphasis",
+    "decision": "D-63",
+    "implementation": {
+      "candidate": "d974ced467f9a30a3566ba5b26deabc05660a569",
+      "branch": "chatgpt/s15-s10-stable-integration",
+      "published_base": "9ac5f5eddf1dad73c2492f3e1e6cd84947a0b48c",
+      "exact_tree_differences": 5,
+      "ci_run": 48882600481,
+      "required": "120/120",
+      "expanded": "132/132",
+      "browser": "4/4 desktop",
+      "min_footer_gap": 87.84375,
+      "artifact_id": 16572594128,
+      "artifact_sha256": "824d6a2bdf54ac4d1d92531770701a61d065877183d8ef321d92734515557c71",
+      "artifact_crc_clean": true,
+      "screenshots_reviewed": 4,
+      "mobile_qa": false,
+      "populated_browser_qa": false,
+      "published": false
+    },
+    "master_version": "1.2"
   }
 }
