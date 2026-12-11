@@ -2728,7 +2728,8 @@
       "run": 48785758804,
       "status": "live_verified",
       "final_approval": false
-    }
+    },
+    "final_comparison_eligible": false
   },
   "sentinalai_intake": {
     "repository": "amrelref3iy/SentinalAI",
@@ -2802,5 +2803,25 @@
       16523448430
     ],
     "scope": "four unchanged real CI screenshots, optional closing-card prompt; delivered in conversation"
+  },
+  "s24_comparison": {
+    "eligible": [
+      "B",
+      "C",
+      "D"
+    ],
+    "excluded": [
+      "A"
+    ],
+    "selected": null
+  },
+  "s24_convergence": {
+    "status": "implemented_build_static_pass_browser_pending",
+    "branch": "chatgpt/s24-convergence-core",
+    "head": "28167ae4af8efdf9c7cf5fdc4a3f55bd55f2516d",
+    "base": "2a9178e105d1b6b78c2423f0658933f772543e3f",
+    "run": 48795565782,
+    "approved_final": false,
+    "document": "PROJECT_MEMORY/S24_CONVERGENCE_TO_CORE.md"
   }
 }
