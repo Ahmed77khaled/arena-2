@@ -3626,7 +3626,7 @@
     "notion_outcome_synced": true
   },
   "s12_scientific_audit": {
-    "status": "completed_read_only_recommend_retain",
+    "status": "retained_continuation_authorized",
     "master_version": "0.8",
     "scientific_ref": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "source": "f1990ae7d0e12f7fa405bc08b351804235122a6d",
@@ -3636,5 +3636,10 @@
     "zero_recall_supported_classes": 9,
     "source_edits": false,
     "next": "S12 user review; reconcile S10/S11; S13 after direction"
+  },
+  "s13_scientific_audit": {
+    "status": "authorized_read_only",
+    "source": "f1990ae7d0e12f7fa405bc08b351804235122a6d",
+    "scientific_ref": "9d825580ac4653cfb84d9c61ed8dffd2db54b848"
   }
 }
