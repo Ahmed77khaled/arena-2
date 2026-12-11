@@ -7,15 +7,14 @@ const pctX = (x: number) => `${((x / 1440) * 100).toFixed(4)}%`;
 const pctY = (y: number) => `${((y / 810) * 100).toFixed(4)}%`;
 const comma = (n: number) => Math.round(n).toLocaleString("en-US");
 
-/* Ten selected classes exactly as plotted in the original PowerPoint
-   (logarithmic axis) — not the complete list of 27 classes. */
+/* Ten selected classes from the V4 held-out test set (27 classes total). */
 const CLASSES: { name: string; n: number; kind: "benign" | "attack" | "rare" }[] = [
-  { name: "BENIGN", n: 314_095, kind: "benign" },
-  { name: "Portscan", n: 31_812, kind: "attack" },
+  { name: "BENIGN", n: 316_514, kind: "benign" },
+  { name: "Portscan", n: 31_813, kind: "attack" },
   { name: "DoS Hulk", n: 31_694, kind: "attack" },
   { name: "DDoS", n: 19_029, kind: "attack" },
-  { name: "Infiltration - Portscan", n: 13_724, kind: "attack" },
-  { name: "DoS GoldenEye", n: 1_513, kind: "attack" },
+  { name: "Infiltration - Portscan", n: 14_354, kind: "attack" },
+  { name: "DoS GoldenEye", n: 1_514, kind: "attack" },
   { name: "Botnet - Attempted", n: 813, kind: "attack" },
   { name: "FTP-Patator", n: 794, kind: "attack" },
   { name: "Heartbleed", n: 2, kind: "rare" },
@@ -57,7 +56,7 @@ export function ImbalanceSlide({ active }: { active: boolean }) {
       </div>
 
       <div className="slide-figure reveal" style={at(0.3)}>
-        <span>FIG. 10</span> &nbsp;/&nbsp; LOG-SCALE TEST COUNTS
+        <span>FIG. 10</span> &nbsp;/&nbsp; V4 HELD-OUT · 419,996
       </div>
 
       <svg className="im-viz" viewBox="0 0 1440 810" aria-hidden="true">
@@ -144,7 +143,7 @@ export function ImbalanceSlide({ active }: { active: boolean }) {
       <div className="im-stat reveal" style={{ ...at(0.6), top: pctY(236) }}>
         <span className="im-stat-label">BENIGN SHARE</span>
         <strong className="im-stat-value">
-          <Count active={active} target={75.3} delay={700} duration={1200} decimals={1} />
+          <Count active={active} target={75.4} delay={700} duration={1200} decimals={1} />
           <i>%</i>
         </strong>
         <span className="im-stat-sub">of test flows are BENIGN</span>

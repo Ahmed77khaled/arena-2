@@ -20,8 +20,8 @@ const GROUPS = [
 ];
 const EXCLUDED = ["id", "Flow ID", "Src IP", "Dst IP", "Timestamp", "Attempted Category"];
 const CLASSES = [
-  ["BENIGN", 314095], ["Portscan", 31812], ["DoS Hulk", 31694], ["DDoS", 19029],
-  ["Infiltration - Portscan", 13724], ["DoS GoldenEye", 1513],
+  ["BENIGN", 316514], ["Portscan", 31813], ["DoS Hulk", 31694], ["DDoS", 19029],
+  ["Infiltration - Portscan", 14354], ["DoS GoldenEye", 1514],
   ["Botnet - Attempted", 813], ["FTP-Patator", 794], ["Heartbleed", 2],
   ["SQLi - Attempted", 1],
 ];
@@ -243,8 +243,8 @@ async function slideState(page) {
   // Never linear: BENIGN (314,095) must not be ~10× the smallest bar.
   const ratio = f10.bars[0].w / f10.bars[9].w;
   check("10 widths are logarithmic, not linear", ratio < 7 && ratio > 4, `ratio=${ratio.toFixed(2)}`);
-  check("10 stats: 75.3% BENIGN + 10 / 27 rare",
-    f10.stats[0].replace(/\s/g, "") === "75.3%" && f10.stats[1].replace(/\s/g, "") === "10/27",
+  check("10 stats: 75.4% BENIGN + 10 / 27 rare",
+    f10.stats[0].replace(/\s/g, "") === "75.4%" && f10.stats[1].replace(/\s/g, "") === "10/27",
     f10.stats.join(" | "));
   check("10 stat subtitles exact",
     f10.subs[0] === "of test flows are BENIGN" &&
