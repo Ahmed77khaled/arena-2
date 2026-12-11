@@ -30,12 +30,14 @@
   "last_task": "S22 integration, four-profile browser QA, Draft Pages deployment, live source/assets/navigation verification and evidence archive completed",
   "next_candidate": {
     "id": "S23_Beyond_the_Evidence_Boundary",
-    "status": "implementation_branch_created",
+    "status": "first_pass_committed_ci_running",
     "source_branch": "chatgpt/s23-beyond-evidence-boundary",
     "base_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
     "implementation_authorized": true,
-    "deployment_authorized": false
+    "deployment_authorized": false,
+    "source_commit": "10a9d4a5834ad110659de9cd4fe54d2cd962e50f",
+    "qa_run": 48756633017
   },
   "open_browser_qa": [
     {
@@ -2544,7 +2546,7 @@
   },
   "status": "s22_integrated_draft_live_verified",
   "s23_planning": {
-    "status": "approved_for_isolated_chatgpt_implementation",
+    "status": "implementation_first_pass_committed_ci_running",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
     "proposed_tracks": [
       "Test on New Networks",
@@ -2563,6 +2565,18 @@
     "approved_concept": "Hybrid B+C — Beyond the Evidence Boundary",
     "source_branch": "chatgpt/s23-beyond-evidence-boundary",
     "base_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
-    "deployment_authorized": false
+    "deployment_authorized": false,
+    "source_commit": "10a9d4a5834ad110659de9cd4fe54d2cd962e50f",
+    "first_ci": {
+      "run": 48756213230,
+      "result": "failure",
+      "cause": "legacy tests expected 20 built slides after S23 appended; build passed"
+    },
+    "rerun": {
+      "run": 48756633017,
+      "status": "in_progress",
+      "build": "passed",
+      "required_tests": "running"
+    }
   }
 }
