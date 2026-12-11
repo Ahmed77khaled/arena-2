@@ -916,7 +916,7 @@
   },
   "presenter_preparation": {
     "decision": "D-43",
-    "status": "first_speaker_technical_review_pass_user_acceptance_pending",
+    "status": "first_speaker_content_locked_s01_script_next",
     "parallel": true,
     "phase1": "Audit every visible and spoken claim against pinned current SentinalAI source; fix and validate slide before script",
     "phase2": "Four speaker scripts, defense notes and timed rehearsal after content lock",
@@ -960,12 +960,9 @@
       }
     ],
     "script_written": false,
-    "corrections_pending": [
-      "S01 academic year/institute/TA credits confirmation",
-      "user visual acceptance and content freeze"
-    ],
+    "corrections_pending": [],
     "s01": {
-      "status": "corrected_name_browser_pass",
+      "status": "user_confirmed_credits_content_locked",
       "document": "PROJECT_MEMORY/PRESENTER_01_S01_REVIEW.md",
       "source_sha": "8da7684eec96d821be4b29be6087ca67b237ff4a",
       "supervisor_display": "Dr. Lamiaa Elmenshawy",
@@ -985,7 +982,7 @@
       "run": 48837439767
     },
     "s04": {
-      "status": "rendered_qa_6_of_6_pass_user_review_pending",
+      "status": "rendered_qa_pass_user_accepted_content_locked",
       "source_sha": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
       "ml_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
       "total": 419996,
@@ -997,7 +994,7 @@
       "run": 48848001770
     },
     "s05": {
-      "status": "rendered_qa_6_of_6_pass_user_review_pending",
+      "status": "rendered_qa_pass_user_accepted_content_locked",
       "document": "PROJECT_MEMORY/PRESENTER_01_S05_REVIEW.md",
       "numeric_features": 84,
       "api_fields": 88,
@@ -1006,7 +1003,7 @@
       "run": 48848001770
     },
     "s06": {
-      "status": "rendered_qa_6_of_6_pass_user_review_pending",
+      "status": "rendered_qa_pass_user_accepted_content_locked",
       "document": "PROJECT_MEMORY/PRESENTER_01_S06_REVIEW.md",
       "source_sha": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
       "ml_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
@@ -1016,7 +1013,7 @@
     "continuation": {
       "branch": "chatgpt/presenter01-s04-s05",
       "base": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
-      "status": "rendered_qa_pass_evidence_inspected",
+      "status": "content_locked_for_speaker_preparation",
       "head": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
       "run": 48848001770,
       "previous_run": 48842117574,
@@ -1024,7 +1021,7 @@
       "build": "passed",
       "regressions": "129/129",
       "browser": "6/6",
-      "next": "user screenshot review and academic credit confirmation before content freeze/script",
+      "next": "draft S01 only, then user review; no final memorization or rehearsal approval",
       "parallel_with_codex": true,
       "artifact": {
         "id": 16556949449,
@@ -1035,6 +1032,21 @@
         "json": 7,
         "expires": "2027-03-11T18:30:24Z"
       }
+    },
+    "content_lock": {
+      "sha": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
+      "scope": "S01–06 only, including unnumbered supervision bridge",
+      "run": 48848001770,
+      "user_visual_acceptance": true,
+      "academic_credits": {
+        "academic_year": "2025–2026",
+        "institute": "Higher Institute for Engineering and Technology at Manzala",
+        "supervisor": "Dr. Lamiaa Elmenshawy",
+        "teaching_assistant": "Eng. Aml Yasser"
+      },
+      "administrative_source": "user confirmation",
+      "scientific_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+      "production_release": false
     }
   },
   "system_design_review": {
