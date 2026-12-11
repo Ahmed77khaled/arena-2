@@ -1,4 +1,4 @@
-name: Presenter 01 supervisor spelling QA (no deployment)
+name: Presenter 01 S01 and S03 QA (no deployment)
 on:
   push:
     branches: ["chatgpt/presenter01-supervisor-name"]
@@ -20,8 +20,8 @@ jobs:
       - name: Install Chromium
         run: |
           npm install --no-save --no-package-lock playwright@1.57.0
-          npx playwright install --with-deps chromium
-      - name: Render supervision name
+          npx playwright install chromium
+      - name: Render supervision name and S03
         run: node qa/supervisor-name-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
