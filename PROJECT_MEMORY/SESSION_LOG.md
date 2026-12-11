@@ -1012,3 +1012,8 @@ Read [RESEARCH_FIRST_DESIGN_PROTOCOL.md](RESEARCH_FIRST_DESIGN_PROTOCOL.md).
 ## S23 scenario recommendation
 
 2026-12-11 — S23 proposed scientific content accepted by user for the presentation draft; rebuilt evidence remains pending. Recorded A (limitation/action), B (directional roadmap), C (parallel expansion) and recommended refined Hybrid B+C 'Beyond the Evidence Boundary': S01 inward gathering echoed as outward expansion from S22's evidence boundary, three parallel future research paths, dashed conditional IPS endpoint, final 'Validate. Improve. Extend.' A's causal link retained without copying S22. User asks best whole-deck choice, not explicit design approval. [S23_SCENARIOS.md](S23_SCENARIOS.md) records provisional storyboard and rationale. No code or Codex; wait for specific concept approval. S24 separate.
+
+
+## S23 explicit concept approval and implementation kickoff
+
+2026-12-11 — User explicitly approved S23 Hybrid B+C Beyond the Evidence Boundary and authorized implementation. Created isolated source branch chatgpt/s23-beyond-evidence-boundary from exact S22 integrated source f3c4cd29aa755d87df867d26ea0a3a8eab17db95. Locked scope and storyboard in S23_IMPLEMENTATION_BRIEF.md. Only S23 component, deck registration, scene mount, stylesheet manifest, focused QA and branch-specific no-deploy CI. No previous slide/shared background/Main/Arena/deployment edits. S24 remains unimplemented. Step-by-step memory/Notion updates required.

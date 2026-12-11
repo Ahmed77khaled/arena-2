@@ -29,12 +29,13 @@
   "current_phase": "E",
   "last_task": "S22 integration, four-profile browser QA, Draft Pages deployment, live source/assets/navigation verification and evidence archive completed",
   "next_candidate": {
-    "id": "S23_RESEARCH_FIRST_SCENARIO",
-    "status": "scenario_recommendation_awaiting_explicit_approval",
-    "brief": "PROJECT_MEMORY/S23_RESEARCH_BRIEF.md",
-    "next": "obtain explicit concept approval, then detailed storyboard and scoped implementation plan",
-    "implementation_authorized": false,
-    "scenarios": "PROJECT_MEMORY/S23_SCENARIOS.md"
+    "id": "S23_Beyond_the_Evidence_Boundary",
+    "status": "implementation_branch_created",
+    "source_branch": "chatgpt/s23-beyond-evidence-boundary",
+    "base_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
+    "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
+    "implementation_authorized": true,
+    "deployment_authorized": false
   },
   "open_browser_qa": [
     {
@@ -2543,8 +2544,8 @@
   },
   "status": "s22_integrated_draft_live_verified",
   "s23_planning": {
-    "status": "content_accepted_scenarios_presented",
-    "brief": "PROJECT_MEMORY/S23_RESEARCH_BRIEF.md",
+    "status": "approved_for_isolated_chatgpt_implementation",
+    "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
     "proposed_tracks": [
       "Test on New Networks",
       "Improve Rare-Attack Detection",
@@ -2554,10 +2555,14 @@
     "reference_count": 7,
     "visual_reference_limitations": "three PDF screenshots unavailable; extracted descriptions only; no video reviewed",
     "scientific_evidence": "rebuilt pending",
-    "concept_approved": false,
-    "implementation_authorized": false,
+    "concept_approved": true,
+    "implementation_authorized": true,
     "content_accepted": true,
     "scenario_brief": "PROJECT_MEMORY/S23_SCENARIOS.md",
-    "recommended": "Hybrid B+C — Beyond the Evidence Boundary (A causal continuity)"
+    "recommended": "Hybrid B+C — Beyond the Evidence Boundary (A causal continuity)",
+    "approved_concept": "Hybrid B+C — Beyond the Evidence Boundary",
+    "source_branch": "chatgpt/s23-beyond-evidence-boundary",
+    "base_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
+    "deployment_authorized": false
   }
 }
