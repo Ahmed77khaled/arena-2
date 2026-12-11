@@ -7,7 +7,7 @@ const points = [
     id: "01",
     tone: "traffic",
     title: "Network Traffic",
-    body: "Every online action creates network traffic. We study its patterns, such as speed and size.",
+    body: "Network flows summarize traffic patterns such as duration, rate and packet size.",
     reveal: 1.1,
   },
   {

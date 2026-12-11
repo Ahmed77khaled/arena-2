@@ -38,7 +38,7 @@ export function measureTeamTargets(frame: HTMLElement): TeamTarget[] {
 
 type Supervisor = { name: string; role: string; color: "gold" | "cyan"; portrait?: string };
 const supervisors: Supervisor[] = [
-  { name: "Dr. Lamiaa Menshawy", role: "Project Supervisor", color: "gold", portrait: new URL("./portraits/lamiaa-menshawy.webp", import.meta.url).href },
+  { name: "Dr. Lamiaa Elmenshawy", role: "Project Supervisor", color: "gold", portrait: new URL("./portraits/lamiaa-menshawy.webp", import.meta.url).href },
   { name: "Eng. Aml Yasser", role: "Teaching Assistant", color: "cyan", portrait: new URL("./portraits/aml-yasser.webp", import.meta.url).href }
 ];
 // Retain the actual image nodes across bridge unmounts and replays.
