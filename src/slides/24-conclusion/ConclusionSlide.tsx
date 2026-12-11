@@ -14,8 +14,8 @@ const segment = (i:number) => {
 };
 const angles = [-158,-137,-116,-94,-68,-35,-12,16,41,65,93,117,143,166];
 const routes = angles.map((a,i)=>{
-  const [x,y]=polar(470,a),[mx,my]=polar(270,a+(i%2?18:-18)),[bx,by]=polar(200,a-8),[ex,ey]=polar(104,a);
-  return {d:`M${x.toFixed(2)} ${y.toFixed(2)} Q${mx.toFixed(2)} ${my.toFixed(2)} ${bx.toFixed(2)} ${by.toFixed(2)} T${ex.toFixed(2)} ${ey.toFixed(2)}`,x,y};
+  const [x,y]=polar(1,a),[mx,my]=polar(1,a+(i%2?18:-18)),[bx,by]=polar(200,a-8),[ex,ey]=polar(104,a);
+  return {d:`M${(x*780).toFixed(2)} ${(y*222).toFixed(2)} Q${(mx*380).toFixed(2)} ${(my*230).toFixed(2)} ${bx.toFixed(2)} ${by.toFixed(2)} T${ex.toFixed(2)} ${ey.toFixed(2)}`,x,y};
 });
 
 function CoreShield(){
@@ -37,7 +37,7 @@ export function ConclusionSlide({active}: {active:boolean}) {
     <div className="cv-meta cv-stage" style={at(0)}>RESEARCH PROTOTYPE</div>
     <div className="cv-vignette" aria-hidden="true"/>
     <div className="cv-core" role="img" aria-label="Opening shield geometry surrounded by 27 equally sized cyan segments representing traffic classes and a separate open amber arc representing future real-world validation. This is an illustration, not a performance gauge.">
-      <svg className="cv-emblem" viewBox="-470 -225 940 450" aria-hidden="true">
+      <svg className="cv-emblem" viewBox="-850 -225 1700 450" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <defs>
           <linearGradient id="cv-metal" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#b3ffff"/><stop offset=".16" stopColor="#57dcff"/><stop offset=".32" stopColor="#0e73ad"/><stop offset=".53" stopColor="#58daff"/><stop offset=".8" stopColor="#166dbe"/><stop offset="1" stopColor="#6beaff"/></linearGradient>
           <linearGradient id="cv-glass" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#14689a"/><stop offset=".5" stopColor="#083655"/><stop offset="1" stopColor="#061d38"/></linearGradient>
