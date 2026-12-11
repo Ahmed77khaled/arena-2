@@ -1,14 +1,19 @@
-# Presenter 01 — S01 Opening & Academic Supervision — speaking pack v0.1
-Date: 2026-12-11. Status: proposed script for user/speaker review; not final memorization or rehearsal approval. Content baseline 20200818fbdfd6bfa37799f91c8ade1a61644bb2; S01–06 frozen by user approval. Scientific baseline amrelref3iy/SentinalAI at 9d825580ac4653cfb84d9c61ed8dffd2db54b848. Presenter: Abdul Rahman Nasr Aboelhamayel. Egyptian Arabic with English technical terms is the provisional delivery choice.
+# Presenter 01 — S01 Opening & Academic Supervision — speaking pack v1.0
+Date: 2026-12-11. Status: exact revised spoken script approved by user on 2026-12-11; rehearsal remains pending. Content baseline 20200818fbdfd6bfa37799f91c8ade1a61644bb2; S01–06 frozen by user approval. Scientific baseline amrelref3iy/SentinalAI at 9d825580ac4653cfb84d9c61ed8dffd2db54b848. Presenter: Abdul Rahman Nasr Aboelhamayel. Egyptian Arabic with English technical terms is the provisional delivery choice.
 
-## 1. Spoken script
-After the X-IDS title finishes revealing:
-بسم الله الرحمن الرحيم، السلام عليكم ورحمة الله وبركاته. مع حضراتكم عبد الرحمن نصر، والنهارده هنقدم مشروعنا X-IDS، وهو Network Intrusion Detection System باستخدام الـMachine Learning. فكرة المشروع إننا نحلل بيانات حركة الشبكة ونصنفها، عشان نساعد في التعرف على الأنماط المشبوهة.
+## 1. Spoken script — approved verbatim
 
-When the academic-supervision cards appear:
-المشروع تحت إشراف الدكتورة لمياء المنشاوي، وبمساعدة المهندسة أمل ياسر.
+بسم الله الرحمن الرحيم، السلام عليكم ورحمة الله وبركاته.
 
-When the team cards arrive, proceed to the S02 speaking pack (not yet drafted).
+مع حضراتكم عبد الرحمن نصر، والنهارده هنقدم لحضراتكم مشروعنا X-IDS.
+
+وهو اختصار لـ Network Intrusion Detection System باستخدام الـMachine Learning.
+
+الهدف من مشروعنا هو تحليل وتصنيف حركة البيانات داخل الشبكة، والتمييز بين الـNormal Traffic والـAttack-related Traffic باستخدام تقنيات الذكاء الاصطناعي.
+
+**[ظهور الإشراف الأكاديمي]**
+
+تم تنفيذ المشروع تحت إشراف الدكتورة لمياء المنشاوي، وبمساعدة المهندسة أمل ياسر.
 
 ## 2. Animation and delivery cues
 - Do not recite the changing status text during the opening animation. Let the network/shield tell the visual story; it is an illustrative animation, not real inference.
@@ -30,4 +35,9 @@ An IDS detects or flags patterns indicative of intrusion; an IPS aims to prevent
 - What did the project use as input? Network-flow features rather than raw packet payloads; 84 numeric features for the final V4 model, with the API receiving 88 fields. Detailed counts belong to the later slides.
 
 ## 5. Evidence and approval
-Presentation sources: src/slides/01-opening/OpeningSlide.tsx, SupervisionBridge.tsx, supervisionTiming.ts, src/shared/hooks/openingPhase.ts, motionTiming.ts, usePlayback.ts and src/scene.tsx at 20200818fbdfd6bfa37799f91c8ade1a61644bb2. Scientific claims: SentinalAI README.md at pinned scientific SHA above, especially project scope/model/input sections. Credits confirmed by user; Arabic transliterations are spoken suggestions, official English display unchanged. No model training rerun, live demonstration, formal timing validation or new production edit. Next: review wording and delivery style with user, approve S01 before drafting S02.
+Presentation sources: src/slides/01-opening/OpeningSlide.tsx, SupervisionBridge.tsx, supervisionTiming.ts, src/shared/hooks/openingPhase.ts, motionTiming.ts, usePlayback.ts and src/scene.tsx at 20200818fbdfd6bfa37799f91c8ade1a61644bb2. Scientific claims: SentinalAI README.md at pinned scientific SHA above, especially project scope/model/input sections. Credits confirmed by user; Arabic transliterations are spoken suggestions, official English display unchanged. No model training rerun, live demonstration, formal timing validation or new production edit. User explicitly approved the revised wording; next S02. Rehearsal timing remains open.
+
+## 6. Approved delivery notes and revision history
+- Quiet through the network, connections and shield reveal; speak after title completion, pause briefly after X-IDS, emphasize Machine Learning and Network Intrusion Detection, look at the audience. Start the supervision acknowledgment when the cards are readable; next team reveal is the S02 cue.
+- Approved wording preserved verbatim. Technical study clarification: IDS is the abbreviation for Intrusion Detection System; X-IDS is the project name, and the X has no separately established expansion. Normal/attack-related refers to predicted flow labels, not confirmed incidents. Do not silently amend approved speech; any future wording refinement requires review.
+- Earlier v0.1 remains in Git history at 2295e20590feb6a1845607be5a29e3b680bcf66f. User approval covers the script, not a measured rehearsal or final shield visual acceptance.
