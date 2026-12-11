@@ -1316,7 +1316,8 @@
       "notion_outcome_sync": "verified_readback",
       "decision": "D-61",
       "handoff": "PROJECT_MEMORY/S10_CODEX_HANDOFF.md",
-      "codex_dispatch_verified": false
+      "codex_dispatch_verified": false,
+      "approval_notion_sync": "verified_readback"
     },
     "s11": {
       "status": "scientific_audit_complete_correction_pending",
@@ -1341,7 +1342,7 @@
       "validation_classes": 24,
       "weighting": "sqrt_cap8",
       "source_modified": false,
-      "notion_outcome_sync": "pending"
+      "notion_outcome_sync": "verified_readback"
     }
   },
   "system_design_review": {
