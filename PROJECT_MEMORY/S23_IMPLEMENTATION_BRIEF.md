@@ -39,3 +39,30 @@ Use shared MOTION_RATE convention for logical delays. Reduced motion shows compl
 
 ## Acceptance
 Build succeeds; static QA confirms exact numbering/copy/status and absence of fake metrics; all existing regression suites pass; new slide is present in deck/navigation with number 23/24; normal and reduced motion settle correctly; 1440×810 and 1280×720 layout checked, plus 844×390 landscape where feasible; title, labels, IPS endpoint, takeaway and footer do not overlap/clip; previous slides unchanged. Browser visual evidence required before declaring visual QA passed. No deployment until user reviews the branch/preview and separately approves.
+
+
+## S23 implementation and rendered QA — COMPLETE, awaiting user review
+
+Date: 2026-12-11. Approved concept: Hybrid B+C — Beyond the Evidence Boundary.
+Source: `chatgpt/s23-beyond-evidence-boundary` at `8081998c4c0cbde6e3d7a9e6f4795f358d253f50`, based on S22 integrated source `f3c4cd29aa755d87df867d26ea0a3a8eab17db95`.
+Diff: 15 files (5 added, 10 modified). New slide component and SVG/CSS; deck registration 23/24; scene mount at navigation position 20; stylesheet import; focused S23 tests; branch-scoped QA workflow; six legacy slide-count tests adjusted to account for the appended scene.
+
+### Verified
+- Production build passed.
+- Required regression suite: 112/112 passed.
+- Expanded regression suite: 121/121 passed.
+- Chromium rendered QA: 6/6 profiles passed — 1440×810, 1280×720, and 844×390 landscape, each in normal and reduced-motion mode.
+- Footer clearance: 19.25 CSS px (1440×810), 17.02 px (1280×720), 7.28 px (844×390 landscape); no document overflow and zero browser console/page errors.
+- Reduced-motion profiles show the complete static composition; normal profiles finish all staged reveals and hold without auto-advance.
+- Screenshots and per-profile JSON: workflow run `48760104673`, artifact `16510516507` (`s23-browser-evidence`, 6 PNG + 6 JSON + summary).
+
+### Browser-driven corrections
+- Fixed the current-system anchor vertical placement: the shared reveal keyframe was overriding a translateY centering transform.
+- Scoped a landscape-only hide for the legacy portrait fallback while S23 is active, preventing it from extending the page below the 16:9 frame without changing the portrait fallback or shared styles.
+- Increased phone-landscape lane typography and moved the takeaway upward after the first measurement found a 3.25 px footer collision; final minimum clearance is 7.28 px.
+
+### Scope and release gate
+- No edits to `src/shared`, earlier slide components/styles, the shared network background, Main, Arena Refined, or the draft preview repository.
+- S23 exists only on the isolated ChatGPT source branch. No PR, merge, deployment, or live preview was created.
+- `S24` remains unimplemented. Rebuilt scientific evidence remains pending; this slide clearly labels all directions as proposed/not implemented and IPS as a conditional long-term possibility.
+- Next action: user reviews the S23 branch/evidence and separately authorizes whether to merge into the S22 draft or publish a preview. Do not merge or deploy without that approval.

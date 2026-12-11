@@ -22,22 +22,29 @@
     },
     "canonical_main": "e3efc1913f73d83e19ec174ec329634b2df2e7b9",
     "arena_main": "350f174d37a19a30cbcdcfff6fece2c92a5f2545",
-    "draft_preview_main": "fb0233a61bb0fb1cb78057a041283e80bd299240"
+    "draft_preview_main": "fb0233a61bb0fb1cb78057a041283e80bd299240",
+    "s23": {
+      "branch": "chatgpt/s23-beyond-evidence-boundary",
+      "sha": "8081998c4c0cbde6e3d7a9e6f4795f358d253f50",
+      "base": "chatgpt/s22-integrated-draft",
+      "base_sha": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95"
+    }
   },
   "planned_slides": 24,
-  "implemented_slides": 20,
+  "implemented_slides": 21,
   "current_phase": "E",
-  "last_task": "S22 integration, four-profile browser QA, Draft Pages deployment, live source/assets/navigation verification and evidence archive completed",
+  "last_task": "S23 Future Work implementation and six-profile Chromium QA passed on isolated ChatGPT branch; awaiting user review, no merge/deployment",
   "next_candidate": {
-    "id": "S23_Beyond_the_Evidence_Boundary",
-    "status": "static_ci_passed_rendered_qa_running",
+    "id": "S23_User_Review",
+    "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "source_branch": "chatgpt/s23-beyond-evidence-boundary",
+    "source_commit": "8081998c4c0cbde6e3d7a9e6f4795f358d253f50",
     "base_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
     "implementation_authorized": true,
     "deployment_authorized": false,
-    "source_commit": "99155285cf3ab361a93b06c47bc67ba699fb8186",
-    "qa_run": 48757354254
+    "qa_run": 48760104673,
+    "artifact_id": 16510516507
   },
   "open_browser_qa": [
     {
@@ -2546,7 +2553,7 @@
   },
   "status": "s22_integrated_draft_live_verified",
   "s23_planning": {
-    "status": "static_ci_passed_rendered_browser_qa_running",
+    "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
     "proposed_tracks": [
       "Test on New Networks",
@@ -2566,7 +2573,7 @@
     "source_branch": "chatgpt/s23-beyond-evidence-boundary",
     "base_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
     "deployment_authorized": false,
-    "source_commit": "99155285cf3ab361a93b06c47bc67ba699fb8186",
+    "source_commit": "8081998c4c0cbde6e3d7a9e6f4795f358d253f50",
     "first_ci": {
       "run": 48756213230,
       "result": "failure",
@@ -2579,14 +2586,14 @@
       "required_tests": "running"
     },
     "static_ci": {
-      "run": 48756863468,
+      "run": 48760104673,
       "build": "passed",
       "required": "112/112",
       "expanded": "121/121"
     },
     "rendered_qa": {
-      "run": 48757354254,
-      "status": "in_progress",
+      "run": 48760104673,
+      "status": "success",
       "profiles": [
         "1440x810 normal",
         "1280x720 normal",
@@ -2595,7 +2602,34 @@
         "1280x720 reduced",
         "844x390 landscape reduced"
       ],
-      "artifact": "s23-browser-evidence"
+      "results": "6/6 passed",
+      "footer_clearance_css_px": {
+        "projector_1440x810": 19.25,
+        "cinematic_1280x720": 17.02,
+        "phone_landscape_844x390": 7.28
+      },
+      "document_overflow": 0,
+      "browser_errors": 0,
+      "artifact_id": 16510516507
     }
+  },
+  "s23_implementation": {
+    "status": "complete_isolated_branch_ready_for_user_review",
+    "source_branch": "chatgpt/s23-beyond-evidence-boundary",
+    "source_commit": "8081998c4c0cbde6e3d7a9e6f4795f358d253f50",
+    "base_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
+    "changed_files": 15,
+    "added_files": 5,
+    "modified_files": 10,
+    "build": "passed",
+    "required_tests": "112/112",
+    "expanded_tests": "121/121",
+    "browser_profiles": "6/6 passed",
+    "browser_run": 48760104673,
+    "evidence_artifact": 16510516507,
+    "merged": false,
+    "deployed": false,
+    "scientific_evidence": "rebuilt model evidence remains pending",
+    "s24": "not implemented"
   }
 }
