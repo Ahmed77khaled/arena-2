@@ -2852,7 +2852,7 @@
     },
     "user_feedback": "strong_positive_restore_original_opening_network",
     "full_circle": {
-      "status": "settle_wait_correction_qa_pending",
+      "status": "qa_passed_publication_started",
       "branch": "chatgpt/last-signal-full-circle",
       "base": "f3dd9d78e5294d456d8e76fb0f13819ee1ca3d94",
       "head": "8da7684eec96d821be4b29be6087ca67b237ff4a",
@@ -2860,7 +2860,16 @@
       "document": "PROJECT_MEMORY/LAST_SIGNAL_FULL_CIRCLE.md",
       "prior_review_preserved": true,
       "previous_run": 48830685973,
-      "previous_failure": "strict opacity equality before transition settled"
+      "previous_failure": "strict opacity equality before transition settled",
+      "browser": "6/6",
+      "artifact_id": 16547770798,
+      "artifact_sha256": "fb02c0fb164bc02e06b0e1db103a9c46ec063dc869d96f01f9393d4d4450a986",
+      "review": {
+        "status": "publication_pending_verification",
+        "hosting_sha": "19b159a71338da6daa12025820f25794abe2f3a4",
+        "run": 48832061796,
+        "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/full-circle-review/"
+      }
     }
   },
   "creative_reference_pack": {
