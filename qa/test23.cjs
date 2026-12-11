@@ -42,7 +42,7 @@ test("S23 keeps all future directions explicit and avoids invented evidence", ()
 test("S23 animation has a settled reduced-motion state and no auto-advance", () => {
   const component = read("src/slides/23-future-work/FutureWorkSlide.tsx");
   const css = read("src/slides/23-future-work/styles.css");
-  assert.deepEqual([...component.matchAll(/at\((\d+(?:\.\d+)?)\)/g)].map(m => Number(m[1])), [0, 0.15, 0.8, 0.9, 0.9, 0.9, 1.7, 3, 4.2, 5.5, 6.5]);
+  assert.deepEqual([...component.matchAll(/at\((\d+(?:\.\d+)?)\)/g)].map(m => Number(m[1])), [0, 0.15, 0.8, 0.9, 0.9, 0.9, 0, 1.7, 3, 4.2, 5.5, 6.5]);
   assert.match(css, /@media \(prefers-reduced-motion:\s*reduce\)/);
   assert.match(css, /stroke-dashoffset:\s*0\s*!important/);
   assert.match(css, /opacity:\s*1\s*!important/);
