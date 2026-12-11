@@ -1230,7 +1230,7 @@
       "readback_verified": true,
       "final_timing": null,
       "script_finalized": false,
-      "notion_outcome_sync": "pending_after_commit"
+      "notion_outcome_sync": "verified_readback"
     }
   },
   "system_design_review": {
