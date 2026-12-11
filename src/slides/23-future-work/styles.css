@@ -423,3 +423,9 @@
 @media (prefers-reduced-motion: reduce) {
   .fw-slide[data-playing="true"] .fw-monitor-packets circle { opacity: .7 !important; }
 }
+
+/* The shared orientation prompt is outside the 16:9 frame. Keep it out of
+   landscape presentation captures without changing the portrait fallback. */
+@media (orientation: landscape) {
+  .screen > .frame[data-slide="future-work"] ~ .portrait { display: none !important; }
+}

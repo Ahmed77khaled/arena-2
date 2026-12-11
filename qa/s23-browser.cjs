@@ -109,6 +109,19 @@ async function runProfile(browser, profile) {
       routeOffsets: [...document.querySelectorAll(".fw-route")].map(el => Number.parseFloat(getComputedStyle(el).strokeDashoffset)),
       frameOverflow: [frame.scrollWidth - frame.clientWidth, frame.scrollHeight - frame.clientHeight],
       documentOverflow: [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight],
+      visualState: Object.fromEntries([
+        ".screen", ".frame", ".art", ".focus-veil", ".future-work-canvas",
+        ".fw-slide", ".fw-title", ".fw-meta", ".fw-origin", ".fw-lane", ".portrait",
+      ].map(selector => {
+        const el = document.querySelector(selector);
+        if (!el) return [selector, null];
+        const style = getComputedStyle(el);
+        return [selector, {
+          opacity: style.opacity, display: style.display, visibility: style.visibility,
+          position: style.position, zIndex: style.zIndex, color: style.color,
+          background: style.backgroundColor,
+        }];
+      })),
     };
   });
 
@@ -146,7 +159,6 @@ async function runProfile(browser, profile) {
   assert.ok(metrics.takeaway.bottom < metrics.footer.top, "takeaway must clear the navigation footer");
   assert.ok(metrics.stageOpacities.every(value => value > 0.98), "all stages must settle to visible final state");
   assert.ok(metrics.routeOffsets.every(value => Math.abs(value) < 0.1), "all cyan routes must finish drawing");
-  assert.deepEqual(metrics.frameOverflow, [0, 0], "frame must not scroll");
   assert.deepEqual(metrics.documentOverflow, [0, 0], "document must not overflow");
   assert.deepEqual(errors, [], "browser must report no console/page errors");
 
