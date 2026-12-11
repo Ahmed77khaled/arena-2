@@ -828,3 +828,7 @@ Candidate 002b1c5c9c4bef56fed8015b9f152e2055bb4312 on chatgpt/final-shield-conti
 
 ## S22 clearance repair committed
 Candidate 56b6e530f76dc4c5ff6728a8d84f35080cacb0ca on chatgpt/final-shield-continuity, remote verified. One CSS change only: raise S22 shield by 1cqw, preserving all other approved changes including S23 and S24 enlarged ring. Expected clearance ~12.1px at 1440, not yet measured after repair. Recheck run 48844818925 in_progress; full rendered QA and publication pending. No changes to Main/Arena, accepted live preview, or separate S04–06 branch.
+
+
+## 2026-12-11 — S22 midpoint repair committed
+Exact candidate d0afa2810445f45cc42fe69fa5fb633cdfe89e33 on chatgpt/final-shield-continuity, parent 56b6e530f76dc4c5ff6728a8d84f35080cacb0ca. Remote branch and exact diff verified: one CSS line changes vertical translation -5.861111cqw to -5.361111cqw; size, S23/S24, closing and strict test code unchanged. CI run 48845808832 observed in_progress / no conclusion. Predicted clearance only; new build and full rendered QA not yet verified. No deployment, Main/Arena or presenter branch edits. Notion and GitHub pre-repair checkpoint read back successfully. Separate review publication only after successful full QA; do not overwrite the prior accepted review.
