@@ -1206,7 +1206,8 @@
       "raw_recount": false,
       "new_qa": false,
       "notion_scope_verified": true,
-      "notion_final_sync": "pending_after_commit"
+      "notion_final_sync": "verified_readback",
+      "memory_commit": "1bf61386f9687085159026e028f3afd7c1ef0d52"
     }
   },
   "system_design_review": {
