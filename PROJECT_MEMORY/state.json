@@ -916,7 +916,7 @@
   },
   "presenter_preparation": {
     "decision": "D-43",
-    "status": "explanation_first_s01_explanation_review_pending",
+    "status": "master_explanation_authorized_s01_s06",
     "parallel": true,
     "phase1": "Audit each existing slide against the exact reviewed presentation source and pinned scientific/application repository; reconcile unpublished copy changes before explaining.",
     "phase2": "Create one detailed explanation per slide in a single persistent file per presenter. Defer spoken scripts until final allocation is fixed and the user requests a segment-specific script.",
@@ -1021,7 +1021,7 @@
       "build": "passed",
       "regressions": "129/129",
       "browser": "6/6",
-      "next": "review S01 explanation v0.1, then prepare S02 explanation in the same presenter file",
+      "next": "write verified S01–06 master sections; Codex stable link integration",
       "parallel_with_codex": true,
       "artifact": {
         "id": 16556949449,
@@ -1097,7 +1097,7 @@
     "workflow": {
       "mode": "explanation_first",
       "per_slide_scripts": "deferred_until_final_allocation_and_explicit_request",
-      "single_file_per_presenter": true,
+      "single_file_per_presenter": false,
       "explanation_sections": [
         "visible content",
         "meaning and scientific explanation",
@@ -1108,7 +1108,9 @@
       ],
       "source_candidate": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
       "published_shield_source": "d0afa2810445f45cc42fe69fa5fb633cdfe89e33",
-      "research_source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848"
+      "research_source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+      "master_reference": "PROJECT_MEMORY/PRESENTATION_EXPLANATION.md",
+      "organization": "slide-numbered, independent of presenter assignments"
     },
     "content_audit": {
       "document": "PROJECT_MEMORY/PRESENTER_01_CONTENT_AUDIT.md",
@@ -3311,5 +3313,14 @@
     "physical_projector_verified": false,
     "user_visual_approval": "pending",
     "report": "PROJECT_MEMORY/FINAL_SHIELD_PUBLICATION_REPORT.md"
+  },
+  "stable_presentation": {
+    "status": "codex_handoff_authorized_not_yet_integrated",
+    "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/",
+    "current_live_source": "d0afa2810445f45cc42fe69fa5fb633cdfe89e33",
+    "content_source": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
+    "host": "2ffd1ada2829ee7c8fa9903229c0fab48fb93603",
+    "handoff": "PROJECT_MEMORY/STABLE_PRESENTATION_HANDOFF.md",
+    "production_merge": false
   }
 }
