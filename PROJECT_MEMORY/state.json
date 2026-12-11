@@ -2784,6 +2784,23 @@
       }
     },
     "document": "PROJECT_MEMORY/S24_FINAL_VERDICT.md",
-    "portable_prompt": "PROJECT_MEMORY/S24_PORTABLE_CREATIVE_PROMPT.md"
+    "portable_prompt": "PROJECT_MEMORY/S24_PORTABLE_CREATIVE_PROMPT.md",
+    "user_feedback": "positive_provisional"
+  },
+  "closing_card": {
+    "status": "proposed_awaiting_approval",
+    "concept": "Separate unnumbered Thank You / Questions & Discussion end card after S24, user-controlled entry",
+    "implemented": false
+  },
+  "creative_reference_pack": {
+    "filename": "X-IDS_Creative_Reference_Pack.zip",
+    "sha256": "2d7811b0fe57bd829bb0191577cc87ac55b4a6cac66bb348137f76102a199097",
+    "source_artifacts": [
+      16417094148,
+      16503760281,
+      16510516507,
+      16523448430
+    ],
+    "scope": "four unchanged real CI screenshots, optional closing-card prompt; delivered in conversation"
   }
 }
