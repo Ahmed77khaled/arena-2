@@ -1,5 +1,9 @@
 # X-IDS | Project Memory — START HERE
 
+## S04/S05 QA follow-up and active hosting run
+Initial run 48840649661 build and 128/128 regression tests passed. Browser stopped at case-sensitive innerText assertion: actual displayed “ATTACK-RELATED LABELS” is correct uppercase styling; first-profile containment and final 75.4 counter passed. Corrected test only to compare exact .hostile .stat-label textContent; no production changes. Candidate 7f95149d71d214c129c8e0ace2ee288c61f2b09f, run 48840905336 build/regressions passed; browser recheck pending. Concurrent Codex documentation commit 5296a121 retained; new hosting run 48840946584 at 2a0f1a52c652087d07a42bc4573b8c577591ceba in progress, combined regression step passed, original Chromium suite rerunning. New interactive URL still not verified live. Do not duplicate Codex publication. No release merge.
+
+
 ## 2026-12-11 — approved S04/S05 copy implemented on isolated continuation
 Candidate 59685bef436ddef19b0a3bae7c790d14140c5148 on chatgpt/presenter01-s04-s05, exact parent 3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af. Remote readback verified; comparison lists exactly two production files (ProblemSlide and ObjectivesSlide), two focused QA files and one branch-only no-deploy workflow. All four 75.3 occurrences now 75.4, S04 wording and S05 Analyze/Prepare changed exactly as approved. No layout or timing edits. CI run [48840649661](https://github.com/Ahmed77khaled/arena-2/actions/runs/48840649661) in progress at check; no claim of combined build/render success. Codex's original combined branch and hosting untouched. Hosting latest run still 48832061796; public new marker inaccessible; live link not verified. S06 audit and exact copy proposals documented, await approval. No final scripts yet.
 

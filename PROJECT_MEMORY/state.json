@@ -48,7 +48,10 @@
     "published": false,
     "combined_qa": "not_run",
     "host_sha": "19b159a71338da6daa12025820f25794abe2f3a4",
-    "preview_observed": "user_404_no_new_host_run_verified"
+    "preview_observed": "user_404_no_new_host_run_verified",
+    "hosting_run_observed": 48840946584,
+    "hosting_head_observed": "2a0f1a52c652087d07a42bc4573b8c577591ceba",
+    "hosting_observed_status": "in_progress"
   },
   "open_browser_qa": [
     {
@@ -983,7 +986,7 @@
       "run": 48837439767
     },
     "s04": {
-      "status": "approved_copy_implemented_qa_pending",
+      "status": "build_128_regressions_pass_browser_recheck_pending",
       "source_sha": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
       "ml_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
       "total": 419996,
@@ -991,17 +994,17 @@
       "rounded_benign_pct": 75.4,
       "attack_related_labels": 26,
       "document": "PROJECT_MEMORY/PRESENTER_01_S04_REVIEW.md",
-      "candidate_sha": "59685bef436ddef19b0a3bae7c790d14140c5148",
-      "run": 48840649661
+      "candidate_sha": "7f95149d71d214c129c8e0ace2ee288c61f2b09f",
+      "run": 48840905336
     },
     "s05": {
-      "status": "approved_copy_implemented_qa_pending",
+      "status": "build_128_regressions_pass_browser_recheck_pending",
       "document": "PROJECT_MEMORY/PRESENTER_01_S05_REVIEW.md",
       "numeric_features": 84,
       "api_fields": 88,
       "labels": 27,
-      "candidate_sha": "59685bef436ddef19b0a3bae7c790d14140c5148",
-      "run": 48840649661
+      "candidate_sha": "7f95149d71d214c129c8e0ace2ee288c61f2b09f",
+      "run": 48840905336
     },
     "s06": {
       "status": "focused_evidence_audit_complete_copy_approval_pending",
@@ -1012,9 +1015,10 @@
     "continuation": {
       "branch": "chatgpt/presenter01-s04-s05",
       "base": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
-      "status": "source_committed_qa_pending",
-      "head": "59685bef436ddef19b0a3bae7c790d14140c5148",
-      "run": 48840649661
+      "status": "browser_recheck_pending",
+      "head": "7f95149d71d214c129c8e0ace2ee288c61f2b09f",
+      "run": 48840905336,
+      "previous_run": 48840649661
     }
   },
   "system_design_review": {
