@@ -1,5 +1,9 @@
 # X-IDS | Project Memory — START HERE
 
+## 2026-12-11 — final shield recheck failed; midpoint repair authorized
+User authorizes completing rendered QA and publishing a separate review, with documentation. Run 48844818925 at 56b6e530f76dc4c5ff6728a8d84f35080cacb0ca: build, 118/118 required and 127/127 expanded pass; browser fails S22 top containment (rim top 224.40387 vs boundary top 226.54788, protrusion 2.14401px); rim bottom 371.46472 vs label top 396.64523 (25.18051px gap). Previous candidate's observed label top was 383.5781. Proposed minimal S22-only correction: lower shield by 0.5cqw (7.2px at 1440), yielding predicted top clearance 5.06px and conservative label gap 4.91px based on earlier measurement. Keep scale, all assertions, S23/S24 and closing unchanged. Full browser recheck mandatory; no publication until green. Evidence artifact 16556090543 (metadata verified, screenshot bytes not inspected). Main e3efc191, Arena 11ffeb51, preview 350f174d, accepted draft host 2a0f1a52 and presenter branch a79ef518 independently unchanged. D-47 freezes Arena. S20/S21 still absent per current tests; presenter QA separate.
+
+
 ## S22 clearance repair committed
 Candidate 56b6e530f76dc4c5ff6728a8d84f35080cacb0ca on chatgpt/final-shield-continuity, remote verified. One CSS change only: raise S22 shield by 1cqw, preserving all other approved changes including S23 and S24 enlarged ring. Expected clearance ~12.1px at 1440, not yet measured after repair. Recheck run 48844818925 in_progress; full rendered QA and publication pending. No changes to Main/Arena, accepted live preview, or separate S04–06 branch.
 
