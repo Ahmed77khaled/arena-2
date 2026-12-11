@@ -30,11 +30,10 @@
   "last_task": "S22 integration, four-profile browser QA, Draft Pages deployment, live source/assets/navigation verification and evidence archive completed",
   "next_candidate": {
     "id": "S23_RESEARCH_FIRST_SCENARIO",
-    "status": "research_authorized_step_1",
-    "first_step": "research specific best communication approaches for Future Work before drafting 2–3 original scenarios",
-    "approval_gate": "user selects/approves scenario before implementation",
-    "protocol": "PROJECT_MEMORY/RESEARCH_FIRST_DESIGN_PROTOCOL.md",
-    "scope": "content analysis and focused external research only"
+    "status": "content_and_reference_research_complete_review_pending",
+    "brief": "PROJECT_MEMORY/S23_RESEARCH_BRIEF.md",
+    "next": "review proposed content and develop 2–3 scenarios for explicit approval",
+    "implementation_authorized": false
   },
   "open_browser_qa": [
     {
@@ -2538,7 +2537,23 @@
     "first_new_slide": "S23 after S22 integration/live review",
     "applies_to": "remaining slides and future whole-deck review",
     "explicit_concept_approval_required": true,
-    "automatic_redesign_authorized": false
+    "automatic_redesign_authorized": false,
+    "first_application": "S23 stage 1–2 complete"
   },
-  "status": "s22_integrated_draft_live_verified"
+  "status": "s22_integrated_draft_live_verified",
+  "s23_planning": {
+    "status": "research_complete_proposed_content_not_approved",
+    "brief": "PROJECT_MEMORY/S23_RESEARCH_BRIEF.md",
+    "proposed_tracks": [
+      "Test on New Networks",
+      "Improve Rare-Attack Detection",
+      "Real-Time Monitoring"
+    ],
+    "optional_long_term": "Explore IPS after validation and controlled tests",
+    "reference_count": 7,
+    "visual_reference_limitations": "three PDF screenshots unavailable; extracted descriptions only; no video reviewed",
+    "scientific_evidence": "rebuilt pending",
+    "concept_approved": false,
+    "implementation_authorized": false
+  }
 }
