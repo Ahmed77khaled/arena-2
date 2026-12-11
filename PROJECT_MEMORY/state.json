@@ -2816,7 +2816,7 @@
     "selected": null
   },
   "s24_convergence": {
-    "status": "visual_correction_qa_pending",
+    "status": "corrected_qa_passed_publication_in_progress",
     "branch": "chatgpt/s24-convergence-core",
     "head": "9b0a4064d23abffe99d3c18e3b20aea3f6552b90",
     "base": "2a9178e105d1b6b78c2423f0658933f772543e3f",
@@ -2830,10 +2830,17 @@
       "artifact_id": 16528276347
     },
     "review": {
-      "status": "not_published",
-      "run": 48795935142,
-      "hosting_sha": "6a046900d6424c4e34911df21c6fb6e4d165d36d",
-      "failure": "API 403 before staging"
-    }
+      "status": "publication_in_progress",
+      "run": 48796811920,
+      "hosting_sha": "4e8a5d0c5da13730b96796ac8e5ad6f031023e5a",
+      "failure": "API 403 before staging",
+      "previous_run": 48795935142,
+      "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/s24d-review/"
+    },
+    "required_tests": "114/114",
+    "expanded_tests": "123/123",
+    "browser": "6/6",
+    "artifact_id": 16529065170,
+    "artifact_sha256": "eae22fbe61e84e23841b360f1cded0fc6e6ebfd823d44971a98f7751303e1d46"
   }
 }
