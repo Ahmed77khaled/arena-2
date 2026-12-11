@@ -2673,6 +2673,22 @@
       "next_action": "User visual review; then separate explicit authorization for S22 draft integration or preview publication.",
       "s24": "not implemented",
       "scientific_evidence": "rebuilt model evidence remains pending"
+    },
+    "interactive_review": {
+      "status": "live_unapproved",
+      "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/s23-review/",
+      "source_sha": "8081998c4c0cbde6e3d7a9e6f4795f358d253f50",
+      "hosting_commit": "85d647f30f5f3b3b3e15462787d2268c8a7cf017",
+      "run_id": 48781043869,
+      "prepare": "success",
+      "deploy": "success",
+      "verify": "success",
+      "root_source_sha": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
+      "root_artifact_hashes_preserved": true,
+      "staged_production_browser_smoke": "success",
+      "user_approval": "pending",
+      "integration_authorized": false,
+      "temporary": true
     }
   }
 }
