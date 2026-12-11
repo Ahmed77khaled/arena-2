@@ -35,16 +35,12 @@
   "current_phase": "E",
   "last_task": "S23 Future Work implementation and six-profile Chromium QA passed on isolated ChatGPT branch; awaiting user review, no merge/deployment",
   "next_candidate": {
-    "id": "S23_User_Review",
-    "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
-    "source_branch": "chatgpt/s23-beyond-evidence-boundary",
-    "source_commit": "8081998c4c0cbde6e3d7a9e6f4795f358d253f50",
-    "base_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
-    "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
-    "implementation_authorized": true,
-    "deployment_authorized": false,
-    "qa_run": 48760104673,
-    "artifact_id": 16510516507
+    "id": "S20_Runtime_Evidence",
+    "status": "source_review_complete_runtime_pending",
+    "repository": "amrelref3iy/SentinalAI",
+    "source_commit": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+    "design": "Cyber Portal",
+    "note": "Actual dashboard/API runtime required; no source modifications or public backend."
   },
   "open_browser_qa": [
     {
@@ -2789,7 +2785,7 @@
     "user_feedback": "positive_provisional"
   },
   "closing_card": {
-    "status": "corrected_qa_passed_publication_in_progress",
+    "status": "live_verified_awaiting_user_review",
     "concept": "Last Signal shared shield, unnumbered manual end card",
     "branch": "chatgpt/s24d-last-signal",
     "head": "f3dd9d78e5294d456d8e76fb0f13819ee1ca3d94",
@@ -2811,10 +2807,17 @@
     "artifact_id": 16527729981,
     "artifact_sha256": "1173e9841a98d2f3a1a682cb07b879bc3e69a18ea5f416d702727b8789961b16",
     "review": {
-      "status": "publication_in_progress",
+      "status": "live_verified",
       "hosting_sha": "3d772cb08dd3180851a7e50f1bd782d62851d67b",
       "run": 48828158088,
-      "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/last-signal-review/"
+      "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/last-signal-review/",
+      "jobs": {
+        "prepare": "success",
+        "deploy": "success",
+        "verify": "success"
+      },
+      "pages_artifact": 16546776122,
+      "review_artifact": 16546821021
     }
   },
   "creative_reference_pack": {
