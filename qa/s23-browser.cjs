@@ -109,6 +109,13 @@ async function runProfile(browser, profile) {
       routeOffsets: [...document.querySelectorAll(".fw-route")].map(el => Number.parseFloat(getComputedStyle(el).strokeDashoffset)),
       frameOverflow: [frame.scrollWidth - frame.clientWidth, frame.scrollHeight - frame.clientHeight],
       documentOverflow: [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight],
+      slideStyle: { playing: document.querySelector(".fw-slide")?.dataset.playing, opacity: getComputedStyle(document.querySelector(".fw-slide")).opacity, zIndex: getComputedStyle(document.querySelector(".fw-slide")).zIndex },
+      laneStyle: { opacity: getComputedStyle(lanes[0]).opacity, visibility: getComputedStyle(lanes[0]).visibility, color: getComputedStyle(lanes[0].querySelector("h3")).color, text: lanes[0].querySelector("h3")?.textContent },
+      portraitDisplay: getComputedStyle(document.querySelector(".portrait")).display,
+      overflowOffenders: [...frame.querySelectorAll("*")].map(el => {
+        const r = el.getBoundingClientRect(), s = getComputedStyle(el);
+        return { tag: el.tagName, className: typeof el.className === "string" ? el.className : "", left:r.left, top:r.top, right:r.right, bottom:r.bottom, scrollWidth:el.scrollWidth, clientWidth:el.clientWidth, scrollHeight:el.scrollHeight, clientHeight:el.clientHeight, overflowX:s.overflowX, overflowY:s.overflowY, position:s.position, transform:s.transform, opacity:s.opacity };
+      }).filter(x => x.right > frame.getBoundingClientRect().right + 1 || x.bottom > frame.getBoundingClientRect().bottom + 1 || x.left < frame.getBoundingClientRect().left - 1 || x.top < frame.getBoundingClientRect().top - 1 || x.scrollWidth > x.clientWidth + 1 || x.scrollHeight > x.clientHeight + 1).sort((a,b) => (b.right-frame.getBoundingClientRect().right) - (a.right-frame.getBoundingClientRect().right)).slice(0,20),
       visualState: Object.fromEntries([
         ".screen", ".frame", ".art", ".focus-veil", ".future-work-canvas",
         ".fw-slide", ".fw-title", ".fw-meta", ".fw-origin", ".fw-lane", ".portrait",
@@ -126,7 +133,7 @@ async function runProfile(browser, profile) {
   });
 
   const filename = `s23-${profile.name}.png`;
-  await page.screenshot({ path: path.join(output, filename), fullPage: true });
+  await page.screenshot({ path: path.join(output, filename), fullPage: false, animations: "allow" });
   await fs.promises.writeFile(
     path.join(output, `s23-${profile.name}.json`),
     JSON.stringify({ profile, metrics, errors }, null, 2),
