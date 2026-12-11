@@ -2706,14 +2706,22 @@
     "implemented": true
   },
   "s24_implementation": {
-    "status": "candidate_committed_qa_pending",
+    "status": "candidate_build_and_static_tests_passed_browser_retry_pending",
     "branch": "chatgpt/s24-final-signal",
     "base": "8081998c4c0cbde6e3d7a9e6f4795f358d253f50",
-    "head": "5273628425a801d422e587a6c2a83563685738bc",
-    "workflow_run": 48784190965,
+    "head": "550192e1b713cebda745670793c7e71f9ceaed42",
+    "workflow_run": 48784485533,
     "merged": false,
     "deployed": false,
-    "user_visual_approval": "pending"
+    "user_visual_approval": "pending",
+    "required_tests": "114/114",
+    "expanded_tests": "123/123",
+    "first_qa": {
+      "sha": "5273628425a801d422e587a6c2a83563685738bc",
+      "run": 48784190965,
+      "browser": "failed_route_assertion",
+      "fix": "parseFloat and explicit settle wait"
+    }
   },
   "sentinalai_intake": {
     "repository": "amrelref3iy/SentinalAI",
