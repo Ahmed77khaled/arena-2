@@ -37,28 +37,23 @@ async function runProfile(browser, profile) {
   });
 
   await page.goto(baseURL, { waitUntil: "networkidle" });
-  await page.waitForSelector('.frame[data-slide="opening"]', { timeout: 10000 });
-  await page.waitForTimeout(250);
+  // Finish the opening deterministically; S23 itself is still tested in both
+  // normal and reduced-motion modes below.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.keyboard.press("ArrowRight");
-  await page.waitForFunction(
-    () => {
-      const frame = document.querySelector(".frame");
-      return frame && frame.dataset.openingState !== "waiting";
-    },
-    null,
-    { timeout: 5000 },
-  ).catch(async error => {
-    const state = await page.locator(".frame").getAttribute("data-opening-state");
-    throw new Error(`Opening sequence did not start (state=${state}): ${error.message}`);
-  });
   await page.waitForFunction(
     () => document.querySelector(".frame")?.dataset.openingState === "complete",
     null,
-    { timeout: 15000 },
-  ).catch(async error => {
-    const state = await page.locator(".frame").getAttribute("data-opening-state");
-    throw new Error(`Opening sequence did not complete (state=${state}): ${error.message}`);
-  });
+    { timeout: 5000 },
+  );
+  await page.emulateMedia({ reducedMotion: profile.reduced ? "reduce" : "no-preference" });
+  // Follow the real opening hand-off to the team slide, then jump to S23.
+  await page.keyboard.press("ArrowRight");
+  await page.waitForFunction(
+    () => document.querySelector(".frame")?.dataset.slide === "team",
+    null,
+    { timeout: 12000 },
+  );
   await page.keyboard.press("End");
   await page.waitForFunction(
     () => document.querySelector(".frame")?.dataset.slide === "future-work",
