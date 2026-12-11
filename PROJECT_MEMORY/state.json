@@ -1017,15 +1017,15 @@
     "continuation": {
       "branch": "chatgpt/presenter01-s04-s05",
       "base": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
-      "status": "authorized_test_only_diagnosis",
-      "head": "a79ef5185598a2edb270b7733ee80c666d9cf6af",
-      "run": 48842117574,
-      "previous_run": 48840649661,
+      "status": "diagnostic_runner_committed_qa_pending",
+      "head": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
+      "run": 48848001770,
+      "previous_run": 48842117574,
       "prior_run": 48841945408,
-      "build": "passed",
-      "regressions": "129/129",
-      "browser": "failed_timeout",
-      "next": "instrument and stabilize opening handoff, retain strict QA and verify six profiles",
+      "build": "pending_for_new_sha",
+      "regressions": "pending_for_new_sha",
+      "browser": "pending_for_new_sha",
+      "next": "inspect actual CI and trace; repair only measured defect",
       "parallel_with_codex": true
     }
   },
