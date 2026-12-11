@@ -19,51 +19,21 @@
     "preview": {
       "branch": "main",
       "sha": "350f174d37a19a30cbcdcfff6fece2c92a5f2545"
-    }
+    },
+    "canonical_main": "e3efc1913f73d83e19ec174ec329634b2df2e7b9",
+    "arena_main": "350f174d37a19a30cbcdcfff6fece2c92a5f2545",
+    "draft_preview_main": "fb0233a61bb0fb1cb78057a041283e80bd299240"
   },
   "planned_slides": 24,
   "implemented_slides": 20,
   "current_phase": "E",
-  "last_task": {
-    "id": "SUPERVISION_REPLAY_PREVIEW_VERIFY",
-    "status": "ci_deploy_success_artifact_verified_live_unverified",
-    "base": "32835e658f0403e8d0324644edefae17fd802f68",
-    "source_sha": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6",
-    "method": "guarded_nonforce_fast_forward",
-    "files": 9,
-    "qa_run": 48572385071,
-    "static": "83/83",
-    "expanded": "92/92",
-    "desktop_profiles": "10/10",
-    "numbered_cases": "140/140",
-    "preview_sha": "350f174d37a19a30cbcdcfff6fece2c92a5f2545",
-    "preview_run": 48575936083,
-    "preview_status": "completed",
-    "baseline_artifact": 16383798346,
-    "baseline_sha256": "9e11d624ac8b9a960537d33973be046990500cc60461862a153ee7bde13d9a91",
-    "baseline_bytes": 1599471,
-    "baseline_files": 33,
-    "frozen_files": 21,
-    "previous_deployed_source": "0c5f111633475962c7cb7697ea404980357820e7",
-    "preview_conclusion": "success",
-    "build_job": 149256316735,
-    "deploy_job": 149256525799,
-    "publication_static": "83/83",
-    "artifact": 16420516166,
-    "artifact_bytes": 1597780,
-    "artifact_sha256": "eb2b1f40fafa64a0c4ae52f2d1078ffd4039a868ae4c4010912e4c37f85125b2",
-    "artifact_expiry": "2026-12-11T15:06:04Z",
-    "artifact_verification": "sha256_crc_33_files_frozen_21_byte_identical_portraits_2_root_marker_assets",
-    "live_verification": "blocked_container_dns_and_web_access",
-    "deployed_source": "f0ebfe21a8133bbd8e019dfbd13d6e081784b5c6"
-  },
+  "last_task": "S22 integration, four-profile browser QA, Draft Pages deployment, live source/assets/navigation verification and evidence archive completed",
   "next_candidate": {
-    "id": "S22_INTEGRATION",
-    "status": "draft_deployed_live_verification_in_progress",
-    "source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
-    "hosting_sha": "fb0233a61bb0fb1cb78057a041283e80bd299240",
-    "run": 48749221794,
-    "then": "finish exact live verification and inspect evidence/archive; only then close S22 and begin S23 research-first"
+    "id": "S23_RESEARCH_FIRST_SCENARIO",
+    "status": "ready_for_research",
+    "first_step": "research specific best communication approaches for Future Work before drafting 2–3 original scenarios",
+    "approval_gate": "user selects/approves scenario before implementation",
+    "protocol": "PROJECT_MEMORY/RESEARCH_FIRST_DESIGN_PROTOCOL.md"
   },
   "open_browser_qa": [
     {
@@ -1937,21 +1907,22 @@
   "draft_preview": {
     "repository": "Ahmed77khaled/arena-2-draft-preview",
     "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/",
-    "source": "977a702dea222f2b221b103e75ff5e26de3fb15e",
-    "hosting_sha": "2668d1f41338cff8985dbb532cc90f00182d2e2d",
-    "run": 48646679778,
-    "qa_artifact": 16455768158,
-    "live_artifact": 16456178520,
-    "status": "live_verified_s19_user_accepted_s18_refinement_deferred",
-    "last_slide": 19,
+    "source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
+    "hosting_sha": "fb0233a61bb0fb1cb78057a041283e80bd299240",
+    "run": 48749221794,
+    "qa_artifact": 16501359986,
+    "live_artifact": 16503760281,
+    "status": "live_verified_s22",
+    "last_slide": 22,
     "user_accepted": "S15–S17 provisional design; S19 current visual design accepted; S18 refinement deferred",
     "next_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
     "next_hosting_sha": "fb0233a61bb0fb1cb78057a041283e80bd299240",
     "next_run": 48749221794,
-    "next_status": "draft_deployed_live_verification_in_progress",
-    "release": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/tag/evidence-s19-api-977a702dea22-48646679778-1",
+    "next_status": "s23_research_first_ready",
+    "release": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/tag/evidence-s22-integrated-f3c4cd29aa75-48749221794-1",
     "qa_sha256": "5061d1f925e37cbc516aa3ab80fbcb8c694e01357875620891940c45b44f096e",
-    "live_sha256": "3f727149158298e9c670c84ccb1b6f7393038d9383c98ac27abb377ad43c854d"
+    "live_sha256": "3f727149158298e9c670c84ccb1b6f7393038d9383c98ac27abb377ad43c854d",
+    "implemented_slides": 20
   },
   "s17_draft": {
     "status": "static_browser_pass_draft_hosting_in_progress",
@@ -2304,11 +2275,11 @@
     "review": "later separately approved checkpoint"
   },
   "s22_planning": {
-    "status": "integrated_source_pushed_publication_ci_in_progress",
+    "status": "integrated_draft_live_verified",
     "brief": "PROJECT_MEMORY/S22_SCENARIOS.md",
     "recommended": "B+C evidence boundary with visual mini-examples",
     "implementation_authorized": true,
-    "scientific_evidence": "rebuilt pending",
+    "scientific_evidence": "rebuilt model evidence pending",
     "preview_strategy": "sparse deck numbering 22/24, skip planned S20/21, isolated draft publication",
     "concept": "B+C",
     "handoff": "PROJECT_MEMORY/S22_CODEX_IMPLEMENTATION.md",
@@ -2328,11 +2299,14 @@
     "user_review": "accepted as sufficient; no redesign requested",
     "integration_authorized": true,
     "integrated_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
-    "hosting_sha": "dea0eb79b443fa8935b685cc5a4d563370ec17f0",
-    "publication_run": 48669015995
+    "hosting_sha": "fb0233a61bb0fb1cb78057a041283e80bd299240",
+    "publication_run": 48669015995,
+    "integration_run": 48749221794,
+    "physical_projector": "pending",
+    "next": "S23 research-first brief after S22 technical integration/live verification"
   },
   "s22_review": {
-    "status": "exact_candidate_verified_pending_coordinator_review",
+    "status": "integrated_draft_live_verified",
     "concept": "B+C",
     "base": "977a702dea222f2b221b103e75ff5e26de3fb15e",
     "source": "8b992360149475192e0236903d49b7546b7bba4b",
@@ -2399,32 +2373,38 @@
         "download_url": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/download/evidence-s22-limitations-8b9923601494-48661929076-1/s22-review-evidence.zip"
       }
     ],
-    "evidence_release": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/tag/evidence-s22-limitations-8b9923601494-48661929076-1",
+    "evidence_release": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/tag/evidence-s22-integrated-f3c4cd29aa75-48749221794-1",
     "portable_review": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/download/evidence-s22-limitations-8b9923601494-48661929076-1/s22-local-review-build.zip",
     "notion_tracker_synced": true,
-    "scientific_evidence": "rebuilt pending",
-    "deployment": "outside_authorized_scope",
-    "report": "PROJECT_MEMORY/S22_IMPLEMENTATION_REPORT.md"
+    "scientific_evidence": "rebuilt model evidence pending",
+    "deployment": "draft_live_verified",
+    "report": "PROJECT_MEMORY/S22_IMPLEMENTATION_REPORT.md",
+    "integrated_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
+    "hosting_sha": "fb0233a61bb0fb1cb78057a041283e80bd299240",
+    "integration_run": 48749221794,
+    "live_verification": "success",
+    "physical_projector": "pending"
   },
   "s22_integration": {
-    "status": "browser_failed_publication_skipped",
+    "status": "draft_live_verified",
     "source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
-    "hosting_sha": "dea0eb79b443fa8935b685cc5a4d563370ec17f0",
-    "run": 48669015995,
+    "hosting_sha": "fb0233a61bb0fb1cb78057a041283e80bd299240",
+    "run": 48749221794,
     "static": {
       "required": "104/104",
       "expanded": "113/113",
       "integration": "4/4"
     },
     "browser": {
-      "s15_s17": "4/4",
-      "s18": "4/4",
-      "s19": "4/4",
-      "s22": "0/4"
+      "s22": "4/4",
+      "projector_normal": "pass",
+      "cinematic_normal": "pass",
+      "projector_reduced": "pass",
+      "cinematic_reduced": "pass"
     },
     "failure": "frame scroll overflow; root cause pending",
     "artifact": 16467382098,
-    "last_verified_live_slide": 19,
+    "last_verified_live_slide": 22,
     "implemented_candidate_slides": 20,
     "diagnostic_retry": {
       "hosting_sha": "2d0fa3d936d4fd08b2c48352aaa8386c591c514a",
@@ -2532,7 +2512,23 @@
         "github_pages": 16503215481
       }
     },
-    "next_action": "Wait for verify-live job in run 48749221794; verify exact SHA, assets and navigation; review archive; do not start S23 until live verification passes."
+    "next_action": "Begin S23 research-first brief under D-56; research and present scenarios only, no implementation before user approval. S20/S21 remain dashboard-dependent.",
+    "regression": {
+      "s18": "4/4",
+      "s19_playback": "4/4",
+      "traffic_visualization": "4/4"
+    },
+    "live_verification": "success",
+    "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/",
+    "expected_marker": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
+    "remaining_scientific_evidence": "rebuilt model evidence pending",
+    "remaining_physical_review": "projector/mobile/other browser engines not independently reviewed",
+    "artifacts": {
+      "draft": 16501359986,
+      "live": 16503760281,
+      "pages": 16503215481
+    },
+    "release": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/tag/evidence-s22-integrated-f3c4cd29aa75-48749221794-1"
   },
   "research_first_design": {
     "decision": "D-56",
@@ -2542,5 +2538,6 @@
     "applies_to": "remaining slides and future whole-deck review",
     "explicit_concept_approval_required": true,
     "automatic_redesign_authorized": false
-  }
+  },
+  "status": "s22_integrated_draft_live_verified"
 }
