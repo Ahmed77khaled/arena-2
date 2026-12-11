@@ -199,8 +199,8 @@
   stroke-width: 2.25;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
 }
 .fw-glyph-dashed { stroke-dasharray: 4 5; }
 .fw-glyph-nodes circle {

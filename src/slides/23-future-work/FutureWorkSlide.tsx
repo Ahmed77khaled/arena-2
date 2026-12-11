@@ -71,7 +71,7 @@ function MonitoringGlyph() {
         <path d="M5 18H68M5 39H68M5 60H68M111 18H184M111 39H184M111 60H184" />
       </g>
       <rect className="fw-validation-gate" x="69" y="7" width="40" height="64" rx="7" />
-      <path className="fw-validation-mark" d="m80 39 8 8 12-17" />
+      <path className="fw-validation-mark" d="M78 25H100M78 39H100M78 53H100" />
       <g className="fw-monitor-packets">
         <circle cx="19" cy="18" r="3.5" />
         <circle cx="40" cy="39" r="3.5" />
