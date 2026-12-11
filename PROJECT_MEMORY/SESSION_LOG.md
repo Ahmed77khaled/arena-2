@@ -1056,3 +1056,28 @@ Diff: 15 files (5 added, 10 modified). New slide component and SVG/CSS; deck reg
 - S23 exists only on the isolated ChatGPT source branch. No PR, merge, deployment, or live preview was created.
 - `S24` remains unimplemented. Rebuilt scientific evidence remains pending; this slide clearly labels all directions as proposed/not implemented and IPS as a conditional long-term possibility.
 - Next action: user reviews the S23 branch/evidence and separately authorizes whether to merge into the S22 draft or publish a preview. Do not merge or deploy without that approval.
+
+
+## 2026-12-11 — S23 coordinator handoff audit and visual evidence review
+
+The user requested a fresh project handoff from the permanent continuation protocol. Re-read the current project README, CURRENT_STATE, DECISIONS, SESSION_LOG, COMMIT_INDEX, AGENT_WORKFLOW and state.json, plus S23 scenario/research/implementation briefs and the Notion presentation tracker. The latest project record correctly identified S23 as implemented and rendered-QA complete, awaiting user review.
+
+Independently verified GitHub refs:
+- S23 source: `chatgpt/s23-beyond-evidence-boundary` → `8081998c4c0cbde6e3d7a9e6f4795f358d253f50`.
+- Exact S22 base and merge base: `f3c4cd29aa755d87df867d26ea0a3a8eab17db95`; compare is 15 commits ahead / 0 behind, 15 changed files (5 added, 10 modified).
+- Canonical `arena-2/main`: `e3efc1913f73d83e19ec174ec329634b2df2e7b9`.
+- Frozen Arena `arena-2-preview/main`: `350f174d37a19a30cbcdcfff6fece2c92a5f2545`.
+- S22 Draft Preview hosting `arena-2-draft-preview/main`: `fb0233a61bb0fb1cb78057a041283e80bd299240`, latest S22 workflow `48749221794` SUCCESS.
+- No S23 pull request exists. No merge, deployment, Main update, Arena update, or S24 implementation.
+
+Exact S23 workflow `48760104673` completed SUCCESS on the verified HEAD. All steps passed: production build; required tests 112/112; expanded tests 121/121; Chromium rendered QA 6/6; artifact upload. The six profiles are 1440×810, 1280×720, and 844×390 landscape, each normal and reduced-motion. Footer clearance is 19.25, 17.02 and 7.28 CSS px respectively; document overflow 0; browser errors 0.
+
+Downloaded artifact `16510516507` (`s23-browser-evidence`), 1,624,542 bytes. SHA-256 `c324e721c2cfc59d2a1b1466afc8bf72e2f6558e1154b6fe9647902fe97a9b94`; ZIP integrity verified. Contents: six PNG final-state screenshots, six per-profile JSON metrics, and summary. Coordinator inspected the six-image contact sheet and full-size projector and phone-landscape screenshots. No obvious collision/clipping; origin boundary, three research paths, conditional IPS endpoint, takeaway and footer are visually distinct. This is a final-state screenshot review, not a video/frame-by-frame review or physical projector/device test. Reduced-motion final composition is visible in the captures. User's visual acceptance remains pending.
+
+Documentation updated:
+- `CURRENT_STATE.md` — coordinator audit checkpoint at top.
+- `COMMIT_INDEX.md` — S23 source commit, exact diff, CI and artifact evidence appended.
+- Notion `X-IDS — Presentation Development Tracker` — coordinator verification and next gate inserted at top.
+- No new design decision was made; DECISIONS remains unchanged.
+
+Next authorized step: obtain the user's visual review/acceptance of S23. Only after that, request/receive separate authorization to integrate it into the S22 Draft Preview or publish a preview. Do not merge or deploy pre-emptively. S24 remains unimplemented, and rebuilt scientific/model evidence remains pending.
