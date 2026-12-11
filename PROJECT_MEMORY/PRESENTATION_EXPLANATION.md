@@ -1,8 +1,8 @@
 # X-IDS — Presentation Explanation
 # الشرح العلمي الكامل للعرض
 
-**الإصدار:** 0.7 — 11 ديسمبر 2026  
-**المحتوى الحالي:** S01 إلى S11، أحد عشر قسم شرح علمي؛ S08 معتمد دون تعديل، مع تنبيه بشأن توثيق مسار تدريب V4.  
+**الإصدار:** 0.8 — 11 ديسمبر 2026  
+**المحتوى الحالي:** S01 إلى S12، اثنا عشر قسم شرح علمي؛ S08 معتمد دون تعديل، مع تنبيه بشأن توثيق مسار تدريب V4.  
 **الهدف:** مرجع واحد متجدد لجميع أعضاء الفريق، مستقل عن تقسيم المتحدثين. هذا ليس سكريبت إلقاء ولا نصًا للحفظ. يمكن لاحقًا استخراج أي نطاق متتالٍ، مثل S03–S12، لإعداد سكريبت خاص بالمتحدث الذي سيقدمه.
 
 ## طريقة استخدام المرجع
@@ -627,7 +627,46 @@ Notebook 05 cell 27 يعيد بناء sample طبقي ثابت 500,000 من oute
 
 ---
 
-## ملخص الأرقام الثابتة في أول إحدى عشرة سلايد
+## S12 — Decision Tree
+
+**الحالة:** تدقيق علمي مكتمل؛ الرسم تعليمي وليس الشجرة المدربة. لا تصحيح إلزامي في المصدر؛ إبقاء التصميم توصية للمستخدم، وليس تغييرًا أو اعتمادًا نيابة عنه.
+
+### 1. الهدف وما يظهر
+بعد شرح مسار التدريب في S11، نشرح إزاي نموذج واحد بياخد قرار. تبدأ شجرة واحدة من Root Node، ثم Decision Nodes، وBranches، ثم Leaf Nodes. الشكل يحتوي 7 عقد: جذر، عقدتي قرار داخليتين، و4 أوراق؛ هذا مثال بصري بسيط وليس عدد عقد نموذج المشروع. مسار مرسوم ثابت من الجذر إلى اليمين ثم الورقة اليمنى، وينتهي بـ Illustrative Example → BENIGN. النقطة المتحركة ترمز لتمثيل flow كامل بميزاته، مش packet منفرد بيتصنف فعليًا. العرض نفسه مكتوب فيه not an actual model prediction.
+
+### 2. كيف تتعلم الشجرة؟
+Decision Tree supervised classification: في fit تستقبل صفوف X وتصنيفات y. عند كل عقدة داخلية، تختبر الخوارزمية تقسيمات ممكنة مثل feature <= threshold مقابل feature > threshold، وتختار تقسيمًا يخفض عدم نقاء الفئات. تتكرر العملية حتى شروط التوقف، مثل max_depth أو min_samples_leaf أو عدم وجود تحسين. عند predict تتبع عينة جديدة مسارًا واحدًا حتى leaf، وتختار الفئة الأعلى في توزيع الفئات المتعلم في الورقة (قد يكون موزونًا). ليست بالضرورة فئة كل سجلات الورقة. شجرة binary بمعنى فرعين لكل split، لكنها تستطيع التنبؤ بـ27 فئة؛ لا تخلط binary splits مع binary classification.
+
+### 3. Gini وEntropy: فكرة الاختيار
+Gini = 1 − Σ pᵢ²، وEntropy = −Σ pᵢ log₂(pᵢ)، حيث pᵢ نسبة الفئة داخل العقدة، مع اعتبار 0 log 0 = 0. كلما زاد نقاء الفئات يقل impurity. مثال تعليمي لعقدة فيها 6 BENIGN و4 Attack: Gini = 1 − 0.6² − 0.4² = 0.48. تقسيمها إلى ورقتين نقيتين يجعل المتوسط الموزون صفرًا في المثال. لا ندعي أن الأرقام أو Gini/Entropy المختارة تخص الشجرة المحفوظة الحالية؛ الأصل لم يحدد criterion صراحة، ولا توجد قراءة مباشرة لمعاملات artifact الحالي في هذا التدقيق.
+
+### 4. المثال الظاهر على السلايد
+RST Flag Count > 0? يعني عدد إشارات TCP reset التي أحصاها الـflow؛ Bwd Packet Length Max > threshold? يعني أقصى طول packet في الاتجاه العكسي وفق feature extractor. الاسمان مطابقان لقائمة الميزات المجهزة (88) ومن المدخلات الرقمية. وجود RST لا يثبت هجومًا؛ والعتبة غير محددة عدديًا والرسم لا يعرض نتيجة Yes/No صريحة لكل فرع. المسار المضيء تعليمي، لا threshold مستخرج من model.tree_، ولا قاعدة تقول إن هذا المسار ينتج BENIGN في الواقع. لا تخترع قيمة threshold أو تدعي أن النموذج فحص flow حقيقيًا. الاتجاه الخلفي يقاس بالنسبة لاتجاه flow.
+
+### 5. المزايا والقيود
+المزايا: فهم المسار من الشروط حتى الورقة، تفسير قرار محلي إذا أتيحت الشجرة الفعلية، التعامل مع العلاقات غير الخطية والميزات الرقمية، وعدم اشتراط StandardScaler عادةً. القيود: deep tree قد تحفظ التدريب وتضعف على بيانات جديدة (overfitting)، وقد يتغير split مع تغير العينة (high variance). انخفاض impurity لا يعني تفسيرًا سببيًا، ولا يضمن أن كل هجوم يمكن كشفه. التحكم في العمق وحجم الأوراق وpruning قد يحسن التعميم، لكن لا ندعي تطبيق أي منها في أحدث artifact بلا دليل.
+
+### 6. ربط الشجرة بالمشروع الحقيقي
+الأصل b1f4bb0 cells 35,38–40: StandardScaler fit على train، transform test؛ DecisionTreeClassifier(random_state=42, class_weight="balanced") مع 1,667,777×84 تدريب و416,945×84 اختبار. class_weight balanced يعطي وزنًا عكسيًا لتكرار الفئات (n_samples / (n_classes × class_count))، وليس توليد سجلات جديدة. saved output accuracy 99.94% تاريخي فقط. SentinalAI Notebook 05 cell 27 وtraining_metadata: عينة 500,000 و88 prepared inputs للـbaseline، اختبار 419,996؛ Notebook 06 cell 9 يحمل DT المحفوظ. لا ننسب class_weight أو scaler أو عمق النسخة الأصلية إلى أحدث artifact دون دليل مباشر.
+
+نتائج Decision Tree الحالية المحفوظة: accuracy 77.2057%، macro precision 54.1393%، macro recall 29.1465%، macro F1 20.1878%، weighted F1 72.9850%. التقرير يسجل BENIGN support 316,514 وrecall 99.9940%، و9 فئات ذات support موجب وrecall=0، منها Heartbleed (2) وWeb Attack - SQL Injection. لذلك accuracy وحدها غير كافية؛ baseline يتجاوز توقع BENIGN دائمًا بفارق ~1.8445 نقطة مئوية فقط (75.3612% مقابل 77.2057%). هذه مقارنة محفوظة وليست إعادة تدريب أو تفسير سببي لانخفاض النتائج بين التجربتين. S12 لا يعرض هذه الأرقام؛ تستخدم للفهم والدفاع دون استباق سلايد النتائج. V4 النهائي ليس Decision Tree منفردة.
+
+### 7. أسئلة المناقشة
+- **What is the root node?** — The first split in a decision tree.
+- **Why can a binary tree predict 27 classes?** — Two branches per split do not limit the total number of possible leaf classes.
+- **How is a split selected?** — By reducing impurity using a criterion such as Gini or entropy.
+- **Is this the actual trained tree?** — No, it is a simplified illustrative path using real feature names.
+- **Why can a single tree overfit?** — It may learn overly specific patterns from training data.
+- **Does scaling have to be used?** — Not generally for trees; the historical implementation did scale inputs.
+- **Why move to Random Forest?** — Multiple trees can reduce variance and improve robustness compared with relying on one tree.
+- **Is 77.21% enough to prove good detection?** — No; macro F1 and rare-class recall show substantial limitations.
+
+**حدود التحقق:** قراءة المصدر وملفات النتائج المحفوظة، لا إعادة تدريب أو تحميل joblib أو استخراج thresholds أو اختبار بصري جديد. التوصية: الاحتفاظ بسلايد S12 لأن المثال مميز بوضوح؛ شرح الفرق بين الشجرة الحقيقية والرسم أثناء الإلقاء. الانتقال إلى S13 بعد توجيه المستخدم.
+**المراجع:** [Slide](https://github.com/Ahmed77khaled/arena-2/blob/f1990ae7d0e12f7fa405bc08b351804235122a6d/src/slides/12-decision-tree/DecisionTreeSlide.tsx)؛ [SVG](https://github.com/Ahmed77khaled/arena-2/blob/f1990ae7d0e12f7fa405bc08b351804235122a6d/src/slides/12-decision-tree/DecisionTreeViz.tsx)؛ [original notebook](https://github.com/amrelref3iy/Network-Intrusion-Detection/blob/b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2/notebooks/notebooks/01_data_preprocessing.ipynb)؛ [Notebook 05](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/05_Model_Training.ipynb)؛ [training metadata](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/models/training_metadata.json)؛ [comparison](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/models/evaluation/model_comparison.csv)؛ [classification reports](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/models/evaluation/classification_reports.json).
+
+---
+
+## ملخص الأرقام الثابتة في أول اثنتي عشرة سلايد
 
 | الرقم | التفسير الصحيح |
 |---|---|
@@ -670,4 +709,5 @@ Notebook 05 cell 27 يعيد بناء sample طبقي ثابت 500,000 من oute
 - 2026-12-11 — اعتماد توحيد S10 مع V4؛ تسليم نطاق التنفيذ لـCodex، لا نشر مؤكد.
 - 2026-12-11 — S11: مراجعة المسارين، توضيح 500k fit و88/84 inputs، اقتراح تعديل مستقل دون تغيير العرض.
 - 2026-12-11 — D-62: اعتماد S11 وتعديل TSX على فرع مستقل c1f6a1e9؛ لا نشر أو QA كامل بعد.
-- **الخطوة التالية:** مراجعة S12 علميًا، والتحقق من تسليم S10 واختبار مرشح S11 قبل التكامل.
+- 2026-12-11 — S12: تدقيق Decision Tree، فصل الرسم التوضيحي عن نموذج baseline الحالي، إضافة نتائج محفوظة للتفسير.
+- **الخطوة التالية:** مراجعة S12 مع المستخدم، التحقق من تسليم S10 واختبار مرشح S11، ثم S13 بعد التوجيه.

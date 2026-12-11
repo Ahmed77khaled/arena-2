@@ -3622,6 +3622,19 @@
     "build": "not_run",
     "browser": "not_run",
     "published": false,
-    "notion_scope_synced": true
+    "notion_scope_synced": true,
+    "notion_outcome_synced": true
+  },
+  "s12_scientific_audit": {
+    "status": "completed_read_only_recommend_retain",
+    "master_version": "0.8",
+    "scientific_ref": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+    "source": "f1990ae7d0e12f7fa405bc08b351804235122a6d",
+    "accuracy": 0.7720573529271707,
+    "macro_f1": 0.20187826918038798,
+    "macro_recall": 0.29146484530968814,
+    "zero_recall_supported_classes": 9,
+    "source_edits": false,
+    "next": "S12 user review; reconcile S10/S11; S13 after direction"
   }
 }
