@@ -2789,9 +2789,15 @@
     "user_feedback": "positive_provisional"
   },
   "closing_card": {
-    "status": "proposed_awaiting_approval",
-    "concept": "Separate unnumbered Thank You / Questions & Discussion end card after S24, user-controlled entry",
-    "implemented": false
+    "status": "implemented_qa_pending",
+    "concept": "Last Signal shared shield, unnumbered manual end card",
+    "branch": "chatgpt/s24d-last-signal",
+    "head": "d15700bdd5d864160a200aa0f771df1481117dd3",
+    "base": "9b0a4064d23abffe99d3c18e3b20aea3f6552b90",
+    "run": 48798464009,
+    "document": "PROJECT_MEMORY/S24D_LAST_SIGNAL_CLOSING.md",
+    "implemented": true,
+    "final_release": false
   },
   "creative_reference_pack": {
     "filename": "X-IDS_Creative_Reference_Pack.zip",
@@ -2813,7 +2819,8 @@
     "excluded": [
       "A"
     ],
-    "selected": null
+    "selected": "D",
+    "status": "D_selected_refinement_review_pending"
   },
   "s24_convergence": {
     "status": "live_verified_awaiting_user_comparison",
@@ -2848,6 +2855,7 @@
     "expanded_tests": "123/123",
     "browser": "6/6",
     "artifact_id": 16529065170,
-    "artifact_sha256": "eae22fbe61e84e23841b360f1cded0fc6e6ebfd823d44971a98f7751303e1d46"
+    "artifact_sha256": "eae22fbe61e84e23841b360f1cded0fc6e6ebfd823d44971a98f7751303e1d46",
+    "user_feedback": "strong_positive_selected_with_logo_refinement"
   }
 }
