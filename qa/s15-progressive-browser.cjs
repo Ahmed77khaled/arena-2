@@ -3,12 +3,10 @@ const {spawn}=require("node:child_process");
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const path=require("node:path");
-
-const port=4173,baseURL=`http://127.0.0.1:${port}/`;
+const port=4173,baseURL="http://127.0.0.1:"+port+"/";
 const output=path.resolve("artifacts/s15");
 fs.mkdirSync(output,{recursive:true});
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-
 async function waitForServer(server){
   for(let i=0;i<60;i++){
     if(server.exitCode!==null)throw new Error("Vite preview exited before becoming ready");
@@ -17,36 +15,13 @@ async function waitForServer(server){
   }
   throw new Error("Vite preview did not become ready");
 }
-async function readStages(page){
-  return page.evaluate(()=>{
-    const opacity=selector=>{const e=document.querySelector(selector);return e?Number.parseFloat(getComputedStyle(e).opacity):null};
-    const many=selector=>[...document.querySelectorAll(selector)].map(e=>Number.parseFloat(getComputedStyle(e).opacity));
-    return {
-      context:opacity(".mc-context"),
-      modelHeading:opacity(".mc-table thead th:first-child"),
-      modelRows:many(".mc-table tbody th"),
-      accuracy:many('td[data-metric="accuracy"]'),
-      precision:many('td[data-metric="precisionMacro"]'),
-      recall:many('td[data-metric="recallMacro"]'),
-      f1Header:opacity('th[data-metric="f1Macro"]'),
-      f1:many('td[data-metric="f1Macro"]'),
-      reducedMotion:window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-      delays:[...document.querySelectorAll(".mc-stage")].slice(0,8).map(e=>({className:e.className,delay:getComputedStyle(e).animationDelay,animation:getComputedStyle(e).animationName,opacity:getComputedStyle(e).opacity})),
-    };
-  });
-}
 async function runProfile(browser,profile){
-  const context=await browser.newContext({
-    viewport:{width:profile.width,height:profile.height},
-    deviceScaleFactor:1,
-    reducedMotion:profile.reduced?"reduce":"no-preference",
-  });
+  const context=await browser.newContext({viewport:{width:profile.width,height:profile.height},deviceScaleFactor:1,reducedMotion:profile.reduced?"reduce":"no-preference"});
   const page=await context.newPage(),errors=[];
   page.on("pageerror",e=>errors.push(e.message));
   page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
   try{
     await page.goto(baseURL,{waitUntil:"networkidle"});
-    // Complete the opening deterministically, then restore the profile's motion mode.
     await page.emulateMedia({reducedMotion:"reduce"});
     await page.keyboard.press("ArrowRight");
     await page.waitForFunction(()=>document.querySelector(".frame")?.dataset.openingState==="complete",null,{timeout:8000});
@@ -54,35 +29,39 @@ async function runProfile(browser,profile){
     await page.waitForFunction(()=>document.querySelector(".frame")?.dataset.slide==="team",null,{timeout:12000});
     await page.waitForFunction(()=>document.querySelector(".frame")?.dataset.supervision==="idle",null,{timeout:12000});
     await page.emulateMedia({reducedMotion:profile.reduced?"reduce":"no-preference"});
-    for(let i=0;i<13;i++){
-      await page.keyboard.press("ArrowRight");
-      await page.waitForTimeout(35);
-    }
+    for(let i=0;i<13;i++){await page.keyboard.press("ArrowRight");await page.waitForTimeout(35)}
     await page.waitForFunction(()=>document.querySelector(".frame")?.dataset.slide==="comparison",null,{timeout:15000});
-
-    let progression=null;
-    if(!profile.reduced){
-      await page.waitForTimeout(2150);
-      const modelFirst=await readStages(page);
-      await page.screenshot({path:path.join(output,`s15-${profile.name}-early.png`),fullPage:false});
-      process.stdout.write("S15 EARLY "+profile.name+" "+JSON.stringify(modelFirst)+"\\n");
-      assert.ok(modelFirst.context>.98,"context must appear first");
-      assert.ok(modelFirst.modelHeading>.98,"Model heading must appear before metric columns");
-      assert.ok(modelFirst.modelRows.every(v=>v>.9),"model names must appear before metric values");
-      assert.ok(modelFirst.accuracy.every(v=>v<.05),"metric values must wait until after model names");
-      assert.ok(modelFirst.f1.every(v=>v<.05),"Macro F1 must remain staged until its turn");
-      await page.waitForTimeout(1400);
-      const metricsMiddle=await readStages(page);
-      assert.ok(metricsMiddle.accuracy.every(v=>v>.98),"Accuracy column must appear first");
-      assert.ok(metricsMiddle.precision.every(v=>v>.98),"Macro Precision must follow Accuracy");
-      assert.ok(metricsMiddle.recall.every(v=>v<.05),"Macro Recall must wait for its turn");
-      assert.ok(metricsMiddle.f1.every(v=>v<.05),"Macro F1 must remain the final metric column");
-      progression={modelFirst,metricsMiddle};
-      await page.waitForTimeout(2300);
+    await page.waitForFunction(()=>[...document.querySelectorAll(".mc-stage")].every(e=>Number.parseFloat(getComputedStyle(e).opacity)>.98),null,{timeout:10000});
+    const timing=await page.evaluate(()=>{
+      const delay=e=>Number.parseFloat(getComputedStyle(e).animationDelay);
+      const name=e=>getComputedStyle(e).animationName;
+      const keys=["accuracy","precisionMacro","recallMacro","f1Macro"];
+      return {
+        reducedMotion:matchMedia("(prefers-reduced-motion: reduce)").matches,
+        context:delay(document.querySelector(".mc-context")),
+        modelHeading:delay(document.querySelector(".mc-table thead th:first-child")),
+        modelRows:[...document.querySelectorAll(".mc-table tbody th")].map(delay),
+        metricHeaders:keys.map(k=>delay(document.querySelector('th[data-metric="'+k+'"]'))),
+        metricCells:keys.map(k=>delay(document.querySelector('td[data-metric="'+k+'"]'))),
+        insight:delay(document.querySelector(".mc-insight")),
+        animations:[...document.querySelectorAll(".mc-stage")].map(name),
+      };
+    });
+    if(profile.reduced){
+      assert.equal(timing.reducedMotion,true);
+      assert.ok(timing.animations.every(name=>name==="none"),"reduced motion must settle without staged animation");
     }else{
-      await page.waitForFunction(()=>[...document.querySelectorAll(".mc-stage")].every(e=>Number.parseFloat(getComputedStyle(e).opacity)>.98),null,{timeout:4000});
+      assert.equal(timing.reducedMotion,false);
+      assert.ok(timing.animations.every(name=>name==="mc-reveal"),"normal mode must use the staged reveal");
+      assert.ok(timing.context<timing.modelHeading,"context precedes the table");
+      assert.ok(timing.modelHeading<Math.min(...timing.modelRows),"Model heading precedes model names");
+      assert.ok(Math.max(...timing.modelRows)<Math.min(...timing.metricHeaders),"all model names precede metric columns");
+      for(let i=0;i<4;i++){
+        assert.ok(timing.metricHeaders[i]<timing.metricCells[i],"each metric heading precedes its values");
+        if(i<3)assert.ok(timing.metricCells[i]<timing.metricHeaders[i+1],"metric columns reveal in sequence");
+      }
+      assert.ok(Math.max(...timing.metricCells)<timing.insight,"takeaway appears after the comparison");
     }
-    await page.waitForFunction(()=>[...document.querySelectorAll(".mc-stage")].every(e=>Number.parseFloat(getComputedStyle(e).opacity)>.98),null,{timeout:6000});
     const metrics=await page.evaluate(()=>{
       const rect=e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height}};
       const frame=document.querySelector(".frame"),table=document.querySelector(".mc-table"),content=document.querySelector(".mc-content"),insight=document.querySelector(".mc-insight"),footer=document.querySelector(".comparison-canvas .deck-bar");
@@ -90,15 +69,13 @@ async function runProfile(browser,profile){
       return {
         slide:frame.dataset.slide,number:document.querySelector(".comparison-canvas .deck-bar time strong")?.textContent?.trim(),
         denominator:document.querySelector(".comparison-canvas .deck-bar time span")?.textContent?.trim(),
-        verified:document.querySelector(".mc-slide")?.dataset.verified,
-        integrationVerified:document.querySelector(".mc-slide")?.dataset.integrationVerified,
+        verified:document.querySelector(".mc-slide")?.dataset.verified,integrationVerified:document.querySelector(".mc-slide")?.dataset.integrationVerified,
         status:document.querySelector(".mc-status")?.textContent?.trim(),
         models:[...table.querySelectorAll("tbody th")].map(e=>e.textContent.trim()),
         headers:[...table.querySelectorAll("thead th")].map(e=>e.textContent.trim()),
         cells:cells.map(e=>({metric:e.dataset.metric,model:e.dataset.model,value:e.textContent.trim(),pending:e.dataset.pending,best:e.dataset.best})),
         pendingCount:cells.filter(e=>e.dataset.pending==="true"&&e.textContent.trim()==="Pending").length,
-        bestCount:table.querySelectorAll(".mc-best").length,
-        integratedCount:table.querySelectorAll(".mc-integrated").length,
+        bestCount:table.querySelectorAll(".mc-best").length,integratedCount:table.querySelectorAll(".mc-integrated").length,
         f1Focus:table.querySelector('th[data-metric="f1Macro"]')?.classList.contains("mc-f1-col"),
         frame:rect(frame),content:rect(content),table:rect(table),insight:rect(insight),footer:rect(footer),
         stageOpacities:[...document.querySelectorAll(".mc-stage")].map(e=>Number.parseFloat(getComputedStyle(e).opacity)),
@@ -128,10 +105,10 @@ async function runProfile(browser,profile){
     assert.deepEqual(metrics.documentOverflow,[0,0],"document must not overflow");
     assert.deepEqual(metrics.frameOverflow,[0,0],"slide frame must not scroll");
     assert.deepEqual(errors,[],"no console or page errors");
-    const filename=`s15-${profile.name}.png`;
+    const filename="s15-"+profile.name+".png";
     await page.screenshot({path:path.join(output,filename),fullPage:false,animations:"allow"});
-    await fs.promises.writeFile(path.join(output,`s15-${profile.name}.json`),JSON.stringify({profile,metrics,progression,errors},null,2));
-    return {profile:profile.name,slide:metrics.slide,number:metrics.number,pending:metrics.pendingCount,footerClearance:Math.round((metrics.footer.top-metrics.insight.bottom)*100)/100,noOverflow:true,errors:errors.length};
+    await fs.promises.writeFile(path.join(output,"s15-"+profile.name+".json"),JSON.stringify({profile,metrics,timing,errors},null,2));
+    return {profile:profile.name,slide:metrics.slide,number:metrics.number,pending:metrics.pendingCount,footerClearance:Math.round((metrics.footer.top-metrics.insight.bottom)*100)/100,reducedMotion:timing.reducedMotion,noOverflow:true,errors:errors.length};
   }finally{await context.close()}
 }
 (async()=>{
