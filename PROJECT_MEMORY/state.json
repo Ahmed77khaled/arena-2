@@ -1312,7 +1312,7 @@
       "all_matrix_rows_match_notebook": true,
       "changed_counts_proposed": 4,
       "source_modified": false,
-      "notion_outcome_sync": "pending_after_commit"
+      "notion_outcome_sync": "verified_readback"
     }
   },
   "system_design_review": {
