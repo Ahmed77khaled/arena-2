@@ -1,5 +1,9 @@
 # X-IDS | Project Memory — START HERE
 
+## 2026-12-12 — S16 read-only audit scope
+
+User requests continuation. Rechecked memory 85f43afa, Main e3efc191, Arena 11ffeb515, legacy preview 350f174d, stable branch f1990ae7, live host c4f8944f (run 48880893504 success), S15 isolated d974ced4 (run 48882600481 success), S11 isolated c1f6a1e9. Authorized next step: scientific/read-only review of S16 on exact combined candidate; compare saved scientific evidence but keep D-52 pending gate. Extend master explanation, record findings and propose corrections if needed. No source changes, deployment, retraining, new design approval or Codex dispatch. Arena remains frozen under D-47.
+
 ## 2026-12-12 — D-63 S15 approved implementation reconciled and verified
 
 User explicitly approved A (progressive comparison table with Macro F1 emphasis) and requested continued work and documentation while S10 Codex runs. On re-reading remote memory, S10 D-61 had already published successfully; independently confirmed hosting main c4f8944f and all seven jobs of run 48880893504 successful. S10 live source 9ac5f5ed remains pinned in the publication report; original codex/stable-presentation-integration branch still f1990ae7, not the new live source. No additional Codex dispatch.
