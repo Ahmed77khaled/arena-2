@@ -1453,3 +1453,7 @@ Codex received the S10 handoff and reconciled the live marker f1990ae7d0e12f7fa4
 ## 2026-12-11 — S13 scientific audit completed; master v0.9
 User says continue/document; retain S13 as scientifically sound. Exact S13 source and saved Notebook 05 cell 27 verified previously: 100 trees, depth cap 24, Gini, bootstrap 0.8, sqrt features, balanced_subsample; five fixed demo votes 3/5 BENIGN explicitly distinguished from actual averaging class probabilities. RF saved accuracy 99.8993%, macro F1 81.4960%, macro recall 81.6802%, four supported labels zero recall; V4 macro F1 88.6905%, gain 7.1944 pp. Historical RF 99.65% separate. No slide source changes needed. [S13 audit](S13_RANDOM_FOREST_AUDIT.md), master v0.9. Rechecked live source/host/Main/scientific refs unchanged; concurrent Codex S10 preflight log preserved. No retraining, build, browser or publish. S11 candidate QA still pending. Next S14 read-only on current continuation; Notion sync before audit.
 
+
+## 2026-12-11 — S14 XGBoost scientific audit scope
+User continuation authorizes completing S13 documentation then moving to next slide. S13 master v0.9 and Notion readback verified. S14 scope: read pinned slide, demo and current saved V4 evidence, distinguish boosting illustration from actual multiclass optimization; extend master, propose any correction but no slide edit without approval. S10 Codex separate; no retraining, build, integration or publish. Preserve existing S08/S11 decisions and protected branches.
+
