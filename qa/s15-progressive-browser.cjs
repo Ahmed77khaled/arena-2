@@ -65,8 +65,8 @@ async function runProfile(browser,profile){
       assert.ok(modelFirst.context>.98,"context must appear first");
       assert.ok(modelFirst.modelHeading>.98,"Model heading must appear before metric columns");
       assert.ok(modelFirst.modelRows.every(v=>v>.9),"model names must appear before metric values");
-      assert.ok(modelFirst.accuracy.every(v<.05),"metric values must wait until after model names");
-      assert.ok(modelFirst.f1.every(v<.05),"Macro F1 must remain staged until its turn");
+      assert.ok(modelFirst.accuracy.every(v=>v<.05),"metric values must wait until after model names");
+      assert.ok(modelFirst.f1.every(v=>v<.05),"Macro F1 must remain staged until its turn");
       await page.waitForTimeout(1400);
       const metricsMiddle=await readStages(page);
       assert.ok(metricsMiddle.accuracy.every(v>.98),"Accuracy column must appear first");
