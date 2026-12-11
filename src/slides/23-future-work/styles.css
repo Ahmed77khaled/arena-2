@@ -429,3 +429,26 @@
 @media (orientation: landscape) {
   .screen > .frame[data-slide="future-work"] ~ .portrait { display: none !important; }
 }
+
+/* The same opening shield is the origin of the future-work branches. */
+.frame[data-slide="future-work"]:has(.shield-layer) .art{isolation:isolate}
+.frame[data-slide="future-work"] .shield-wrap{
+  z-index:1;pointer-events:none;opacity:1;
+  transform-origin:70.833333% 46.913580%;
+  transform:translate(-55.61cqw,.208333cqw) scale(.38);
+  transition:transform 2.1s cubic-bezier(.24,.72,.22,1),opacity .6s ease;
+}
+.frame[data-slide="future-work"] .shield-layer > g:first-child{visibility:hidden}
+.frame[data-slide="future-work"]:has(.shield-layer) .fw-origin-shield,
+.frame[data-slide="future-work"]:has(.shield-layer) .fw-origin-shield-inner,
+.frame[data-slide="future-work"]:has(.shield-layer) .fw-origin-content svg{display:none}
+.frame[data-slide="future-work"]:has(.shield-layer) .fw-boundary ellipse{fill:none}
+.frame[data-slide="future-work"]:has(.shield-layer) .fw-origin-content{
+  position:absolute;top:66%;left:0;right:0;margin:0;
+}
+@media(max-width:950px) and (orientation:landscape){
+  .frame[data-slide="future-work"] .shield-wrap{transform:translate(-55.93cqw,.208333cqw) scale(.38)}
+}
+@media(prefers-reduced-motion:reduce){
+  .frame[data-slide="future-work"] .shield-wrap{transition:none!important}
+}

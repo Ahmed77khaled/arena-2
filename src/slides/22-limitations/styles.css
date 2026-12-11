@@ -221,3 +221,24 @@
 .frame .limitations-canvas .lim-title h2 { font-size: 4.75cqw; line-height: 1.15; margin-top: 0.44cqw; color: var(--lim-ink); }
 .frame .limitations-canvas .lim-title .eyebrow { font-size: 0.91cqw; letter-spacing: 0.135em; color: var(--lim-cyan); }
 .frame[data-slide="limitations"][data-display-mode="cinematic"] .network-mesh { opacity: 0.29; }
+
+/* Integrated presentation: move the original persistent opening shield into
+   the existing evidence boundary. Keep the standalone S22 illustration. */
+.frame[data-slide="limitations"]:has(.shield-layer) .art{isolation:isolate}
+.frame[data-slide="limitations"] .shield-wrap{
+  z-index:1;pointer-events:none;opacity:1;
+  transform-origin:70.833333% 46.913580%;
+  transform:translate(-20.833333cqw,-4.861111cqw) scale(.39);
+  transition:transform 2.1s cubic-bezier(.24,.72,.22,1),opacity .6s ease;
+}
+.frame[data-slide="limitations"] .shield-layer > g:first-child{visibility:hidden}
+.frame[data-slide="limitations"]:has(.shield-layer) .lim-shield > svg,
+.frame[data-slide="limitations"]:has(.shield-layer) .lim-shield-wordmark svg{visibility:hidden}
+.frame[data-slide="limitations"]:has(.shield-layer) .lim-shield-wordmark{
+  inset:auto 0 -.2cqw;gap:0;
+}
+.frame[data-slide="limitations"]:has(.shield-layer) .lim-shield-wordmark svg{display:none}
+.frame[data-slide="limitations"]:has(.shield-layer) .lim-boundary rect{fill:none}
+@media(prefers-reduced-motion:reduce){
+  .frame[data-slide="limitations"] .shield-wrap{transition:none!important}
+}

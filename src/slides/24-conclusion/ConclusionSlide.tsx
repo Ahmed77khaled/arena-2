@@ -10,7 +10,7 @@ const point = (radius: number, angle: number) => polar(radius, angle).map(v=>v.t
 const arc = (r:number, a:number, b:number) => `M${point(r,a)} A${r} ${r} 0 ${b-a>180?1:0} 1 ${point(r,b)}`;
 const segment = (i:number) => {
   const a = -90 + i*360/evidence.classes + 1.45, b = -90 + (i+1)*360/evidence.classes - 1.45;
-  return `M${point(151,a)} A151 151 0 0 1 ${point(151,b)} L${point(133,b)} A133 133 0 0 0 ${point(133,a)} Z`;
+  return `M${point(166,a)} A166 166 0 0 1 ${point(166,b)} L${point(148,b)} A148 148 0 0 0 ${point(148,a)} Z`;
 };
 const angles = [-158,-137,-116,-94,-68,-35,-12,16,41,65,93,117,143,166];
 const routes = angles.map((a,i)=>{
@@ -30,13 +30,13 @@ export function ConclusionSlide({active,closing=false}: {active:boolean;closing?
           {routes.map(({d},i)=><path key={i} className="cv-trail" d={d} pathLength="1" style={at(.3+i*.055)}/>)}
           {routes.map(({d},i)=><path key={i} className="cv-pulse" d={d} pathLength="1" style={at(.4+i*.055)}/>)}
         </g>
-        <circle className="cv-halo" r="181" fill="url(#cv-halo)"/></g>
-        <g className="cv-retire"><circle className="cv-ring-guide" r="142" fill="none"/>
+        <circle className="cv-halo" r="196" fill="url(#cv-halo)"/></g>
+        <g className="cv-retire"><circle className="cv-ring-guide" r="157" fill="none"/>
         <g className="cv-class-ring" data-class-count={evidence.classes}>
           {Array.from({length:evidence.classes},(_,i)=><path key={i} data-class-segment={i} d={segment(i)} className="cv-segment" style={at(3.15+i*.047)}/>)}
         </g>
-        <path className="cv-boundary" d={arc(174,-126,175)} pathLength="1"/>
-        <circle className="cv-boundary-dot" cx={polar(174,175)[0]} cy={polar(174,175)[1]} r="3"/></g>
+        <path className="cv-boundary" d={arc(189,-126,175)} pathLength="1"/>
+        <circle className="cv-boundary-dot" cx={polar(189,175)[0]} cy={polar(189,175)[1]} r="3"/></g>
       </svg>
     </div>
     <div className="cv-academic" aria-hidden={closing} inert={closing}>
