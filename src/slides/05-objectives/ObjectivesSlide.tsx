@@ -37,8 +37,8 @@ const icons: ReactNode[] = [
 ];
 
 const stages = [
-  { n: "01", title: "Analyze", desc: "Study real-world traffic records (CIC-IDS2017)." },
-  { n: "02", title: "Prepare", desc: "Use 84 measurements to describe each flow." },
+  { n: "01", title: "Analyze", desc: "Study labeled CIC-IDS2017 network-flow records." },
+  { n: "02", title: "Prepare", desc: "Prepare 84 numeric inputs for XGBoost V4." },
   { n: "03", title: "Train", desc: "Compare three machine learning models." },
   { n: "04", title: "Detect", desc: "27 classes: BENIGN and 26 attack-related classes." },
   { n: "05", title: "Deliver", desc: "Show predictions in an easy-to-use dashboard." },
