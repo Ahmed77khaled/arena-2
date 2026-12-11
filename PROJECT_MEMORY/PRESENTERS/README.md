@@ -4,7 +4,7 @@
 
 | المتحدث | نطاق السلايدات | الحالة |
 |---|---|---|
-| [Abdul Rahman Nasr Aboelhamayel](01-Abdul-Rahman-Nasr.md) | S01–S06 | S01 معتمد؛ S02 قيد الإعداد |
+| [Abdul Rahman Nasr Aboelhamayel](01-Abdul-Rahman-Nasr.md) | S01–S06 | S01 معتمد؛ S02 مسودة للمراجعة؛ S03–S06 لم تبدأ |
 | [Ahmed Khaled Elfalah](02-Ahmed-Khaled-Elfalah.md) | S07–S11 (provisional) | ملف هيكلي فقط، لا سكريبت بعد |
 | [Amr Yasser Elrefaiy](03-Amr-Yasser-Elrefaiy.md) | S12–S17 (provisional) | ملف هيكلي فقط، لا سكريبت بعد |
 | [Amr Hossam Elmowafy](04-Amr-Hossam-Elmowafy.md) | S18–S24 + unnumbered closing (provisional) | ملف هيكلي فقط، لا سكريبت بعد |

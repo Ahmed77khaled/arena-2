@@ -916,7 +916,7 @@
   },
   "presenter_preparation": {
     "decision": "D-43",
-    "status": "first_speaker_s01_approved_s02_next",
+    "status": "first_speaker_s01_approved_s02_draft_review_pending",
     "parallel": true,
     "phase1": "Audit every visible and spoken claim against pinned current SentinalAI source; fix and validate slide before script",
     "phase2": "Four speaker scripts, defense notes and timed rehearsal after content lock",
@@ -1021,7 +1021,7 @@
       "build": "passed",
       "regressions": "129/129",
       "browser": "6/6",
-      "next": "draft S02 for user review",
+      "next": "review S02 before drafting S03",
       "parallel_with_codex": true,
       "artifact": {
         "id": 16556949449,
@@ -1056,6 +1056,13 @@
         "language": "proposed Egyptian Arabic with English technical terms",
         "rehearsed": false,
         "user_approved": true
+      },
+      "s02": {
+        "status": "draft_v0.1_user_review_pending",
+        "document": "PROJECT_MEMORY/PRESENTER_01_S02_SPEAKING_PACK.md",
+        "presentation_sha": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
+        "user_approved": false,
+        "rehearsed": false
       }
     },
     "individual_files": {
@@ -1065,7 +1072,7 @@
           "speaker": "Abdul Rahman Nasr Aboelhamayel",
           "range": "S01–S06",
           "path": "PROJECT_MEMORY/PRESENTERS/01-Abdul-Rahman-Nasr.md",
-          "status": "s01_approved_s02_next"
+          "status": "s01_approved_s02_draft_review_pending"
         },
         {
           "speaker": "Ahmed Khaled Elfalah",
