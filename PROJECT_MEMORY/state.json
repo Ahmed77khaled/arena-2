@@ -40,18 +40,19 @@
   "last_task": "S24 original shield candidate committed; S01 scientific review complete, academic credits pending",
   "next_candidate": {
     "id": "combined_original_shield_review",
-    "status": "source_combined_publication_tool_blocked",
+    "status": "live_verified_combined_original_shield_review",
     "source_sha": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
     "branch": "chatgpt/combined-original-shield-review",
     "source_shield": "cec9c9d9340d5d5f89e46025e7e82b1d53974899",
     "source_presenter": "97707d187c2f96f278db383108eb5233e855c422",
-    "published": false,
-    "combined_qa": "not_run",
-    "host_sha": "19b159a71338da6daa12025820f25794abe2f3a4",
+    "published": true,
+    "combined_qa": "passed",
+    "host_sha": "2a0f1a52c652087d07a42bc4573b8c577591ceba",
     "preview_observed": "user_404_no_new_host_run_verified",
     "hosting_run_observed": 48840946584,
     "hosting_head_observed": "2a0f1a52c652087d07a42bc4573b8c577591ceba",
-    "hosting_observed_status": "in_progress"
+    "hosting_observed_status": "success",
+    "live_url": "https://ahmed77khaled.github.io/arena-2-draft-preview/original-shield-review/"
   },
   "open_browser_qa": [
     {
@@ -986,7 +987,7 @@
       "run": 48837439767
     },
     "s04": {
-      "status": "build_128_regressions_pass_browser_recheck_pending",
+      "status": "approved_copy_implemented_combined_qa_pending",
       "source_sha": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
       "ml_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
       "total": 419996,
@@ -994,31 +995,34 @@
       "rounded_benign_pct": 75.4,
       "attack_related_labels": 26,
       "document": "PROJECT_MEMORY/PRESENTER_01_S04_REVIEW.md",
-      "candidate_sha": "7f95149d71d214c129c8e0ace2ee288c61f2b09f",
-      "run": 48840905336
+      "candidate_sha": "a79ef5185598a2edb270b7733ee80c666d9cf6af",
+      "run": 48842117574
     },
     "s05": {
-      "status": "build_128_regressions_pass_browser_recheck_pending",
+      "status": "approved_copy_implemented_combined_qa_pending",
       "document": "PROJECT_MEMORY/PRESENTER_01_S05_REVIEW.md",
       "numeric_features": 84,
       "api_fields": 88,
       "labels": 27,
-      "candidate_sha": "7f95149d71d214c129c8e0ace2ee288c61f2b09f",
-      "run": 48840905336
+      "candidate_sha": "a79ef5185598a2edb270b7733ee80c666d9cf6af",
+      "run": 48842117574
     },
     "s06": {
-      "status": "exact_copy_user_approved",
+      "status": "approved_copy_implemented_combined_qa_pending",
       "document": "PROJECT_MEMORY/PRESENTER_01_S06_REVIEW.md",
       "source_sha": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
-      "ml_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848"
+      "ml_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+      "candidate_sha": "a79ef5185598a2edb270b7733ee80c666d9cf6af",
+      "run": 48842117574
     },
     "continuation": {
       "branch": "chatgpt/presenter01-s04-s05",
       "base": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
-      "status": "s06_authorized_s04_s05_browser_navigation_recheck",
-      "head": "7f95149d71d214c129c8e0ace2ee288c61f2b09f",
-      "run": 48840905336,
-      "previous_run": 48840649661
+      "status": "s04_s05_s06_qa_pending",
+      "head": "a79ef5185598a2edb270b7733ee80c666d9cf6af",
+      "run": 48842117574,
+      "previous_run": 48840649661,
+      "prior_run": 48841945408
     }
   },
   "system_design_review": {
