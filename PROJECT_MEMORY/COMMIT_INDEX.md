@@ -845,3 +845,8 @@ Remote presenter branch verified at 20200818fbdfd6bfa37799f91c8ade1a61644bb2 (pa
 ## 2026-12-11 — D-57 coach documentation
 - 454dfd16eaa07d48e0652951e4c3fa8bbf3f446c: approved coach prompt.
 - 50100c5d48a37da34ec94988ad164fd12155a075: Nasr pack, verified.
+
+
+## 2026-12-11 — D-58 flexible presenter handoff
+- b6d92a5735f04eb9129f65a31370c72f12a189b9: reusable v2 prompt.
+- 5900bcb8a04a2127dc1d95ee259718b6606d48bb: Nasr complete prompt and explanation; exact readback verified.

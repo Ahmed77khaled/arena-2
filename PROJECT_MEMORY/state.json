@@ -1210,27 +1210,26 @@
       "memory_commit": "1bf61386f9687085159026e028f3afd7c1ef0d52"
     },
     "ai_coach": {
-      "status": "nasr_pack_ready_verified",
-      "decision": "D-57",
-      "prompt": "PROJECT_MEMORY/AI_PRESENTATION_COACH_PROMPT.md",
-      "stages": [
-        "Understanding",
-        "Knowledge Check",
-        "Presentation Script",
-        "Academic Defense",
-        "Rehearsal"
-      ],
+      "status": "nasr_v2_flexible_handoff_ready_verified",
+      "decision": "D-58",
+      "prompt": "PROJECT_MEMORY/UNIFIED_PRESENTER_PROMPT.md",
+      "stages": "presenter chooses; no mandatory training stages",
       "nasr_scope": "S01–S06",
       "visual_cues": "add to master after scientific coverage; use verified sequence/timing only",
       "other_packs": "pending confirmed scope and scientific content",
       "nasr_pack": "PROJECT_MEMORY/PRESENTERS/NASR_S01_S06_AI_PACK.md",
-      "nasr_pack_commit": "50100c5d48a37da34ec94988ad164fd12155a075",
+      "nasr_pack_commit": "5900bcb8a04a2127dc1d95ee259718b6606d48bb",
       "master_blob": "8cf999d5d23022394e9dbeafb32d3f17faebcc9e",
       "scope_verified": true,
       "readback_verified": true,
       "final_timing": null,
       "script_finalized": false,
-      "notion_outcome_sync": "verified_readback"
+      "notion_outcome_sync": "pending_after_commit",
+      "supersedes": "D-57 mandatory coaching sequence; historical v1 retained",
+      "nasr_pack_blob": "791e7da11b9ef33ccd1832121a135e185becd4c3",
+      "nasr_pack_chars": 26378,
+      "scientific_sections_preserved": true,
+      "screenshots": "optional; supplied by user if desired"
     }
   },
   "system_design_review": {
