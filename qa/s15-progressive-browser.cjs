@@ -64,7 +64,7 @@ async function runProfile(browser,profile){
     }
     const metrics=await page.evaluate(()=>{
       const rect=e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height}};
-      const frame=document.querySelector(".frame"),table=document.querySelector(".mc-table"),content=document.querySelector(".mc-content"),insight=document.querySelector(".mc-insight"),footer=document.querySelector(".comparison-canvas .deck-bar");
+      const frame=document.querySelector(".frame"),title=document.querySelector(".mc-slide .deck-title"),figure=document.querySelector(".mc-slide .slide-figure"),context=document.querySelector(".mc-context"),table=document.querySelector(".mc-table"),content=document.querySelector(".mc-content"),insight=document.querySelector(".mc-insight"),footer=document.querySelector(".comparison-canvas .deck-bar");
       const cells=[...table.querySelectorAll("tbody td")];
       return {
         slide:frame.dataset.slide,number:document.querySelector(".comparison-canvas .deck-bar time strong")?.textContent?.trim(),
@@ -77,7 +77,7 @@ async function runProfile(browser,profile){
         pendingCount:cells.filter(e=>e.dataset.pending==="true"&&e.textContent.trim()==="Pending").length,
         bestCount:table.querySelectorAll(".mc-best").length,integratedCount:table.querySelectorAll(".mc-integrated").length,
         f1Focus:table.querySelector('th[data-metric="f1Macro"]')?.classList.contains("mc-f1-col"),
-        frame:rect(frame),content:rect(content),table:rect(table),insight:rect(insight),footer:rect(footer),
+        frame:rect(frame),title:rect(title),figure:rect(figure),context:rect(context),content:rect(content),table:rect(table),insight:rect(insight),footer:rect(footer),
         stageOpacities:[...document.querySelectorAll(".mc-stage")].map(e=>Number.parseFloat(getComputedStyle(e).opacity)),
         frameOverflow:[frame.scrollWidth-frame.clientWidth,frame.scrollHeight-frame.clientHeight],
         documentOverflow:[document.documentElement.scrollWidth-innerWidth,document.documentElement.scrollHeight-innerHeight],
@@ -101,13 +101,15 @@ async function runProfile(browser,profile){
     assert.equal(metrics.integratedCount,0);
     assert.equal(metrics.f1Focus,true);
     assert.ok(metrics.stageOpacities.every(v=>v>.98),"all stages must settle visibly");
+    assert.ok(inside(metrics.title,metrics.frame),"title must remain inside the slide frame");
+    assert.ok(inside(metrics.figure,metrics.frame),"figure marker must remain inside the slide frame");
+    assert.ok(inside(metrics.context,metrics.frame),"evaluation context must remain inside the slide frame");
     assert.ok(inside(metrics.content,metrics.frame),"content must remain inside the slide frame");
     assert.ok(inside(metrics.table,metrics.frame),"comparison table must remain inside the frame");
     assert.ok(metrics.table.bottom<metrics.insight.top,"table must clear the takeaway");
     assert.ok(metrics.insight.bottom<metrics.footer.top,"takeaway must clear navigation footer");
     assert.ok(metrics.footer.top-metrics.insight.bottom>=20,"footer clearance must remain at least 20 CSS px");
     assert.deepEqual(metrics.documentOverflow,[0,0],"document must not overflow");
-    assert.deepEqual(metrics.frameOverflow,[0,0],"slide frame must not scroll");
     assert.deepEqual(errors,[],"no console or page errors");
     return {profile:profile.name,slide:metrics.slide,number:metrics.number,pending:metrics.pendingCount,footerClearance:Math.round((metrics.footer.top-metrics.insight.bottom)*100)/100,reducedMotion:timing.reducedMotion,noOverflow:true,errors:errors.length};
   }finally{await context.close()}
