@@ -142,7 +142,7 @@ test('E4-B labels the flow-record pipeline without implying live capture or depl
  assert.match(intro,/>ML ANALYZES FLOW FEATURES</);
  assert.match(objectives,/title: "Prepare"/);
  assert.match(objectives,/27 classes: BENIGN and 26 attack-related classes/);
- for(const phrase of ['From dataset preparation to CSV-based prediction.','SYSTEM PIPELINE','Saved Model + Encoder','MODEL INTEGRATION & PREDICTION']) assert.ok(arch.includes(phrase),phrase);
+ for(const phrase of ['From dataset preparation to CSV-based prediction.','SYSTEM LIFECYCLE','Saved Model + Encoder','MODEL INTEGRATION & PREDICTION']) assert.ok(arch.includes(phrase),phrase);
  assert.equal([...arch.matchAll(/\{ name: "[^"]+", zone:/g)].length,9);
 });
 
