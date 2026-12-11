@@ -3506,15 +3506,15 @@
     "report": "PROJECT_MEMORY/FINAL_SHIELD_PUBLICATION_REPORT.md"
   },
   "stable_presentation": {
-    "status": "published_verified_by_codex_ci_report",
+    "status": "live_v4_s10_verified_pending_user_visual_review",
     "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/",
-    "current_live_source": "f1990ae7d0e12f7fa405bc08b351804235122a6d",
-    "source_branch": "codex/stable-presentation-integration",
-    "previous_live_source": "d0afa2810445f45cc42fe69fa5fb633cdfe89e33",
+    "current_live_source": "9ac5f5eddf1dad73c2492f3e1e6cd84947a0b48c",
+    "source_branch": "codex/s10-v4-test-support",
+    "previous_live_source": "f1990ae7d0e12f7fa405bc08b351804235122a6d",
     "content_source": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
-    "host": "15b907677223103eb70212c17c9902e13beef4ca",
-    "hosting_run": 48860933943,
-    "deployment_id": 8481538655,
+    "host": "c4f8944f0a57a2b9c065bda9725d0e5f3c7137d1",
+    "hosting_run": 48880893504,
+    "deployment_id": 8483942715,
     "required": "118/118",
     "expanded": "130/130",
     "presenter_chromium": "6/6",
@@ -3605,7 +3605,95 @@
       "verified_live_clean_stage": true
     },
     "current_host": "ba1b8f8998eaa6a74a0dec37b71b58656adffafc",
-    "current_hosting_run": 48866275483
+    "current_hosting_run": 48866275483,
+    "s10_v4": {
+      "decision": "D-61",
+      "source": "9ac5f5eddf1dad73c2492f3e1e6cd84947a0b48c",
+      "source_parent": "f1990ae7d0e12f7fa405bc08b351804235122a6d",
+      "host": "c4f8944f0a57a2b9c065bda9725d0e5f3c7137d1",
+      "host_parent": "ba1b8f8998eaa6a74a0dec37b71b58656adffafc",
+      "report": "PROJECT_MEMORY/S10_V4_PUBLICATION_REPORT.md",
+      "build": "pass",
+      "required": "118/118",
+      "expanded": "130/130",
+      "chromium_profiles": {
+        "s10": "6/6",
+        "s04_s06": "6/6",
+        "shield": "6/6",
+        "supervision_s03": "3/3"
+      },
+      "overlay": "absent_normal_fullscreen",
+      "preserved_files": 117,
+      "all_live_files_verified": 130,
+      "footer_minimum_css_px": 1.750457763671875,
+      "physical_projector_verified": false,
+      "notion_synced": true,
+      "artifacts": {
+        "s10-qa-s10": {
+          "id": 16572606892,
+          "bytes": 4929219,
+          "sha256": "37c9b2b1c87040695345889aa6dd147647a6eae3faf64371aa3e76ac3c7ed16a",
+          "entries": 24,
+          "expires_utc": "2027-01-10T21:39:03Z"
+        },
+        "s10-qa-presenter": {
+          "id": 16572372397,
+          "bytes": 6709276,
+          "sha256": "b8906074866f877122dcb1adfed6968b8a750997a0e235422703bfa9fd8166d5",
+          "entries": 41,
+          "expires_utc": "2027-01-10T21:39:55Z"
+        },
+        "s10-qa-shield": {
+          "id": 16572127242,
+          "bytes": 18475978,
+          "sha256": "52927853d95be48213299cdc69bc972197b1888a7e21de2b1a51509c9a5673f9",
+          "entries": 70,
+          "expires_utc": "2027-01-10T21:40:08Z"
+        },
+        "s10-qa-supervision": {
+          "id": 16572526616,
+          "bytes": 1576928,
+          "sha256": "67a0182d5910051e2e894841c2a61d670a58d26ecf9ca06fca8cd0dc9cb00f86",
+          "entries": 11,
+          "expires_utc": "2027-01-10T21:37:47Z"
+        },
+        "s10-staged-verification": {
+          "id": 16572132890,
+          "bytes": 6037525,
+          "sha256": "09154eda5aa31d7c195c52827809e25d772c425874c03d3d85a3d0b1c12953f0",
+          "entries": 22,
+          "expires_utc": "2027-01-10T21:42:32Z"
+        },
+        "s10-live-verification": {
+          "id": 16572458354,
+          "bytes": 6039082,
+          "sha256": "8416e3e7ce729d20d7d572d974ad2b4751890fba6e296bca4e9630800474aec2",
+          "entries": 18,
+          "expires_utc": "2027-01-10T21:45:54Z"
+        },
+        "s10-site-manifest": {
+          "id": 16572767312,
+          "bytes": 3614,
+          "sha256": "a5edd7e11271d5f7510031fedffa3b69fc814eb058a0f75a5da25e4706de823e",
+          "entries": 1,
+          "expires_utc": "2027-03-11T21:36:23Z"
+        },
+        "s10-clean-stage-rollback": {
+          "id": 16572596919,
+          "bytes": 10821585,
+          "sha256": "ad68975dc31d8b9983633779caebaab2b5615dcb5f33d947023344d19d063728",
+          "entries": 1,
+          "expires_utc": "2027-03-11T21:36:23Z"
+        },
+        "github-pages": {
+          "id": 16571858338,
+          "bytes": 10818211,
+          "sha256": "4160089976cc31df10327566555299cbb0a754ce25b48be9cfebd0f1b7f588f7",
+          "entries": 1,
+          "expires_utc": "2026-12-12T21:42:34Z"
+        }
+      }
+    }
   },
   "s11_approved_correction": {
     "decision": "D-62",
