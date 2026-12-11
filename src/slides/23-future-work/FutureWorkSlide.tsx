@@ -99,7 +99,7 @@ export function FutureWorkSlide({ active }: { active: boolean }) {
         <span className="fw-status">PROPOSED / NOT IMPLEMENTED</span>
       </div>
 
-      <div className="fw-body" role="img" aria-label="Three proposed future research directions expanding outward from the current X-IDS evidence boundary. A longer-term IPS possibility is conditional on validation.">
+      <div className="fw-body" role="group" aria-label="Three proposed future research directions expanding outward from the current X-IDS evidence boundary. A longer-term IPS possibility is conditional on validation.">
         <svg className="fw-routes" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
           <path className="fw-route fw-route-trunk" pathLength="1" d="M220 210H280" style={at(0.8)} />
           <path className="fw-route" pathLength="1" d="M280 210C342 210 350 55 430 55H455" style={at(0.9)} />

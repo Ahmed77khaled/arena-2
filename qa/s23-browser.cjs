@@ -112,6 +112,14 @@ async function runProfile(browser, profile) {
     };
   });
 
+  const filename = `s23-${profile.name}.png`;
+  await page.screenshot({ path: path.join(output, filename), fullPage: true });
+  await fs.promises.writeFile(
+    path.join(output, `s23-${profile.name}.json`),
+    JSON.stringify({ profile, metrics, errors }, null, 2),
+  );
+  process.stdout.write(JSON.stringify({ profile: profile.name, origin: metrics.origin, body: metrics.body, lanes: metrics.lanes, ips: metrics.ips, takeaway: metrics.takeaway, footer: metrics.footer }) + "\\n");
+
   const inside = (inner, outer, tolerance = 1) =>
     inner.left >= outer.left - tolerance &&
     inner.top >= outer.top - tolerance &&
@@ -129,7 +137,7 @@ async function runProfile(browser, profile) {
   ]);
   assert.ok(inside(metrics.title, metrics.frame), "title must remain inside frame");
   assert.ok(inside(metrics.meta, metrics.frame), "status metadata must remain inside frame");
-  assert.ok(inside(metrics.origin, metrics.body), "current system boundary must remain inside body");
+  assert.ok(inside(metrics.origin, metrics.body), `current system boundary must remain inside body: ${JSON.stringify({ origin: metrics.origin, body: metrics.body })}`);
   assert.ok(metrics.lanes.every(lane => inside(lane.lane, metrics.body)), "all research paths must remain inside body");
   assert.ok(metrics.lanes.every(lane => lane.heading.bottom <= lane.caption.top + 2), "lane heading/caption reading order");
   assert.ok(metrics.lanes.every(lane => lane.heading.right < lane.glyph.left || lane.heading.bottom < lane.glyph.top || lane.heading.top > lane.glyph.bottom), "lane labels must not collide with glyphs");
@@ -142,12 +150,6 @@ async function runProfile(browser, profile) {
   assert.deepEqual(metrics.documentOverflow, [0, 0], "document must not overflow");
   assert.deepEqual(errors, [], "browser must report no console/page errors");
 
-  const filename = `s23-${profile.name}.png`;
-  await page.screenshot({ path: path.join(output, filename), fullPage: true });
-  await fs.promises.writeFile(
-    path.join(output, `s23-${profile.name}.json`),
-    JSON.stringify({ profile, metrics, errors }, null, 2),
-  );
   await context.close();
   return { profile: profile.name, slide: metrics.slide, number: metrics.number, footerClearance: Math.round((metrics.footer.top - metrics.takeaway.bottom) * 100) / 100, noOverflow: true, browserErrors: errors.length };
 }

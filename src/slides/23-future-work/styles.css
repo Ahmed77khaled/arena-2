@@ -97,10 +97,9 @@
 .fw-origin {
   position: absolute;
   left: 0;
-  top: 50%;
+  top: 12%;
   width: 21.5%;
   height: 76%;
-  transform: translateY(-50%);
   display: grid;
   place-items: center;
   z-index: 2;
