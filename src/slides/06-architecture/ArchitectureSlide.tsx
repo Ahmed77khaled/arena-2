@@ -16,7 +16,7 @@ const pctY = (y: number) => `${y / 810 * 100}%`;
 const LANES = [
   { title: "01 · DATA PREPARATION", y: 237, first: 0 },
   { title: "02 · MODEL DEVELOPMENT", y: 387, first: 3 },
-  { title: "03 · MODEL INTEGRATION & PREDICTION", y: 537, first: 6 },
+  { title: "03 · APPLICATION / INFERENCE", y: 537, first: 6 },
 ];
 /* The cards' outer edges, not their centres, are the connection ports. */
 const EDGES = ARCH.slice(1).map(([nx,ny],i) => {
@@ -98,12 +98,12 @@ const icons: ReactNode[] = [
 ];
 
 const nodes = [
-  { name: "Enhanced CIC-IDS2017", zone: "ml" },
+  { name: "CIC-IDS2017 Flow Dataset", zone: "ml" },
   { name: "Data Preprocessing", zone: "ml" },
   { name: "Feature Preparation", zone: "ml" },
   { name: "Model Training", zone: "ml" },
   { name: "Model Evaluation", zone: "ml" },
-  { name: "Saved Model + Encoder", zone: "ml" },
+  { name: "Saved Inference Artifacts", zone: "ml" },
   { name: "FastAPI Backend", zone: "app" },
   { name: "React Frontend", zone: "app" },
   { name: "Prediction Results", zone: "app" },
@@ -121,7 +121,7 @@ export function ArchitectureSlide() {
       </div>
 
       <div className="slide-figure reveal" style={at(0.3)}>
-        <span>FIG. 06</span> &nbsp;/&nbsp; SYSTEM PIPELINE
+        <span>FIG. 06</span> &nbsp;/&nbsp; SYSTEM LIFECYCLE
       </div>
 
       <svg className="arch-flow-wires" viewBox="0 0 1440 810" aria-hidden="true">
@@ -151,7 +151,7 @@ export function ArchitectureSlide() {
           style={{...at(revealAt(lane.first)-.25), top:pctY(lane.y)}}>{lane.title}</div>
       ))}
 
-      <ol className="arch-flow-cards" aria-label="System pipeline in numbered order">
+      <ol className="arch-flow-cards" aria-label="System lifecycle in numbered order">
         {nodes.map((node, i) => {
           const [x,y] = ARCH[i];
           return (
