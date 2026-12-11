@@ -3606,5 +3606,13 @@
     },
     "current_host": "ba1b8f8998eaa6a74a0dec37b71b58656adffafc",
     "current_hosting_run": 48866275483
+  },
+  "s11_approved_correction": {
+    "decision": "D-62",
+    "status": "approved_isolated_candidate_pending",
+    "base": "f1990ae7d0e12f7fa405bc08b351804235122a6d",
+    "s10": "separate Codex pending verification",
+    "scientific_ref": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+    "next": "isolated S11 correction, then S12 read-only audit"
   }
 }
