@@ -1,3 +1,7 @@
+## S24 QA attempt 1 and correction — 2026-12-11
+
+First exact candidate 5273628425a801d422e587a6c2a83563685738bc: run 48784190965, build SUCCESS, 114/114 required and 123/123 expanded tests passed. Browser check failed on route-offset numeric assertion before first screenshot. Likely test instrumentation issue: Number() cannot parse CSS lengths such as 0px; changed to Number.parseFloat, explicit route-settle wait, JSON metrics persisted before assertions. No source artwork changes. Fix commit 550192e1b713cebda745670793c7e71f9ceaed42; new run 48784485533 started, build and both test suites passed at check, browser result pending. No deployment or visual acceptance. See SentinalAI intake for further notebook output evidence. 
+
 ## S23 provisional review / S24 research gate — 2026-12-11
 
 User found S23 good initially but below desired creative standard; leave it intact for now and proceed to final slide planning, then review the deck from the beginning with stronger researched scenarios. S23 final design acceptance and integration remain pending, temporary review stays available. S24 research and three original scenario proposals recorded in [S24_RESEARCH_AND_SCENARIOS.md](S24_RESEARCH_AND_SCENARIOS.md); recommended A+B Full Circle / The Final Signal with one concise system flow. No concept approval yet, no source/hosting changes, no S24 implementation. S20/21 dashboard-dependent, S18/S23 deferred refinement. Whole-deck review is a planned future pass, not blanket redesign authorization.
