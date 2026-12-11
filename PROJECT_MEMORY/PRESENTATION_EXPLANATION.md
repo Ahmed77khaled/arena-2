@@ -1,8 +1,8 @@
 # X-IDS — Presentation Explanation
 # الشرح العلمي الكامل للعرض
 
-**الإصدار:** 0.1 — 11 ديسمبر 2026  
-**المحتوى الحالي:** S01 إلى S06، ست سلايدات مكتملة الشرح.  
+**الإصدار:** 0.2 — 11 ديسمبر 2026  
+**المحتوى الحالي:** S01 إلى S07، سبع سلايدات مكتملة الشرح.  
 **الهدف:** مرجع واحد متجدد لجميع أعضاء الفريق، مستقل عن تقسيم المتحدثين. هذا ليس سكريبت إلقاء ولا نصًا للحفظ. يمكن لاحقًا استخراج أي نطاق متتالٍ، مثل S03–S12، لإعداد سكريبت خاص بالمتحدث الذي سيقدمه.
 
 ## طريقة استخدام المرجع
@@ -30,7 +30,8 @@
 | [S04](#s04--problem-statement) | Problem Statement | مكتمل — مطابق للنسخة المصححة |
 | [S05](#s05--project-objectives) | Project Objectives | مكتمل — مطابق للنسخة المصححة |
 | [S06](#s06--system-architecture) | System Architecture | مكتمل — مطابق للنسخة المصححة |
-| S07–S19 | السلايدات الموجودة التالية | لم يبدأ التدقيق التفصيلي في هذا المرجع |
+| [S07](#s07--dataset-overview) | Dataset Overview | مكتمل — الأرقام مدققة؛ ملاحظة تسمية غير مطبقة |
+| S08–S19 | السلايدات الموجودة التالية | لم يبدأ التدقيق التفصيلي في هذا المرجع |
 | S20–S21 | غير منفذة في العرض الحالي | لا نختلق محتوى غير موجود |
 | S22–S24 + Closing | السلايدات الموجودة الأخيرة | لم يبدأ التدقيق التفصيلي في هذا المرجع |
 
@@ -241,7 +242,7 @@ Class Imbalance يعني تفاوت عدد الأمثلة بين الفئات. B
 
 **02 — Data Preprocessing:** جعل البيانات قابلة للاستخدام، مثل التعامل مع القيم المفقودة وغير المنتهية وتنسيق أنواع الحقول. الكود الفعلي في خدمة التنبؤ يحوّل المدخلات الرقمية ويتعامل مع NaN باستخدام imputer محفوظ؛ ويعالج حقول السياق أيضًا وفق الـschema. لا نستبدل القيم أو ندرب imputer جديدًا عند كل inference.
 
-**03 — Feature Preparation:** تحديد أعمدة X والـLabel y وترتيب المدخلات وتجهيز البيانات للتدريب والتقييم. metadata يثبت 1,679,980 سجل تدريب و419,996 سجل اختبار بعد الإعداد. الـ88 حقلًا في schema تختلف عن الـ84 رقمية النهائية لـV4. إعداد الميزات هنا لا يعني أن النموذج أجرى feature selection قائمًا على الأهمية لاختيار مجموعة فرعية من الـ84؛ V4 يستعمل المجموعة الرقمية المحفوظة كاملةً.
+**03 — Feature Preparation:** تحديد أعمدة X والـLabel y وترتيب المدخلات وتجهيز البيانات للتدريب والتقييم. metadata يثبت 1,679,980 سجلًا في قسم التدريب و419,996 سجل اختبار بعد الإعداد؛ V4 config يسجل 500,000 صف لإعادة التدريب النهائية. الـ88 حقلًا في schema تختلف عن الـ84 رقمية النهائية لـV4. إعداد الميزات هنا لا يعني أن النموذج أجرى feature selection قائمًا على الأهمية لاختيار مجموعة فرعية من الـ84؛ V4 يستعمل المجموعة الرقمية المحفوظة كاملةً.
 
 ### 3. المرحلة الثانية — Model Development
 **04 — Model Training:** استخدام البيانات التدريبية لتعلم العلاقة بين X وy. تشمل المقارنة DT وRF وXGBoost. تدريب V4 واختيار مرشحه تمّا ضمن workflow موثق؛ Group-aware validation يتعلق باختيار المرشح باستخدام تجميع قائم على five-tuple، وليس وحده إثبات أن الاختبار الخارجي group-disjoint أو أن النموذج يعمم على شبكة جديدة.
@@ -290,7 +291,68 @@ Class Imbalance يعني تفاوت عدد الأمثلة بين الفئات. B
 
 ---
 
-## ملخص الأرقام الثابتة في أول ست سلايدات
+## S07 — Dataset Overview
+
+### 1. الهدف وما يظهر في السلايد
+ينقلنا السلايد من System Architecture إلى الأساس الذي بُني عليه التعلم: **DATA FOUNDATION / Dataset Overview**. تظهر ثلاث بطاقات: TOTAL NETWORK FLOWS — **2,099,976**؛ TOTAL COLUMNS — **91**؛ DATASET FILES — **5**. ويعرض الرسم عدد التدفقات من Monday إلى Friday مع عد تصاعدي. كل الأرقام متطابقة مع المخرجات المحفوظة. النص الحالي “Traffic records from Enhanced CIC-IDS2017” يحتاج احترازًا: لم يثبت اسم نسخة Enhanced معينة في المصدر الحالي، كما سجلنا في S06. الصياغة المقترحة “Traffic records from the CIC-IDS2017 flow dataset”. لم نعدل العرض بالتوازي مع دمج Codex.
+
+### 2. ما هي Dataset ولماذا نحتاجها؟
+هي مجموعة أمثلة منظمة يستطيع نموذج Supervised Learning التعلم منها. كل صف عندنا يمثل **Network Flow Record**: ملخص قياسات تدفق شبكي، وليس packet واحدة أو جهازًا واحدًا أو هجومًا مؤكدًا. يمثل التدفق حركة اتصال بين طرفين، وتصفه معلومات مثل البروتوكول والـports، المدة، عدد الحزم في الاتجاهين وأحجامها والفترات الزمنية بينها. هذه القياسات توفر للنموذج مؤشرات عن نمط السلوك، أما Label فهو الفئة المسجلة التي يحاول النموذج تعلم توقعها. 2.1 مليون تدفق لا تعني 2.1 مليون هجوم.
+
+CIC-IDS2017 مجموعة بيانات مرجعية لدراسة أنظمة كشف التسلل. المستودع يوثق خمسة ملفات CSV في مجلد CIC-IDS2017. لا ندعي أننا جمعنا الحركة بأنفسنا، أو أنها تسجيل حديث لشبكة إنتاج، أو أن جميع نسخ CIC-IDS2017 لها هذه الأعداد بالضرورة.
+
+### 3. التحقق من الرسم والأعداد
+من المخرجات المحفوظة لـNotebook 02_Data_Cleaning (خلية الفهرس 10 للتنفيذ و12 للملخص، بدءًا من صفر):
+
+| اليوم | عدد التدفقات | النسبة من الإجمالي (محسوبة) |
+|---|---:|---:|
+| Monday | 371,624 | 17.70% |
+| Tuesday | 322,078 | 15.34% |
+| Wednesday | 496,641 | 23.65% |
+| Thursday | 362,076 | 17.24% |
+| Friday | 547,557 | 26.07% |
+| **Total** | **2,099,976** | **100%** |
+
+جمع الأعداد يعطي 2,099,976 بالضبط. الجمعة أكبر ملف والثلاثاء أصغر ملف. النسب تعبر عن حجم السجلات لكل يوم، لا نسبة الهجمات. ارتفاع الأعمدة في الكود يتناسب مع عدد السجلات نسبةً لأكبر ملف (547,557). العد التصاعدي مجرد أسلوب عرض للأرقام المحفوظة وليس جمعًا حيًا لحركة الشبكة. الحجم الكبير لا يثبت وحده جودة النموذج أو تمثيل كل الأنماط.
+
+### 4. الفرق بين 91 و88 و84
+Notebook 02 يؤكد وجود 91 عمودًا في كل ملف قبل وبعد التنظيف المسجل. فحص الأنواع في عينة Notebook 03 يظهر 86 عمودًا رقميًا و5 غير رقمية، ولكن ليست كلها features للنموذج.
+
+| العدد | المعنى |
+|---|---|
+| 91 | إجمالي أعمدة المصدر بما فيها القياسات والمعرّفات والـLabel وبيانات سياقية ومتعلقة بالتصنيف |
+| 88 | حقول الإدخال المحفوظة في schema بعد فصل Label واستبعاد id وAttempted Category (اسم المصدر Attempted Cat) |
+| 84 | المدخلات الرقمية المرتبة التي يستخدمها XGBoost V4 |
+| 4 | Flow ID، Src IP، Dst IP، Timestamp: حقول سياقية في الـAPI وليست مدخلات V4 |
+| 27 | عدد فئات Label، منها BENIGN و26 label مرتبطة بالهجمات والمحاولات |
+
+91 − 3 = 88؛ 88 − 4 = 84. إزالة المعرّفات والمعلومات المرتبطة بالتصنيف تساعد على تقليل خطر تسرب المعلومات، ولا تثبت القضاء على جميع أشكال leakage.
+
+### 5. مثال تعليمي
+تخيل صفًا فيه Protocol وFlow Duration وTotal Fwd Packet وTotal Bwd packets وFlow Bytes/s بالإضافة إلى Label. قد يحتوي مثال افتراضي على 30 حزمة في الاتجاه الأمامي و10 في العكسي ومدة ثانية واحدة. النموذج يتعلم العلاقة بين أنماط القياسات والفئات من أمثلة كثيرة، وليس من قاعدة أن كثرة الحزم وحدها تعني هجومًا. المثال ليس سجلًا حقيقيًا أو نتيجة تجربة. أثناء الاستخدام الفعلي لا نطلب Label لأننا نريد توقعه.
+
+### 6. العلاقة بالتدريب والتقييم
+Notebook 03 يحصي 1,582,566 BENIGN من إجمالي 2,099,976 (75.361147%) والباقي 517,410 ضمن 26 label مرتبطة بالهجمات. أصغر فئة في المخرجات فيها 5 سجلات فقط؛ وهذا يمهد لمشكلة Class Imbalance. نسبة S04 تخص مجموعة الاختبار تحديدًا (316,514 / 419,996)، وليست نفس المقام.
+
+Notebook 04 وfeature_metadata.json يوثقان stratified split بنسبة اختبار 20%: 1,679,980 سجلًا في قسم التدريب و419,996 في الاختبار. **قسم التدريب ليس عدد الصفوف التي دخلت fit النهائي بالضرورة.** training_metadata.json يسجل actual_training_rows = 500,000، وV4 config يسجل refit_training_rows = 500,000 وvalidation_fit_rows = 400,000 وvalidation_rows = 100,000. لذلك نقول إن قسم التدريب يحتوي نحو 1.68 مليون سجل، بينما إعادة تدريب V4 النهائية وفق الإعداد المحفوظ استخدمت 500 ألف صف، ولا نقول إنه تدرب على كامل البيانات.
+
+### 7. حدود التحقق
+تمت مطابقة جميع الأعداد المعروضة مع مخرجات notebooks والـmetadata وإعادة جمع الأعداد وحساب النسب. ملفات CSV الأصلية الكبيرة ليست موجودة في شجرة Git المقروءة؛ لم نعد تشغيل notebooks أو نعد حساب الصفوف من الملفات الخام أو ندرّب النموذج. لا اختبار جديد للتطبيق أو ادعاء أداء على شبكة حقيقية. لا حاجة لتغيير الأرقام؛ ملاحظة Enhanced اقتراح نصي غير مطبق حتى انتهاء مهمة Codex ومراجعة النسخة المدمجة.
+
+### 8. أسئلة الفهم
+- **What is the dataset size?** — 2,099,976 flow records across five CSV files.
+- **Are these individual packets or attacks?** — No; they are summarized flow records, including benign and attack-related labels.
+- **Which day has the most records?** — Friday, 547,557. That does not establish which day has most attacks.
+- **Why 91 columns but 84 model inputs?** — Raw columns include target and metadata; V4 uses 84 numeric inputs and the API schema contains 88 fields.
+- **Did you train on 2.1 million rows?** — No. That is the dataset total. The train partition has 1,679,980 rows; the saved V4 refit configuration reports 500,000 rows.
+- **Does a large dataset guarantee detection quality?** — No; class imbalance, leakage risk and differences in unseen traffic matter.
+- **What comes next?** — Data preprocessing, to prepare records for feature preparation and model evaluation.
+
+**المراجع:** [DatasetSlide.tsx](https://github.com/Ahmed77khaled/arena-2/blob/d0afa2810445f45cc42fe69fa5fb633cdfe89e33/src/slides/07-dataset/DatasetSlide.tsx)؛ [Notebook 01](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/01_Data_Inspection.ipynb)؛ [Notebook 02](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/02_Data_Cleaning.ipynb)؛ [Notebook 03](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/03_EDA.ipynb)؛ [Notebook 04](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/04_Feature_Engineering.ipynb)؛ [feature metadata](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/dataset/processed/feature_engineering/feature_metadata.json)؛ [training metadata](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/models/training_metadata.json)؛ [V4 config](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/models/xgboost/xgboost_v4_group_aware_config.json)؛ [S07 audit](S07_DATASET_AUDIT.md).
+
+---
+
+## ملخص الأرقام الثابتة في أول سبع سلايدات
 
 | الرقم | التفسير الصحيح |
 |---|---|
@@ -298,7 +360,11 @@ Class Imbalance يعني تفاوت عدد الأمثلة بين الفئات. B
 | 26 | labels مرتبطة بالهجمات، منها محاولات |
 | 84 | عدد المدخلات الرقمية المرتبة لـXGBoost V4 |
 | 88 | حقول upload/API schema، تشمل 4 context fields |
-| 1,679,980 | سجلات التدريب في metadata المحفوظة |
+| 2,099,976 | إجمالي التدفقات في ملفات المصدر الخمسة |
+| 91 | عدد أعمدة المصدر |
+| 5 | عدد ملفات الأيام |
+| 1,679,980 | حجم قسم التدريب، لا عدد صفوف fit النهائي |
+| 500,000 | عدد صفوف V4 refit وفق الإعداد المحفوظ |
 | 419,996 | سجلات الاختبار |
 | 316,514 | actual BENIGN في مصفوفة V4 المحفوظة |
 | 75.4% | نسبة BENIGN من الاختبار، لا accuracy |
@@ -311,4 +377,5 @@ Class Imbalance يعني تفاوت عدد الأمثلة بين الفئات. B
 - 2026-12-11 — S04: تحقق حسابي من مصفوفة V4؛ شرح النسبة والتفاوت والأخطاء.
 - 2026-12-11 — S05: ربط الأهداف الخمسة بالـmetadata والكود.
 - 2026-12-11 — S06: شرح العقد التسع والفرق بين lifecycle ومسار inference الحقيقي.
-- **الخطوة التالية:** بعد مراجعة هذا الجزء، إضافة S07 وما بعده إلى نفس الملف؛ كل سلايد تُراجع على مصدرها قبل شرحها. لا تقسيم نهائي للمتحدثين أو سكريبت جديد هنا.
+- 2026-12-11 — S07: مطابقة الأعداد وتوضيح الفرق بين train partition وV4 refit، وتسجيل ملاحظة Enhanced دون تغيير العرض.
+- **الخطوة التالية:** مراجعة S07 ثم S08 بعد توجيه المستخدم، ومراجعة نتيجة Codex بشكل مستقل.
