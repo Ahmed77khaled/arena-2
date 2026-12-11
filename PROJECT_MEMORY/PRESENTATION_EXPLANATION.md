@@ -569,7 +569,7 @@ Macro Precision/Recall/F1 = المتوسط الحسابي لمقياس كل فئ
 
 ## S11 — Machine Learning Approach
 
-**الحالة:** الشرح العلمي مدقق؛ السلايد الحالي يمثل مسار التدريب الأصلي الموافق لـS08. توجد فروق مؤثرة مع SentinalAI/V4، ولا نغير العرض قبل اعتماد التصحيح. المستخدم وافق على توحيد S10 مع اختبار V4، وليس على تغيير S08.
+**الحالة:** الشرح العلمي مدقق؛ المستخدم اعتمد D-62 مسار SentinalAI، والمرشح المعزول c1f6a1e9 يتضمن التصحيح. النسخة المنشورة لا تزال تعرض المسار الأصلي الموافق لـS08 حتى دمج واختبار المرشح؛ S08 محفوظ كما هو.
 
 ### 1. الهدف وما يظهر في السلايد
 بعد تحديد الـfeatures وفهم عدم توازن الفئات، يوضح السلايد Supervised Learning Pipeline: إعداد البيانات، تقسيم train/test، تدريب Decision Tree وRandom Forest وXGBoost، ثم مقارنة توقعاتها بالتصنيفات الحقيقية في test. الأسهم تمثل مسارًا توضيحيًا، وليست تشغيلًا حيًا. مسار test يتجه إلى Evaluation ولا يدخل في fit. التدريب يستعمل X وy، وعند predict نعطي X ثم نقارن التوقعات بـy الحقيقي.
@@ -609,7 +609,7 @@ Notebook 05 cell 27 يعيد بناء sample طبقي ثابت 500,000 من oute
 ### 7. المقارنة الصحيحة
 المقارنة الأصلية استخدمت نفس test 416,945 للنماذج الثلاثة. المقارنة الحالية model_comparison.csv تسجل DT/RF/Original XGB على test 419,996، أما جدول V4 النهائي فيضم RF وOriginal XGB وV2 وV3 وV4 على نفس test، وليس DT ضمن جدول الخمسة. لا نخلط accuracy من الجدول القديم وmacro F1 من الجدول الجديد. الاشتراك في held-out test يساعد على المقارنة، لكنه لا يثبت أن جميع الخوارزميات نالت نفس ميزانية tuning أو أن النتائج تعمم على شبكة مستقلة.
 
-### 8. توصية تعديل S11 (غير مطبقة)
+### 8. تصحيح S11 المعتمد (مرشح مستقل؛ غير منشور)
 مع إبقاء S08 كما وافق المستخدم، الأفضل إذا كان S11 يمهد لنتائج V4 أن يوضح أن التقسيم التالي يخص **SentinalAI evaluation dataset**: 2,099,976 flows؛ 1,679,980 train partition؛ 419,996 test؛ 500,000 training sample من train؛ 27 classes؛ 88 prepared fields / 84 V4 inputs. تبقى خريطة النماذج ومسار الاختبار والتصميم؛ اختصار sublabels إلى أوصاف لا توهم أن scaling/weights القديمة تخص النماذج الأحدث: "Single tree baseline"، "Ensemble baseline"، "Boosted trees · V4: 84 inputs". يمكن استخدام نص قصير داخل train panel لتوضيح sample، مع مراجعة المساحة. alternative: الإبقاء على S11 الأصلي وتسميته صراحة "Original training experiment" وإضافة انتقال يوضح أن V4 استخدم split مختلفًا. لا نحول S08 إلى 2,099,976 cleaned rows ولا نعدّل بيانات المشروع.
 
 ### 9. أسئلة محتملة
@@ -622,7 +622,7 @@ Notebook 05 cell 27 يعيد بناء sample طبقي ثابت 500,000 من oute
 - **What did you do about rare classes?** — Stratification, weighting and macro/per-class evaluation; rare-class support remains limited.
 - **What is the difference between test and validation?** — Validation selects settings from training data; held-out test evaluates after selection.
 
-**حدود التحقق:** قراءة الكود ومخرجات notebooks وmetadata، لا إعادة تدريب أو فك joblib أو إعادة حساب overlap من ملفات خام، ولا اختبار بصري جديد. التعديل المقترح ينتظر اعتماد المستخدم.
+**حدود التحقق:** قراءة الكود ومخرجات notebooks وmetadata، لا إعادة تدريب أو فك joblib أو إعادة حساب overlap من ملفات خام، ولا اختبار بصري جديد. التعديل معتمد وموجود في المرشح المعزول؛ اختبار البناء والمتصفح والنشر لم يتم التحقق منه.
 **المراجع:** [S11 source](https://github.com/Ahmed77khaled/arena-2/blob/f1990ae7d0e12f7fa405bc08b351804235122a6d/src/slides/11-ml-approach/MLApproachSlide.tsx)؛ [original notebook](https://github.com/amrelref3iy/Network-Intrusion-Detection/blob/b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2/notebooks/notebooks/01_data_preprocessing.ipynb)؛ [Notebook 04](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/04_Feature_Engineering.ipynb)؛ [Notebook 05](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/05_Model_Training.ipynb)؛ [Notebook 06](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/06_Model_Evaluation.ipynb)؛ [training metadata](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/models/training_metadata.json)؛ [V4 config](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/models/xgboost/xgboost_v4_group_aware_config.json)؛ [S11 audit](S11_ML_APPROACH_AUDIT.md).
 
 ---
@@ -669,4 +669,5 @@ Notebook 05 cell 27 يعيد بناء sample طبقي ثابت 500,000 من oute
 - 2026-12-11 — S10: مطابقة كل الأعداد المعروضة مع الاختبار الأصلي، وإعادة جمع مصفوفة V4 ومطابقتها مع توزيع Notebook 04؛ توثيق الفرق واقتراح توحيد النسخة.
 - 2026-12-11 — اعتماد توحيد S10 مع V4؛ تسليم نطاق التنفيذ لـCodex، لا نشر مؤكد.
 - 2026-12-11 — S11: مراجعة المسارين، توضيح 500k fit و88/84 inputs، اقتراح تعديل مستقل دون تغيير العرض.
-- **الخطوة التالية:** اعتماد S11، ومراجعة تسليم Codex لـS10، ثم S12 بعد التوجيه.
+- 2026-12-11 — D-62: اعتماد S11 وتعديل TSX على فرع مستقل c1f6a1e9؛ لا نشر أو QA كامل بعد.
+- **الخطوة التالية:** مراجعة S12 علميًا، والتحقق من تسليم S10 واختبار مرشح S11 قبل التكامل.

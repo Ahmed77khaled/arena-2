@@ -3609,10 +3609,19 @@
   },
   "s11_approved_correction": {
     "decision": "D-62",
-    "status": "approved_isolated_candidate_pending",
+    "status": "source_candidate_committed_qa_pending",
     "base": "f1990ae7d0e12f7fa405bc08b351804235122a6d",
     "s10": "separate Codex pending verification",
     "scientific_ref": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
-    "next": "isolated S11 correction, then S12 read-only audit"
+    "next": "read-only S12 audit after sync; reconcile S10 then candidate QA/integration",
+    "branch": "chatgpt/s11-sentinalai-training-path",
+    "sha": "c1f6a1e972123b43e44c8fe5913007692f0bc3c5",
+    "source_readback": true,
+    "changed_files": 1,
+    "push_workflow_runs": 0,
+    "build": "not_run",
+    "browser": "not_run",
+    "published": false,
+    "notion_scope_synced": true
   }
 }
