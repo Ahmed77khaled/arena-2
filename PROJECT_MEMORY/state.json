@@ -3665,12 +3665,38 @@
     "next": "S15 on direction; reconcile S10/S11 QA"
   },
   "s15_scientific_audit": {
-    "status": "authorized_read_only",
+    "status": "completed_read_only_pending_rebuild_and_design_approval",
     "source": "f1990ae7d0e12f7fa405bc08b351804235122a6d",
     "main": "e3efc1913f73d83e19ec174ec329634b2df2e7b9",
     "scientific_ref": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "results_manifest": "pending",
-    "design_approval": false,
-    "source_edits": false
+    "design_approval": "pending",
+    "source_edits": false,
+    "draft_branch": "8ef04e25db2bcb80b6ba2660657e87e7d8310276",
+    "qa_branch": "22d877cf86e5faa88418c7182800038ed14a7dd9",
+    "build_run": 48580483003,
+    "build_required": "88/88",
+    "build_expanded": "97/97",
+    "browser_run": 48580813588,
+    "browser_profiles": "4/4 desktop normal/reduced",
+    "mobile_qa": false,
+    "min_footer_clearance_css_px": 89.39453125,
+    "overflow": 0,
+    "browser_errors": 0,
+    "artifact_id": 16422386994,
+    "artifact_sha256": "c6536cd451a5caaf413f22641a04a70281d242b20407ad6429e51e0a0658ccd6",
+    "visual_reviewed": true,
+    "component_css_same_as_qa": true,
+    "shared_manifest_changed_after_qa": true,
+    "exact_current_source_qa": false,
+    "manifest_pending": true,
+    "historical_metrics_used": false,
+    "open_issue": "integratedModel badge bypasses verifiedIntegration gate",
+    "design_scenarios": [
+      "A progressive table",
+      "B 3x4 heatmap",
+      "C Macro F1 hero"
+    ],
+    "recommended": "A with Macro F1 emphasis"
   }
 }
