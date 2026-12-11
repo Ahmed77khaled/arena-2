@@ -37,15 +37,32 @@ async function runProfile(browser, profile) {
   });
 
   await page.goto(baseURL, { waitUntil: "networkidle" });
+  await page.waitForSelector('.frame[data-slide="opening"]', { timeout: 10000 });
+  await page.waitForTimeout(250);
   await page.keyboard.press("ArrowRight");
   await page.waitForFunction(
+    () => {
+      const frame = document.querySelector(".frame");
+      return frame && frame.dataset.openingState !== "waiting";
+    },
+    null,
+    { timeout: 5000 },
+  ).catch(async error => {
+    const state = await page.locator(".frame").getAttribute("data-opening-state");
+    throw new Error(`Opening sequence did not start (state=${state}): ${error.message}`);
+  });
+  await page.waitForFunction(
     () => document.querySelector(".frame")?.dataset.openingState === "complete",
-    undefined,\n    { timeout: 15000 },
-  );
+    null,
+    { timeout: 15000 },
+  ).catch(async error => {
+    const state = await page.locator(".frame").getAttribute("data-opening-state");
+    throw new Error(`Opening sequence did not complete (state=${state}): ${error.message}`);
+  });
   await page.keyboard.press("End");
   await page.waitForFunction(
     () => document.querySelector(".frame")?.dataset.slide === "future-work",
-    { timeout: 10000 },
+    null,\n    { timeout: 10000 },
   );
   await page.waitForFunction(
     () => {
