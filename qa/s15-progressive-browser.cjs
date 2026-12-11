@@ -69,8 +69,8 @@ async function runProfile(browser,profile){
       assert.ok(modelFirst.f1.every(v=>v<.05),"Macro F1 must remain staged until its turn");
       await page.waitForTimeout(1400);
       const metricsMiddle=await readStages(page);
-      assert.ok(metricsMiddle.accuracy.every(v>.98),"Accuracy column must appear first");
-      assert.ok(metricsMiddle.precision.every(v>.98),"Macro Precision must follow Accuracy");
+      assert.ok(metricsMiddle.accuracy.every(v=>v>.98),"Accuracy column must appear first");
+      assert.ok(metricsMiddle.precision.every(v=>v>.98),"Macro Precision must follow Accuracy");
       assert.ok(metricsMiddle.recall.every(v=>v<.05),"Macro Recall must wait for its turn");
       assert.ok(metricsMiddle.f1.every(v=>v<.05),"Macro F1 must remain the final metric column");
       progression={modelFirst,metricsMiddle};
