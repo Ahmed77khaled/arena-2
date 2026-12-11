@@ -3650,8 +3650,18 @@
     "notion_synced": true
   },
   "s14_scientific_audit": {
-    "status": "authorized_read_only",
+    "status": "completed_read_only_recommend_retain",
     "source": "f1990ae7d0e12f7fa405bc08b351804235122a6d",
-    "scientific_ref": "9d825580ac4653cfb84d9c61ed8dffd2db54b848"
+    "scientific_ref": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+    "master_version": "1.0",
+    "scope_notion_synced": true,
+    "source_edits": false,
+    "boosting_rounds": 400,
+    "model_features": 84,
+    "accuracy": 0.9991261821541157,
+    "macro_f1": 0.8869046615127296,
+    "macro_recall": 0.8767658221777986,
+    "zero_recall_supported_classes": 2,
+    "next": "S15 on direction; reconcile S10/S11 QA"
   }
 }
