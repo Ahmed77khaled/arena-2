@@ -40,9 +40,14 @@
   "last_task": "S24 original shield candidate committed; S01 scientific review complete, academic credits pending",
   "next_candidate": {
     "id": "combined_original_shield_review",
-    "status": "user_authorized_preview_only",
+    "status": "source_combined_publication_tool_blocked",
+    "source_sha": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
+    "branch": "chatgpt/combined-original-shield-review",
     "source_shield": "cec9c9d9340d5d5f89e46025e7e82b1d53974899",
-    "source_presenter": "97707d187c2f96f278db383108eb5233e855c422"
+    "source_presenter": "97707d187c2f96f278db383108eb5233e855c422",
+    "published": false,
+    "combined_qa": "not_run",
+    "host_sha": "19b159a71338da6daa12025820f25794abe2f3a4"
   },
   "open_browser_qa": [
     {
