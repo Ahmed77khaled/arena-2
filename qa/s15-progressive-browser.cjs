@@ -83,6 +83,10 @@ async function runProfile(browser,profile){
         documentOverflow:[document.documentElement.scrollWidth-innerWidth,document.documentElement.scrollHeight-innerHeight],
       };
     });
+    const filename="s15-"+profile.name+".png";
+    await page.screenshot({path:path.join(output,filename),fullPage:false,animations:"allow"});
+    await fs.promises.writeFile(path.join(output,"s15-"+profile.name+".json"),JSON.stringify({profile,metrics,timing,errors},null,2));
+    process.stdout.write("S15 METRICS "+profile.name+" "+JSON.stringify({frameOverflow:metrics.frameOverflow,documentOverflow:metrics.documentOverflow,frame:metrics.frame,content:metrics.content,table:metrics.table,insight:metrics.insight,footer:metrics.footer,timing})+"\\n");
     const inside=(a,b,t=1)=>a.left>=b.left-t&&a.top>=b.top-t&&a.right<=b.right+t&&a.bottom<=b.bottom+t;
     assert.equal(metrics.slide,"comparison");
     assert.equal(metrics.number,"15");
@@ -105,9 +109,6 @@ async function runProfile(browser,profile){
     assert.deepEqual(metrics.documentOverflow,[0,0],"document must not overflow");
     assert.deepEqual(metrics.frameOverflow,[0,0],"slide frame must not scroll");
     assert.deepEqual(errors,[],"no console or page errors");
-    const filename="s15-"+profile.name+".png";
-    await page.screenshot({path:path.join(output,filename),fullPage:false,animations:"allow"});
-    await fs.promises.writeFile(path.join(output,"s15-"+profile.name+".json"),JSON.stringify({profile,metrics,timing,errors},null,2));
     return {profile:profile.name,slide:metrics.slide,number:metrics.number,pending:metrics.pendingCount,footerClearance:Math.round((metrics.footer.top-metrics.insight.bottom)*100)/100,reducedMotion:timing.reducedMotion,noOverflow:true,errors:errors.length};
   }finally{await context.close()}
 }
