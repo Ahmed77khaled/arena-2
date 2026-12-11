@@ -1208,6 +1208,21 @@
       "notion_scope_verified": true,
       "notion_final_sync": "verified_readback",
       "memory_commit": "1bf61386f9687085159026e028f3afd7c1ef0d52"
+    },
+    "ai_coach": {
+      "status": "approved_nasr_pack_pending",
+      "decision": "D-57",
+      "prompt": "PROJECT_MEMORY/AI_PRESENTATION_COACH_PROMPT.md",
+      "stages": [
+        "Understanding",
+        "Knowledge Check",
+        "Presentation Script",
+        "Academic Defense",
+        "Rehearsal"
+      ],
+      "nasr_scope": "S01–S06",
+      "visual_cues": "add to master after scientific coverage; use verified sequence/timing only",
+      "other_packs": "pending confirmed scope and scientific content"
     }
   },
   "system_design_review": {
