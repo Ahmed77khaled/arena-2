@@ -1,0 +1,60 @@
+/* S24 — The Final Signal. Local selectors only; the shared network is retained. */
+.fs-slide{position:absolute;inset:0;color:#edf8ff;font-family:Arial,sans-serif}
+.frame[data-slide="conclusion"][data-display-mode="cinematic"] .network-mesh{opacity:.24}
+.frame[data-slide="conclusion"][data-display-mode="projector"] .network-mesh{opacity:.10}
+.fs-heading{position:absolute;left:5.7%;top:10.5%}
+.fs-heading>span,.fs-meta{font:700 max(8px,1.02cqw)/1.2 "Courier New",monospace;letter-spacing:.12em;color:#a1efff}
+.fs-heading h2{margin:.35cqw 0 0;font:700 4.5cqw/1 Arial,sans-serif;letter-spacing:-.055em;color:#edf8ff}
+.fs-meta{position:absolute;top:11%;right:5.7%;color:#c9dfec}
+.fs-story{position:absolute;inset:26% 8% 43%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;text-align:center}
+.fs-routes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.fs-route,.fs-arrow{fill:none;stroke:#78ddec;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fs-route{stroke-dasharray:1;stroke-dashoffset:1}
+.fs-node{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+.fs-node svg,.fs-label-visual{display:block;width:15cqw;height:9.6cqw;max-height:17vh}
+.fs-node h3{margin:.65cqw 0 0;color:#edf8ff;font:700 max(12px,1.85cqw)/1.13 Arial,sans-serif;letter-spacing:-.025em}
+.fs-node p{border:0;padding:0;margin:.35cqw 0 0;color:#c9dfec;font:500 max(9px,1.12cqw)/1.2 Arial,sans-serif}
+.fs-orbit{fill:#0a1e2e;stroke:#568a9e;stroke-width:1.2;stroke-dasharray:3 4}
+.fs-shield{fill:#123449;stroke:#a1efff;stroke-width:2}
+.fs-graph{fill:none;stroke:#78ddec;stroke-width:2}
+.fs-label-visual{display:grid;align-content:center;gap:.55cqw}
+.fs-label-visual span{display:flex;align-items:center;justify-content:center;gap:.5cqw;border:1px solid #5d9f9b;background:#10313a;color:#a0ffe5;font:700 max(10px,1.25cqw)/1.2 Arial,sans-serif;padding:.48cqw;border-radius:.35cqw}
+.fs-label-visual span+span{border-color:#b78979;background:#34262c;color:#ffc5b9}
+.fs-label-visual i{width:.55cqw;height:.55cqw;min-width:5px;min-height:5px;background:currentColor;border-radius:50%}
+.fs-signal{fill:#bdf9ff;opacity:0}
+.fs-final{position:absolute;inset:59% 5% auto;text-align:center;display:grid;justify-items:center;gap:.45cqw}
+.fs-brand{display:flex;align-items:center;justify-content:center;gap:.75cqw;font:800 5.1cqw/.95 Arial,sans-serif;letter-spacing:-.07em}
+.fs-brand svg{width:4.1cqw;height:auto}
+.fs-brand b{color:#78ddec}
+.fs-final h3{margin:.4cqw 0 0;font:700 max(16px,2.5cqw)/1.12 Arial,sans-serif;letter-spacing:-.035em;color:#edf8ff}
+.fs-final p{margin:0;padding:0;border:0;color:#ffe0a5;font:500 max(10px,1.3cqw)/1.2 Arial,sans-serif}
+.fs-discussion{position:absolute;bottom:13%;left:0;right:0;text-align:center;font:600 max(11px,1.45cqw)/1.1 Arial,sans-serif;color:#c9dfec;letter-spacing:.02em}
+.fs-stage{opacity:0}
+.fs-slide[data-playing="true"] .fs-stage{animation:fs-reveal .65s cubic-bezier(.2,.7,.3,1) var(--fs-at,0s) both}
+.fs-slide[data-playing="true"] .fs-route{animation:fs-draw 1.15s ease-out var(--fs-at,0s) both}
+.fs-slide[data-playing="true"] .fs-in{animation:fs-forward 1.15s ease-in-out 2.25s both}
+.fs-slide[data-playing="true"] .fs-return{animation:fs-return 1.15s ease-in-out 5.25s both}
+@keyframes fs-reveal{from{opacity:0;transform:translateY(.55cqw)}to{opacity:1;transform:translateY(0)}}
+@keyframes fs-draw{to{stroke-dashoffset:0}}
+@keyframes fs-forward{0%{opacity:0;transform:translateX(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(234px)}}
+@keyframes fs-return{0%{opacity:0;transform:translateX(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(215px)}}
+@media(prefers-reduced-motion:reduce){
+ .slide.conclusion-canvas{transition:none!important;transform:none!important}
+ .fs-slide[data-playing="true"] .fs-stage{animation:none!important;opacity:1!important;transform:none!important}
+ .fs-slide[data-playing="true"] .fs-route{animation:none!important;stroke-dashoffset:0!important}
+ .fs-slide[data-playing="true"] .fs-signal{animation:none!important;opacity:0!important}
+}
+@media(max-width:950px) and (orientation:landscape){
+ .fs-heading{top:8.5%}
+ .fs-heading h2{font-size:max(25px,4.1cqw)}
+ .fs-meta{top:9%;font-size:max(7px,.9cqw)}
+ .fs-story{inset:24% 7% 46%}
+ .fs-node svg,.fs-label-visual{height:8.4cqw;max-height:16vh}
+ .fs-node h3{font-size:max(12px,1.75cqw)}
+ .fs-node p{font-size:max(9px,1.1cqw)}
+ .fs-final{top:56%;gap:.32cqw}
+ .fs-brand{font-size:4.8cqw}
+ .fs-final h3{font-size:max(16px,2.4cqw)}
+ .fs-discussion{bottom:16%;font-size:max(10px,1.35cqw)}
+}
+@media(orientation:landscape){.screen > .frame[data-slide="conclusion"] ~ .portrait{display:none!important}}
