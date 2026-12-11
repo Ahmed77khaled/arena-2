@@ -1,0 +1,21 @@
+# X-IDS — portable creative direction prompt (S24 conclusion)
+2026-12-11. User requests a reusable, self-contained prompt for arbitrary creative AI/video tools while preserving the full presentation's story. This is a concept exploration prompt, not authorization to publish generated video or replace the editable web slide. No external generator called or project data transmitted to it.
+
+## Copy-ready prompt
+Act as a senior motion designer and scientific presentation storyteller. Design the final scene (slide 24 of 24) of X-IDS, an academic Network Intrusion Detection System using machine learning. This is an engineering graduation project presentation, not an advertisement or a new standalone video.
+
+Story so far: opening network nodes and data connections converge into the X-IDS shield/identity. The presentation establishes the network intrusion classification problem, dataset, preprocessing, features and imbalance, model selection, evaluation, saved model integration, API, dashboard and demonstration. Slide 22 establishes the limits of the evidence: a prediction is not a guarantee. Slide 23 extends the story to unseen networks, rare attacks and future real-time monitoring; these are proposed directions, not operational capabilities. Slide 24 must resolve this story, not repeat the architecture.
+
+Project facts: CSV-based network-flow classification prototype, XGBoost V4 Group-Aware, 84 numeric model features, 27 classes including BENIGN. The saved held-out benchmark is internal to CIC-IDS2017, not external validation. Rare attacks remain challenging. Do not imply packet capture, attack prevention or guaranteed security. Do not invent results, statistics or extra features.
+
+Art direction: 16:9, deep navy #08111F, restrained electric cyan and cool white, muted amber only for caution. Use the same abstract network of fine lines, luminous nodes and clean geometric paths as the opening. Cinematic academic, sophisticated, minimal, precise, readable on a projector. Locked camera, no stock footage, photorealistic hackers, excessive glitch, neon clutter or flashy transitions. Everything should be achievable using SVG/CSS/GSAP in a React web presentation. Preserve identity and visual language from attached S01, S22 and S23 references if supplied; use references as continuity, not templates to copy. Do not redesign the logo or introduce a different world.
+
+Design an original sequence inspired by The Final Verdict: 
+0–1s: inherit the previous slide's network field, subtly calm it.
+1–4s: reveal three concise chapters in order: What did we build? — An IDS prototype. What did we achieve? — 27-class classification with XGBoost V4 Group-Aware. What comes next? — Real-world validation.
+4–6s: transform the network composition so lines converge toward a large central X-IDS identity, while the three chapters settle into a quiet lower strip; don't erase their meaning.
+6–8s: resolve to a clean, readable final still: X-IDS / From research to an IDS prototype. / Benchmark results do not establish real-world reliability. / Questions & Discussion. Hold the last frame without looping or automatic advance.
+Timing is illustrative; optimize readability and narrative rather than forcing the timings. You may improve the metaphor or spatial choreography while retaining the same facts and continuity. No metric countups, irrelevant spectacle or fabricated UI. If generating video, make a silent 8-second visual concept preview with a static ending; if precise typography is unreliable, leave intentional clean text areas for overlay and do not render gibberish. If generating text/storyboard, return the key concept, shot-by-shot timeline, visual composition, exact English copy, final frame and how to implement it with SVG/CSS/GSAP including reduced-motion static fallback. Explain what makes the result an ending to the existing story. 
+
+## Use and constraints
+Attach opening and S23 screenshots or short recordings, optionally S22 and current A/B/C. Video tools that do not understand links need actual uploaded visual references. A generated clip is only an inspiration/reference, not the final implementation; accurate text remains HTML/SVG. Text-only AI can return a storyboard from the self-contained brief. No guarantee that every model can generate exact words or reproduce the shared identity. 
