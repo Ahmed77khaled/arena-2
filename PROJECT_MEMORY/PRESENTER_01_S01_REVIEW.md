@@ -1,0 +1,12 @@
+# Presenter 01 — S01 focused content review
+2026-12-11; source 8da7684eec96d821be4b29be6087ca67b237ff4a, SentinalAI 9d825580ac4653cfb84d9c61ed8dffd2db54b848. User requests S01–06 step-by-step; S01 first. Reviewed OpeningSlide.tsx, SupervisionBridge.tsx, openingPhase.ts and usePlayback.ts, and pinned ML README (prior read in this session and main SHA rechecked).
+| Claim | Verdict | Action |
+|---|---|---|
+| X-IDS / Network Intrusion Detection System Using Machine Learning | Source-supported academic prototype | retain |
+| Intelligent Network Traffic Classification and Cyber Attack Detection | Supported as supervised flow classification; predicted labels, not verified incidents | retain; explain scope in narration |
+| Initializing network / Classifying traffic / Securing network / System online | Conceptual animated illustration driven by logical SVG clock, not live capture, real detection, health check or IPS | retain visual; do not narrate as actual processing |
+| Opening supervisor Dr. Lamiaa Elmenshawy versus bridge Dr. Lamiaa Menshawy | inconsistent spelling | team confirmation, no guess |
+| Higher Institute for Engineering and Technology at Manzala; Academic Year 2025–2026; Eng. Aml Yasser Teaching Assistant | administrative claims not established by ML repository | retain until team confirms |
+Scientific boundary: CSV upload containing network-flow measurements → classification by saved model; not real-time monitoring, confirmed incident detection or blocking. Final XGBoost V4 Group-Aware. S01 no metric claims. Keep opening title/design, do not change playback. Proposed optional future visual qualifier for System online only if user requests; no edit now.
+Animation: opening clock 0–10 logical seconds, title reveal from logical 8.15 with stagger .25; final state remains. Actual elapsed time depends on playback rate and reduced-motion; exact speech cue after title fully revealed, not guessed wall-clock duration. Supervision bridge separately controlled. No final script until content gate; no training or runtime validation.
+S01 status: scientific scope reviewed, official credits pending; no content code change. Continue to S02 after S01 disposition, and preserve source evidence in per-slide record.

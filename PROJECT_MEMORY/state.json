@@ -39,9 +39,10 @@
   "current_phase": "E",
   "last_task": "Full Circle review live verified; Presenter 01 priority, source recheck and correction proposal recorded",
   "next_candidate": {
-    "id": "Presenter_01_S01_S06",
-    "status": "correction_proposals_awaiting_specific_approval",
-    "note": "No source changes or final script before approved corrections and rendered QA; S20 runtime deferred for this focus"
+    "id": "S24_original_shield_continuity",
+    "status": "authorized_scoped_implementation_no_publication",
+    "base": "8da7684eec96d821be4b29be6087ca67b237ff4a",
+    "parallel_presenter": "S01 scientific review complete; credits pending"
   },
   "open_browser_qa": [
     {
@@ -954,7 +955,12 @@
       "S04 75.4% and terminology",
       "S05 84 V4 vs 88 API",
       "S06 lifecycle versus runtime and saved artifacts"
-    ]
+    ],
+    "s01": {
+      "status": "scientific_review_complete_academic_credits_pending",
+      "document": "PROJECT_MEMORY/PRESENTER_01_S01_REVIEW.md",
+      "source_sha": "8da7684eec96d821be4b29be6087ca67b237ff4a"
+    }
   },
   "system_design_review": {
     "status": "documentation_complete_external_implementation_pending",
