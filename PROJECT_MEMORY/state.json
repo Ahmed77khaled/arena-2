@@ -1017,7 +1017,7 @@
     "continuation": {
       "branch": "chatgpt/presenter01-s04-s05",
       "base": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
-      "status": "browser_navigation_timeout_diagnosis_required",
+      "status": "authorized_test_only_diagnosis",
       "head": "a79ef5185598a2edb270b7733ee80c666d9cf6af",
       "run": 48842117574,
       "previous_run": 48840649661,
@@ -1025,7 +1025,8 @@
       "build": "passed",
       "regressions": "129/129",
       "browser": "failed_timeout",
-      "next": "diagnose and complete rendered QA before content lock"
+      "next": "instrument and stabilize opening handoff, retain strict QA and verify six profiles",
+      "parallel_with_codex": true
     }
   },
   "system_design_review": {
