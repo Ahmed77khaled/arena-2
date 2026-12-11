@@ -3663,5 +3663,14 @@
     "macro_recall": 0.8767658221777986,
     "zero_recall_supported_classes": 2,
     "next": "S15 on direction; reconcile S10/S11 QA"
+  },
+  "s15_scientific_audit": {
+    "status": "authorized_read_only",
+    "source": "f1990ae7d0e12f7fa405bc08b351804235122a6d",
+    "main": "e3efc1913f73d83e19ec174ec329634b2df2e7b9",
+    "scientific_ref": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+    "results_manifest": "pending",
+    "design_approval": false,
+    "source_edits": false
   }
 }
