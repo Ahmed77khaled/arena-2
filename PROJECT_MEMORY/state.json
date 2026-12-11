@@ -916,7 +916,7 @@
   },
   "presenter_preparation": {
     "decision": "D-43",
-    "status": "master_s01_s09_explanation_complete",
+    "status": "master_s01_s10_explanation_complete_s10_test_version_decision_pending",
     "parallel": true,
     "phase1": "Audit each existing slide against the exact reviewed presentation source and pinned scientific/application repository; reconcile unpublished copy changes before explaining.",
     "phase2": "Create one detailed explanation per slide in a single persistent file per presenter. Defer spoken scripts until final allocation is fixed and the user requests a segment-specific script.",
@@ -934,7 +934,7 @@
       "retrained": false,
       "raw_dataset_available": false
     },
-    "scope": "S01–S09; S08 retained; S09 scientific content verified.",
+    "scope": "S01–S10; S09 accepted; S10 test-version decision pending.",
     "source_repo": "amrelref3iy/SentinalAI",
     "source_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "presentation_sha": "8da7684eec96d821be4b29be6087ca67b237ff4a",
@@ -1171,7 +1171,7 @@
     },
     "master_explanation": {
       "path": "PROJECT_MEMORY/PRESENTATION_EXPLANATION.md",
-      "version": "0.5",
+      "version": "0.6",
       "completed_slides": [
         1,
         2,
@@ -1181,10 +1181,11 @@
         6,
         7,
         8,
-        9
+        9,
+        10
       ],
-      "next": "S10 audit upon direction; check clean stage CI status.",
-      "master_commit": "f44f1f2af4fd31303b37047ad9726e66c39236ef",
+      "next": "Confirm S10 test distribution version; then S11 upon direction.",
+      "master_commit": "0894806f6b76d8cb7e3d03a356bac7137e448bf6",
       "s08_visual_match": true
     },
     "s07": {
@@ -1294,6 +1295,24 @@
       "api_fields": 88,
       "source_modified": false,
       "notion_outcome_sync": "verified_readback"
+    },
+    "s10": {
+      "status": "both_test_distributions_verified_user_decision_pending",
+      "document": "PROJECT_MEMORY/S10_CLASS_IMBALANCE_AUDIT.md",
+      "source_sha": "f1990ae7d0e12f7fa405bc08b351804235122a6d",
+      "scientific_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+      "legacy_test": 416945,
+      "v4_test": 419996,
+      "legacy_benign": 314095,
+      "v4_benign": 316514,
+      "legacy_benign_pct": 75.33247790475961,
+      "v4_benign_pct": 75.36119391613254,
+      "rare_classes_both": 10,
+      "class_count": 27,
+      "all_matrix_rows_match_notebook": true,
+      "changed_counts_proposed": 4,
+      "source_modified": false,
+      "notion_outcome_sync": "pending_after_commit"
     }
   },
   "system_design_review": {
@@ -3530,8 +3549,8 @@
       "host": "ba1b8f8998eaa6a74a0dec37b71b58656adffafc",
       "parent": "15b907677223103eb70212c17c9902e13beef4ca",
       "run": 48866275483,
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "expected_changed_file": "final-shield-review/index.html",
       "preserve_provenance": true,
       "app_source_unchanged": true,
@@ -3548,11 +3567,14 @@
         },
         {
           "name": "verify",
-          "status": "in_progress",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
         }
       ],
-      "notion_sync": "verified_readback"
-    }
+      "notion_sync": "verified_readback",
+      "verified_live_clean_stage": true
+    },
+    "current_host": "ba1b8f8998eaa6a74a0dec37b71b58656adffafc",
+    "current_hosting_run": 48866275483
   }
 }
