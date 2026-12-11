@@ -40,7 +40,7 @@ async function runProfile(browser, profile) {
   await page.keyboard.press("ArrowRight");
   await page.waitForFunction(
     () => document.querySelector(".frame")?.dataset.openingState === "complete",
-    { timeout: 15000 },
+    undefined,\n    { timeout: 15000 },
   );
   await page.keyboard.press("End");
   await page.waitForFunction(
@@ -52,7 +52,7 @@ async function runProfile(browser, profile) {
       const takeaway = document.querySelector(".fw-takeaway");
       return takeaway && Number.parseFloat(getComputedStyle(takeaway).opacity) > 0.98;
     },
-    { timeout: profile.reduced ? 5000 : 16000 },
+    undefined,\n    { timeout: profile.reduced ? 5000 : 16000 },
   );
   await page.waitForTimeout(120);
 
