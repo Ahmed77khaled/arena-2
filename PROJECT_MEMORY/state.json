@@ -59,11 +59,11 @@
   },
   "next_candidate": {
     "id": "S22_INTEGRATION",
-    "status": "qa_comparator_2px_baseline_mismatch",
+    "status": "strict_no_regression_comparator_submitted",
     "source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
-    "hosting_sha": "42b56a13fd7195efaffceaf834db2bf9dd284138",
-    "run": 48672009117,
-    "then": "adjust strict frame comparator to candidate <= S19 baseline, retain active-canvas and document zero-overflow gates, rerun full QA; deploy only after all pass"
+    "hosting_sha": "fb0233a61bb0fb1cb78057a041283e80bd299240",
+    "run": 48749221794,
+    "then": "verify full build/static/browser gates, deploy isolated draft only if all pass, verify live exact marker and archive before S23"
   },
   "open_browser_qa": [
     {
@@ -1946,9 +1946,9 @@
     "last_slide": 19,
     "user_accepted": "S15–S17 provisional design; S19 current visual design accepted; S18 refinement deferred",
     "next_source": "f3c4cd29aa755d87df867d26ea0a3a8eab17db95",
-    "next_hosting_sha": "42b56a13fd7195efaffceaf834db2bf9dd284138",
-    "next_run": 48672009117,
-    "next_status": "s22_qa_comparator_adjustment_required",
+    "next_hosting_sha": "fb0233a61bb0fb1cb78057a041283e80bd299240",
+    "next_run": 48749221794,
+    "next_status": "strict_no_regression_comparator_submitted",
     "release": "https://github.com/Ahmed77khaled/arena-2-draft-preview/releases/tag/evidence-s19-api-977a702dea22-48646679778-1",
     "qa_sha256": "5061d1f925e37cbc516aa3ab80fbcb8c694e01357875620891940c45b44f096e",
     "live_sha256": "3f727149158298e9c670c84ccb1b6f7393038d9383c98ac27abb377ad43c854d"
@@ -2530,9 +2530,12 @@
       },
       "footer_clearance_css_px": 26.015625,
       "takeaway_ms": 5516.5,
-      "deployment": "skipped"
+      "deployment": "skipped",
+      "next_hosting_sha": "fb0233a61bb0fb1cb78057a041283e80bd299240",
+      "next_run": 48749221794,
+      "next_status": "queued"
     },
-    "next_action": "QA-only compare candidate frame scroll <= S19 same-profile baseline; keep strict active-canvas zero overflow, zero document overflow and clipping; rerun all tests"
+    "next_action": "Review run 48749221794. Candidate frame scroll must not exceed same-profile S19 baseline; retain strict active-canvas zero overflow, clipped frame and zero document overflow. If full QA passes, deploy and live-verify exact source before S23."
   },
   "research_first_design": {
     "decision": "D-56",
