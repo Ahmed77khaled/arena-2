@@ -30,10 +30,11 @@
   "last_task": "S22 integration, four-profile browser QA, Draft Pages deployment, live source/assets/navigation verification and evidence archive completed",
   "next_candidate": {
     "id": "S23_RESEARCH_FIRST_SCENARIO",
-    "status": "content_and_reference_research_complete_review_pending",
+    "status": "scenario_recommendation_awaiting_explicit_approval",
     "brief": "PROJECT_MEMORY/S23_RESEARCH_BRIEF.md",
-    "next": "review proposed content and develop 2–3 scenarios for explicit approval",
-    "implementation_authorized": false
+    "next": "obtain explicit concept approval, then detailed storyboard and scoped implementation plan",
+    "implementation_authorized": false,
+    "scenarios": "PROJECT_MEMORY/S23_SCENARIOS.md"
   },
   "open_browser_qa": [
     {
@@ -2542,7 +2543,7 @@
   },
   "status": "s22_integrated_draft_live_verified",
   "s23_planning": {
-    "status": "research_complete_proposed_content_not_approved",
+    "status": "content_accepted_scenarios_presented",
     "brief": "PROJECT_MEMORY/S23_RESEARCH_BRIEF.md",
     "proposed_tracks": [
       "Test on New Networks",
@@ -2554,6 +2555,9 @@
     "visual_reference_limitations": "three PDF screenshots unavailable; extracted descriptions only; no video reviewed",
     "scientific_evidence": "rebuilt pending",
     "concept_approved": false,
-    "implementation_authorized": false
+    "implementation_authorized": false,
+    "content_accepted": true,
+    "scenario_brief": "PROJECT_MEMORY/S23_SCENARIOS.md",
+    "recommended": "Hybrid B+C — Beyond the Evidence Boundary (A causal continuity)"
   }
 }

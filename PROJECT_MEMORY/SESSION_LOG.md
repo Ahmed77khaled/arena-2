@@ -1007,3 +1007,8 @@ Read [RESEARCH_FIRST_DESIGN_PROTOCOL.md](RESEARCH_FIRST_DESIGN_PROTOCOL.md).
 ## S23 research and content checkpoint
 
 2026-12-11 — S23 D-56 content analysis and focused reference research complete (discussion only). Durable [S23_RESEARCH_BRIEF.md](S23_RESEARCH_BRIEF.md) proposes external network validation, rare-attack improvements, live flow monitoring with validated inputs, optional conditional IPS. Seven references, including two technical presentation PDF descriptions, NIST roadmap, scientific and communication guidance. Three PDF screenshot calls failed; extracted descriptions only, no visual pixels/video reviewed. No current rebuilt results or roadmap commitments inferred. Next review content and develop 2–3 original scenarios for explicit approval before coding. No source/hosting edits or Codex. Original main, old preview main and isolated draft hosting main rechecked unchanged; encoded source branch URL check failed, not reverified this turn.
+
+
+## S23 scenario recommendation
+
+2026-12-11 — S23 proposed scientific content accepted by user for the presentation draft; rebuilt evidence remains pending. Recorded A (limitation/action), B (directional roadmap), C (parallel expansion) and recommended refined Hybrid B+C 'Beyond the Evidence Boundary': S01 inward gathering echoed as outward expansion from S22's evidence boundary, three parallel future research paths, dashed conditional IPS endpoint, final 'Validate. Improve. Extend.' A's causal link retained without copying S22. User asks best whole-deck choice, not explicit design approval. [S23_SCENARIOS.md](S23_SCENARIOS.md) records provisional storyboard and rationale. No code or Codex; wait for specific concept approval. S24 separate.
