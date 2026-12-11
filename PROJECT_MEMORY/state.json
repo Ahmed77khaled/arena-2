@@ -2706,7 +2706,7 @@
     "implemented": true
   },
   "s24_implementation": {
-    "status": "candidate_build_and_static_tests_passed_browser_retry_pending",
+    "status": "qa_passed_live_review_A_user_requests_alternate",
     "branch": "chatgpt/s24-final-signal",
     "base": "8081998c4c0cbde6e3d7a9e6f4795f358d253f50",
     "head": "550192e1b713cebda745670793c7e71f9ceaed42",
@@ -2721,6 +2721,13 @@
       "run": 48784190965,
       "browser": "failed_route_assertion",
       "fix": "parseFloat and explicit settle wait"
+    },
+    "review": {
+      "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/s24-review/",
+      "hosting_sha": "4e0a5a13b8e88b007a9c3ae1f96965bb3d77a34c",
+      "run": 48785758804,
+      "status": "live_verified",
+      "final_approval": false
     }
   },
   "sentinalai_intake": {
@@ -2728,5 +2735,14 @@
     "sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "document": "PROJECT_MEMORY/SENTINALAI_SOURCE_INTAKE.md",
     "scope": "initial read-only source review; runtime and complete audit pending"
-  }
+  },
+  "s24_alternate": {
+    "status": "candidate_implemented_qa_pending",
+    "branch": "chatgpt/s24-evidence-finale",
+    "head": "744b87bd9dd1dfec1be290b3db5fd02b58c69688",
+    "run": 48786783979,
+    "document": "PROJECT_MEMORY/S24_EVIDENCE_FINALE.md",
+    "approved_final": false
+  },
+  "final_model_scope": "XGBoost V4 Group-Aware; original/V2/V3 internal experiments only"
 }
