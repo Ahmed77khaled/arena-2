@@ -1,5 +1,9 @@
 # X-IDS | Project Memory — START HERE
 
+## S22 clearance repair committed
+Candidate 56b6e530f76dc4c5ff6728a8d84f35080cacb0ca on chatgpt/final-shield-continuity, remote verified. One CSS change only: raise S22 shield by 1cqw, preserving all other approved changes including S23 and S24 enlarged ring. Expected clearance ~12.1px at 1440, not yet measured after repair. Recheck run 48844818925 in_progress; full rendered QA and publication pending. No changes to Main/Arena, accepted live preview, or separate S04–06 branch.
+
+
 ## 2026-12-11 — measured S22 clearance defect
 User asks to continue all approved edits and document. Run 48844214501 build, 118/118 required and 127/127 expanded passed. First Chromium profile passed S24 and S23 checks, then failed S22 shield-to-wordmark clearance: rim bottom 385.8647px, wordmark top 383.5781px, overlap 2.2866px; shield correctly inside boundary, same original node, pedestal hidden and flat art hidden. Fix only S22 vertical position by moving shield upward 1.0cqw (14.4px at 1440 width); maintain scale, labels, boundary, S23 and enlarged S24 ring. Target ~12px rim gap at desktop, retain strict clearance test and all existing tests. No publication before full pass.
 
