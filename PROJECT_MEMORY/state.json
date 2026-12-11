@@ -39,10 +39,10 @@
   "current_phase": "E",
   "last_task": "S24 original shield candidate committed; S01 scientific review complete, academic credits pending",
   "next_candidate": {
-    "id": "S03_and_S24_qa",
-    "status": "await_exact_rendered_evidence",
-    "s03_sha": "97707d187c2f96f278db383108eb5233e855c422",
-    "s24_sha": "cec9c9d9340d5d5f89e46025e7e82b1d53974899"
+    "id": "combined_original_shield_review",
+    "status": "user_authorized_preview_only",
+    "source_shield": "cec9c9d9340d5d5f89e46025e7e82b1d53974899",
+    "source_presenter": "97707d187c2f96f278db383108eb5233e855c422"
   },
   "open_browser_qa": [
     {
@@ -957,7 +957,7 @@
       "S06 lifecycle versus runtime and saved artifacts"
     ],
     "s01": {
-      "status": "build_tests_pass_browser_install_blocked",
+      "status": "corrected_name_browser_pass",
       "document": "PROJECT_MEMORY/PRESENTER_01_S01_REVIEW.md",
       "source_sha": "8da7684eec96d821be4b29be6087ca67b237ff4a",
       "supervisor_display": "Dr. Lamiaa Elmenshawy",
@@ -971,7 +971,7 @@
       "status": "display_names_user_approved_no_edits"
     },
     "s03": {
-      "status": "approved_text_implemented_qa_pending",
+      "status": "approved_text_browser_pass",
       "document": "PROJECT_MEMORY/PRESENTER_01_S03_REVIEW.md",
       "candidate_sha": "97707d187c2f96f278db383108eb5233e855c422",
       "run": 48837439767
@@ -2907,7 +2907,7 @@
       "base": "8da7684eec96d821be4b29be6087ca67b237ff4a",
       "head": "cec9c9d9340d5d5f89e46025e7e82b1d53974899",
       "run": 48837377174,
-      "status": "pedestal_repair_build_regression_pass_browser_pending",
+      "status": "six_browser_profiles_pass",
       "published": false,
       "required_tests": "117/117",
       "expanded_tests": "126/126",
