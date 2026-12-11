@@ -54,6 +54,12 @@ async function runProfile(browser, profile) {
     null,
     { timeout: 12000 },
   );
+  // The opening-to-team portrait hand-off temporarily locks deck navigation.
+  await page.waitForFunction(
+    () => document.querySelector(".frame")?.dataset.supervision === "idle",
+    null,
+    { timeout: 12000 },
+  );
   await page.keyboard.press("End");
   await page.waitForFunction(
     () => document.querySelector(".frame")?.dataset.slide === "future-work",
