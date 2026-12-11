@@ -850,3 +850,8 @@ Remote presenter branch verified at 20200818fbdfd6bfa37799f91c8ade1a61644bb2 (pa
 ## 2026-12-11 — D-58 flexible presenter handoff
 - b6d92a5735f04eb9129f65a31370c72f12a189b9: reusable v2 prompt.
 - 5900bcb8a04a2127dc1d95ee259718b6606d48bb: Nasr complete prompt and explanation; exact readback verified.
+
+## 2026-12-11 stable presentation integration
+
+- Source [`f1990ae7d0e12f7fa405bc08b351804235122a6d`](https://github.com/Ahmed77khaled/arena-2/commit/f1990ae7d0e12f7fa405bc08b351804235122a6d), parent `d0afa2810445f45cc42fe69fa5fb633cdfe89e33`.
+- Draft host [`15b907677223103eb70212c17c9902e13beef4ca`](https://github.com/Ahmed77khaled/arena-2-draft-preview/commit/15b907677223103eb70212c17c9902e13beef4ca), parent `2ffd1ada2829ee7c8fa9903229c0fab48fb93603`. [Combined QA and deployment](https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48860933943).

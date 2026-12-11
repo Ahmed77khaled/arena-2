@@ -3393,12 +3393,70 @@
     "report": "PROJECT_MEMORY/FINAL_SHIELD_PUBLICATION_REPORT.md"
   },
   "stable_presentation": {
-    "status": "codex_handoff_authorized_not_yet_integrated",
+    "status": "stable_live_verified_pending_user_visual_review",
     "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/",
-    "current_live_source": "d0afa2810445f45cc42fe69fa5fb633cdfe89e33",
+    "current_live_source": "f1990ae7d0e12f7fa405bc08b351804235122a6d",
+    "source_branch": "codex/stable-presentation-integration",
+    "previous_live_source": "d0afa2810445f45cc42fe69fa5fb633cdfe89e33",
     "content_source": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
-    "host": "2ffd1ada2829ee7c8fa9903229c0fab48fb93603",
+    "host": "15b907677223103eb70212c17c9902e13beef4ca",
+    "hosting_run": 48860933943,
+    "deployment_id": 8481538655,
+    "required": "118/118",
+    "expanded": "130/130",
+    "presenter_chromium": "6/6",
+    "shield_chromium": "6/6",
+    "supervisor_s03_chromium": "3/3",
+    "prior_routes_preserved": 9,
+    "prior_files_preserved": 117,
+    "all_live_files_verified": 130,
+    "footer_minima_css_px": {
+      "s04": 3.890625,
+      "s05": 9.0625,
+      "s06": 20.953125
+    },
     "handoff": "PROJECT_MEMORY/STABLE_PRESENTATION_HANDOFF.md",
-    "production_merge": false
+    "report": "PROJECT_MEMORY/STABLE_PRESENTATION_REPORT.md",
+    "artifacts": {
+      "stable-presentation-combined-qa": {
+        "id": 16563198503,
+        "sha256": "cf8ff1684317025bf65b4bf0b5140591f281dfcd51a0fec4fbc48daf34cd17ca",
+        "bytes": 31495908,
+        "entries": 134,
+        "expires_utc": "2027-01-10T19:51:04Z"
+      },
+      "stable-presentation-site-manifest": {
+        "id": 16563098467,
+        "sha256": "d2df3366d7c42cb7a0a137ddc9209bdedf47e0b9466c17f339f4e8bff6be32c1",
+        "bytes": 3543,
+        "entries": 1,
+        "expires_utc": "2027-03-11T19:41:51Z"
+      },
+      "stable-presentation-rollback": {
+        "id": 16564006585,
+        "sha256": "aeabb8a2655dde7338be5b2f5fe4c823c26aff5fc35b1d78db1482e4df974594",
+        "bytes": 10822856,
+        "entries": 1,
+        "expires_utc": "2027-03-11T19:41:51Z"
+      },
+      "stable-presentation-live-verification": {
+        "id": 16564257259,
+        "sha256": "a90ebcecfe3b514fe12658523050f9471b13a8a665925b0cc45781015eb799f5",
+        "bytes": 4712947,
+        "entries": 13,
+        "expires_utc": "2027-01-10T19:53:39Z"
+      },
+      "github-pages": {
+        "id": 16563321688,
+        "sha256": "a8a2a189f08db8595bb8d1c108d60a0a472b99d9b539ca8af122fe97df97e5d7",
+        "bytes": 10826073,
+        "entries": 1,
+        "expires_utc": "2026-12-12T19:51:07Z"
+      }
+    },
+    "production_merge": false,
+    "physical_projector_verified": false,
+    "user_visual_approval": "pending",
+    "notion_synced": true
   }
 }
