@@ -39,9 +39,9 @@
   "current_phase": "E",
   "last_task": "S24 original shield candidate committed; S01 scientific review complete, academic credits pending",
   "next_candidate": {
-    "id": "Presenter_01_supervisor_name",
-    "status": "authorized",
-    "base": "8da7684eec96d821be4b29be6087ca67b237ff4a"
+    "id": "Presenter_01_S03",
+    "status": "wording_proposal_pending_approval",
+    "parallel_name_qa": 48836545900
   },
   "open_browser_qa": [
     {
@@ -956,10 +956,13 @@
       "S06 lifecycle versus runtime and saved artifacts"
     ],
     "s01": {
-      "status": "name_confirmed_correction_authorized_year_unverified",
+      "status": "name_corrected_candidate_qa_pending",
       "document": "PROJECT_MEMORY/PRESENTER_01_S01_REVIEW.md",
       "source_sha": "8da7684eec96d821be4b29be6087ca67b237ff4a",
-      "supervisor_display": "Dr. Lamiaa Elmenshawy"
+      "supervisor_display": "Dr. Lamiaa Elmenshawy",
+      "candidate_sha": "c1c3b54bec780d87a7d4945efd2eb96a93efec70",
+      "branch": "chatgpt/presenter01-supervisor-name",
+      "run": 48836545900
     },
     "s02": {
       "status": "display_names_user_approved_no_edits"
