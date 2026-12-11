@@ -1,8 +1,8 @@
 # X-IDS — Presentation Explanation
 # الشرح العلمي الكامل للعرض
 
-**الإصدار:** 0.6 — 11 ديسمبر 2026  
-**المحتوى الحالي:** S01 إلى S10، عشرة أقسام شرح علمي؛ S08 معتمد دون تعديل، مع تنبيه بشأن توثيق مسار تدريب V4.  
+**الإصدار:** 0.7 — 11 ديسمبر 2026  
+**المحتوى الحالي:** S01 إلى S11، أحد عشر قسم شرح علمي؛ S08 معتمد دون تعديل، مع تنبيه بشأن توثيق مسار تدريب V4.  
 **الهدف:** مرجع واحد متجدد لجميع أعضاء الفريق، مستقل عن تقسيم المتحدثين. هذا ليس سكريبت إلقاء ولا نصًا للحفظ. يمكن لاحقًا استخراج أي نطاق متتالٍ، مثل S03–S12، لإعداد سكريبت خاص بالمتحدث الذي سيقدمه.
 
 ## طريقة استخدام المرجع
@@ -34,7 +34,8 @@
 | [S08](#s08--data-preprocessing) | Data Preprocessing | معتمد كما هو؛ شرح مطابق للجدول الأصلي، ربط V4 غير محسوم |
 | [S09](#s09--feature-engineering-features-x-and-target-y) | Features (X) and Target (y) | مدقق؛ 84 اسمًا فريدًا مطابقًا، دون تعديل |
 | [S10](#s10--class-imbalance-target-classes-and-imbalance) | Target Classes and Imbalance | شرح مدقق؛ توحيد V4 معتمد، التنفيذ قيد التحقق |
-| S11–S19 | السلايدات الموجودة التالية | لم يبدأ التدقيق التفصيلي في هذا المرجع |
+| [S11](#s11--machine-learning-approach) | Machine Learning Approach | شرح مدقق؛ تحديث مسار التدريب مقترح |
+| S12–S19 | السلايدات الموجودة التالية | لم يبدأ التدقيق التفصيلي في هذا المرجع |
 | S20–S21 | غير منفذة في العرض الحالي | لا نختلق محتوى غير موجود |
 | S22–S24 + Closing | السلايدات الموجودة الأخيرة | لم يبدأ التدقيق التفصيلي في هذا المرجع |
 
@@ -566,7 +567,67 @@ Macro Precision/Recall/F1 = المتوسط الحسابي لمقياس كل فئ
 
 ---
 
-## ملخص الأرقام الثابتة في أول عشر سلايدات
+## S11 — Machine Learning Approach
+
+**الحالة:** الشرح العلمي مدقق؛ السلايد الحالي يمثل مسار التدريب الأصلي الموافق لـS08. توجد فروق مؤثرة مع SentinalAI/V4، ولا نغير العرض قبل اعتماد التصحيح. المستخدم وافق على توحيد S10 مع اختبار V4، وليس على تغيير S08.
+
+### 1. الهدف وما يظهر في السلايد
+بعد تحديد الـfeatures وفهم عدم توازن الفئات، يوضح السلايد Supervised Learning Pipeline: إعداد البيانات، تقسيم train/test، تدريب Decision Tree وRandom Forest وXGBoost، ثم مقارنة توقعاتها بالتصنيفات الحقيقية في test. الأسهم تمثل مسارًا توضيحيًا، وليست تشغيلًا حيًا. مسار test يتجه إلى Evaluation ولا يدخل في fit. التدريب يستعمل X وy، وعند predict نعطي X ثم نقارن التوقعات بـy الحقيقي.
+
+### 2. فصل التجربتين وعدم خلط الأعداد
+| البيان | المسار الأصلي المعروض S11 | SentinalAI الحالي |
+|---|---:|---:|
+| جدول البيانات الذي قُسّم | 2,084,722 | 2,099,976 |
+| Train partition (80% تقريبًا) | 1,667,777 | 1,679,980 |
+| Held-out test (20% تقريبًا) | 416,945 | 419,996 |
+| actual fit sample | كامل train الأصلي حسب كود fit | 500,000 وفق metadata وNotebook 05 |
+| عدد ميزات المدخل | 84 | 88 للنماذج الأصلية في SentinalAI، 84 لـV4 |
+| عدد الفئات | 27 | 27 |
+
+المسار الأصلي موثق في Network-Intrusion-Detection cells 32–35,38,44–46,50–52 (zero-based). المسار الحالي موثق في Notebook 04 وNotebook 05 cells 6,27,63,77,79 وملفات metadata. لا نقول إن 1,679,980 صفًا تم استخدامها كلها في fit، ولا إن جدول S08 ذو 2,084,722 أنتج تقسيم V4. الدليل الحالي لا يثبت هذا الربط.
+
+### 3. ماذا يعني Stratified Split وrandom_state؟
+test_size=0.20 يخصص نحو 20% للاختبار و80% للتدريب؛ اختلاف النسبة الفعلي البسيط نتيجة الأعداد الصحيحة. stratify=y يحافظ تقريبًا على نسب الفئات في القسمين، وليس تحقيق توازن متساوٍ. random_state=42 بذرة لتكرار نفس التقسيم عند ثبات البيانات والظروف والبرمجيات؛ 42 ليست نسبة أو معيار جودة. الهدف أن يقيم الاختبار سجلات لم تدخل في fit؛ لكنه لا يضمن استقلال الجلسات أو الشبكات أو غياب التسرب. في SentinalAI تتعلم التحويلات الأساسية على outer train، ثم تستخدم للتحويل؛ في المسار الأصلي كانت median/mode قبل split كما شرح S08.
+
+### 4. النماذج الثلاثة
+- **Decision Tree:** شجرة واحدة تتعلم شروطًا على الميزات وتقسم الأمثلة تدريجيًا حتى تصل إلى قرار. مفهومة نسبيًا، وقد تتعرض لـoverfitting. في المسار الأصلي cell 35 يستخدم StandardScaler على train ثم transform test، وcell 38 يستخدم class_weight="balanced". scaling هنا اختيار تنفيذ أصلي وليس شرطًا عامًا للأشجار. لا ننسب هذا scaling إلى أحدث DT دون دليل؛ Notebook 06 الحالي يقيم النموذج المحفوظ على المصفوفة المجهزة، ولا يتضمن scaling جديدًا.
+- **Random Forest:** مجموعة أشجار تقلل الاعتماد على شجرة واحدة. الأصل يثبت n_estimators=100 وclass_weight="balanced_subsample" وmax_depth=20 وmin_samples_leaf=2، مع المدخلات غير المقيّسة؛ baseline الأحدث له إعداداته الخاصة، فلا ننقلها بلا مراجعة. في Notebook 05 cell 27 يوجد تقرير معلمات RF المحفوظ وإثبات أنه يستخدم 88 feature. نشرح تجميع التوقعات بدقة في S13.
+- **XGBoost:** boosting يبني أشجارًا تدريجيًا لتحسين دالة الخسارة؛ multiclass objective=multi:softprob، وLabelEncoder يحول أسماء الفئات إلى IDs أثناء التدريب ثم يعيد أسماءها بعد التنبؤ. الأصل استخدم 200 boosting rounds، depth=8 وlearning_rate=0.1. V4 نسخة لاحقة مختلفة: 400 rounds، depth=6، learning_rate=0.05، 84 numeric inputs وsample weights. لا نقول إن كل الإصدارات لها نفس الإعدادات أو إن 400 هو مجموع الأشجار الفردية في multiclass.
+
+### 5. المسار الحالي الفعلي لـV4
+Notebook 05 cell 27 يعيد بناء sample طبقي ثابت 500,000 من outer train، ويذكر أنه sample مشترك للـbaselines DT/RF/XGB. يؤكد 88 features للنماذج المحفوظة RF وOriginal XGB وV2. ملف training_metadata يؤكد actual_training_rows=500000 وtesting_rows=419996. في cells 63,65,75,77:
+1. يؤخذ sample 500,000 من 1,679,980 outer train باستخدام stratify وseed=42.
+2. StratifiedGroupKFold بخمس طيات محتملة، grouping حسب Src IP, Dst IP, Src Port, Dst Port, Protocol (directional 5-tuple). تم اختيار fold 3 يحافظ على 27 label في fit، و24 label في validation فقط. 400,000 fit / 100,000 validation؛ ليست تقسيمة الاختبار النهائي.
+3. مقارنة candidates بما فيها 88 inputs أو 84 numeric، وأوزان مختلفة؛ اختير no_id84_sqrt8_400_d6 بواسطة validation macro F1 ثم macro recall عند التعادل. Macro validation هنا على الفئات ذات الدعم، وليس بالضرورة 27.
+4. إعادة fit لـV4 على كامل sample 500,000 باستخدام الإعداد المختار، ثم تقييمه على test 419,996. الـ84 مدخلًا النهائية هي نفس ترتيب القائمة المدققة في S09.
+
+الـgroup-aware validation هنا خاص بالـinner sample، لا يعني أن الـouter test نفسه group-disjoint. Notebook 05 cell 84 يحتوي كود تدقيق overlap دون outputs محفوظة؛ لا ندعي أن التدقيق أظهر صفر overlap أو نتيجة رقمية غير موجودة.
+
+### 6. طريقة معالجة عدم التوازن (تفصيل موثق)
+في Notebook 05 cell 65، sqrt_cap8: حساب balanced sample weights من labels المتاحة في fit، ثم square root، ثم قسمة الأوزان على متوسطها، ثم cap=8. أثناء refit يُعاد حسابها من labels الـ500k. الفكرة إعطاء الفئات الأقل تمثيلًا وزنًا نسبيًا أعلى دون أوزان غير محدودة؛ لا يعني تغيير عدد السجلات أو SMOTE. هذا يكمل S10، ولا يثبت حل جميع حالات الندرة. الـbalanced_subsample القديم مختلف عن هذا الإعداد.
+
+### 7. المقارنة الصحيحة
+المقارنة الأصلية استخدمت نفس test 416,945 للنماذج الثلاثة. المقارنة الحالية model_comparison.csv تسجل DT/RF/Original XGB على test 419,996، أما جدول V4 النهائي فيضم RF وOriginal XGB وV2 وV3 وV4 على نفس test، وليس DT ضمن جدول الخمسة. لا نخلط accuracy من الجدول القديم وmacro F1 من الجدول الجديد. الاشتراك في held-out test يساعد على المقارنة، لكنه لا يثبت أن جميع الخوارزميات نالت نفس ميزانية tuning أو أن النتائج تعمم على شبكة مستقلة.
+
+### 8. توصية تعديل S11 (غير مطبقة)
+مع إبقاء S08 كما وافق المستخدم، الأفضل إذا كان S11 يمهد لنتائج V4 أن يوضح أن التقسيم التالي يخص **SentinalAI evaluation dataset**: 2,099,976 flows؛ 1,679,980 train partition؛ 419,996 test؛ 500,000 training sample من train؛ 27 classes؛ 88 prepared fields / 84 V4 inputs. تبقى خريطة النماذج ومسار الاختبار والتصميم؛ اختصار sublabels إلى أوصاف لا توهم أن scaling/weights القديمة تخص النماذج الأحدث: "Single tree baseline"، "Ensemble baseline"، "Boosted trees · V4: 84 inputs". يمكن استخدام نص قصير داخل train panel لتوضيح sample، مع مراجعة المساحة. alternative: الإبقاء على S11 الأصلي وتسميته صراحة "Original training experiment" وإضافة انتقال يوضح أن V4 استخدم split مختلفًا. لا نحول S08 إلى 2,099,976 cleaned rows ولا نعدّل بيانات المشروع.
+
+### 9. أسئلة محتملة
+- **Why split the data?** — To fit on training examples and evaluate on held-out test examples.
+- **What does stratify=y do?** — Approximately preserves the label distribution.
+- **Did all models use 1.68 million rows in fit?** — Current saved metadata reports a 500,000-row training sample, not the whole outer training partition.
+- **Why 88 vs 84?** — Baseline prepared input includes four context fields; V4 removes those from direct model inputs.
+- **Why use multiple models?** — Compare different learning approaches on the same documented test set; not a guarantee of fair tuning.
+- **What is group-aware validation?** — Groups are kept together during inner fit/validation splitting. It does not prove outer test group independence.
+- **What did you do about rare classes?** — Stratification, weighting and macro/per-class evaluation; rare-class support remains limited.
+- **What is the difference between test and validation?** — Validation selects settings from training data; held-out test evaluates after selection.
+
+**حدود التحقق:** قراءة الكود ومخرجات notebooks وmetadata، لا إعادة تدريب أو فك joblib أو إعادة حساب overlap من ملفات خام، ولا اختبار بصري جديد. التعديل المقترح ينتظر اعتماد المستخدم.
+**المراجع:** [S11 source](https://github.com/Ahmed77khaled/arena-2/blob/f1990ae7d0e12f7fa405bc08b351804235122a6d/src/slides/11-ml-approach/MLApproachSlide.tsx)؛ [original notebook](https://github.com/amrelref3iy/Network-Intrusion-Detection/blob/b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2/notebooks/notebooks/01_data_preprocessing.ipynb)؛ [Notebook 04](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/04_Feature_Engineering.ipynb)؛ [Notebook 05](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/05_Model_Training.ipynb)؛ [Notebook 06](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/06_Model_Evaluation.ipynb)؛ [training metadata](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/models/training_metadata.json)؛ [V4 config](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/models/xgboost/xgboost_v4_group_aware_config.json)؛ [S11 audit](S11_ML_APPROACH_AUDIT.md).
+
+---
+
+## ملخص الأرقام الثابتة في أول إحدى عشرة سلايد
 
 | الرقم | التفسير الصحيح |
 |---|---|
@@ -607,4 +668,5 @@ Macro Precision/Recall/F1 = المتوسط الحسابي لمقياس كل فئ
 - 2026-12-11 — S09: تحقق كامل من أسماء الـ84 feature وترتيبها وتوزيعها على تسع مجموعات؛ شرح علمي دون تغيير السلايد.
 - 2026-12-11 — S10: مطابقة كل الأعداد المعروضة مع الاختبار الأصلي، وإعادة جمع مصفوفة V4 ومطابقتها مع توزيع Notebook 04؛ توثيق الفرق واقتراح توحيد النسخة.
 - 2026-12-11 — اعتماد توحيد S10 مع V4؛ تسليم نطاق التنفيذ لـCodex، لا نشر مؤكد.
-- **الخطوة التالية:** S11 بالتوازي مع مهمة Codex.
+- 2026-12-11 — S11: مراجعة المسارين، توضيح 500k fit و88/84 inputs، اقتراح تعديل مستقل دون تغيير العرض.
+- **الخطوة التالية:** اعتماد S11، ومراجعة تسليم Codex لـS10، ثم S12 بعد التوجيه.
