@@ -37,10 +37,10 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-71 S20 CI passed; independent visual QA identified desktop subtitle collision",
+  "last_task": "D-71 S20 scoped desktop subtitle-clearance correction submitted",
   "next_candidate": {
     "id": "S20_Cyber_Portal",
-    "status": "visual_correction_required_before_publication",
+    "status": "visual_correction_submitted_qa_pending",
     "implementation_authorized": true,
     "base": "7995a3a2be0b08c6a3638eab9c8140527281de33",
     "branch": "chatgpt/s20-cyber-portal",
@@ -54,7 +54,7 @@
     "build": "pass",
     "required_tests": "121/124",
     "browser": "skipped",
-    "candidate_sha": "1b1de8e9bfbb9739025c28781e0314764f73d53e",
+    "candidate_sha": "ad18475e39652b1522a4b213866789cd1887f200",
     "retry_run": 48949118391,
     "retry_status": "success",
     "initial_required_tests": "121/124",
@@ -72,7 +72,13 @@
     "artifact_sha256": "1b36575d1840eb9df9c0f3379a11c2af692638732fa39081044edf8c8e0fb6b4",
     "visual_review": "16 S20 images reviewed; desktop subtitle occlusion",
     "browser_errors": 0,
-    "min_footer_gap": 5.328125
+    "min_footer_gap": 5.328125,
+    "previous_tested_candidate_sha": "1b1de8e9bfbb9739025c28781e0314764f73d53e",
+    "visual_correction_commit": "56194efb860ab9d8f2be9eb8c767a6cea9a892b3",
+    "visual_qa_commit": "ad18475e39652b1522a4b213866789cd1887f200",
+    "correction_run": 48949891418,
+    "correction_run_status": "queued",
+    "correction_visual_verification": "pending"
   },
   "open_browser_qa": [
     {
