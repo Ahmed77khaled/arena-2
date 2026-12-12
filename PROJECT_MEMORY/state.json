@@ -113,7 +113,7 @@
     "publication_authorized": true,
     "publication_decision": "D-72",
     "publication": {
-      "status": "workflow_submitted",
+      "status": "baseline_rollback_passed_stage_in_progress",
       "prior_host": "fbcb59f3a9c43e87711b3f4caee587817bc99e2a",
       "prior_run": 48943238409,
       "prior_pages": 16604405141,
@@ -128,7 +128,15 @@
           "conclusion": null
         }
       ],
-      "live_verified": false
+      "live_verified": false,
+      "baseline_http": "130/130 passed via workflow step",
+      "rollback": {
+        "id": 16606473919,
+        "bytes": 10831097,
+        "sha256": "8dfc39cf732c29219279204d50625abba11285bfe9a296c790d572bba60b901e",
+        "expires": "2027-03-12T08:11:20Z",
+        "outer_archive_independently_downloaded": false
+      }
     }
   },
   "open_browser_qa": [
