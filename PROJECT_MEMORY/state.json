@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "S16 scientific audit complete; master v1.3; recommendation A pending",
+  "last_task": "D-64 S16 A approved; isolated implementation authorized",
   "next_candidate": {
     "id": "combined_original_shield_review",
     "status": "live_verified_combined_original_shield_review",
@@ -3808,7 +3808,7 @@
     "master_version": "1.2"
   },
   "s16_scientific_audit": {
-    "status": "audit_complete_recommendation_pending",
+    "status": "implementation_authorized",
     "source": "d974ced467f9a30a3566ba5b26deabc05660a569",
     "scientific_ref": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "manifest": "pending",
@@ -3828,7 +3828,7 @@
     "s16_browser_rerun": false,
     "prior_repair_ci": 48591844000,
     "recommendation": "A guided reading, retain existing layout",
-    "approval": "pending",
+    "approval": "A approved D-64",
     "source_edits": false,
     "publication": false,
     "master_version": "1.3"
