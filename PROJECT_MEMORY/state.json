@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D77 exact-candidate QA retry running",
+  "last_task": "D77 retry build and required/expanded regression steps successful; browser in progress",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -4464,7 +4464,7 @@
       "live_errors": 0
     }
   },
-  "next": "Check D77 retry 48974559000 and review rendered evidence; no publication or S11 until gate",
+  "next": "Review retry browser completion, logs and screenshot artifact, then publication gate; no S11 yet",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5138,8 +5138,8 @@
     "qa_branch": "qa/d77-s07-s08-lineage",
     "qa_commit": "bc6e51cf6c7c116694a9e709e00645d36dc9f50d",
     "qa_run": 48974559000,
-    "qa_job": null,
-    "qa_status": "in_progress",
+    "qa_job": 150632824560,
+    "qa_status": "browser_in_progress",
     "first_qa": {
       "run": 48974142096,
       "build": "pass",
@@ -5150,7 +5150,16 @@
       "browser": "skipped"
     },
     "copy_candidate": "82600729d4a76cfb91c9e1fc2c0876b59bd62f42",
-    "test_maintenance": "qa/testModelLayout.cjs only; exact three approved phrases and rejects old label"
+    "test_maintenance": "qa/testModelLayout.cjs only; exact three approved phrases and rejects old label",
+    "retry_steps": {
+      "scope": "success",
+      "build": "success",
+      "required": "step_success_counts_pending",
+      "expanded": "step_success_counts_pending",
+      "chromium_install": "success",
+      "browser": "in_progress"
+    },
+    "protected_refs_verified_unchanged": true
   },
   "continuation_handoff": {
     "date": "2026-12-12T14:04:00+02:00",
