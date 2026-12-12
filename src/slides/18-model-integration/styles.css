@@ -114,3 +114,7 @@
   .slide[data-active="true"] .mi-lid { animation:none !important; transform:perspective(65cqw) rotateX(-88deg); }
   .slide[data-active="true"] .mi-packet{animation:none!important;opacity:0!important}
 }
+
+/* D-67: keep the existing hinge and reveal timing; fit the decoded-label subline. */
+.mi-inference li small { display:block; margin-top:.16cqw; color:#b8dce8; font:500 max(8px,.9cqw)/1.12 Arial,sans-serif; }
+.mi-slide[data-saved-v4="true"] .mi-part strong { font-size:max(10px,1.23cqw); }

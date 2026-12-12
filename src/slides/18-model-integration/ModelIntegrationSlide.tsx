@@ -3,10 +3,16 @@ import { projectResults, verifiedIntegration } from "../../shared/data/projectRe
 
 const at = (seconds: number) => ({ "--mi-at": `${seconds}s` }) as CSSProperties;
 
-const parts = [
+const genericParts = [
   { label: "Trained Model", description: "Keeps the patterns learned in training", reveal: 6.02 },
   { label: "Input Rules", description: "Prepare new inputs the same way", reveal: 6.72 },
   { label: "Class Mapping", description: "Gives the model’s output a readable label", reveal: 7.42 },
+];
+
+const savedV4Parts = [
+  { label: "XGBoost V4", description: "Saved trained classifier", reveal: 6.02 },
+  { label: "Preprocessing Adapter", description: "Prepares and orders model inputs", reveal: 6.72 },
+  { label: "Label Encoder", description: "Decodes class IDs into labels", reveal: 7.42 },
 ];
 
 function TrainingFlow() {
@@ -33,9 +39,12 @@ function TrainingFlow() {
 
 export function ModelIntegrationSlide({ active }: { active: boolean }) {
   const evidence = verifiedIntegration(projectResults);
+  // Pinned saved-V4 source description, not a verified rebuilt runtime claim.
+  const savedV4 = projectResults.status === "pending" && !evidence;
+  const parts = savedV4 ? savedV4Parts : genericParts;
 
   return (
-    <section className="mi-slide" aria-labelledby="mi-heading" data-playing={active} data-verified={!!evidence}>
+    <section className="mi-slide" aria-labelledby="mi-heading" data-playing={active} data-verified={!!evidence} data-saved-v4={savedV4}>
       <div className="deck-title reveal" style={{ "--at": "0.15s" } as CSSProperties}>
         <div className="eyebrow"><em /> SYSTEM IMPLEMENTATION</div>
         <h2 id="mi-heading">Model Integration</h2>
@@ -45,12 +54,12 @@ export function ModelIntegrationSlide({ active }: { active: boolean }) {
 
       <div className="mi-body">
         <div className="mi-context mi-stage" style={at(.45)}>
-          <span className="mi-status">{evidence ? "Compatibility evidence verified" : "Implementation evidence pending"}</span>
+          <span className="mi-status">{evidence ? "Compatibility evidence verified" : savedV4 ? "V4 source reviewed · Runtime check pending" : "Implementation evidence pending"}</span>
         </div>
 
         <div className="mi-main">
           <div className="mi-domain mi-training mi-stage" style={at(.65)}>
-            <span className="mi-kicker">Training</span>
+            <span className="mi-kicker">Offline Training</span>
             <h3>Learn from labeled network data</h3>
             <TrainingFlow />
             <div className="mi-flow-caption"><span>Labeled examples</span><span>Learned patterns</span></div>
@@ -76,7 +85,7 @@ export function ModelIntegrationSlide({ active }: { active: boolean }) {
                 ))}
               </ol>
             </div>
-            <small className="mi-schematic-note">These parts may be stored together or separately.</small>
+            <small className="mi-schematic-note">{savedV4 ? "Schematic grouping of separate saved files." : "These parts may be stored together or separately."}</small>
           </div>
 
           <div className="mi-link mi-stage" style={at(7.85)} aria-hidden="true">
@@ -87,9 +96,9 @@ export function ModelIntegrationSlide({ active }: { active: boolean }) {
             <span className="mi-kicker">Application</span>
             <h3>Reuse for new traffic</h3>
             <ol className="mi-inference" aria-label="How a new prediction is made">
-              <li className="mi-stage" style={at(8.33)}>New traffic</li>
-              <li className="mi-stage" style={at(8.83)}>Saved model</li>
-              <li className="mi-stage" style={at(9.33)}>Prediction</li>
+              <li className="mi-stage" style={at(8.33)}>{savedV4 ? "New flow · 88 fields" : "New traffic"}</li>
+              <li className="mi-stage" style={at(8.83)}>{savedV4 ? "84 ordered features" : "Saved model"}</li>
+              <li className="mi-stage" style={at(9.33)}>{savedV4 ? <><span>V4 → decoded label</span><small>27 possible classes</small></> : "Prediction"}</li>
             </ol>
           </div>
         </div>
