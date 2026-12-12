@@ -37,10 +37,10 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-71 S20 retry build and required/expanded static gates passed",
+  "last_task": "D-71 S20 continuation: S20/S19/S18 Chromium steps passed; S17 and evidence pending",
   "next_candidate": {
     "id": "S20_Cyber_Portal",
-    "status": "static_gates_passed_browser_pending",
+    "status": "browser_steps_partial_pass_evidence_pending",
     "implementation_authorized": true,
     "base": "7995a3a2be0b08c6a3638eab9c8140527281de33",
     "branch": "chatgpt/s20-cyber-portal",
@@ -63,8 +63,10 @@
     "retry_build_step": "success",
     "retry_required_step": "success",
     "retry_expanded_step": "success",
-    "retry_browser": "installing_chromium",
-    "notion_verified": true
+    "retry_browser": "s20_s19_s18_steps_success_s17_in_progress",
+    "notion_verified": true,
+    "retry_log": "404 BlobNotFound",
+    "retry_artifact": "not_listed"
   },
   "open_browser_qa": [
     {
