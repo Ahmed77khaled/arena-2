@@ -1,21 +1,21 @@
 # X-IDS — Presentation Explanation
 # الشرح العلمي الكامل للعرض
 
-**الإصدار:** 3.0 — 12 ديسمبر 2026 (مرجع تحضيري للنسخة النهائية)  
-**المحتوى الحالي:** S01–S24 والختام؛ D59 محفوظ وD80 يوضح النتائج المحفوظة. مطابقة العرض النهائي بعد QA ما زالت مطلوبة.  
+**الإصدار:** 3.1 — 12 ديسمبر 2026 (مرجع النسخة المنشورة D81)  
+**المحتوى الحالي:** S01–S24 والختام؛ D59 محفوظ وD80 يوضح النتائج المحفوظة. المحتوى مطابق للنسخة النهائية المنشورة؛ البروفة الشخصية والفعلية لا تزال مطلوبة.  
 **الهدف:** مرجع واحد متجدد لجميع أعضاء الفريق، مستقل عن تقسيم المتحدثين. هذا ليس سكريبت إلقاء ولا نصًا للحفظ. يمكن لاحقًا استخراج أي نطاق متتالٍ، مثل S03–S12، لإعداد سكريبت خاص بالمتحدث الذي سيقدمه.
 
-## مرجع الحالة الحالية — D79/D80 (يعلو على ملاحظات الحالة التاريخية في الأقسام)
+## مرجع الحالة الحالية — D81/D82
 
-المصدر المرشح [1921fc4b](https://github.com/Ahmed77khaled/arena-2/tree/1921fc4baffab2f3f070fa978272d1e46451bdf1)؛ تم بناء النسخة ونجحت الاختبارات الأساسية والموسعة في [48984028026](https://github.com/Ahmed77khaled/arena-2/actions/runs/48984028026)، والمتصفح قيد التحقق وقت كتابة هذا التحديث. النسخة المنشورة D78 ما زالت منفصلة. الشرح يغطي جميع السلايدات والختام، لكنه يحتاج مطابقة النسخة المرئية النهائية بعد QA. لا يُفهم أي سطر تاريخي أدناه على أنه حالة نشر راهنة.
+المصدر النهائي المنشور [1921fc4b](https://github.com/Ahmed77khaled/arena-2/tree/1921fc4baffab2f3f070fa978272d1e46451bdf1)، [الرابط الثابت](https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/). نجحت [QA العلمية](https://github.com/Ahmed77khaled/arena-2/actions/runs/48984028026) (132/132 و144/144 و26 حالة متصفح)، [مراجعة العرض الكامل](https://github.com/Ahmed77khaled/arena-2/actions/runs/48984990267) (54 لقطة، 24 سلايد والختام، وضعان)، و[النشر والتحقق الحي D81](https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48986197189) (132/132 ملفًا، 48/48 سجلات تنقل، 4/4 تسجيل الديمو). لا إعادة تدريب أو اختبار بروجكتور حقيقي؛ مراحل التدقيق القديمة مراجع تاريخية فقط. تقسيم D82 النهائي: S01–06 عبد الرحمن، S07–13 أحمد، S14–19 الرفاعي، S20–24 والختام الموافي. راجع [فهرس المتحدثين](PRESENTERS/README.md).
 
 | الجزء | التفسير الذي نعتمده في الشرح الحالي |
 |---|---|
 | S07–S08 | 2,099,976 تدفقًا في خمسة ملفات، 91 عمود مصدر؛ مسار التنظيف الأصلي D59 حذف 15,253 تكرارًا وسجلًا متعارضًا فأصبح 2,084,722 ×85. S07/S08 منشوران D78؛ لا ندّعي اتصال هذا الجدول مباشرة بتقسيم V4. |
 | S10–S11 | اختبار SentinalAI المحفوظ 419,996، قسم تدريب 1,679,980 من 2,099,976؛ التدريب الفعلي 500,000. 88 مدخل baseline مقابل 84 لـV4، وليس كل الـ1.68 مليون fit. التقسيم stratified random؛ group-aware للتحقق الداخلي من V4 فقط. |
-| S15–S16 | D80 يتيح عرض نتائج SentinalAI المحفوظة في وحدة منفصلة؛ ليست إعادة تدريب جديدة. المقارنة والمصفوفة لم تعودا Pending في المرشح. تقارير DT/RF تطابق دعم الفئات الـ27 في مصفوفة V4، لكن لم نفحص هوية الصفوف فرديًا. لا نختزل فرق الأداء في الخوارزمية وحدها. |
+| S15–S16 | D80 يتيح عرض نتائج SentinalAI المحفوظة في وحدة منفصلة؛ ليست إعادة تدريب جديدة. المقارنة والمصفوفة تعرضان النتائج المحفوظة في النسخة المنشورة. تقارير DT/RF تطابق دعم الفئات الـ27 في مصفوفة V4، لكن لم نفحص هوية الصفوف فرديًا. لا نختزل فرق الأداء في الخوارزمية وحدها. |
 | S17 | Gain من V4 المحفوظ، 43.33% لأعلى أربع ميزات؛ لا تعني دقة أو تفسيرًا سببيًا. |
-| S18–S19 | اختبارات التطبيق المحلي الفعلية نجحت سابقًا: 8/8 API، عينة normal 100 وعينة مختلطة 50، تشغيل محلي وليس خدمة إنتاج أو تجربة جديدة. D80 يحدّث الشارة إلى Local runtime/API tested. |
+| S18–S19 | اختبارات التطبيق المحلي الفعلية نجحت سابقًا: 8/8 API، عينة normal 100 وعينة مختلطة 50، تشغيل محلي وليس خدمة إنتاج أو تجربة جديدة. D81 يعرض الشارة Local runtime/API tested. |
 | S20–S24 | عرض عملي لعينة غير موسومة، ثم حدود البحث والعمل المستقبلي وخلاصة benchmark المحفوظ؛ لا تعميم على شبكات خارجية أو إثبات منع هجمات. |
 
 ### جدول S15 الحالي (نتائج محفوظة، لا rebuilt)
@@ -53,20 +53,25 @@
 | [S04](#s04--problem-statement) | Problem Statement | مكتمل — مطابق للنسخة المصححة |
 | [S05](#s05--project-objectives) | Project Objectives | مكتمل — مطابق للنسخة المصححة |
 | [S06](#s06--system-architecture) | System Architecture | مكتمل — مطابق للنسخة المصححة |
-| [S07](#s07--dataset-overview) | Dataset Overview | مكتمل — الأرقام مدققة؛ ملاحظة تسمية غير مطبقة |
-| [S08](#s08--data-preprocessing) | Data Preprocessing | معتمد كما هو؛ شرح مطابق للجدول الأصلي، ربط V4 غير محسوم |
-| [S09](#s09--feature-engineering-features-x-and-target-y) | Features (X) and Target (y) | مدقق؛ 84 اسمًا فريدًا مطابقًا، دون تعديل |
-| [S10](#s10--class-imbalance-target-classes-and-imbalance) | Target Classes and Imbalance | شرح مدقق؛ تحديث V4 منشور ومتحقق |
-| [S11](#s11--machine-learning-approach) | Machine Learning Approach | شرح مدقق؛ تحديث مسار التدريب مقترح |
-| [S12](#s12--decision-tree) | Decision Tree | مدقق؛ دون تعديل |
-| [S13](#s13--random-forest) | Random Forest | مدقق؛ دون تعديل |
-| [S14](#s14--xgboost) | XGBoost | مدقق؛ دون تعديل |
-| [S15](#s15--model-comparison) | Model Comparison | مدقق؛ A معتمد ومختبر على مرشح مستقل؛ النتائج Pending وفق D-52 |
-| [S16](#s16--confusion-matrix) | Confusion Matrix | مدقق؛ Pending، A معتمد ومرشح التنفيذ اجتاز QA |
-| [S17](#s17--feature-importance) | Feature Importance | مدقق؛ النتائج Pending، تعديل A مقترح |
-| S17–S19 | السلايدات الموجودة التالية | موجودة؛ لم يبدأ التدقيق التفصيلي |
-| S20–S21 | غير منفذة في العرض الحالي | لا نختلق محتوى غير موجود |
-| S22–S24 + Closing | السلايدات الموجودة الأخيرة | لم يبدأ التدقيق التفصيلي في هذا المرجع |
+| [S07](#s07--dataset-overview) | Dataset Overview | 2,099,976 / 91 / 5؛ تسمية CIC-IDS2017 العامة منشورة |
+| [S08](#s08--data-preprocessing) | Data Preprocessing | مسار التنظيف الأصلي D59، منشور بوسم Original |
+| [S09](#s09--feature-engineering-features-x-and-target-y) | Feature Engineering | 84 مدخلًا وLabel؛ 88 حقل API |
+| [S10](#s10--class-imbalance-target-classes-and-imbalance) | Class Imbalance | اختبار V4 الحالي، 419,996 |
+| [S11](#s11--machine-learning-approach) | Machine Learning Approach | مسار التدريب المحفوظ؛ 500k fit |
+| [S12](#s12--decision-tree) | Decision Tree | مثال تعليمي |
+| [S13](#s13--random-forest) | Random Forest | مثال تعليمي |
+| [S14](#s14--xgboost) | XGBoost | مثال تعليمي وإعداد V4 |
+| [S15](#s15--model-comparison) | Model Comparison | saved evaluation منشور |
+| [S16](#s16--confusion-matrix) | Confusion Matrix | 27×27 saved V4 منشورة |
+| [S17](#s17--feature-importance) | Feature Importance | saved V4 gain منشور |
+| [S18](#s18--model-integration) | Model Integration | تكامل محلي مختبر |
+| [S19](#s19--api-integration) | API Integration | API محلي مختبر |
+| [S20](#s20--dashboard-interface) | Dashboard Interface | لقطة تشغيل حقيقية |
+| [S21](#s21--system-demonstration) | System Demonstration | تسجيل التشغيل المحلي مختبر |
+| [S22](#s22--limitations) | Limitations | حدود الأدلة الحالية |
+| [S23](#s23--future-work) | Future Work | مقترحات غير منفذة |
+| [S24](#s24--conclusion) | Conclusion | خلاصة benchmark المحفوظ |
+| Closing | Thank You | غير مرقم |
 
 ---
 
@@ -327,7 +332,7 @@ Class Imbalance يعني تفاوت عدد الأمثلة بين الفئات. B
 ## S07 — Dataset Overview
 
 ### 1. الهدف وما يظهر في السلايد
-ينقلنا السلايد من System Architecture إلى الأساس الذي بُني عليه التعلم: **DATA FOUNDATION / Dataset Overview**. تظهر ثلاث بطاقات: TOTAL NETWORK FLOWS — **2,099,976**؛ TOTAL COLUMNS — **91**؛ DATASET FILES — **5**. ويعرض الرسم عدد التدفقات من Monday إلى Friday مع عد تصاعدي. كل الأرقام متطابقة مع المخرجات المحفوظة. النص الحالي “Traffic records from Enhanced CIC-IDS2017” يحتاج احترازًا: لم يثبت اسم نسخة Enhanced معينة في المصدر الحالي، كما سجلنا في S06. الصياغة المقترحة “Traffic records from the CIC-IDS2017 flow dataset”. لم نعدل العرض بالتوازي مع دمج Codex.
+ينقلنا السلايد من System Architecture إلى الأساس الذي بُني عليه التعلم: **DATA FOUNDATION / Dataset Overview**. تظهر ثلاث بطاقات: TOTAL NETWORK FLOWS — **2,099,976**؛ TOTAL COLUMNS — **91**؛ DATASET FILES — **5**. ويعرض الرسم عدد التدفقات من Monday إلى Friday مع عد تصاعدي. كل الأرقام متطابقة مع المخرجات المحفوظة. النص المنشور هو “Traffic records from the CIC-IDS2017 flow dataset”؛ لا ندّعي نسخة Enhanced بعينها.
 
 ### 2. ما هي Dataset ولماذا نحتاجها؟
 هي مجموعة أمثلة منظمة يستطيع نموذج Supervised Learning التعلم منها. كل صف عندنا يمثل **Network Flow Record**: ملخص قياسات تدفق شبكي، وليس packet واحدة أو جهازًا واحدًا أو هجومًا مؤكدًا. يمثل التدفق حركة اتصال بين طرفين، وتصفه معلومات مثل البروتوكول والـports، المدة، عدد الحزم في الاتجاهين وأحجامها والفترات الزمنية بينها. هذه القياسات توفر للنموذج مؤشرات عن نمط السلوك، أما Label فهو الفئة المسجلة التي يحاول النموذج تعلم توقعها. 2.1 مليون تدفق لا تعني 2.1 مليون هجوم.
@@ -370,7 +375,7 @@ Notebook 03 يحصي 1,582,566 BENIGN من إجمالي 2,099,976 (75.361147%) �
 Notebook 04 وfeature_metadata.json يوثقان stratified split بنسبة اختبار 20%: 1,679,980 سجلًا في قسم التدريب و419,996 في الاختبار. **قسم التدريب ليس عدد الصفوف التي دخلت fit النهائي بالضرورة.** training_metadata.json يسجل actual_training_rows = 500,000، وV4 config يسجل refit_training_rows = 500,000 وvalidation_fit_rows = 400,000 وvalidation_rows = 100,000. لذلك نقول إن قسم التدريب يحتوي نحو 1.68 مليون سجل، بينما إعادة تدريب V4 النهائية وفق الإعداد المحفوظ استخدمت 500 ألف صف، ولا نقول إنه تدرب على كامل البيانات.
 
 ### 7. حدود التحقق
-تمت مطابقة جميع الأعداد المعروضة مع مخرجات notebooks والـmetadata وإعادة جمع الأعداد وحساب النسب. ملفات CSV الأصلية الكبيرة ليست موجودة في شجرة Git المقروءة؛ لم نعد تشغيل notebooks أو نعد حساب الصفوف من الملفات الخام أو ندرّب النموذج. لا اختبار جديد للتطبيق أو ادعاء أداء على شبكة حقيقية. لا حاجة لتغيير الأرقام؛ ملاحظة Enhanced اقتراح نصي غير مطبق حتى انتهاء مهمة Codex ومراجعة النسخة المدمجة.
+تمت مطابقة جميع الأعداد المعروضة مع مخرجات notebooks والـmetadata وإعادة جمع الأعداد وحساب النسب. ملفات CSV الأصلية الكبيرة ليست موجودة في شجرة Git المقروءة؛ لم نعد تشغيل notebooks أو نعد حساب الصفوف من الملفات الخام أو ندرّب النموذج. لا اختبار جديد للتطبيق أو ادعاء أداء على شبكة حقيقية. لا حاجة لتغيير الأرقام؛ التسمية العامة المعتمدة مطبقة منذ D78 ومحفوظة في D81.
 
 ### 8. أسئلة الفهم
 - **What is the dataset size?** — 2,099,976 flow records across five CSV files.
@@ -387,7 +392,7 @@ Notebook 04 وfeature_metadata.json يوثقان stratified split بنسبة ا�
 
 ## S08 — Data Preprocessing
 
-**الحالة: المستخدم اعتمد الإبقاء على السلايد الحالي دون تعديل.** في 11 ديسمبر 2026 أكد المستخدم بعد الرجوع لزميله المسؤول عن البيانات أن حذف التكرارات والسجل المتعارض تم بالفعل، واعتمد عرض مجموعة البيانات بعد إسقاط المعرّفات وتنظيفها: 2,084,722 سجلًا و85 عمودًا (84 feature + Label). هذه الأرقام لها دليل مباشر في Notebook النسخة الأصلية، لكن لا توجد حتى الآن مخرجات جديدة في SentinalAI تثبت إعادة تنفيذ الخطوة أو استخدام نفس الصفوف في V4. يجب إبقاء الفرق واضحًا، وعدم خلط مقامات التقييم.
+**الحالة: D59 يحفظ الأرقام الأصلية؛ D78/D81 يوضحان أنها ORIGINAL CLEANED DATASET.** في 11 ديسمبر 2026 أكد المستخدم بعد الرجوع لزميله المسؤول عن البيانات أن حذف التكرارات والسجل المتعارض تم بالفعل، واعتمد عرض مجموعة البيانات بعد إسقاط المعرّفات وتنظيفها: 2,084,722 سجلًا و85 عمودًا (84 feature + Label). هذه الأرقام لها دليل مباشر في Notebook النسخة الأصلية، لكن لا توجد حتى الآن مخرجات جديدة في SentinalAI تثبت إعادة تنفيذ الخطوة أو استخدام نفس الصفوف في V4. يجب إبقاء الفرق واضحًا، وعدم خلط مقامات التقييم.
 
 ### 1. هدف السلايد
 بعد التعرف على حجم المصدر في S07، نوضح كيف نحول البيانات الخام إلى جدول منظم للتحليل والتعلم. توحيد أسماء الأعمدة، معالجة القيم غير الصالحة والناقصة، استبعاد المعرّفات غير المناسبة، إزالة التكرارات، ومعالجة تعارض التصنيف تساعد على تحسين جودة المدخلات وتقليل بعض مخاطر التسرب والتعلم من أمثلة متكررة. لا يعني التنظيف أن النموذج أصبح مثاليًا.
@@ -440,7 +445,7 @@ Notebook 04 وfeature_metadata.json يوثقان stratified split بنسبة ا�
 - **Did V4 use exactly 2,084,722 rows for its train/test split?** — The available V4 evidence reports a different split total. We should not claim that until the training lineage is confirmed.
 
 ### 8. حدود التحقق
-تم اعتماد السلايد من المستخدم وفق إفادة زميل الفريق، وراجعنا الدليل المباشر للنسخة الأصلية. لا يوجد في المواد الجديدة المقروءة تشغيل مستقل يثبت أن الجدول المنظف نفسه هو أساس V4؛ ولا توجد إعادة عد من CSV أو إعادة تدريب في هذه المهمة. اقتراح تغيير السلايد السابق مرفوض، لا تعديل للكود أو الأنيميشن. يرجع لأي أرقام لاحقة إلى مصدرها المحدد.
+تم اعتماد السلايد من المستخدم وفق إفادة زميل الفريق، وراجعنا الدليل المباشر للنسخة الأصلية. لا يوجد في المواد الجديدة المقروءة تشغيل مستقل يثبت أن الجدول المنظف نفسه هو أساس V4؛ ولا توجد إعادة عد من CSV أو إعادة تدريب في هذه المهمة. اقتراح تغيير الأعداد السابق مرفوض؛ وسم المسار الأصلي منشور دون تغيير الأعداد أو الأنيميشن. يرجع لأي أرقام لاحقة إلى مصدرها المحدد.
 
 **المراجع:** [S08 component](https://github.com/Ahmed77khaled/arena-2/blob/f1990ae7d0e12f7fa405bc08b351804235122a6d/src/slides/08-preprocessing/PreprocessingSlide.tsx)؛ [original notebook](https://github.com/amrelref3iy/Network-Intrusion-Detection/blob/b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2/notebooks/notebooks/01_data_preprocessing.ipynb)؛ [SentinalAI Notebook 02](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/02_Data_Cleaning.ipynb)؛ [Notebook 04](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/04_Feature_Engineering.ipynb)؛ [S08 audit](S08_PREPROCESSING_AUDIT.md).
 
@@ -516,15 +521,15 @@ X مصفوفة المدخلات: كل row يمثل flow، وكل column يمثل
 
 ## S10 — Class Imbalance: Target Classes and Imbalance
 
-**الحالة:** المستخدم اعتمد توحيد S10 مع اختبار V4 الحالي (419,996 سجلًا) وS04. السلايد المنشور وقت الفحص ما زال بالأرقام الأصلية؛ تنفيذ التعديل واختباره مع Codex ينتظر دليلًا. الجدول التالي يحفظ الفرق بين المصدرين.
+**الحالة:** D61 منشور ومتحقق، محفوظ في D81. القيم الظاهرة من اختبار V4 (419,996). الجدول يقارنها تاريخيًا بالاختبار الأصلي.
 
 ### 1. هدف السلايد
 في S09 حددنا X وy. الآن ندرس توزيع الـy: هل كل class عندها نفس عدد الأمثلة؟ الإجابة لا. Class Imbalance يعني وجود فئات كثيرة الأمثلة وأخرى نادرة جدًا. نموذج يتعلم من بيانات غير متوازنة قد يحقق Accuracy مرتفعة رغم ضعف اكتشاف بعض الفئات النادرة. في الأمن السيبراني فقدان هجوم نادر قد يكون مهمًا حتى لو أثره على المتوسط العام صغيرًا.
 
 ### 2. معنى الأرقام الظاهرة ومصدرها
-السلايد يعرض test counts حقيقية (ليست عدد التوقعات الصحيحة أو توزيع التدريب) لعشر فئات مختارة فقط من إجمالي 27 label، منها BENIGN و26 label مرتبطة بالهجمات والمحاولات. جميع القيم الحالية تطابق Notebook الأصلي cell 34 (zero-based). وأعدنا حساب القيم الأحدث من مجموع كل صف من مصفوفة V4 وقارنا كل الـ27 مع Notebook 04 cell 14؛ تطابق كامل.
+السلايد يعرض test counts حقيقية (ليست عدد التوقعات الصحيحة أو توزيع التدريب) لعشر فئات مختارة فقط من إجمالي 27 label، منها BENIGN و26 label مرتبطة بالهجمات والمحاولات. القيم القديمة تطابق Notebook الأصلي cell 34 (zero-based). وأعدنا حساب القيم الأحدث من مجموع كل صف من مصفوفة V4 وقارنا كل الـ27 مع Notebook 04 cell 14؛ تطابق كامل.
 
-| Class | الاختبار الأصلي (المعروض) | SentinalAI / V4 test |
+| Class | الاختبار الأصلي (تاريخي) | SentinalAI / V4 test (المعروض) |
 |---|---:|---:|
 | BENIGN | 314,095 | 316,514 |
 | Portscan | 31,812 | 31,813 |
@@ -588,8 +593,8 @@ Macro Precision/Recall/F1 = المتوسط الحسابي لمقياس كل فئ
 - **Can we trust a perfect recall with two examples?** — It describes those two examples only, not reliable generalization.
 - **Did you solve imbalance completely?** — No. We use documented preparation, weighting and per-class evaluation; rare-class limitations remain.
 
-### 9. التوصية بشأن السلايد
-نحافظ على نفس الـlog chart والأنيميشن والتصميم. إذا اختار المستخدم توحيد أرقام S10 مع اختبار V4 الحالي وS04، نغيّر خمس قيم فقط: BENIGN 316,514، Portscan 31,813، Infiltration - Portscan 14,354، DoS GoldenEye 1,514، وBENIGN share 75.4%. يمكن توضيح المقام في العنوان الفرعي أو الشرح. إذا أراد الاحتفاظ بأرقام المسار الأصلي الموافق لـS08، يجب ذكر أنه اختبار أصلي 416,945 وليس اختبار V4. لا يلزم تغيير 10/27 أو بقية الرسم. اعتمد المستخدم الاقتراح الأول؛ التنفيذ والنشر لم يتم التحقق منهما بعد.
+### 9. التنفيذ الحالي
+الأرقام الخمس المصححة منشورة منذ D61، بما فيها نسبة BENIGN 75.4%. باقي الرسم والـlog scale و10/27 محفوظة. لا نستخدم عمود المسار الأصلي بوصفه معروضًا.
 
 **حدود التحقق:** قرأنا المصادر المثبتة ومخرجات الاختبار وحسبنا row sums والنسب وrare counts. لا إعادة عد للـCSV الخام أو إعادة تدريب أو اختبار بصري جديد لـS10. 
 **المراجع:** [S10 source](https://github.com/Ahmed77khaled/arena-2/blob/f1990ae7d0e12f7fa405bc08b351804235122a6d/src/slides/10-imbalance/ImbalanceSlide.tsx)؛ [original notebook](https://github.com/amrelref3iy/Network-Intrusion-Detection/blob/b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2/notebooks/notebooks/01_data_preprocessing.ipynb)؛ [Notebook 03](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/03_EDA.ipynb)؛ [Notebook 04](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/04_Feature_Engineering.ipynb)؛ [V4 confusion matrix](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/models/evaluation/xgboost_v4_group_aware_cm_xgboost_v4.csv)؛ [V4 comparison](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/models/evaluation/xgboost_v4_group_aware_final_comparison.csv)؛ [V4 config](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/models/xgboost/xgboost_v4_group_aware_config.json)؛ [S10 audit](S10_CLASS_IMBALANCE_AUDIT.md).
@@ -598,13 +603,13 @@ Macro Precision/Recall/F1 = المتوسط الحسابي لمقياس كل فئ
 
 ## S11 — Machine Learning Approach
 
-**الحالة:** الشرح العلمي مدقق؛ المستخدم اعتمد D-62 مسار SentinalAI، والمرشح المعزول c1f6a1e9 يتضمن التصحيح. النسخة المنشورة لا تزال تعرض المسار الأصلي الموافق لـS08 حتى دمج واختبار المرشح؛ S08 محفوظ كما هو.
+**الحالة:** التصحيح D62/D80 منشور في D81؛ S08 يبقى مسار تنظيف أصلي منفصل عن التقسيم المحفوظ لـSentinalAI.
 
 ### 1. الهدف وما يظهر في السلايد
 بعد تحديد الـfeatures وفهم عدم توازن الفئات، يوضح السلايد Supervised Learning Pipeline: إعداد البيانات، تقسيم train/test، تدريب Decision Tree وRandom Forest وXGBoost، ثم مقارنة توقعاتها بالتصنيفات الحقيقية في test. الأسهم تمثل مسارًا توضيحيًا، وليست تشغيلًا حيًا. مسار test يتجه إلى Evaluation ولا يدخل في fit. التدريب يستعمل X وy، وعند predict نعطي X ثم نقارن التوقعات بـy الحقيقي.
 
 ### 2. فصل التجربتين وعدم خلط الأعداد
-| البيان | المسار الأصلي المعروض S11 | SentinalAI الحالي |
+| البيان | المسار الأصلي (تاريخي) | SentinalAI الحالي (المعروض) |
 |---|---:|---:|
 | جدول البيانات الذي قُسّم | 2,084,722 | 2,099,976 |
 | Train partition (80% تقريبًا) | 1,667,777 | 1,679,980 |
@@ -636,22 +641,22 @@ Notebook 05 cell 27 يعيد بناء sample طبقي ثابت 500,000 من oute
 في Notebook 05 cell 65، sqrt_cap8: حساب balanced sample weights من labels المتاحة في fit، ثم square root، ثم قسمة الأوزان على متوسطها، ثم cap=8. أثناء refit يُعاد حسابها من labels الـ500k. الفكرة إعطاء الفئات الأقل تمثيلًا وزنًا نسبيًا أعلى دون أوزان غير محدودة؛ لا يعني تغيير عدد السجلات أو SMOTE. هذا يكمل S10، ولا يثبت حل جميع حالات الندرة. الـbalanced_subsample القديم مختلف عن هذا الإعداد.
 
 ### 7. المقارنة الصحيحة
-المقارنة الأصلية استخدمت نفس test 416,945 للنماذج الثلاثة. المقارنة الحالية model_comparison.csv تسجل DT/RF/Original XGB على test 419,996، أما جدول V4 النهائي فيضم RF وOriginal XGB وV2 وV3 وV4 على نفس test، وليس DT ضمن جدول الخمسة. لا نخلط accuracy من الجدول القديم وmacro F1 من الجدول الجديد. الاشتراك في held-out test يساعد على المقارنة، لكنه لا يثبت أن جميع الخوارزميات نالت نفس ميزانية tuning أو أن النتائج تعمم على شبكة مستقلة.
+المقارنة الأصلية استخدمت نفس test 416,945 للنماذج الثلاثة. المقارنة الحالية model_comparison.csv تسجل DT/RF/Original XGB على test 419,996، أما جدول V4 النهائي فيضم RF وOriginal XGB وV2 وV3 وV4 على test الموثق نفسه من حيث العدد ودعم الفئات، وليس DT ضمن جدول الخمسة. لم نثبت هوية كل صف استقلالًا. لا نخلط accuracy من الجدول القديم وmacro F1 من الجدول الجديد. الاشتراك في held-out test يساعد على المقارنة، لكنه لا يثبت أن جميع الخوارزميات نالت نفس ميزانية tuning أو أن النتائج تعمم على شبكة مستقلة.
 
-### 8. تصحيح S11 المعتمد (مرشح مستقل؛ غير منشور)
-مع إبقاء S08 كما وافق المستخدم، الأفضل إذا كان S11 يمهد لنتائج V4 أن يوضح أن التقسيم التالي يخص **SentinalAI evaluation dataset**: 2,099,976 flows؛ 1,679,980 train partition؛ 419,996 test؛ 500,000 training sample من train؛ 27 classes؛ 88 prepared fields / 84 V4 inputs. تبقى خريطة النماذج ومسار الاختبار والتصميم؛ اختصار sublabels إلى أوصاف لا توهم أن scaling/weights القديمة تخص النماذج الأحدث: "Single tree baseline"، "Ensemble baseline"، "Boosted trees · V4: 84 inputs". يمكن استخدام نص قصير داخل train panel لتوضيح sample، مع مراجعة المساحة. alternative: الإبقاء على S11 الأصلي وتسميته صراحة "Original training experiment" وإضافة انتقال يوضح أن V4 استخدم split مختلفًا. لا نحول S08 إلى 2,099,976 cleaned rows ولا نعدّل بيانات المشروع.
+### 8. S11 المنشور
+2,099,976 → 1,679,980 train partition + 419,996 held-out test؛ التدريب الفعلي وفق التقارير 500,000. تعرض النماذج الثلاثة مع V4: 84 inputs. النص الخاص بالاختبار المشترك يصف التقارير المحفوظة؛ لا نتجاوز الدليل إلى تأكيد تطابق كل صف أو أن الميزات والتوليف متطابقان.
 
 ### 9. أسئلة محتملة
 - **Why split the data?** — To fit on training examples and evaluate on held-out test examples.
 - **What does stratify=y do?** — Approximately preserves the label distribution.
 - **Did all models use 1.68 million rows in fit?** — Current saved metadata reports a 500,000-row training sample, not the whole outer training partition.
 - **Why 88 vs 84?** — Baseline prepared input includes four context fields; V4 removes those from direct model inputs.
-- **Why use multiple models?** — Compare different learning approaches on the same documented test set; not a guarantee of fair tuning.
+- **Why use multiple models?** — Compare saved results with matching documented test counts and class supports; row-level identity and equal tuning are not independently established.
 - **What is group-aware validation?** — Groups are kept together during inner fit/validation splitting. It does not prove outer test group independence.
 - **What did you do about rare classes?** — Stratification, weighting and macro/per-class evaluation; rare-class support remains limited.
 - **What is the difference between test and validation?** — Validation selects settings from training data; held-out test evaluates after selection.
 
-**حدود التحقق:** قراءة الكود ومخرجات notebooks وmetadata، لا إعادة تدريب أو فك joblib أو إعادة حساب overlap من ملفات خام، ولا اختبار بصري جديد. التعديل معتمد وموجود في المرشح المعزول؛ اختبار البناء والمتصفح والنشر لم يتم التحقق منه.
+**حدود التحقق:** قراءة الكود ومخرجات notebooks وmetadata، لا إعادة تدريب أو فك joblib أو إعادة حساب overlap من ملفات خام، ولا اختبار بصري جديد. التعديل منشور D81 بعد البناء والمتصفح والتحقق الحي.
 **المراجع:** [S11 source](https://github.com/Ahmed77khaled/arena-2/blob/f1990ae7d0e12f7fa405bc08b351804235122a6d/src/slides/11-ml-approach/MLApproachSlide.tsx)؛ [original notebook](https://github.com/amrelref3iy/Network-Intrusion-Detection/blob/b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2/notebooks/notebooks/01_data_preprocessing.ipynb)؛ [Notebook 04](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/04_Feature_Engineering.ipynb)؛ [Notebook 05](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/05_Model_Training.ipynb)؛ [Notebook 06](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/notebooks/06_Model_Evaluation.ipynb)؛ [training metadata](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/models/training_metadata.json)؛ [V4 config](https://github.com/amrelref3iy/SentinalAI/blob/9d825580ac4653cfb84d9c61ed8dffd2db54b848/models/xgboost/xgboost_v4_group_aware_config.json)؛ [S11 audit](S11_ML_APPROACH_AUDIT.md).
 
 ---
@@ -774,8 +779,14 @@ V4 Macro Precision 90.9816%، Macro Recall 87.6766%، Weighted F1 99.9113%. ال
 
 ## S15 — Model Comparison
 
-### 1. الهدف وما يظهر
-تأتي S15 بعد شرح Decision Tree وRandom Forest وXGBoost في S12–S14. هنا لا نشرح خوارزمية جديدة؛ ننتقل من فهم كل نموذج إلى مقارنة عادلة بينها. السلايد تعرض ثلاثة صفوف: Decision Tree وRandom Forest وXGBoost، وأربعة مقاييس: Accuracy وMacro Precision وMacro Recall وMacro F1. في الحالة الحالية يظهر “Evaluation set pending verification” و“DRAFT · RESULTS PENDING”، وكل الخلايا الاثنتا عشرة تعرض Pending. لا يوجد نموذج فائز أو Integrated model ظاهر الآن، وهذا مقصود وليس خطأ في البيانات.
+### 1. ما يظهر في D81
+ثلاثة نماذج وأربعة مقاييس، شارة SAVED EVALUATION، 419,996 test flows · 27 classes · DT/RF: 88 inputs · V4: 84. يظهر Macro F1 بوضوح. النتائج الحقيقية المحفوظة وليست fixtures أو إعادة تدريب جديدة.
+
+| Model | Accuracy | Macro Precision | Macro Recall | Macro F1 |
+|---|---:|---:|---:|---:|
+| Decision Tree | 77.21% | 54.14% | 29.15% | 20.19% |
+| Random Forest | 99.90% | 82.53% | 81.68% | 81.50% |
+| XGBoost V4 | 99.91% | 90.98% | 87.68% | 88.69% |
 
 ### 2. معنى المقاييس
 - Accuracy = عدد التنبؤات الصحيحة من إجمالي سجلات الاختبار. مقياس إجمالي قد يهيمن عليه أداء الفئة الأكثر شيوعًا في بيانات غير متوازنة.
@@ -786,53 +797,22 @@ V4 Macro Precision 90.9816%، Macro Recall 87.6766%، Weighted F1 99.9113%. ال
 
 المغزى: في Multi-class Classification مع Class Imbalance، لا تكفي Accuracy وحدها. Macro metrics تعطي كل فئة وزنًا متساويًا في المتوسط؛ لكنها لا تعني أن كل فئة لها العدد نفسه من سجلات الاختبار، ولا أنها تكشف كل تفاصيل الفئات النادرة. لهذا تأتي S16 بعدها لتعرض أين تقع الأخطاء على مستوى الفئات.
 
-### 3. لماذا يجب أن تكون المقارنة على نفس الاختبار؟
-إذا اختبرنا Decision Tree على مجموعة سجلات وRandom Forest أو XGBoost على مجموعة مختلفة، فالفروق قد تعكس اختلاف صعوبة الاختبار لا اختلاف جودة النماذج. يلزم أن تستخدم النماذج الثلاثة نفس held-out test split، ونفس تعريف labels وطريقة حساب المقاييس، مع توثيق بصمة split وبيانات المصدر وإصدار التشغيل. لا نعيد اختيار النموذج باستخدام test set؛ اختيار الإعدادات يتم على بيانات التدريب/التحقق، ثم يُستخدم الاختبار النهائي للمقارنة المحددة.
-
-### 4. حالة الأدلة — لا أرقام حتى إعادة البناء
-D-52 يحكم هذه السلايد: نتائج التجارب القديمة تبقى تاريخية ولا تُنقل إلى المقارنة الجديدة. ملف src/shared/data/projectResults.ts الحالي يضع status=pending، وprovenance وdataset وcomparison وintegratedModel كلها null؛ لذلك verifiedComparison يعيد null، فتُعرض Pending بدل أصفار أو أرقام قديمة. هذا السلوك صحيح ويجب الحفاظ عليه حتى يصل دليل إعادة بناء ML الجديد. وجود CSV/تقارير ونماذج محفوظة في مستودع SentinalAI لا يجعلها تلقائيًا نتائج إعادة البناء المعتمدة لـS15.
-
-بوابة إظهار المقارنة الحالية تتطلب manifest موثقًا: repository وcommit وrun ID، dataset SHA256 وtest-split SHA256، أحجام dataset/train/test وعدد الميزات والفئات، ومقاييس النماذج الثلاثة ضمن [0,1]، مع trainRows + testRows = cleanedRows. يجب أن تكون المقاييس من نفس مجموعة الاختبار وبنفس label set وzero-division policy. لا نضع نتائج اصطناعية من fixtures الاختبارات في العرض؛ قيم fixture داخل qa/test15.cjs لاختبار منطق التحقق فقط.
-
-**ملاحظة تنفيذية قبل ملء البيانات:** ModelComparisonSlide.tsx يقرأ integratedModel مباشرةً بمجرد نجاح verifiedComparison، ويظهر شارة “Integrated model”. لكنه لا يستدعي verifiedIntegration، رغم أن projectResults.ts يحتوي على تحقق مستقل من تطابق model/runtime artifact hashes وtraining/runtime contract hashes وclass-map hashes ونجاح reload test. هذا يفتح احتمال ظهور شارة التكامل بمجرد توثيق المقارنة، حتى لو لم يكتمل دليل التوافق التشغيلي. قبل ملء manifest، يجب إما ربط الشارة بـverifiedIntegration أو تغيير معناها إلى “Selected model” إذا كان المقصود اختيارًا لا تكاملًا. لا يعني ذلك أن الشارة تظهر الآن؛ integratedModel حاليًا null.
-
-### 5. علاقتها بالقصة وبـS16
-S12: شجرة واحدة. S13: مجموعة أشجار. S14: أشجار Boosting متتابعة. S15: نضع نتائج النماذج الثلاثة جنبًا إلى جنب ونشرح لماذا Accuracy ليست الصورة كاملة. S16: ننتقل من المتوسطات إلى Confusion Matrix، ونرى الفئات التي أخطأ النموذج فيها وأكبر حالات الالتباس. لذلك لا نحمّل S15 قائمة الفئات النادرة أو تفاصيل الأخطاء؛ مكانها الطبيعي S16. العبارة الحالية “High accuracy alone can hide rare-class errors” تمهد لهذا الانتقال، و“Macro metrics weight each class equally” تشرح سبب عرض المقاييس الأربعة.
-
-### 6. مراجعة التنفيذ والاختبارات
-المصدر الحالي في فرع ChatGPT المستقر f1990ae7؛ Main المحمي e3efc191 لا يحتوي مسار S15، ولم يتغير. فرع S15 الأصلي 8ef04e25 متأخر 47 commit عن المصدر الحالي، لكن SHA لملفي ModelComparisonSlide.tsx وstyles.css متطابق بين النسختين. ملف projectResults.ts وqa/test15.cjs تغيرا بعد ذلك، لذلك لا نعتبر QA القديم تحققًا كاملًا من كل ملفات المصدر الحالية.
-
-على commit 8ef04e25 نجح Build، والاختبار المطلوب 88/88، والموسع 97/97 (run 48580483003). Browser QA منفصل على المصدر نفسه نجح 4/4 حالات: 1440×810 و1280×720، normal وreduced motion؛ لم تظهر أخطاء أو overflow أو scroll، وأقل مسافة بين المحتوى والـfooter كانت 89.3945 CSS px. كل الحالات أكدت 12 خلية Pending، صفر خلايا Best، وعدم ظهور Integrated model. تم تنزيل artifact 16422386994 والتحقق من SHA256: c6536cd451a5caaf413f22641a04a70281d242b20407ad6429e51e0a0658ccd6، ومراجعة لقطات final الأربع بصريًا. هذه اختبارات سطح مكتب فقط؛ لا توجد mobile profile. وبسبب تغير manifest والاختبار بعد commit QA، لا ندّعي أن f1990 نفسه حصل على إعادة تشغيل S15 CI/Browser QA كاملة.
-
-### 7. البحث البصري والسيناريوهات المقترحة — A معتمد لاحقًا
-البحث يؤكد أن Macro هو المتوسط غير الموزون للفئات، وأن weighted يزن بحسب support؛ لذا يجب ألا نخلط الاسمين أو نختزل التقييم في Accuracy. في العرض، الجدول يعطي قراءة دقيقة للقيم، بينما heatmap يساعد على رؤية الأنماط بسرعة لكنه يحتاج مقياسًا ثابتًا وأرقامًا ظاهرة حتى لا يبالغ بصريًا في فروق صغيرة. [Scikit-learn: model evaluation and averaging](https://scikit-learn.org/stable/modules/model_evaluation.html)؛ [Systematic review of ML output visualisation](https://www.mdpi.com/2813-2203/5/3/24).
-
-**A — جدول تدريجي محسّن (الأقرب للاستمرار الحالي):** تظهر أسماء النماذج أولًا، ثم المقاييس عمودًا بعد عمود، مع إبراز هادئ لعمود Macro F1 ووسم أفضل قيمة لكل مقياس بعد اكتمال الجدول. نحافظ على عبارة “Same held-out test set” فقط بعد التحقق، ونبقي الشارة المنفصلة للتكامل رهينة verifiedIntegration. الميزة: أرقام دقيقة ومقارنة مباشرة، ويكمل انتقال S12–S14 دون تغيير مفاجئ في الهوية. العيب: الجدول أقل سرعة في إظهار النمط من visualization رسومية.
-
-**B — Heatmap مقارنة 3×4:** ثلاثة صفوف للنماذج وأربعة أعمدة للمقاييس، كل خلية تعرض القيمة الرقمية واللون يستخدم مقياسًا ثابتًا 0–100 لجميع الخلايا. يضاف إطار/رمز نصي لأفضل قيمة، فلا نعتمد على اللون وحده. الميزة: النمط والفروق تظهر سريعًا. العيب: اللون قد يضخم فروقًا صغيرة، ويحتاج شرحًا بصريًا إضافيًا للجمهور غير المتخصص.
-
-**C — Macro F1 كقصة رئيسية:** رسم أفقي بسيط يقارن Macro F1 للنماذج الثلاثة، وبجواره أرقام Accuracy وMacro Precision وMacro Recall كقيم مساندة صغيرة. الميزة: takeaway سريع وسهل الشرح. العيب: قد يوحي خطأً بأن اختيار النموذج يعتمد على Macro F1 وحده قبل تثبيت معيار الاختيار، ويقلل حضور بقية المقاييس.
-
-**التوصية المبدئية: A مع إبراز Macro F1 بوضوح دون إخفاء المقاييس الأخرى.** نحتفظ بالجدول الحالي كقاعدة لأنه مناسب لثلاثة نماذج وأربعة مقاييس، ونضيف وضوحًا بصريًا لا زخرفة. لا نعلن “أفضل نموذج إجمالًا” أو Integrated model قبل اكتمال الأدلة والقرار. هذا اقتراح للمناقشة فقط؛ D-53 يتطلب اعتمادك الصريح قبل أي تعديل أو إرسال مهمة إلى Codex.
-
-### 8. أسئلة المناقشة
-- Why compare all models on the same test set? — To make the comparison fair and keep test difficulty constant.
-- Why is accuracy not enough? — A majority class can dominate accuracy while rare classes are missed.
-- What does macro average mean? — It gives each class equal weight when averaging its metric.
-- Is Macro F1 the F1 of Macro Precision and Macro Recall? — No. It is the mean of the per-class F1 scores.
-- Does “Integrated model” mean the highest metric? — No. It means the model selected and verified for application integration; it must be supported by integration evidence.
-- Are the Pending cells zero? — No. Results are intentionally withheld until the rebuilt evidence is verified.
-
-**المراجع:** [S15 component](https://github.com/Ahmed77khaled/arena-2/blob/f1990ae7d0e12f7fa405bc08b351804235122a6d/src/slides/15-model-comparison/ModelComparisonSlide.tsx)، [S15 CSS](https://github.com/Ahmed77khaled/arena-2/blob/f1990ae7d0e12f7fa405bc08b351804235122a6d/src/slides/15-model-comparison/styles.css)، [central results manifest](https://github.com/Ahmed77khaled/arena-2/blob/f1990ae7d0e12f7fa405bc08b351804235122a6d/src/shared/data/projectResults.ts)، [S15 tests](https://github.com/Ahmed77khaled/arena-2/blob/f1990ae7d0e12f7fa405bc08b351804235122a6d/qa/test15.cjs)، [S16 next slide](https://github.com/Ahmed77khaled/arena-2/blob/f1990ae7d0e12f7fa405bc08b351804235122a6d/src/slides/16-confusion-matrix/ConfusionMatrixSlide.tsx)، [Build and tests run 48580483003](https://github.com/Ahmed77khaled/arena-2/actions/runs/48580483003)، [Browser run 48580813588](https://github.com/Ahmed77khaled/arena-2/actions/runs/48580813588).
-
----
-
-### 9. تحديث التنفيذ المعتمد — 12 ديسمبر 2026
-المستخدم اعتمد A. المرشح المستقل [d974ced4](https://github.com/Ahmed77khaled/arena-2/tree/d974ced467f9a30a3566ba5b26deabc05660a569) يحتفظ بتصحيح S10 المنشور ويغير خمسة ملفات فقط مقارنة بالمصدر المنشور. أسماء النماذج أولًا، ثم أعمدة المقاييس، مع إبراز Macro F1. شارة Integrated model أصبحت مشروطة بـverifiedIntegration؛ ملاحظة البوابة في القسم 4 تخص المصدر السابق، وقد عولجت في المرشح. Build و120/120 و132/132 و4/4 Desktop Chromium ناجحة في [CI 48882600481](https://github.com/Ahmed77khaled/arena-2/actions/runs/48882600481). لا نتائج حقيقية مدخلة أو نشر للمرشح؛ الشرح العلمي ثابت، ومراجعة الهاتف والقيم الفعلية بعد توافرها لازمة. [التقرير](S15_PROGRESSIVE_IMPLEMENTATION_REPORT.md).
+### 3. تفسير المقارنة وحدودها
+V4 يحقق أعلى القيم المعروضة، وأكبر فرق مهم مع RF هنا في Macro F1 (7.19 نقطة مئوية تقريبًا)، لا accuracy فقط. DT/RF من baseline report، V4 من final comparison؛ RF يتطابق في المصدرين. أعداد ودعم الفئات الـ27 متطابقة، لكن لم نثبت هوية الصفوف استقلالًا. DT/RF استخدما 88 حقلاً وV4 84، مع اختلاف إعدادات التدريب؛ لا ننسب الفرق إلى boosting وحده. اختيار إعداد V4 من inner validation، لا نقول إننا اخترنا الإعدادات من الاختبار النهائي.
+ 
+### 4. الدليل المعتمد
+[D80 savedEvaluation.ts](https://github.com/Ahmed77khaled/arena-2/blob/1921fc4baffab2f3f070fa978272d1e46451bdf1/src/shared/data/savedEvaluation.ts) يقرأ نتائج منفصلة عن [projectResults.ts](https://github.com/Ahmed77khaled/arena-2/blob/1921fc4baffab2f3f070fa978272d1e46451bdf1/src/shared/data/projectResults.ts) الذي يبقى rebuilt pending. لا بصمات split أو run جديدة مختلقة. [D81 CI](https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/48986197189) وD80 QA يؤكدان الأرقام المرئية. تصميم D63 التدريجي محفوظ. التفاصيل التاريخية قبل إدخال saved results موجودة في [تقرير التنفيذ](S15_PROGRESSIVE_IMPLEMENTATION_REPORT.md) والإصدارات السابقة للمرجع.
+ 
+### 5. أسئلة المناقشة
+- Why not accuracy alone? — A majority class can dominate accuracy while rare classes are missed.
+- Is macro F1 the F1 of macro precision and recall? — No, it is the mean of per-class F1.
+- Why choose V4? — It has the highest saved comparison metrics and is integrated into the tested prototype. The comparison does not isolate the effect of algorithm alone.
+- Is this a new run? — No. These are approved saved results; rebuilt evidence remains pending.
+- Is the split identical row-by-row? — All class supports match; individual row identity was not independently verified.
 
 ## ملخص الأرقام الثابتة في أول خمس عشرة سلايد
 
-لا توجد أرقام نتائج لـS15 بعد؛ كل القيم Pending حتى وصول دليل إعادة بناء ML والتحقق منه. لا تُنسخ أرقام التقارير التاريخية إلى المقارنة الجديدة.
+نتائج S15 المحفوظة المعتمدة D80 في الجدول أعلاه؛ إعادة البناء D52 لا تزال معلقة.
 
 | الرقم | التفسير الصحيح |
 |---|---|
@@ -862,23 +842,23 @@ S12: شجرة واحدة. S13: مجموعة أشجار. S14: أشجار Boosting
 ## S16 — Confusion Matrix
 
 ### 1. الهدف وما يظهر في السلايد
-بعد مقارنة النماذج في S15، نسأل: النموذج بيغلط في أنهي فئات؟ يسار السلايد المصفوفة، ويمينها Correct vs. incorrect، Largest confusions، Low recall & class support. الخلاصة: Look beyond overall accuracy. Check which classes are missed. حالياً المصفوفة Pending ولا تظهر أرقام فعلية وفق D-52.
+بعد مقارنة النماذج في S15، نسأل: النموذج بيغلط في أنهي فئات؟ يسار السلايد المصفوفة، ويمينها Correct vs. incorrect، Largest confusions، Low recall & class support. الخلاصة: Look beyond overall accuracy. Check which classes are missed. النسخة D81 تعرض المصفوفة المحفوظة الحقيقية لـV4 بشارة SAVED V4 · 419,996 FLOWS. D52 rebuilt منفصل ومعلق.
 
 ### 2. قراءة المصفوفة
 Actual Class هي الفئة الحقيقية (الصف)، Predicted Class توقع النموذج (العمود). 27 فئة تعني 27×27 = 729 خانة. كل خانة عدد flows من فئة الصف صنّفها النموذج كفئة العمود. القطر الرئيسي توقع صحيح، وخارجه خطأ في تحديد الفئة. مجموع الصف هو support الحقيقي، ومجموع العمود عدد توقعات الفئة. Accuracy = مجموع القطر ÷ إجمالي الخانات. لكل فئة Recall = TP/(TP+FN) = القطر ÷ مجموع الصف؛ Precision = TP/(TP+FP) = القطر ÷ مجموع العمود. F1 = 2PR/(P+R) إذا كان المقام موجبًا، وMacro F1 متوسط F1 للفئات بالتساوي. لو support صفر، recall غير معرّف، وليس دليل فشل. عند حساب المتوسط نوضح سياسة zero_division.
 
-### 3. نتائج V4 المحفوظة (أمثلة للمذاكرة فقط)
-أعدنا حساب المصفوفة: 419,996 flow منها 419,629 صحيحة و367 خطأ؛ Accuracy 99.9126% وMacro F1 88.6905%. كل المقاييس لكل الفئات الـ27 طابقت التقرير المحفوظ. BENIGN: 316,501 صحيحة من 316,514. Portscan: 142 صُنفت Infiltration - Portscan، و100 في الاتجاه العكسي. الخطأ في نوع الهجوم لا يعني بالضرورة أن الهجوم صُنف benign. لكن جميع حالات Infiltration السبع صُنفت BENIGN، فـRecall = 0/7. وWeb Attack - SQL Injection - Attempted لها حالة واحدة لم تُصنّف صحيحًا (0/1). لذلك نحتاج support إلى جانب recall، وحالة واحدة تؤثر كثيرًا على النسبة في الفئة النادرة. لا نعمم أداء الاختبار على شبكة حقيقية.
+### 3. نتائج V4 المحفوظة المعروضة
+أعدنا حساب المصفوفة: 419,996 flow منها 419,629 صحيحة و367 خطأ؛ Accuracy 99.9126% وMacro F1 88.6905%. كل المقاييس لكل الفئات الـ27 طابقت التقرير المحفوظ. BENIGN: 316,501 صحيحة من 316,514. Portscan: 142 صُنفت Infiltration - Portscan، و100 في الاتجاه العكسي؛ و36 من Web Attack - XSS - Attempted إلى Web Attack - Brute Force - Attempted. الخطأ في نوع الهجوم لا يعني بالضرورة أن الهجوم صُنف benign. لكن جميع حالات Infiltration السبع صُنفت BENIGN، فـRecall = 0/7. وWeb Attack - SQL Injection - Attempted لها حالة واحدة لم تُصنّف صحيحًا (0/1). لذلك نحتاج support إلى جانب recall، وحالة واحدة تؤثر كثيرًا على النسبة في الفئة النادرة. لا نعمم أداء الاختبار على شبكة حقيقية.
 
 ### 4. التصميم والحدود
-التركوازي للقطر، والبرتقالي الفاتح للأخطاء. شدة اللون ترتبط بنسبة الخانة من الصف؛ توجد شفافية دنيا للقيم غير الصفرية، فلا نعتبر اللون نسبة خطية دقيقة. الأعداد في tooltip ولا توجد أسماء الفئات ظاهرة لكل محور. أكبر ثلاثة أخطاء مرتبة بالعدد الخام، وأقل فئتين recall حسب النسبة ثم الدعم. التصميم A معتمد (D-64): دليل قراءة تدريجي ومعرّفات رقمية للفئات مع الحفاظ على التخطيط. مرشح التنفيذ اجتاز Build و122/122 و134/134 و8/8 Chromium على Pending وبيانات اختبار صناعية فقط؛ لا نشر. خط الأسماء والتكات صغير، واختبار البروجكتور الحقيقي والنتائج الفعلية ما زالا مفتوحين. الشفافية في المرشح الجديد خطية من 0 إلى 100% من الصف. المثال الفعلي لا يظهر إلا عند تحقق النتائج. كان التحقق يقتصر على الشكل والعدد الكلي والـsplit hash والـaccuracy؛ مرشح D-64 يطابق أيضًا المقاييس الثلاثة macro من المصفوفة (zero_division=0)، لكنه لا يكفي وحده؛ قبل إدخال النتائج يجب مطابقة ترتيب الفئات وهوية النموذج والتشغيل والمقاييس مع الدليل الجديد. لا نعرض النتائج التاريخية كأنها نتائج جديدة.
+التركوازي للقطر والبرتقالي للأخطاء، ودليل قراءة تدريجي مع معرّفات للفئات. اللون يساعد على قراءة النمط وليس عددًا مطلقًا، والأعداد في بطاقات الخطأ والـtooltip. D64 يحافظ على التخطيط؛ D80 أدخل المصفوفة المحفوظة 27×27 بعد إعادة جمع 729 خانة ومطابقة المقاييس وتقارير الفئات. الاختبارات واللقطات النهائية اجتازت QA؛ نصوص الهاتف الثانوية صغيرة والبروجكتور الحقيقي لم يختبر. لا ندّعي أن المقاييس من إعادة بناء جديدة أو شبكة مستقلة.
 
 ### 5. أسئلة المناقشة
 - لماذا accuracy العالية لا تكفي؟ لأن الفئات الكبيرة قد تخفي ضعف الفئات النادرة.
 - لماذا القطر صحيح؟ لأن actual = predicted.
 - الفرق بين recall وprecision؟ الأول يعتمد على الصف الحقيقي والثاني على العمود المتوقع.
 - هل كل خطأ بين نوعين من الهجوم يعني فشل اكتشاف الهجوم؟ لا، قد يكون اكتُشف كهجوم مع خطأ في النوع.
-- هل الأرقام المذكورة معتمدة للعرض؟ لا، للمذاكرة من V4 المحفوظ فقط؛ السلايد Pending.
+- هل الأرقام المذكورة معتمدة للعرض؟ نعم، كدليل محفوظ معتمد D80؛ ليست نتائج rebuilt جديدة.
 
 [تقرير التدقيق ومصادر المصفوفة](S16_CONFUSION_MATRIX_AUDIT.md).
 
@@ -936,7 +916,7 @@ XGBoost V4 Group-Aware (ملف joblib للموديل)، preprocessing adapter (j
 Train once. Reuse for new predictions. المقصود عدم إعادة التدريب مع كل طلب، وليس منع إعادة تدريب الموديل مستقبلًا. السلايد تمهد لـS19 (كيف يخدم التطبيق التوقعات).
 
 ### 5. الدليل وحدوده
-تمت مراجعة الكود المثبت SentinalAI 9d825580، model_service.py وmain.py والـschema والـconfig والـmetadata وtests/test_api.py. توجد ثمانية اختبارات API مكتوبة؛ لم نشغلها أو نحمّل الموديل أو نختبر endpoint في هذه المراجعة. الـrebuilt manifest ما زال Pending، ولا يُستخدم دليل S17 التاريخي لإثبات دمج الموديل. اعتمد المستخدم A تحت D-67، وتم تنفيذ المرشح المعزول d279bf0: الحفاظ على الصندوق والـhinge وتوضيح الأدوار الثلاثة ومسار 88→84→decoded label (27 فئة)، مع شارة V4 source reviewed · Runtime check pending. CI نجح: 121/121 و133/133، S18 ‏4/4 وS17 ‏8/8، ومراجعة اللقطات. D-68: النشر قيد التنفيذ، staged checks نجحت، التحقق الحي لم يكتمل. [التدقيق](S18_MODEL_INTEGRATION_AUDIT.md).
+النسخة المنشورة D81 تحافظ على الصندوق والـhinge وتوضح الأدوار الثلاثة ومسار 88→84→decoded label (27 فئة)، وشارة Saved V4 · Local runtime tested. الكود المثبت SentinalAI 9d825580؛ تم تشغيل اختبارات API الثمانية بنجاح، وتشغيل عينة normal 100 وعينة مختلطة 50 محليًا في CI (48947143263/48947823767). لا إعادة تدريب أو ضمان خدمة عامة. [التدقيق](S18_MODEL_INTEGRATION_AUDIT.md).
 
 
 ## S19 — API Integration
@@ -953,14 +933,14 @@ FastAPI يتحقق من شكل الطلب ويفوض ModelService للتحقق �
 GET /health يفحص readiness وتستعلم الواجهة كل 15 ثانية. الكود يرجع 200 لو ready و503 لو غير جاهز؛ أخطاء شكل الطلب أو ValueError ترجع 422، وArtifactError يرجع 503. ده وصف الكود، مش إثبات كل حالات الفشل. الطلب الواحد الناجح يرجع توقع واحد في مسار V4، لكن اختيار all يرجع comparisons، والطلب الخاطئ قد لا يرجع توقعًا. Confidence أكبر احتمال فئة من predict_proba؛ مش Accuracy أو Severity أو ضمان وقوع هجوم. التحليل للـCSV، لا live packet capture أو منع تلقائي للهجمات.
 
 ### 4. السلايد والتصميم
-النسخة الحالية توضح الطلب من Application إلى FastAPI ثم Trained model والعودة بالـPrediction. محتواها العام صحيح لكنه عام قبل تدقيق V4. المقترح A الحفاظ على A+C والـrails مع React Frontend، POST /predict، 84 ordered features، XGBoost V4، JSON response، label + confidence. لا نعرض قيمة ثقة أو فئة مختلقة، ونحتفظ بتنبيه Runtime check pending. التوقيت البصري توضيحي وليس زمن استجابة حقيقي. اقتراح فقط، يحتاج موافقة قبل تعديل السلايد.
+D81 يعرض React Frontend → POST /predict → 84 ordered features → XGBoost V4 → JSON response → label + confidence، وشارة Saved V4 · Local API tested. التوقيت البصري توضيحي وليس latency. التكامل مع S18 واضح: ملفات محفوظة أولًا ثم عقد التواصل.
 
 ### 5. أسئلة للفهم
 - هل بنرفع ملف CSV كامل في طلب واحد؟ لا، كل flow يُرسل كـJSON مستقل.
 - لماذا 88 وليس 84 عند الـAPI؟ 88 حقل مطلوب في عقد الإدخال، و84 فقط تدخل V4 بعد التجهيز.
 - هل الـAPI يشغل XGBoost فقط؟ يدعم خيارات أخرى، لكن الواجهة الحالية تختار V4.
 - هل 95% confidence تعني 95% accuracy؟ لا، المثال افتراضي والثقة تخص التوقع، ليست مقياس تقييم عام أو شدة.
-- هل تم تشغيل الـAPI والتحقق من الرد؟ لا في هذه المراجعة؛ ثمانية اختبارات مكتوبة، لا تشغيل أو قياس latency أو إثبات production readiness. [التدقيق](S19_API_INTEGRATION_AUDIT.md).
+- هل تم تشغيل الـAPI والتحقق من الرد؟ نعم في CI المحلي: 8/8 اختبارات و100/100 + 50/50 HTTP 200؛ لم نثبت production readiness أو زمنًا مضمونًا. [التدقيق](S19_API_INTEGRATION_AUDIT.md).
 
 ## S20 — Dashboard Interface
 
@@ -979,7 +959,7 @@ GET /health يفحص readiness وتستعلم الواجهة كل 15 ثانية.
 بوابة Input → Analyze → Prediction توضح رفع CSV، تحليل XGBoost V4، label + confidence. تظهر تلقائيًا، لكن فتح الديمو أو التسجيل خطوة متعمدة بيد المتحدث. Live Demo يتيح الانتقال لتطبيق محلي مُشغّل مسبقًا أو إدخال عنوان متحقق؛ لا يوجد رابط عام مؤكد. Recorded Demo يعرض WebM أصليًا لمدة 26.68 ثانية من العينة المختلطة نفسها، مع Pause/Replay/Back، ويوقف التشغيل عند مغادرة السلايد. لو فشل الفيديو تظهر لقطة أصلية بديلة؛ جهز نسخة محلية مستقلة أيضًا.
 
 ### ما يقوله المتحدث
-هذه تجربة تشغيلية للنظام الحقيقي: واجهة React ترسل سجلات إلى FastAPI، يجهزها الـadapter ويشغل V4، ثم تظهر النتيجة والملخص. التسجيل دليل محفوظ على تشغيل محلي في CI، لا دليل شبكة مباشرة أو إثبات 40 حادثًا. لا نستخدم أسماء الهجمات كتأكيد مستقل من دون labels. العرض نفسه ليس التطبيق، ولا يعيد تدريب الموديل. التشغيل العادي من العينة المختلطة استغرق 10.82 ثانية في هذه التجربة، لا نعد ذلك SLA أو زمن تشغيل على جهاز المناقشة. اختبارات S21 الحية D78 مرت على أربعة profiles؛ البروفة الفعلية على اللابتوب والبروجكتور ما زالت مطلوبة.
+هذه تجربة تشغيلية للنظام الحقيقي: واجهة React ترسل سجلات إلى FastAPI، يجهزها الـadapter ويشغل V4، ثم تظهر النتيجة والملخص. التسجيل دليل محفوظ على تشغيل محلي في CI، لا دليل شبكة مباشرة أو إثبات 40 حادثًا. لا نستخدم أسماء الهجمات كتأكيد مستقل من دون labels. العرض نفسه ليس التطبيق، ولا يعيد تدريب الموديل. التشغيل العادي من العينة المختلطة استغرق 10.82 ثانية في هذه التجربة، لا نعد ذلك SLA أو زمن تشغيل على جهاز المناقشة. اختبارات S21 الحية D81 مرت على أربعة profiles؛ البروفة الفعلية على اللابتوب والبروجكتور ما زالت مطلوبة.
 
 ### أسئلة
 What if the demo fails? — Use the original recorded demo and offline fallback. Is this live packet capture? — No, CSV-based flow inference. Why show confidence? — It is the highest predicted class probability, not model accuracy. [مصدر S21](https://github.com/Ahmed77khaled/arena-2/blob/1921fc4baffab2f3f070fa978272d1e46451bdf1/src/slides/21-system-demonstration/DemoSlide.tsx).
@@ -991,7 +971,7 @@ What if the demo fails? — Use the original recorded demo and offline fallback.
 
 ### شرح القيود
 1. شبكة مختلفة في الزمن أو البيئة أو نوع الأجهزة قد تغير توزيع المدخلات؛ نتيجة الاختبار الداخلي لا تثبت generalization. التقسيم الخارجي المحفوظ stratified random، وليس دليلًا على انفصال كل الـgroups. التحقق group-aware الداخلي لا يعوض اختبار شبكة خارجية.
-2. الفئات النادرة: في V4، Infiltration دعمها 7 وrecall صفر؛ SQL Injection - Attempted دعمها 1 وrecall صفر. Accuracy 99.91% لا تعني نجاح كل الفئات؛ Macro F1 88.69% يُظهر فرقًا مهمًا لكنه لا يحل مشكلة الدعم الصغير.
+2. الفئات النادرة: في V4، Infiltration دعمها 7 وrecall صفر؛ Web Attack - SQL Injection - Attempted دعمها 1 وrecall صفر. Accuracy 99.91% لا تعني نجاح كل الفئات؛ Macro F1 88.69% يُظهر فرقًا مهمًا لكنه لا يحل مشكلة الدعم الصغير.
 3. الـAPI يتوقع 88 حقلاً صحيحة، ثم V4 يستخدم 84 مرتبة. رفض الأعمدة الناقصة أو الخاطئة والتحقق من المدخلات لا يضمن أن القيمة صحيحة في العالم الحقيقي؛ جودة القياس وتغير المصدر يظلان مهمين.
 لا يوجد منع آلي للهجمات أو مراقبة حية في النموذج الحالي. Confidence غير معايرة بالضرورة.
 
@@ -1062,3 +1042,5 @@ Our XGBoost V4 prototype classifies network flows into 27 labels. On the saved h
 - 2026-12-12 — D-67 QA ناجح؛ D-68 النشر بدأ وstaged checks نجحت، live pending.
 - 2026-12-12 — S19 مراجعة المصدر والشرح والسيناريو A المقترح؛ لا تعديل.
 - 2026-12-12 — D80: مرجع v3.0 يكمل S20–24 والختام ويضيف تحديث الحالة الحالية للنتائج ومساري البيانات. النسخة المرشحة قيد QA المتصفح؛ المطابقة النهائية لاحقًا.
+
+- 2026-12-12 — D81/D82: v3.1 يطابق النسخة المنشورة، يصحح حالة S07/S10/S11/S15/S16/S18/S19 في الأقسام، يحفظ D59 وD52، ويثبت الفصول الأربعة. البروفة الفعلية ليست منفذة.
