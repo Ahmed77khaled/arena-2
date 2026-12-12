@@ -40,9 +40,9 @@ export function ModelComparisonSlide({ active }: { active: boolean }) {
           <span>
             {dataset
               ? `Same held-out test set · ${dataset.testRows.toLocaleString("en-US")} flows · ${dataset.classCount} classes`
-              : `${savedEvaluationSource.testRows.toLocaleString("en-US")} test flows · ${savedEvaluationSource.classCount} classes · DT/RF 88 inputs · V4 84`}
+              : `${savedEvaluationSource.testRows.toLocaleString("en-US")} test flows · ${savedEvaluationSource.classCount} classes · DT/RF: 88 inputs · V4: 84`}
           </span>
-          <span className="mc-status">{rebuilt ? "Verified rebuilt results" : "SAVED SENTINALAI EVALUATION"}</span>
+          <span className="mc-status">{rebuilt ? "Verified rebuilt results" : "SAVED EVALUATION"}</span>
         </div>
 
         <table className="mc-table" aria-label="Comparison of Decision Tree, Random Forest and XGBoost using accuracy and macro-averaged metrics">
