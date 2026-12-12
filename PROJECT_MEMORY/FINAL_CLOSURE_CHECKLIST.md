@@ -8,7 +8,8 @@
 - [x] Risk-based recording privacy review performed: all 667 frames decoded/change-screened, 139 visually sampled and key frames full-size, no visible sensitive data found. Not an exhaustive full-resolution review; user accepted disclosed limitation under D-75. See latest CURRENT_STATE.
 - [x] User accepted current layout and authentic recording under D-75; record remaining physical projector caveat and any approved disposition of four brief recording resize intervals (19.44, 21.44, 23.68, 26.20s; 0.64s total). Recommend retain authentic bytes; user accepted retention.
 - [x] Explicit scoped publication approval D-75.
-- [ ] Preserve rollback and archive routes, deploy exact tested source and verify live HTTP hashes/browser.
+- [x] Prior archive and manifest checked independently: 131/131 exact files, 117 archived. D-75 hosting workflow started (run 48956727336).
+- [ ] Confirm rollback artifact, staged tests, deployment, exact live HTTP hashes/browser; do not close on workflow start.
 - [ ] Read back GitHub and Notion and close stage. Hardware rehearsal also tracked in 08.
 
 ## 02 — Scientific corrections

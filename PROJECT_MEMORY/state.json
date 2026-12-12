@@ -41,10 +41,10 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D-75 S21 final acceptance and scoped publication authorized",
+  "last_task": "D-75 S21 stable-route publication started",
   "next_candidate": {
     "id": "S21_System_Demonstration",
-    "status": "D75_publication_authorized_preflight",
+    "status": "D75_publication_in_progress_live_verification_pending",
     "base": "ad18475e39652b1522a4b213866789cd1887f200",
     "implementation_authorized": true,
     "publication_authorized": true,
@@ -228,7 +228,29 @@
       "source": "76ae8767a9f593f1b6238bf8c484934d92fbf9a9",
       "prior_host": "43eaf1fdcb00193e8e63c1e665b05e4849a00056",
       "prior_run": 48950885707,
-      "status": "authorized_preflight"
+      "status": "hosting_workflow_started",
+      "hosting_commit": "6039cea8712bb8d52748cb9e681a43d479592d4d",
+      "hosting_run": 48956727336,
+      "jobs": [
+        {
+          "id": 150576353603,
+          "name": "prepare",
+          "status": "in_progress",
+          "conclusion": null,
+          "completed": [
+            "Set up job",
+            "Run actions/checkout@v4",
+            "Run actions/checkout@v4",
+            "Run actions/setup-node@v4",
+            "Restore exact clean-stage baseline and match the live site",
+            "Run actions/upload-artifact@v4"
+          ]
+        }
+      ],
+      "prior_archive_verified": true,
+      "prior_archive_files": 131,
+      "archived_files": 117,
+      "prior_tar_sha256": "dbcf30b01d56f05d7c83d107d86805ef71fe3061dfe101b251631acb92bf5f35"
     }
   },
   "open_browser_qa": [
@@ -4357,7 +4379,7 @@
       "live_errors": 0
     }
   },
-  "next": "D75 exact scoped publication with staged and live verification",
+  "next": "Verify D75 prepare/publish/live jobs, rollback and evidence; close stage 01 only after verified",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
