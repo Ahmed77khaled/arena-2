@@ -11,7 +11,8 @@ Approved 2026-12-12. This is the active four-phase checklist. The original ten-s
 - [x] One isolated candidate 1921fc4b, scoped regression/browser checks and consolidated evidence; no per-slide release.
 
 ## Phase 2 — Final deck review and release (ACTIVE)
-- [ ] Review all 24 slides, supervision/opening/closing, visual readability, narrative, transitions and controls; only fix material defects. Address/defer historic design notes explicitly.
+- [x] D80 changed-slide archive independently verified SHA/CRC and 26 stills reviewed; no obvious material clipping, mobile secondary text small, physical projector pending.
+- [ ] Whole-deck exact-candidate review: run 48984990267 desktop normal/mobile reduced capturing 24 slides, supervision and closing; review screenshots and controls, only fix material defects.
 - [ ] Exact-candidate whole-deck QA, user visual acceptance and scoped batch publication with rollback and live check; no production Main merge or Arena changes.
 
 ## Phase 3 — Presenter readiness
