@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-66 Pages deployment succeeded; final live verification running",
+  "last_task": "D-66 S17 stable-route publication verified",
   "next_candidate": {
     "id": "combined_original_shield_review",
     "status": "live_verified_combined_original_shield_review",
@@ -3857,7 +3857,7 @@
     "visual_user_acceptance": false
   },
   "s17_scientific_audit": {
-    "status": "D65_candidate_QA_passed_not_published",
+    "status": "D66_stable_route_published_live_verified",
     "source": "219b70aaa22f16ce25bce58aac49e6a3c95d8dd5",
     "scientific_ref": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "feature_count": 84,
@@ -3881,7 +3881,7 @@
     },
     "codex_task": "completed_archive_received_and_audited",
     "source_edits": true,
-    "publication": false,
+    "publication": true,
     "master_version": "1.8",
     "evidence_receipt": "PROJECT_MEMORY/S17_V4_IMPORTANCE_EVIDENCE_RECEIPT.md",
     "model_blob": "e7438f4130e2ba64a55d1011656f2feb7b265350",
@@ -3928,7 +3928,7 @@
       "python": "3.12.10",
       "xgboost": "3.4.1"
     },
-    "next": "Verify final live file hashes and browser smoke; then S18 read-only scientific audit",
+    "next": "Read-only S18 scientific audit",
     "archive": {
       "filename": "s17-v4-importance-evidence.zip",
       "bytes": 28505,
@@ -3996,13 +3996,13 @@
     "stable_route_candidate": {
       "base": "9ac5f5eddf1dad73c2492f3e1e6cd84947a0b48c",
       "prior_host": "c4f8944f0a57a2b9c065bda9725d0e5f3c7137d1",
-      "status": "pages_deploy_success_live_verification_running",
+      "status": "published_live_verified",
       "scope": "S17 only; do not publish S15/S16 changes",
       "sha": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
       "branch": "chatgpt/s17-stable-route-review",
       "ci_run": 48936879958,
       "changed_paths": 6,
-      "published": false,
+      "published": true,
       "required": "120/120",
       "expanded": "132/132",
       "browser": "8/8",
@@ -4014,7 +4014,7 @@
       "hosting_sha": "15a1388849c559503a2a5e782982ef761d275e10",
       "hosting_run": 48937679240,
       "prepare_job": 150514840776,
-      "live_verified": false,
+      "live_verified": true,
       "prepare_conclusion": "success",
       "publish_job": 150515742006,
       "publish_conclusion": "success",
@@ -4024,8 +4024,15 @@
       "unchanged_files": 126,
       "rollback_artifact": 16601440018,
       "manifest_artifact": 16601277353,
-      "manifest_digest": "4a705265ded0760ae941dae9ffd627002fe100c6ee566c508217ad23288a799d"
+      "manifest_digest": "4a705265ded0760ae941dae9ffd627002fe100c6ee566c508217ad23288a799d",
+      "verify_conclusion": "success",
+      "live_artifact": 16601640399,
+      "live_artifact_digest": "fa1567162ad4e1249465dc8cd19d356c7cdb7c25d6d074e0cc4f621c417c3ba9",
+      "live_files_verified": 130,
+      "archived_files_preserved": 117,
+      "live_browser": "4/4",
+      "live_errors": 0
     }
   },
-  "next": "Verify final live file hashes and browser smoke; then S18 read-only scientific audit"
+  "next": "Read-only S18 scientific audit"
 }
