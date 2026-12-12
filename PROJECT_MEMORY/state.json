@@ -77,8 +77,21 @@
     "visual_correction_commit": "56194efb860ab9d8f2be9eb8c767a6cea9a892b3",
     "visual_qa_commit": "ad18475e39652b1522a4b213866789cd1887f200",
     "correction_run": 48949891418,
-    "correction_run_status": "queued",
-    "correction_visual_verification": "pending"
+    "correction_run_status": "in_progress",
+    "correction_visual_verification": "pending",
+    "correction_pin_job": 150554343863,
+    "correction_verify_job": 150554375328,
+    "correction_successful_steps": [
+      "Set up job",
+      "Run actions/checkout@v4",
+      "Run actions/setup-node@v4",
+      "Run npm ci",
+      "Production build",
+      "Required slide and regression tests",
+      "Expanded regression tests",
+      "Install Chromium for rendered QA",
+      "S20 real screenshot, portal, replay and reduced motion"
+    ]
   },
   "open_browser_qa": [
     {
@@ -4084,7 +4097,7 @@
       "live_errors": 0
     }
   },
-  "next": "Inspect run 48949118391 browser and exact test counts, review rendered screenshots before publication approval",
+  "next": "Inspect corrected run 48949891418 final logs and new rendered evidence for ad18475e; request separate scoped S20 publication approval only if visual QA passes.",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
