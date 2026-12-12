@@ -403,3 +403,7 @@ User approved continuing with Amr Yasser Elrefaiy S14–19 only, XGBoost through
 ## 2026-12-12 — Nasr improved visual guide scope authorized
 
 User reports positive feedback on Elmowafy and Elrefaiy Improved PDFs and explicitly requests same treatment for Nasr S01–06 plus unnumbered supervision, before Ahmed. Preserve actual screenshots, Understand/Say/Do/Guard layers, Egyptian Arabic, connected script, concise defense material, exact scientific values and no early UI reveal. Update documentation only; no source, hosting, model, timing or rehearsal claims. Reconcile prior PDF delivery outcomes from actual conversation files separately.
+
+## 2026-12-12 — Ahmed Improved visual guide scope authorized
+
+User requests his own Chapter 02 guide S07–13, using the approved Improved format after the other three guides. Actual unchanged D81 captures, clear Egyptian Arabic, Understand/Say/Do/Guard, separate original-cleaning and saved-training lineage, examples, defense and continuous script with Nasr/Elrefaiy handoffs; no other chapter or early UI reveal. Preserve source, metrics, host and D82 allocation. Deliver PDF only, record outcome and verify. Actual rehearsal and hardware/offline acceptance remain pending.
