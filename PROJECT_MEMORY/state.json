@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "S20/S21 API tests 8/8 and build pass; browser setup blocked",
+  "last_task": "S20/S21 8 API tests and build passed; browser-compatible runner retry",
   "next_candidate": {
     "id": "S20_S21_evidence_gate",
     "status": "blocked_pending_actual_dashboard_and_inference",
@@ -4047,7 +4047,7 @@
       "live_errors": 0
     }
   },
-  "next": "Inspect run 48946981336 jobs/logs and actual dashboard evidence; do not implement slides until verified",
+  "next": "Inspect run 48947143263 and independently verify real 100-row UI evidence before slide implementation",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -4391,7 +4391,7 @@
       "runtime_verified": false
     },
     "runtime_attempt": {
-      "status": "api_passed_browser_runner_incompatible",
+      "status": "api_passed_browser_compatible_runner_retry",
       "source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
       "local_checkout": "DNS failed",
       "qa_branch": "qa/s20-s21-real-runtime",
@@ -4409,7 +4409,11 @@
       "retry_job": 150545021354,
       "api_tests": "8/8",
       "frontend_build": "pass",
-      "browser_error": "Playwright does not support chromium on ubuntu26.04-x64"
+      "browser_error": "Playwright does not support chromium on ubuntu26.04-x64",
+      "third_commit": "37ee8f7d52f133bb18d3093c2e0a5f0d6f3c663e",
+      "third_run": 48947143263,
+      "third_status": "in_progress",
+      "runner": "ubuntu-24.04"
     },
     "api_tests_executed": true
   }

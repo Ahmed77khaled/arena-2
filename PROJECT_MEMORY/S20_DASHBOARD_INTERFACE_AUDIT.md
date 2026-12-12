@@ -15,3 +15,7 @@ Independently read pinned SentinalAI 9d825580ac4653cfb84d9c61ed8dffd2db54b848 in
 ## 2026-12-12 — S20/S21 isolated runtime QA retry submitted
 
 Retry commit 267d0018c658323a5c58f703248e622bd90f792e on qa/s20-s21-real-runtime, verified one-line Playwright QA pin change 1.56.1 to 1.56.0 only. [Run 48946981336](https://github.com/Ahmed77khaled/arena-2/actions/runs/48946981336) observed in_progress; no conclusion, API tests or actual UI results claimed. Exact external source 9d825580ac4653cfb84d9c61ed8dffd2db54b848 and ML dependency pins unchanged. Next inspect jobs/logs and artifacts, validate actual 100 returned predictions, timing, health, screenshots and recording before any slide implementation. No production, Arena, hosting, app source, model or slide changes. First failed run preserved above.
+
+## 2026-12-12 — S20/S21 browser-compatible runner retry
+
+QA commit 37ee8f7d52f133bb18d3093c2e0a5f0d6f3c663e on qa/s20-s21-real-runtime changes only runner label from ubuntu-latest to ubuntu-24.04. [Run 48947143263](https://github.com/Ahmed77khaled/arena-2/actions/runs/48947143263) in progress at check. Previous exact-source build and real API tests 8/8 passed in run 48946981336; full browser demo still unverified. Source/backend/model unchanged, no slide implementation or production/Arena/hosting changes. Next inspect exact run and evidence, then decide whether further QA repair is needed.
