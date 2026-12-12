@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-64 S16 candidate committed; exact QA in progress",
+  "last_task": "D-64 S16 candidate build and static QA passed; browser in progress",
   "next_candidate": {
     "id": "combined_original_shield_review",
     "status": "live_verified_combined_original_shield_review",
@@ -3808,7 +3808,7 @@
     "master_version": "1.2"
   },
   "s16_scientific_audit": {
-    "status": "candidate_committed_ci_in_progress",
+    "status": "candidate_build_static_pass_browser_in_progress",
     "source": "d974ced467f9a30a3566ba5b26deabc05660a569",
     "scientific_ref": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "manifest": "pending",
@@ -3835,6 +3835,11 @@
     "candidate": "219b70aaa22f16ce25bce58aac49e6a3c95d8dd5",
     "branch": "chatgpt/s16-guided-reading",
     "ci_run": 48904980733,
-    "ci_status": "in_progress"
+    "ci_status": "in_progress",
+    "candidate_build": "pass",
+    "candidate_required_suite": "pass_step_status_counts_unverified",
+    "candidate_expanded_suite": "pass_step_status_counts_unverified",
+    "candidate_browser": "in_progress",
+    "job_id": 150405437437
   }
 }
