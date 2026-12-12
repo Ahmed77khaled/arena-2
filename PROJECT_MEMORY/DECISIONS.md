@@ -407,3 +407,7 @@ User reports positive feedback on Elmowafy and Elrefaiy Improved PDFs and explic
 ## 2026-12-12 — Ahmed Improved visual guide scope authorized
 
 User requests his own Chapter 02 guide S07–13, using the approved Improved format after the other three guides. Actual unchanged D81 captures, clear Egyptian Arabic, Understand/Say/Do/Guard, separate original-cleaning and saved-training lineage, examples, defense and continuous script with Nasr/Elrefaiy handoffs; no other chapter or early UI reveal. Preserve source, metrics, host and D82 allocation. Deliver PDF only, record outcome and verify. Actual rehearsal and hardware/offline acceptance remain pending.
+
+## 2026-12-12 — Ahmed speaking-flow revision authorized
+
+User reports dense paragraphs and unclear pause points in his Improved PDF. Revise only his S07–13 guide: natural Egyptian oral phrasing, one dedicated speaking page per slide with short speaking blocks, visually distinct action cues and explicit brief pauses, natural transition and clear end/advance cue. Keep actual slide images, scientific guardrails and chapter scope. No fixed timings, new model evidence, presentation source/release changes or rehearsal claims.
