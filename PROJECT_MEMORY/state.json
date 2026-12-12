@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-66 S17 review accepted; isolate publication candidate from exact live source",
+  "last_task": "D-66 isolated S17-only stable-route source committed; CI running",
   "next_candidate": {
     "id": "combined_original_shield_review",
     "status": "live_verified_combined_original_shield_review",
@@ -3928,7 +3928,7 @@
       "python": "3.12.10",
       "xgboost": "3.4.1"
     },
-    "next": "Create S17-only source candidate and run scoped CI; no hosting change until verified",
+    "next": "Inspect scoped CI and rendered evidence; guarded stable route publication after verification",
     "archive": {
       "filename": "s17-v4-importance-evidence.zip",
       "bytes": 28505,
@@ -3996,9 +3996,14 @@
     "stable_route_candidate": {
       "base": "9ac5f5eddf1dad73c2492f3e1e6cd84947a0b48c",
       "prior_host": "c4f8944f0a57a2b9c065bda9725d0e5f3c7137d1",
-      "status": "planned",
-      "scope": "S17 only; do not publish S15/S16 changes"
+      "status": "CI_in_progress",
+      "scope": "S17 only; do not publish S15/S16 changes",
+      "sha": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
+      "branch": "chatgpt/s17-stable-route-review",
+      "ci_run": 48936879958,
+      "changed_paths": 6,
+      "published": false
     }
   },
-  "next": "Create S17-only source candidate and run scoped CI; no hosting change until verified"
+  "next": "Inspect scoped CI and rendered evidence; guarded stable route publication after verification"
 }
