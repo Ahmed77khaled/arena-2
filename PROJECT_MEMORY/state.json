@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "Elmowafy S20–24 + closing optional coaching prepared and verified; all four packs ready for individual review",
+  "last_task": "Nasr S01–06 Improved PDF generated and visually checked; Elmowafy and Elrefaiy Improved delivery outcomes reconciled",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -4561,7 +4561,7 @@
       "live_errors": 0
     }
   },
-  "next": "Phase 3: individual speaker review and defense preparation, followed by measured shared rehearsal; Phase 4 physical demo/projector/offline handover pending",
+  "next": "Phase 3: Ahmed S07–13 Improved PDF after user authorization, then individual review, defense and measured team rehearsal; Phase 4 physical demo/projector/offline handover pending",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5539,6 +5539,33 @@
           "numberCardRows": 11,
           "readback": "4/4",
           "notionVerified": true
+        }
+      },
+      "improvedPDFs": {
+        "Nasr": {
+          "filename": "X-IDS_Nasr_Chapter01_Improved.pdf",
+          "pages": 11,
+          "sha256": "9372f2457bce42f52e5639eb511b41f1e70503a93da8c145e17d8c44895b62bf",
+          "scopeCommit": "eb8f562fbfe6b20c434dcc1e1f251d86289e90a1",
+          "status": "generated_visually_checked_not_rehearsed",
+          "screenshots": 7,
+          "questions": 12,
+          "scriptPages": 2
+        },
+        "Elrefaiy": {
+          "filename": "X-IDS_Elrefaiy_Chapter03_Improved.pdf",
+          "pages": 11,
+          "sha256": "01f501ed9dcaebf16e19da93b9fb27d80f284475bb650576550c6ff7907e0276",
+          "status": "delivered_positive_format_feedback_not_rehearsed"
+        },
+        "Elmowafy": {
+          "filename": "X-IDS_Elmowafy_Chapter04_Improved.pdf",
+          "pages": 10,
+          "sha256": "c35178991fed3d818086f7f9654811e4f0dc1750401543b90c9adc8d3a02dec7",
+          "status": "delivered_positive_format_feedback_not_rehearsed"
+        },
+        "Ahmed": {
+          "status": "pending_authorization"
         }
       }
     }
