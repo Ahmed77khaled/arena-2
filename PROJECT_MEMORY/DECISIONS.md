@@ -399,3 +399,7 @@ User requested correction of Elmowafy guide and application of the same improvem
 ## 2026-12-12 — Elrefaiy visual PDF scope authorized
 
 User approved continuing with Amr Yasser Elrefaiy S14–19 only, XGBoost through API Integration. Apply the improved Elmowafy PDF clarity standard: actual slide screenshots, Egyptian colloquial explanation, distinct Understand/Say/Do layers, explicit order and connected speaking script at end, separate defense notes, no filler or premature application reveal. Preserve D83 metrics, no new training, source or release changes. Ahmed's S07–13 visual PDF is next, only upon user authorization. Actual speaker acceptance and rehearsal still pending.
+
+## 2026-12-12 — Nasr improved visual guide scope authorized
+
+User reports positive feedback on Elmowafy and Elrefaiy Improved PDFs and explicitly requests same treatment for Nasr S01–06 plus unnumbered supervision, before Ahmed. Preserve actual screenshots, Understand/Say/Do/Guard layers, Egyptian Arabic, connected script, concise defense material, exact scientific values and no early UI reveal. Update documentation only; no source, hosting, model, timing or rehearsal claims. Reconcile prior PDF delivery outcomes from actual conversation files separately.
