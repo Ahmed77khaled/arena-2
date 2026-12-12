@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "S20/S21 actual normal-sample runtime verified, artifact and screenshots reviewed",
+  "last_task": "S20/S21 mixed sample and settled visual evidence approved",
   "next_candidate": {
     "id": "S20_S21_visual_evidence_refinement",
     "status": "normal_runtime_verified_mixed_and_settled_evidence_pending",
@@ -4445,6 +4445,14 @@
         "settled_capture_needed": true
       }
     },
-    "api_tests_executed": true
+    "api_tests_executed": true,
+    "mixed_sample_attempt": {
+      "status": "approved_scope_recorded",
+      "source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+      "source_sample": "attack_test.csv",
+      "input_rows": 50,
+      "selection": "zero-based floor(i*1000/50), i=0..49, independent of predictions",
+      "no_product_changes": true
+    }
   }
 }
