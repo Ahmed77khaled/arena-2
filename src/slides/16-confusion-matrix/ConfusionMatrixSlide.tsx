@@ -1,10 +1,12 @@
 import type { CSSProperties } from "react";
 import { projectResults, verifiedConfusion, classRecalls, largestErrors, plannedModels, percent } from "../../shared/data/projectResults";
+import { savedV4Confusion } from "../../shared/data/savedEvaluation";
 const at=(s:number)=>({"--cm-at":s+"s"}) as CSSProperties;
 const id=(i:number)=>String(i+1);
 export function ConfusionMatrixSlide({active}:{active:boolean}) {
-  const evidence=verifiedConfusion(projectResults);
-  const model=evidence?plannedModels.find(x=>x.id===evidence.modelId)?.label:null;
+  const rebuilt=verifiedConfusion(projectResults);
+  const evidence=rebuilt??savedV4Confusion;
+  const model=rebuilt?plannedModels.find(x=>x.id===rebuilt.modelId)?.label:"XGBoost V4";
   const recalls=evidence?classRecalls(evidence):[];
   const errors=evidence?largestErrors(evidence):[];
   const example=errors[0];
@@ -13,12 +15,12 @@ export function ConfusionMatrixSlide({active}:{active:boolean}) {
   const cell=n?320/n:0;
   const tickStep=Math.max(1,Math.ceil(n/8));
   const ticks=(i:number)=>i===0||i===n-1||i%tickStep===0||i===example?.i||i===example?.j;
-  return <section className="cm-slide" aria-labelledby="cm-heading" data-playing={active} data-verified={!!evidence}>
+  return <section className="cm-slide" aria-labelledby="cm-heading" data-playing={active} data-verified={!!rebuilt} data-saved={!rebuilt}>
     <div className="deck-title reveal" style={{"--at":"0.15s"} as CSSProperties}><div className="eyebrow"><em/> MODEL EVALUATION</div><h2 id="cm-heading">Confusion Matrix</h2><p className="deck-subtitle">Where Predictions Go Wrong</p></div>
     <div className="slide-figure reveal" style={{"--at":"0.3s"} as CSSProperties}><span>FIG. 16</span></div>
     <div className="cm-body">
       <div className="cm-matrix">
-        <div className="cm-top cm-stage" style={at(.6)}><strong>{model??"Evaluation model pending"}</strong><span className="cm-badge">{evidence?"VERIFIED COUNTS":"DRAFT · DATA PENDING"}</span></div>
+        <div className="cm-top cm-stage" style={at(.6)}><strong>{model??"Evaluation model pending"}</strong><span className="cm-badge">{rebuilt?"VERIFIED REBUILT COUNTS":"SAVED V4 · 419,996 FLOWS"}</span></div>
         <div className="cm-plot cm-stage" style={at(.8)}>
           <span className="cm-axis-x cm-stage" style={at(1.05)}>PREDICTED CLASS →</span><span className="cm-axis-y cm-stage" style={at(1.05)}>ACTUAL CLASS →</span>
           {evidence?<svg className="cm-grid" viewBox="-22 -22 344 344" role="img" aria-label={`Confusion matrix for ${model}; rows actual, columns predicted, ${n} classes. Cell opacity is its fraction of the actual class. Numbered class key: ${evidence.labels.map((label,i)=>id(i)+": "+label).join("; ")}`}>
