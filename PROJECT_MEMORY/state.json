@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "S21 automated and screenshot QA completed; original recording recovered and 27 samples reviewed",
+  "last_task": "D-74 recorded playback enlargement authorized",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "automated_qa_passed_screenshot_reviewed_privacy_and_publication_pending",
@@ -106,7 +106,13 @@
       "video_readability_projector_pending": true
     },
     "privacy_review_complete": false,
-    "notion_verified_previous_checkpoint": true
+    "notion_verified_previous_checkpoint": true,
+    "playback_enlargement": {
+      "decision": "D-74",
+      "status": "authorized",
+      "base": "9772dcca51044795355f8b26fc086a88cb2a13b0",
+      "publication_authorized": false
+    }
   },
   "open_browser_qa": [
     {
