@@ -43,3 +43,8 @@
 .slide[data-active="true"] .fi-stage {animation:fi-reveal .4s ease-out var(--fi-at,0s) both}
 @keyframes fi-reveal {from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.slide[data-active="true"] .fi-stage{animation:none!important;opacity:1!important}.slide[data-active="true"] .fi-bar{animation:none!important;transform:none!important}.slide[data-active="true"] .fi-draw{animation:none!important;stroke-dashoffset:0!important}.slide[data-active="true"] .fi-packet{animation:none!important;opacity:0!important}}
+
+/* D-65: historical badge is distinct from rebuilt verified results. */
+.fi-slide[data-historical="true"] .fi-status {background:#332b21;color:#ffe2a2;border-color:#b39155}
+.fi-row-title {grid-template-columns:2.7cqw minmax(0,1fr) auto}
+@media(max-width:900px){.fi-row-title{font-size:max(10px,1.5cqw);line-height:1.1}.fi-row{padding:.3cqw .7cqw;gap:.25cqw}.fi-chart-label{font-size:max(9px,1.16cqw)}}
