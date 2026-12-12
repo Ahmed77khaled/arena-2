@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "S21 sample input contract checked; D70 staging pending",
+  "last_task": "D70 staging QA passed; publication/live verification pending",
   "next_candidate": {
     "id": "D69_S19",
     "branch": "chatgpt/s19-v4-api-clarity",
@@ -4275,8 +4275,8 @@
     "publication": {
       "decision": "D-70",
       "authorized": true,
-      "status": "prepare_baseline_passed_staged_QA_running",
-      "published": false,
+      "status": "pages_deployed_live_verification_pending",
+      "published": true,
       "live_verified": false,
       "host": "fbcb59f3a9c43e87711b3f4caee587817bc99e2a",
       "host_parent": "ac11028ee3cb66ade22fd97d3197843c91b75c69",
@@ -4285,51 +4285,53 @@
         {
           "id": 150532954875,
           "name": "prepare",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150534366465,
+          "name": "publish",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150534466397,
+          "name": "verify",
           "status": "in_progress",
-          "conclusion": null,
-          "steps": [
-            [
-              "Set up job",
-              "completed",
-              "success"
-            ],
-            [
-              "Run actions/checkout@v4",
-              "completed",
-              "success"
-            ],
-            [
-              "Run actions/checkout@v4",
-              "completed",
-              "success"
-            ],
-            [
-              "Run actions/setup-node@v4",
-              "completed",
-              "success"
-            ],
-            [
-              "Restore exact clean-stage baseline and match the live site",
-              "completed",
-              "success"
-            ],
-            [
-              "Run actions/upload-artifact@v4",
-              "completed",
-              "success"
-            ],
-            [
-              "Rebuild only the stable route and render the staged result",
-              "in_progress",
-              null
-            ]
-          ]
+          "conclusion": null
         }
       ],
       "baseline_http": "130/130 pass",
       "rollback_upload": "success",
       "rollback_artifact": 16603099849,
-      "rollback_digest": "ea4a43e347b3708a7f75ef4c19377afd4c2282f2084fd09f2c4ceac088fd3603"
+      "rollback_digest": "ea4a43e347b3708a7f75ef4c19377afd4c2282f2084fd09f2c4ceac088fd3603",
+      "prepare_conclusion": "success",
+      "artifacts_observed": [
+        {
+          "id": 16604405141,
+          "name": "github-pages",
+          "bytes": 10827699,
+          "digest": "sha256:45498000f3511047f07ab9400f46476c95889f8143f6d639f8957629666b13d3"
+        },
+        {
+          "id": 16603224777,
+          "name": "s19-site-manifest",
+          "bytes": 3672,
+          "digest": "sha256:15b3b2cf18cf99129c76beab5e8df4bd17ae9bd7fa1a87e8c5136bca1ad2a903"
+        },
+        {
+          "id": 16603204922,
+          "name": "s19-staged-verification",
+          "bytes": 10610248,
+          "digest": "sha256:a970b5c57d44b6ad1b82ed514f9ebc108bb092e9cd2ab360dd7407f6649470ae"
+        },
+        {
+          "id": 16603099849,
+          "name": "s19-stable-rollback",
+          "bytes": 10825404,
+          "digest": "sha256:ea4a43e347b3708a7f75ef4c19377afd4c2282f2084fd09f2c4ceac088fd3603"
+        }
+      ]
     }
   },
   "s20_scientific_audit": {
