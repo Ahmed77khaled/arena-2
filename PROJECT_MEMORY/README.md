@@ -1,5 +1,10 @@
 # X-IDS | Project Memory — START HERE
 
+## 2026-12-12 — Mixed QA build/API gate passed
+
+Run 48947823767 job 150547722545: checkout, Python/Node, exact source and pinned dependency/frontend build step, and existing eight API tests step SUCCESS; browser capture still in_progress; no artifact available yet. Historical workflow step title says 100-row, but current capture.py exact commit 74416da uses 50 rows from attack_test.csv. Do not interpret previous normal-sample metrics as mixed results. Notion tracker updated and read back. No further code or deployment changes.
+
+
 ## 2026-12-12 — S20/S21 mixed 50-row QA submitted
 
 QA branch qa/s20-s21-real-runtime commit 74416da687181a68bb96c6a02e571b1506284a3e, parent 37ee8f7d52f133bb18d3093c2e0a5f0d6f3c663e, one file changed only: .github/s20-s21-real-runtime/capture.py (+44/-14). Actual source, runner and dependency pins unchanged. Derived subset uses rows 0,20,...,980 of attack_test.csv, checks 88 exact schema headers, computes source/subset SHA256 and records indices, no raw rows uploaded. Actual file input, 50 valid HTTP predictions required, 1600ms settle and font readiness before full-page/viewport captures, UI overview count cross-check with responses, projector mode cross-check. [Run 48947823767](https://github.com/Ahmed77khaled/arena-2/actions/runs/48947823767) in progress at check; no new runtime claim. No changes to production, Arena, external app/model or slide code. Next review completed logs and ZIP, verify screenshots/video; no inference on full 1000 or benchmark claim.
