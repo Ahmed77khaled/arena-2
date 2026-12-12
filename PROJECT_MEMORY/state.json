@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D70 hosting submitted; S20 approved portal scope recovered",
+  "last_task": "D70 S19 hosting running; S20 read-only scientific audit complete",
   "next_candidate": {
     "id": "D69_S19",
     "branch": "chatgpt/s19-v4-api-clarity",
@@ -4038,7 +4038,7 @@
       "live_errors": 0
     }
   },
-  "next": "Verify S19 publication and perform S20 read-only scientific source audit",
+  "next": "Verify D70 hosting completion; obtain actual dashboard UI evidence for S20 and separate S21 demo",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -4325,7 +4325,20 @@
             ]
           ]
         }
-      ]
+      ],
+      "baseline_http": "130/130 pass",
+      "rollback_upload": "success"
     }
+  },
+  "s20_scientific_audit": {
+    "status": "source_review_complete_actual_UI_runtime_pending",
+    "ml_source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+    "frontend_blob": "acba230a7ee775390fdd575634fc89d4cf4d65b6",
+    "concept": "Cyber Portal previously approved",
+    "source_edits": false,
+    "actual_ui_verified": false,
+    "runtime_verified": false,
+    "report": "PROJECT_MEMORY/S20_DASHBOARD_INTERFACE_AUDIT.md",
+    "next": "Obtain actual dashboard screenshot/URL and verified runtime; confirm S19 live QA before implementation"
   }
 }
