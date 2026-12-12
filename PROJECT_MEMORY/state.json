@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-65 S17 candidate implemented; build and static gates passed; browser QA pending",
+  "last_task": "D-65 S17 candidate QA passed; rendered evidence reviewed; not published",
   "next_candidate": {
     "id": "combined_original_shield_review",
     "status": "live_verified_combined_original_shield_review",
@@ -3857,7 +3857,7 @@
     "visual_user_acceptance": false
   },
   "s17_scientific_audit": {
-    "status": "D65_candidate_implemented_build_static_pass_browser_pending",
+    "status": "D65_candidate_QA_passed_not_published",
     "source": "219b70aaa22f16ce25bce58aac49e6a3c95d8dd5",
     "scientific_ref": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "feature_count": 84,
@@ -3871,7 +3871,7 @@
     "manifest": "rebuilt_pending_historical_S17_separate",
     "static_ci": 48904980733,
     "static_tests": 5,
-    "browser_rerun": false,
+    "browser_rerun": true,
     "prior_design": "B+C approved",
     "recommendation": "A retain B+C and clarify global method",
     "approval": {
@@ -3882,7 +3882,7 @@
     "codex_task": "completed_archive_received_and_audited",
     "source_edits": true,
     "publication": false,
-    "master_version": "1.7",
+    "master_version": "1.8",
     "evidence_receipt": "PROJECT_MEMORY/S17_V4_IMPORTANCE_EVIDENCE_RECEIPT.md",
     "model_blob": "e7438f4130e2ba64a55d1011656f2feb7b265350",
     "model_blob_tree_verified": true,
@@ -3928,7 +3928,7 @@
       "python": "3.12.10",
       "xgboost": "3.4.1"
     },
-    "next": "Inspect exact CI completion logs and rendered evidence; scoped repairs before publication review",
+    "next": "Review S17 rendered evidence; preview publication only after authorization; S18 read-only audit next",
     "archive": {
       "filename": "s17-v4-importance-evidence.zip",
       "bytes": 28505,
@@ -3956,7 +3956,7 @@
     "limitations": {
       "model_bytes_not_in_zip": true,
       "live_marker_before_absent": true,
-      "no_new_s17_browser_qa": true,
+      "no_new_s17_browser_qa": false,
       "no_training": true,
       "no_presentation_edits": true,
       "no_deployment": true
@@ -3969,12 +3969,29 @@
       "ci_run": 48934598477,
       "ci_job": 150504754852,
       "build": "success",
-      "required": "step success count pending log",
-      "expanded": "step success count pending log",
-      "browser": "pending",
+      "required": "124/124 pass",
+      "expanded": "136/136 pass",
+      "browser": "8/8 pass",
       "published": false,
-      "physical_projector": false
-    }
+      "physical_projector": false,
+      "ci_conclusion": "success",
+      "navigation_replay": "8/8",
+      "normal_fullscreen": "4/4",
+      "errors": 0,
+      "min_footer_clearance_css_px": 5.328125,
+      "artifact": {
+        "id": 16599323320,
+        "bytes": 1964973,
+        "sha256": "47c0e46af65002befb806c7ac595f9ef54d61825a2d32d138c97c636b5c45f4a",
+        "crc": "pass",
+        "entries": 21,
+        "pngs_reviewed": 12,
+        "profiles_reviewed": 8,
+        "expires": "2026-12-26T05:10:55Z"
+      },
+      "visual_review": "final/fullscreen stills inspected; no visible clipping; small mobile labels; physical projector and portrait untested"
+    },
+    "verification_report": "PROJECT_MEMORY/S17_SAVED_V4_VERIFICATION_REPORT.md"
   },
-  "next": "Inspect exact CI completion logs and rendered evidence; scoped repairs before publication review"
+  "next": "Review S17 rendered evidence; preview publication only after authorization; S18 read-only audit next"
 }
