@@ -22,7 +22,7 @@
     },
     "canonical_main": "e3efc1913f73d83e19ec174ec329634b2df2e7b9",
     "arena_main": "350f174d37a19a30cbcdcfff6fece2c92a5f2545",
-    "draft_preview_main": "43eaf1fdcb00193e8e63c1e665b05e4849a00056",
+    "draft_preview_main": "98577fb87451efdf148624572066a2f198ef1356",
     "s23": {
       "branch": "chatgpt/s23-beyond-evidence-boundary",
       "sha": "8081998c4c0cbde6e3d7a9e6f4795f358d253f50",
@@ -5130,5 +5130,19 @@
     "numeric_features": 84,
     "source_edits": false,
     "publication_authorized": false
+  },
+  "continuation_handoff": {
+    "date": "2026-12-12T14:04:00+02:00",
+    "intake_memory": "e378f3d0c2b6f563036475d7d2bc609ca03df73f",
+    "source_run": 48955142317,
+    "source_jobs": "success",
+    "host_run": 48958251528,
+    "host_jobs": "success",
+    "notion_at_intake": "matched_stage02",
+    "active_gate": "S07/S08 wording disposition pending; no implementation or publication authorization inferred",
+    "historical_next_candidate": "S21 completed; use stage02_s07_s08 and next for active gate",
+    "previous_draft_host": "43eaf1fdcb00193e8e63c1e665b05e4849a00056",
+    "new_tests_run": false,
+    "source_changes": false
   }
 }
