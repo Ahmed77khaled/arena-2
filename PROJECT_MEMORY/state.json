@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-64 S16 A approved; isolated implementation authorized",
+  "last_task": "D-64 S16 candidate committed; exact QA in progress",
   "next_candidate": {
     "id": "combined_original_shield_review",
     "status": "live_verified_combined_original_shield_review",
@@ -3808,7 +3808,7 @@
     "master_version": "1.2"
   },
   "s16_scientific_audit": {
-    "status": "implementation_authorized",
+    "status": "candidate_committed_ci_in_progress",
     "source": "d974ced467f9a30a3566ba5b26deabc05660a569",
     "scientific_ref": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "manifest": "pending",
@@ -3829,8 +3829,12 @@
     "prior_repair_ci": 48591844000,
     "recommendation": "A guided reading, retain existing layout",
     "approval": "A approved D-64",
-    "source_edits": false,
+    "source_edits": true,
     "publication": false,
-    "master_version": "1.3"
+    "master_version": "1.3",
+    "candidate": "219b70aaa22f16ce25bce58aac49e6a3c95d8dd5",
+    "branch": "chatgpt/s16-guided-reading",
+    "ci_run": 48904980733,
+    "ci_status": "in_progress"
   }
 }
