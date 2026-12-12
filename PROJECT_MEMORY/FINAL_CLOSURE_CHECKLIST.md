@@ -18,7 +18,7 @@
 ## 02 — Scientific corrections (ACTIVE)
 - [x] S07/S08 direct saved-evidence reconciliation, original vs V4 counts and feature scope; STAGE02_S07_S08_RECONCILIATION.md.
 - [x] D-77 S07/S08 user disposition: three text changes approved; exact isolated candidate 82600729, two files/three replacements verified.
-- [ ] D-77 build, regression, rendered QA (run 48974142096), evidence review and separate publication gate/live verification; not yet complete.
+- [ ] D-77 build/regression/rendered QA, evidence review and separate publication gate/live verification. First run 48974142096: build/scope pass, 126/127 stale copy assertion; test maintenance c2341051, retry 48974559000 in progress.
 - [ ] Review and integrate approved D-62 S11 correction on current source, validate actual dataset/training/test figures and sample, test before publishing.
 - [ ] Resolve S15/S16 saved V4 versus rebuilt evidence scope and manifest; no invented metrics, labels or results; obtain decisions as needed.
 - [ ] Review S17 gain and provenance, S18 model packaging, S19 runtime-pending copy, S20/S21 actual evidence, and remaining S01–24 scientific claims against pinned SentinalAI source; distinguish prediction share from accuracy.
