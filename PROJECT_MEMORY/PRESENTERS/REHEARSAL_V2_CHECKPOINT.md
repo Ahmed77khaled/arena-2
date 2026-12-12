@@ -10,3 +10,8 @@ User authorized refinement under existing D82; scope checkpoint 4024357afff92e54
 ## 2026-12-12 — Master-first study order clarified
 
 User requests one full explanation for all 24 slides first, followed by four personal chapter explanations that form one continuous story. Existing scientific master v3.1 and V2 rehearsal scripts are retained. Scope: enrich the master with a unified learning route and slide-to-slide links; personal explanation/coaching is the next step after shared master review. Existing D82 allocations unchanged; no source/deployment/design edits.
+
+
+## 2026-12-12 — Ahmed Learn chapter coaching scope
+
+User approved continuation after Nasr coaching. Prepare S07–13 optional coaching for Ahmed: seven source-grounded slide cards, scientific defense and lineage checks, story handoffs, concise speaking cues, blank measured rehearsal table. Preserve master V3.3, approved D82 allocation, D83 no-spoiler and source/host/Main/Arena. No new training, results, timing measurements, browser tests or Codex. Actual speaker review remains pending. Protected refs and successful D83 release run 48994858676 rechecked before work.
