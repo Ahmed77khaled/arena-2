@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D78 first hosting prepare failed missing SOURCE_BRANCH; no publication",
+  "last_task": "D78 corrected host workflow retry running",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -4464,7 +4464,7 @@
       "live_errors": 0
     }
   },
-  "next": "Correct host workflow env and expected parent only; repeat full D78 gates",
+  "next": "Check D78 retry 48981478595 prepare/publish/verify and artifacts before S11",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5113,7 +5113,7 @@
     "rule": "Sequential gates, no omissions; evidence and verified documentation; separate approvals remain mandatory"
   },
   "stage02_s07_s08": {
-    "status": "D78_first_hosting_failed_preflight",
+    "status": "D78_hosting_retry_in_progress",
     "source": "76ae8767a9f593f1b6238bf8c484934d92fbf9a9",
     "sentinalai": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "original": "b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2",
@@ -5177,8 +5177,8 @@
     "publication_decision": "D-78",
     "prior_host": "98577fb87451efdf148624572066a2f198ef1356",
     "prior_run": 48958251528,
-    "host_candidate": "512ca1b56f9012881850e7cd6737b9ef9b86a2fa",
-    "hosting_run": 48981208416,
+    "host_candidate": "fcdf668da9c3a231ba53a2d07b28d78d6a8aefe5",
+    "hosting_run": 48981478595,
     "prior_archive_verified": true,
     "prior_files": 132,
     "first_hosting": {
