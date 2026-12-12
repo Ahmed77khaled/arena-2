@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react";
 import { projectResults, plannedModels, metricKeys, verifiedComparison, verifiedIntegration, leaders, percent, type MetricKey } from "../../shared/data/projectResults";
 
+import { savedComparison, savedEvaluationSource } from "../../shared/data/savedEvaluation";
+
 const at = (seconds: number) => ({ "--mc-at": `${seconds}s` }) as CSSProperties;
 const headings: Record<MetricKey, string> = {
   accuracy: "Accuracy",
@@ -10,18 +12,20 @@ const headings: Record<MetricKey, string> = {
 };
 
 export function ModelComparisonSlide({ active }: { active: boolean }) {
-  const results = verifiedComparison(projectResults);
+  const rebuilt = verifiedComparison(projectResults);
+  const results = rebuilt ?? savedComparison;
   // The integration badge is a stronger claim than model selection: require
   // matching artifacts, contracts, class maps and a successful reload check.
-  const integration = results ? verifiedIntegration(projectResults) : null;
-  const dataset = results ? projectResults.dataset : null;
+  const integration = rebuilt ? verifiedIntegration(projectResults) : null;
+  const dataset = rebuilt ? projectResults.dataset : null;
 
   return (
     <section
       className="mc-slide"
       aria-labelledby="mc-heading"
       data-playing={active}
-      data-verified={!!results}
+      data-verified={!!rebuilt}
+      data-saved={!rebuilt}
       data-integration-verified={!!integration}
     >
       <div className="deck-title reveal" style={{ "--at": "0.15s" } as CSSProperties}>
@@ -36,9 +40,9 @@ export function ModelComparisonSlide({ active }: { active: boolean }) {
           <span>
             {dataset
               ? `Same held-out test set · ${dataset.testRows.toLocaleString("en-US")} flows · ${dataset.classCount} classes`
-              : "Evaluation set pending verification"}
+              : `${savedEvaluationSource.testRows.toLocaleString("en-US")} test flows · ${savedEvaluationSource.classCount} classes · DT/RF 88 inputs · V4 84`}
           </span>
-          <span className="mc-status">{results ? "Verified results" : "DRAFT · RESULTS PENDING"}</span>
+          <span className="mc-status">{rebuilt ? "Verified rebuilt results" : "SAVED SENTINALAI EVALUATION"}</span>
         </div>
 
         <table className="mc-table" aria-label="Comparison of Decision Tree, Random Forest and XGBoost using accuracy and macro-averaged metrics">
@@ -67,7 +71,7 @@ export function ModelComparisonSlide({ active }: { active: boolean }) {
               <tr key={id} data-model={id}>
                 <th scope="row" className="mc-stage" style={at(1.25 + i * .27)}>
                   <span className="mc-node" aria-hidden="true" />
-                  {label}
+                  {id === "xgb" && !rebuilt ? "XGBoost V4" : label}
                   {integration?.modelId === id && <small className="mc-integrated">Integrated model</small>}
                 </th>
                 {metricKeys.map((k, j) => {
