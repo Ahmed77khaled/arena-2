@@ -95,14 +95,26 @@ export function verifiedConfusion(m: ResultsManifest): ConfusionEvidence | null 
       !plannedModels.some(x=>x.id===e.modelId) || !Array.isArray(e.labels) || !Array.isArray(e.counts)) return null;
   const n = e.labels.length;
   if (n !== d.classCount || n < 2 || n > 100 || e.counts.length !== n ||
-      e.labels.some(s=>typeof s!=="string" || !s.trim()) || new Set(e.labels).size!==n) return null;
+      Array.from(e.labels).some(s=>typeof s!=="string" || !s.trim()) || new Set(e.labels.map(s=>s.trim())).size!==n) return null;
   let total=0, correct=0;
   for(let i=0;i<n;i++){
     const row=e.counts[i];
-    if(!Array.isArray(row)||row.length!==n||row.some(v=>!Number.isSafeInteger(v)||v<0))return null;
+    if(!Array.isArray(row)||row.length!==n||Array.from(row).some(v=>!Number.isSafeInteger(v)||v<0))return null;
     total+=row.reduce((a,b)=>a+b,0);correct+=row[i];
   }
-  if(total!==d.testRows || Math.abs(correct/total-c[e.modelId].accuracy)>0.00000051)return null;
+  if(!Number.isSafeInteger(total)||total!==d.testRows)return null;
+  // All declared classes enter the macro averages; zero-denominator contributions are zero.
+  // A zero-support class still has undefined displayed recall (see classRecalls).
+  let precision=0,recall=0,f1=0;
+  for(let i=0;i<n;i++){
+    const tp=e.counts[i][i],support=e.counts[i].reduce((a,b)=>a+b,0);
+    const predicted=e.counts.reduce((a,row)=>a+row[i],0);
+    precision+=predicted?tp/predicted:0;
+    recall+=support?tp/support:0;
+    f1+=support+predicted?2*tp/(support+predicted):0;
+  }
+  const derived:ModelMetrics={accuracy:correct/total,precisionMacro:precision/n,recallMacro:recall/n,f1Macro:f1/n};
+  if(!metricKeys.every(k=>Math.abs(derived[k]-c[e.modelId][k])<=0.00000051))return null;
   return e;
 }
 export function classRecalls(e: ConfusionEvidence) {

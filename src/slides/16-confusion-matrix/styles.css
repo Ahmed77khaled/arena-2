@@ -15,9 +15,9 @@
 .cm-axis-y {left:.15cqw;top:50%;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg)}
 .cm-empty,.cm-grid {height:100%;max-width:100%;aspect-ratio:1;min-height:0;background:#0d2436;border:1px solid #41677c}
 .cm-empty {position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6cqw;overflow:hidden;border-style:dashed;color:#c7deec;text-align:center}
-.cm-cross {position:absolute;inset:0;opacity:.15;background:linear-gradient(45deg,transparent 49.7%,#80c5d6 50%,transparent 50.3%);pointer-events:none}
-.cm-empty strong {z-index:1;font:700 max(13px,1.65cqw)/1.2 Arial,sans-serif}
-.cm-empty small {z-index:1;font:500 max(9px,1.08cqw)/1.25 Arial,sans-serif}
+.cm-cross {position:absolute;inset:0;background:linear-gradient(45deg,transparent 49.7%,#38777a 50%,transparent 50.3%);pointer-events:none}
+.cm-empty strong {z-index:1;background:#0d2436;font:700 max(13px,1.65cqw)/1.2 Arial,sans-serif}
+.cm-empty small {z-index:1;background:#0d2436;font:500 max(9px,1.08cqw)/1.25 Arial,sans-serif}
 .cm-legend {display:flex;gap:1.1cqw;justify-content:center;color:#c7e0ec;font:600 max(9px,.99cqw)/1.15 Arial,sans-serif}
 .cm-legend i {display:inline-block;width:.68cqw;height:.68cqw;background:#57dbcf;margin-right:.35cqw;vertical-align:middle}
 .cm-legend span:last-child i {background:#f1ab79}
@@ -38,3 +38,17 @@
 .slide[data-active="true"] .cm-stage {animation:cm-reveal .4s ease-out var(--cm-at,0s) both}
 @keyframes cm-reveal {from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.slide[data-active="true"] .cm-stage{animation:none!important;opacity:1!important}}
+
+/* D-64: guided reading, no data in the pending diagram. */
+.cm-matrix {overflow:visible}
+.cm-grid {background:transparent;border:0}
+.cm-index text {fill:#b4d7e9;font:700 10px Arial,sans-serif}
+.cm-index .cm-index-focus {fill:#ffd3a6}
+.cm-example {margin-top:.35cqw!important;color:#ffd3a6!important}
+.cm-guide-note {color:#91c3cc;font-size:max(8px,.85cqw)!important}
+.cm-card h3 small {font:500 .68em Arial,sans-serif;color:#b4cbdc}
+.cm-rows>div span b {color:#9ae1ed;font-weight:700}
+.cm-slide[data-verified="true"] .cm-analysis {gap:.48cqw}
+.cm-slide[data-verified="true"] .cm-card,.cm-slide[data-verified="true"] .cm-take {padding:.5cqw .8cqw}
+.cm-slide[data-verified="true"] .cm-rows {gap:.22cqw}
+.cm-slide[data-verified="true"] .cm-rows>div {font-size:max(9px,.92cqw)}
