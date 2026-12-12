@@ -7,7 +7,7 @@
 .mc-content { position:absolute; top:29%; left:6%; right:6%; }
 .mc-context { display:flex; align-items:center; justify-content:space-between; gap:1cqw; margin-bottom:1.2cqw; color:#cce3f2; font:600 max(10px,1.35cqw)/1.25 Arial,sans-serif; }
 .mc-status { color:#ffe2a2; padding:.45cqw .8cqw; border:1px solid #b39155; border-radius:.45cqw; background:#332b21; font:700 max(8px,1.03cqw)/1.2 Arial,sans-serif; letter-spacing:.05em; white-space:nowrap; }
-.mc-slide[data-verified="true"] .mc-status { color:#a7f5e5; background:#123c42; border-color:#66cfc2; }
+.mc-slide[data-verified="true"] .mc-status, .mc-slide[data-saved="true"] .mc-status { color:#a7f5e5; background:#123c42; border-color:#66cfc2; }
 .mc-table { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0 .45cqw; color:#e7f5ff; font-family:Arial,sans-serif; }
 .mc-model-col { width:28%; }
 .mc-table th,.mc-table td { padding:.85cqw .65cqw; text-align:center; overflow-wrap:normal; }
