@@ -4,7 +4,8 @@ Approved 2026-12-12. This is the active four-phase checklist. The original ten-s
 
 ## Phase 1 — Remaining scientific corrections (ACTIVE)
 - [x] S21, S07/S08 and D-78 published and live verified; S10 and S17–S20 prior verified releases retained unless a material issue is found.
-- [ ] Reconcile approved D-62 S11 patch on current live source; S15/S16 real saved V4 vs rebuilt manifest disposition; review remaining material scientific claims against pinned evidence. Present any new scope decisions together.
+- [x] D-62 S11 exact approved patch applied to isolated D79 batch commit 56a3990effc0d164a6f09aa2ce9fcbe74abd5664; build/browser pending consolidated QA.
+- [ ] S15/S16 real saved V4 vs rebuilt manifest disposition; review remaining material scientific claims against pinned evidence. Present any new scope decisions together.
 - [ ] One isolated candidate, scoped regression and browser checks, consolidated evidence. No separate per-slide releases.
 
 ## Phase 2 — Final deck review and release
