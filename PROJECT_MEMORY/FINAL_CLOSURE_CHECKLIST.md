@@ -24,7 +24,9 @@ Approved 2026-12-12. This is the active four-phase checklist. The original ten-s
 - [x] D82 approved ranges: S01–06, S07–13, S14–19, S20–24 + closing. Four chapter identities and first drafts/three handoffs/initial defense questions verified, index 62c3bcf3.
 - [x] V2 narrative refinement, 25 visual-event cues/guards, three handoffs, four Q&A sets and demo fallback; five exact file readbacks; commit b28001a4.
 - [x] Shared master v3.2 retains full S01–24 and closing, adds overview and 24 narrative bridges; exact readback (3962dd22).
-- [ ] Review shared master, derive four personal chapter explanations, then review scripts, practice defense and measure timing/rehearsal.
+- [x] Four personal chapter explanation packs derived from master, individualized story and handoffs, exact readback b91755ca.
+- [ ] D83 no-spoiler S20 candidate: complete QA, visual review, separate release authorization and verification; master/scripts currently conditional.
+- [ ] Individual review, defense practice and measured timing/rehearsal.
 
 ## Phase 4 — Rehearsal and handover
 - [ ] Actual laptop/projector/demo and offline recording rehearsal, privacy and failure recovery; four-speaker timing and practice.

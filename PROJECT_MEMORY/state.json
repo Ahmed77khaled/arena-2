@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D82 shared master v3.2 enriched for all four speakers; individual chapter explanations next",
+  "last_task": "D83 no-spoiler S20 candidate, personal explanation packs prepared; QA pending",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -3297,7 +3297,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "D82_shared_master_v3_2_ready_for_review",
+  "status": "D83_candidate_QA_running",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -4561,7 +4561,7 @@
       "live_errors": 0
     }
   },
-  "next": "Phase 3: review full shared master v3.2 then derive four personal chapter explanations from it, retain V2 scripts as drafts, practice defense and measure rehearsal",
+  "next": "Review D83 completed QA and screenshots, obtain scoped release approval, then individual speaker review and defense practice",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5300,7 +5300,8 @@
       "closing": true,
       "status": "shared_master_ready_review_pending",
       "storyBridges": 24,
-      "originalV31Preserved": true
+      "originalV31Preserved": true,
+      "d83ConditionalUpdate": "b91755ca403be0de12e78efffcebe35312646918"
     },
     "wholeDeckReview": {
       "source": "1921fc4baffab2f3f070fa978272d1e46451bdf1",
@@ -5492,7 +5493,8 @@
         "actualTimingMeasured": false,
         "browserTestsNew": false
       },
-      "individualExplanationStatus": "pending_after_shared_master_review"
+      "individualExplanationStatus": "four_detailed_packs_prepared_readback_verified_review_pending",
+      "individualExplanationCommit": "b91755ca403be0de12e78efffcebe35312646918"
     }
   },
   "stage02_s07_s08": {
@@ -5620,5 +5622,26 @@
     "previous_draft_host": "43eaf1fdcb00193e8e63c1e665b05e4849a00056",
     "new_tests_run": false,
     "source_changes": false
+  },
+  "d83": {
+    "decision": "D-83",
+    "base": "1921fc4baffab2f3f070fa978272d1e46451bdf1",
+    "branch": "chatgpt/d83-demo-reveal",
+    "candidate": "17aa48d193d32fd4ed083dddb856c4586404f314",
+    "qaBranch": "qa/d83-demo-reveal",
+    "qaCommit": "2082d7504df21eace763209763f6292b04da86cb",
+    "run": 48993834076,
+    "job": 150694269343,
+    "scopePaths": 5,
+    "build": "pass",
+    "required": "pass_step",
+    "expanded": "pass_step",
+    "s20Browser": "pass_step",
+    "s21Browser": "in_progress",
+    "screenshotReview": false,
+    "published": false,
+    "releaseApproval": false,
+    "notionVerified": true,
+    "docsCommit": "b91755ca403be0de12e78efffcebe35312646918"
   }
 }
