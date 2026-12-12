@@ -1,0 +1,102 @@
+name: D77 S07 S08 isolated QA (no deployment)
+on:
+  push:
+    branches: ["qa/d77-s07-s08-lineage"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 82600729d4a76cfb91c9e1fc2c0876b59bd62f42
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Exact candidate and approved scope guard
+        run: |
+          python - <<'PY'
+          import subprocess, pathlib
+          base="76ae8767a9f593f1b6238bf8c484934d92fbf9a9"
+          head="82600729d4a76cfb91c9e1fc2c0876b59bd62f42"
+          def git(*args): return subprocess.check_output(["git",*args],text=True)
+          assert git("rev-parse","HEAD").strip()==head
+          pairs={
+           "src/slides/07-dataset/DatasetSlide.tsx":[("Traffic records from Enhanced CIC-IDS2017","Traffic records from the CIC-IDS2017 flow dataset.")],
+           "src/slides/08-preprocessing/PreprocessingSlide.tsx":[("Clean each CSV first, then prepare and combine the records.","Original cleaning run: clean each CSV, then combine records."),("\n            CLEANED DATASET","\n            ORIGINAL CLEANED DATASET")]}
+          assert set(git("diff","--name-only",base,head).splitlines())==set(pairs)
+          for p,replacements in pairs.items():
+           old=git("show",base+":"+p)
+           for a,b in replacements:
+            assert old.count(a)==1
+            old=old.replace(a,b)
+           assert pathlib.Path(p).read_text()==old,p
+          print("Exact three text replacements; all other source files unchanged.")
+          PY
+      - run: npm ci
+      - name: Production build
+        run: npm run build
+      - name: Required regression tests
+        run: node --test qa/test08.cjs qa/test09.cjs qa/testTouch.cjs qa/testStructure.cjs qa/testOpeningGate.cjs qa/testModelLayout.cjs qa/test-supervision.cjs qa/test15.cjs qa/test16.cjs qa/test17.cjs qa/test18.cjs qa/test19.cjs qa/test20.cjs qa/test21.cjs qa/test22.cjs qa/test22-integration.cjs qa/test23.cjs qa/test24.cjs
+      - name: Expanded regression tests
+        run: node --test qa/test08.cjs qa/test09.cjs qa/testTouch.cjs qa/testStructure.cjs qa/testOpeningGate.cjs qa/testModelLayout.cjs qa/test-supervision.cjs qa/test15.cjs qa/test16.cjs qa/test17.cjs qa/test18.cjs qa/test19.cjs qa/test20.cjs qa/test21.cjs qa/test22.cjs qa/test22-integration.cjs qa/test23.cjs qa/test24.cjs qa/test-display-mode.cjs qa/test-motion-timing.cjs qa/test-team-display.cjs qa/test-presenter01-copy.cjs
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: D77 rendered S07 S08 and navigation
+        run: |
+          cat > d77-browser.cjs <<'JS'
+          const {chromium}=require('playwright'),{spawn}=require('node:child_process'),assert=require('node:assert/strict'),fs=require('node:fs');
+          const out='artifacts/d77',url='http://127.0.0.1:4174/';
+          fs.mkdirSync(out,{recursive:true});
+          async function ready(){for(let i=0;i<60;i++){try{if((await fetch(url)).ok)return}catch{}await new Promise(r=>setTimeout(r,500))}throw Error('preview unavailable')}
+          const profiles=[['desktop-1440',1440,810,false],['desktop-1280-reduced',1280,720,true],['mobile-landscape',844,390,false],['mobile-landscape-reduced',844,390,true]];
+          async function profile(browser,[name,width,height,reduced]){
+           const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce'}),page=await ctx.newPage(),errors=[];
+           page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+           const slide=id=>page.waitForFunction(id=>document.querySelector('.frame')?.dataset.slide===id,id,{timeout:15000});
+           const key=async k=>{await page.keyboard.press(k);await page.waitForTimeout(90)};
+           const shot=label=>page.screenshot({path:out+'/'+name+'-'+label+'.png'});
+           const inspect=async id=>{
+            const is7=id==='dataset',selector=is7?'.ds-stat-sub':'.pre-tag',count=is7?'.ds-stat-value span':'.pre-rows-value span',expected=is7?'2,099,976':'2,084,722';
+            await page.waitForFunction(({selector,count,expected})=>{const root=document.querySelector('.slide[data-active="true"]'),e=root?.querySelector(selector),n=root?.querySelector(count);if(!e||n?.textContent?.trim()!==expected)return false;for(let p=e;p;p=p.parentElement){let s=getComputedStyle(p);if(Number(s.opacity)<.98||s.visibility==='hidden'||s.display==='none')return false;}return true;},{selector,count,expected},{timeout:25000});
+            if(!reduced)await page.waitForTimeout(800);
+            const g=await page.evaluate(is7=>{const r=document.querySelector('.slide[data-active="true"]'),q=s=>r.querySelector(s),rect=e=>{let b=e.getBoundingClientRect();return {left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width,height:b.height}},t=is7?q('.ds-stat-sub'):q('.pre-tag'),range=document.createRange();range.selectNodeContents(t);const textBox=rect(range),frame=rect(document.querySelector('.frame')),footer=rect(q('.deck-bar'));return {text:t.textContent.trim(),textBox,frame,footer,container:rect(t),lead:is7?null:rect(q('.pre-slide .plain-lead')),next:is7?rect(q('.ds-stat-row')):rect(q('.pre-src')),final:is7?rect(q('.ds-stats')):rect(q('.pre-rows-value')),equation:is7?null:rect(q('.pre-math')),cards:r.querySelectorAll('.pre-step').length,bodyText:r.innerText,overflow:[document.documentElement.scrollWidth-innerWidth,document.documentElement.scrollHeight-innerHeight]};},is7);
+            assert.equal(g.text,is7?'Traffic records from the CIC-IDS2017 flow dataset.':'ORIGINAL CLEANED DATASET');
+            assert.ok(g.textBox.width>0&&g.textBox.height>0);
+            assert.ok(g.textBox.left>=g.frame.left-1&&g.textBox.right<=g.frame.right+1&&g.textBox.bottom<=g.footer.top+1,'copy outside visible frame');
+            assert.ok(g.textBox.left>=g.container.left-1&&g.textBox.right<=g.container.right+1,'copy overflow');
+            assert.deepEqual(g.overflow,[0,0]);
+            assert.ok(g.final.bottom<=g.footer.top+1,'content overlaps footer');
+            if(is7){assert.ok(g.textBox.bottom<=g.next.top+1,'stat description overlaps next row');for(const n of ['2,099,976','91','371,624','322,078','496,641','362,076','547,557'])assert.ok(g.bodyText.includes(n),n);}
+            else{assert.ok(g.bodyText.includes('Original cleaning run: clean each CSV, then combine records.'));assert.equal(g.cards,6);for(const n of ['2,099,976','15,253','2,084,722','85 columns','91 SOURCE COLUMNS'])assert.ok(g.bodyText.includes(n),n);assert.ok(g.lead.bottom<=g.next.top+1,'subtitle overlaps CSVs');assert.ok(g.textBox.bottom<=g.final.top+1,'tag overlaps counter');assert.ok(g.final.bottom<=g.equation.top+1,'counter overlaps equation');assert.ok(g.equation.bottom<=g.footer.top+1,'equation overlaps footer');}
+            delete g.bodyText;return g;
+           };
+           try{
+            await page.goto(url,{waitUntil:'networkidle'});await key('ArrowRight');await page.waitForFunction(()=>document.querySelector('.frame')?.dataset.openingState==='complete',null,{timeout:8000});await key('ArrowRight');await slide('team');await page.waitForFunction(()=>document.querySelector('.frame')?.dataset.supervision==='idle',null,{timeout:12000});
+            for(let i=0;i<5;i++)await key('ArrowRight');await slide('dataset');await key('ArrowLeft');await slide('architecture');
+            await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});await key('ArrowRight');await slide('dataset');const s7=await inspect('dataset');await shot('s07');
+            await key('ArrowRight');await slide('preprocessing');const s8=await inspect('preprocessing');await shot('s08');await key('ArrowRight');await slide('features');await key('ArrowLeft');await slide('preprocessing');await inspect('preprocessing');await shot('s08-reentry');
+            await key('ArrowLeft');await slide('dataset');await inspect('dataset');await shot('s07-reentry');
+            if(!reduced){await key('f');await page.waitForFunction(()=>!!document.fullscreenElement,null,{timeout:5000});await inspect('dataset');await shot('s07-fullscreen');await key('ArrowRight');await slide('preprocessing');await inspect('preprocessing');await shot('s08-fullscreen');await key('f');await page.waitForFunction(()=>!document.fullscreenElement,null,{timeout:5000});}
+            assert.deepEqual(errors,[]);return {name,s7,s8,reentry:true,fullscreen:!reduced,errors};
+           }catch(e){await shot('failure').catch(()=>{});throw e}finally{await ctx.close()}
+          }
+          (async()=>{const server=spawn('node',['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4174','--strictPort'],{stdio:'ignore'});let browser;try{await ready();browser=await chromium.launch({headless:true});let results=[];for(const p of profiles){const a=await profile(browser,p);results.push(a);console.log('D77 RESULT',JSON.stringify(a));fs.writeFileSync(out+'/summary.json',JSON.stringify(results,null,2));}}finally{if(browser)await browser.close();server.kill()}})().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node d77-browser.cjs
+      - name: Exact candidate marker
+        if: always()
+        run: mkdir -p artifacts && git rev-parse HEAD > artifacts/candidate-sha.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d77-s07-s08-rendered-evidence
+          path: artifacts/
+          retention-days: 14
