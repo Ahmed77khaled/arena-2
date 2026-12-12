@@ -7,7 +7,7 @@ Approved 2026-12-12. This is the active four-phase checklist. The original ten-s
 - [x] D-62 S11 exact approved patch applied to isolated D79 batch commit 56a3990effc0d164a6f09aa2ce9fcbe74abd5664; build/browser pending consolidated QA.
 - [x] D63/D64 approved S15/S16 layouts and validation integrated; exact seven-file diff, candidate d0eb30dae4fc9dfe7dd702259f04d773c830b284. Saved reports and matrix independently recomputed; D52 manifest remains pending.
 - [x] D80 saved evaluation approved and integrated on f58c4eb51c1588e225508b70226a74c7ea4a649f; S11 lineage explicit, S15/S16 real saved metrics/matrix separate from pending rebuilt manifest; S18/S19 local runtime evidence wording corrected.
-- [ ] Consolidated QA workflow cf7dbed1f31b99febdd285c37d1e540c199f91b0 submitted; run not yet visible at observation. Verify build/static/browser results and fix only material failures.
+- [ ] Consolidated QA: first run 48983682885 build pass, 131/132 static (stale S11 assertion only); test-only correction 1921fc4baffab2f3f070fa978272d1e46451bdf1, retry 48984028026 in progress. Verify static/browser results and fix only material failures.
 - [ ] One isolated candidate, scoped regression and browser checks, consolidated evidence. No separate per-slide releases.
 
 ## Phase 2 — Final deck review and release
