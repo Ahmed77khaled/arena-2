@@ -12,7 +12,8 @@ Approved 2026-12-12. This is the active four-phase checklist. The original ten-s
 
 ## Phase 2 — Final deck review and release (ACTIVE)
 - [x] D80 changed-slide archive independently verified SHA/CRC and 26 stills reviewed; no obvious material clipping, mobile secondary text small, physical projector pending.
-- [ ] Whole-deck exact-candidate review: run 48984990267 desktop normal/mobile reduced capturing 24 slides, supervision and closing; review screenshots and controls, only fix material defects.
+- [x] Whole-deck exact-candidate review 48984990267: 2/2 profiles, 50 capture records, 54 stills reviewed, 0 browser errors, archives SHA/CRC/exact source verified. No obvious material visual defect; mobile secondary text small and physical projector pending.
+- [x] D78 release baseline independently rechecked: Pages + manifest SHA/CRC, 132/132 tar path/hash pairs, 117 archived + 15 stable; live HTTP baseline recheck at release.
 - [ ] Exact-candidate whole-deck QA, user visual acceptance and scoped batch publication with rollback and live check; no production Main merge or Arena changes.
 
 ## Phase 3 — Presenter readiness
