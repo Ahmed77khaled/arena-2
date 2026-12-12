@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "Nasr S01–06 Improved PDF generated and visually checked; Elmowafy and Elrefaiy Improved delivery outcomes reconciled",
+  "last_task": "Ahmed S07–13 Improved PDF generated and visually checked; all four Improved guides delivered",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -4561,7 +4561,7 @@
       "live_errors": 0
     }
   },
-  "next": "Phase 3: Ahmed S07–13 Improved PDF after user authorization, then individual review, defense and measured team rehearsal; Phase 4 physical demo/projector/offline handover pending",
+  "next": "Phase 3: shared rehearsal/defense plan after user authorization, individual review and actual measured team rehearsal; Phase 4 physical demo/projector/offline handover pending",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5565,7 +5565,16 @@
           "status": "delivered_positive_format_feedback_not_rehearsed"
         },
         "Ahmed": {
-          "status": "pending_authorization"
+          "filename": "X-IDS_Ahmed_Chapter02_Improved.pdf",
+          "pages": 12,
+          "bytes": 2324281,
+          "sha256": "faab329713dd53dfb0cf21f42d8e665d227ef2a4304795c05f843404007b45f3",
+          "scopeCommit": "7829e293b60153024500c6a5fd4b93540db25834",
+          "status": "generated_visually_checked_not_rehearsed",
+          "screenshots": 7,
+          "questions": 15,
+          "scriptPages": 2,
+          "numberReferencePages": 1
         }
       }
     }
