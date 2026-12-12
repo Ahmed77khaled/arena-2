@@ -1,5 +1,10 @@
 # X-IDS | Project Memory — START HERE
 
+## 2026-12-12 — D-77 retry build and regression steps passed
+
+Retry 48974559000 verify job 150632824560 in progress at latest observation. Exact scope guard, npm ci, production build, required and expanded regression steps, Chromium install all SUCCESS; browser step still in progress, final logs/counts and screenshot artifact not yet independently reviewed. Actual protected heads rechecked unchanged: Main e3efc191, Arena 11ffeb515, previous active source 76ae8767, legacy preview 350f174d, stable host 98577fb8. Candidate c2341051 exact. No publication; next review completed browser result/logs, exact counts and artifact before separate publication gate and S11. No Codex.
+
+
 ## 2026-12-12 — D-77 exact-candidate CI retry started
 
 Retry workflow commit bc6e51cf6c7c116694a9e709e00645d36dc9f50d on qa/d77-s07-s08-lineage, readback exact. Pins candidate c234105164c65a194ed9148514a9bb535056d1c0; guard now also checks exact approved test-only replacement, retains prior browser and regression suites. [Retry 48974559000](https://github.com/Ahmed77khaled/arena-2/actions/runs/48974559000) in progress at observation. First run 48974142096 remains documented failure 126/127 due to obsolete literal. Retry result, visual evidence review and publication gate remain pending. No Main, Arena, hosting or S11 changes; no Codex.
