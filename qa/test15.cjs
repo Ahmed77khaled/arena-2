@@ -100,3 +100,31 @@ test("S15 isolated CSS replays on active slide and resolves under reduced motion
   assert.match(c,/prefers-reduced-motion:reduce/);
   assert.match(c,/animation:none!important; opacity:1!important/);
 });
+
+test("D80 saved evidence is distinct from rebuilt manifest and matches saved V4 matrix",async()=>{
+  const m=await load();
+  const s=await import(pathToFileURL(join(__dirname,"../src/shared/data/savedEvaluation.ts")).href);
+  assert.equal(m.projectResults.status,"pending");
+  assert.equal(s.savedEvaluationSource.commit,"9d825580ac4653cfb84d9c61ed8dffd2db54b848");
+  assert.equal(s.savedEvaluationSource.splitIdentityIndependentlyVerified,false);
+  assert.deepEqual(s.savedEvaluationSource.features,{dt:88,rf:88,xgb:84});
+  const {labels,counts}=s.savedV4Confusion;
+  assert.equal(new Set(labels).size,27);
+  assert.equal(counts.length,27);
+  assert.ok(counts.every(r=>r.length===27&&r.every(n=>Number.isSafeInteger(n)&&n>=0)));
+  const supports=counts.map(r=>r.reduce((a,b)=>a+b,0));
+  const total=supports.reduce((a,b)=>a+b,0),correct=counts.reduce((a,r,i)=>a+r[i],0);
+  assert.equal(total,419996);assert.equal(correct,419629);assert.equal(total-correct,367);
+  const metrics={accuracy:correct/total,precisionMacro:0,recallMacro:0,f1Macro:0};
+  for(let i=0;i<27;i++){
+    const t=counts[i][i],n=supports[i],p=counts.reduce((a,r)=>a+r[i],0);
+    metrics.precisionMacro+=(p?t/p:0)/27;
+    metrics.recallMacro+=(n?t/n:0)/27;
+    metrics.f1Macro+=(p+n?2*t/(p+n):0)/27;
+  }
+  for(const k of m.metricKeys)assert.ok(Math.abs(metrics[k]-s.savedComparison.xgb[k])<1e-12,k);
+  assert.equal(s.savedComparison.dt.accuracy,0.7720573529271707);
+  assert.equal(s.savedComparison.rf.f1Macro,0.8149602284858333);
+  assert.deepEqual(m.largestErrors(s.savedV4Confusion).map(x=>x.count),[142,100,36]);
+  assert.equal(m.classRecalls(s.savedV4Confusion).filter(x=>x.support>0&&x.recall===0).length,2);
+});
