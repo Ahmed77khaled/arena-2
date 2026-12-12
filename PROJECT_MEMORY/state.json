@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "Phase 2 D80 visual evidence independently reviewed, whole-deck exact candidate QA launched",
+  "last_task": "Phase 2 whole-deck QA and visual review complete; exact candidate release approval pending",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -4475,7 +4475,7 @@
       "live_errors": 0
     }
   },
-  "next": "Review exact-candidate whole-deck screenshots and QA 48984990267, final visual/release acceptance; publish scoped batch with rollback",
+  "next": "Await final explicit approval of exact 1921fc4b candidate, then one scoped stable route release with D78 rollback/hash/QA guards",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5222,13 +5222,61 @@
         150666279698,
         150666279873
       ],
-      "status": "in_progress",
+      "status": "success_visual_review_complete",
       "profiles": [
         "desktop-normal",
         "mobile-reduced"
       ],
       "changedSlideVisualReview": "pass_no_obvious_material_defect",
-      "published": false
+      "published": false,
+      "numberedSlides": 24,
+      "profilesPassed": 2,
+      "captureRecords": 50,
+      "stillsReviewed": 54,
+      "errors": 0,
+      "supervision": true,
+      "reverse": true,
+      "fullscreen": true,
+      "artifacts": [
+        {
+          "id": 16621452299,
+          "profile": "desktop-normal",
+          "bytes": 9388810,
+          "sha256": "cd10659ecd62e1a54620080e956710198c9de5b03a0c988fc8f5a7e0dc360804",
+          "entries": 54,
+          "crc": "pass"
+        },
+        {
+          "id": 16621003551,
+          "profile": "mobile-reduced",
+          "bytes": 3437279,
+          "sha256": "724d9123fff26f9a6306fa827a14c00f3a52c59cd97ed54858fe8e2d12467a86",
+          "entries": 54,
+          "crc": "pass"
+        }
+      ],
+      "limitations": "small mobile secondary labels; still review not frame-by-frame; physical projector untested",
+      "visualReview": "no obvious material defect",
+      "releaseApproval": "pending"
+    },
+    "releaseBaseline": {
+      "source": "c234105164c65a194ed9148514a9bb535056d1c0",
+      "host": "fcdf668da9c3a231ba53a2d07b28d78d6a8aefe5",
+      "run": 48981478595,
+      "pages": {
+        "id": 16620170466,
+        "sha256": "f0f5a669982c27733b3481ca59f169103cd6c922dd5777957e74cd9c88e8d82c"
+      },
+      "manifest": {
+        "id": 16620170458,
+        "sha256": "b2df34eb8faf89edf9a44a57532bf546471b4dbc277e09f277758eafd6f650e8"
+      },
+      "tarSha256": "874eafd5e83b03dd0d31b6432cd7a1b740d40f2cce55acb1b2cc6257f61036c3",
+      "crc": "pass",
+      "exactFiles": 132,
+      "archived": 117,
+      "stable": 15,
+      "liveRecheck": "required_at_release"
     }
   },
   "stage02_s07_s08": {
