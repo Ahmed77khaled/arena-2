@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D-77 S07/S08 wording approved; isolated implementation authorized",
+  "last_task": "D77 isolated text patch implemented; QA pending",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -4464,7 +4464,7 @@
       "live_errors": 0
     }
   },
-  "next": "Implement and verify D-77 isolated copy patch, then publication gate before S11",
+  "next": "Run exact-candidate D77 build/regression/browser QA and review before publication gate",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5113,7 +5113,7 @@
     "rule": "Sequential gates, no omissions; evidence and verified documentation; separate approvals remain mandatory"
   },
   "stage02_s07_s08": {
-    "status": "D77_wording_approved_implementation_pending",
+    "status": "D77_source_implemented_diff_verified_qa_pending",
     "source": "76ae8767a9f593f1b6238bf8c484934d92fbf9a9",
     "sentinalai": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "original": "b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2",
@@ -5128,11 +5128,13 @@
     "v4_refit": 500000,
     "api_fields": 88,
     "numeric_features": 84,
-    "source_edits": false,
+    "source_edits": true,
     "publication_authorized": false,
     "decision": "D-77",
     "implementation_authorized": true,
-    "branch": "chatgpt/d77-s07-s08-lineage"
+    "branch": "chatgpt/d77-s07-s08-lineage",
+    "candidate": "82600729d4a76cfb91c9e1fc2c0876b59bd62f42",
+    "static_diff": "2 files, 3 replacements, full readback exact"
   },
   "continuation_handoff": {
     "date": "2026-12-12T14:04:00+02:00",
