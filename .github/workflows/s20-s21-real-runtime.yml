@@ -49,7 +49,7 @@ jobs:
           mkdir -p evidence
           test "$(git -C actual rev-parse HEAD)" = "$SOURCE_SHA"
           git -C actual rev-parse HEAD > evidence/source-sha.txt
-          python -m pip install -r actual/backend/requirements.txt httpx==0.29.0 playwright==1.56.1
+          python -m pip install -r actual/backend/requirements.txt httpx==0.29.0 playwright==1.56.0
           python -m pip freeze > evidence/python-versions.txt
           cd actual/frontend
           npm ci
