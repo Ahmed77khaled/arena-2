@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D81 approved and release started; baseline live hashes passed, rollback artifact exists",
+  "last_task": "D81 deployed; exact archive independently verified; live verify pending",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -3811,7 +3811,7 @@
     "report": "PROJECT_MEMORY/FINAL_SHIELD_PUBLICATION_REPORT.md"
   },
   "stable_presentation": {
-    "status": "live_D78_verified",
+    "status": "D81_published_live_verification_pending",
     "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/",
     "current_live_source": "c234105164c65a194ed9148514a9bb535056d1c0",
     "source_branch": "chatgpt/d77-s07-s08-lineage",
@@ -4123,7 +4123,8 @@
       }
     },
     "s20_live_browser": "4/4",
-    "built_slides": 24
+    "built_slides": 24,
+    "pending_live_source": "1921fc4baffab2f3f070fa978272d1e46451bdf1"
   },
   "s11_approved_correction": {
     "decision": "D-62",
@@ -4475,7 +4476,7 @@
       "live_errors": 0
     }
   },
-  "next": "Verify D81 prepare/publish/live jobs and exact release hashes; close phase 2 only after live success",
+  "next": "Read final D81 live verification job 150671021190 and close Phase 2 on success; then master reconciliation and presenter packs",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5286,15 +5287,44 @@
       "parent": "fcdf668da9c3a231ba53a2d07b28d78d6a8aefe5",
       "run": 48986197189,
       "prepareJob": 150670123630,
-      "status": "prepare_in_progress",
+      "status": "published_live_verification_pending",
       "baseline": "132 live hashes and protected refs passed",
       "rollback": {
         "id": 16622120751,
         "bytes": 13300153,
         "sha256": "3b1f0aab4c18eb895e3fe5ae06304a845a7e2e3cecdb74b99338f669cd62e7d7"
       },
-      "published": false,
-      "liveVerified": false
+      "published": true,
+      "liveVerified": false,
+      "publishJob": 150670883000,
+      "verifyJob": 150671021190,
+      "prepare": "success",
+      "publish": "success",
+      "staged": {
+        "hashes": 132,
+        "archived": 117,
+        "unchangedPaths": 128,
+        "navRecords": 48,
+        "browserErrors": 0,
+        "s21Profiles": 4,
+        "artifact": 16621024886
+      },
+      "pages": {
+        "id": 16622130943,
+        "bytes": 13302104,
+        "sha256": "b15b61c5dbddb35cf0e67118184fe554e632a0543bb8b609df533bc946930e41",
+        "tarSha256": "698ff55e10bca8ff3ddff15ef5e4b9d04bcb72cc6b802a774207e1c83fbdb058",
+        "crc": "pass",
+        "exactFiles": 132,
+        "independentComparison": true
+      },
+      "manifest": {
+        "id": 16622240783,
+        "bytes": 3883,
+        "sha256": "34740d1bcb0301d8dd47b00daf115bdd0c51ae73bf2e3d4830546bc0fde94eea",
+        "crc": "pass"
+      },
+      "browserRunner": 16622300215
     }
   },
   "stage02_s07_s08": {
