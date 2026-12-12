@@ -169,7 +169,20 @@
       "prior_files_unchanged": 126,
       "staged_browser": "16/16",
       "staged_browser_errors": 0,
-      "staged_artifact": 16607222335
+      "staged_artifact": 16607222335,
+      "staged_artifact_verified": {
+        "id": 16607222335,
+        "bytes": 14075726,
+        "sha256": "1e63e31f43a00502579287bcb170797a1da39b8081f96bbc7a46890879a37b25",
+        "crc": "pass",
+        "entries": 84,
+        "pngs": 57,
+        "parsed_summaries": true,
+        "s10_profiles": 1,
+        "shield_errors": 0,
+        "shield_failures": 0
+      },
+      "live_log_status": "404 BlobNotFound while verification in progress"
     }
   },
   "open_browser_qa": [
