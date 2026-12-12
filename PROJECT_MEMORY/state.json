@@ -32,15 +32,19 @@
     "full_circle": {
       "branch": "chatgpt/last-signal-full-circle",
       "sha": "8da7684eec96d821be4b29be6087ca67b237ff4a"
+    },
+    "s21": {
+      "branch": "chatgpt/s21-cyber-handoff",
+      "sha": "9772dcca51044795355f8b26fc086a88cb2a13b0"
     }
   },
   "planned_slides": 24,
-  "implemented_slides": 22,
+  "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "S20 live publication verified",
+  "last_task": "S21 exact candidate automated QA and screenshot review completed",
   "next_candidate": {
     "id": "S21_System_Demonstration",
-    "status": "implemented_asset_pinned_qa_pending",
+    "status": "automated_qa_passed_screenshot_reviewed_privacy_and_publication_pending",
     "base": "ad18475e39652b1522a4b213866789cd1887f200",
     "implementation_authorized": true,
     "publication_authorized": false,
@@ -73,7 +77,29 @@
     "pin_job": 150564054993,
     "pin_status": "success",
     "verify_job": 150564126907,
-    "verify_status": "in_progress"
+    "verify_status": "success",
+    "required_tests": "127/127",
+    "expanded_tests": "139/139",
+    "chromium": "24/24",
+    "browser_errors": 0,
+    "build": "pass",
+    "artifact": {
+      "id": 16607797492,
+      "bytes": 12153621,
+      "sha256": "d042f1eb43d0956ec9a1ddc12fcaeefe0524c8dc7b54fed1c1471ff543b7a51b",
+      "entries": 92,
+      "pngs": 66,
+      "crc": "pass",
+      "candidate_sha_verified": true
+    },
+    "visual_review": {
+      "s21_images": 18,
+      "contact_sheet": true,
+      "desktop_ready_full_size": true,
+      "obvious_overlap": false,
+      "video_readability_projector_pending": true
+    },
+    "privacy_review_complete": false
   },
   "open_browser_qa": [
     {
@@ -4179,7 +4205,7 @@
       "live_errors": 0
     }
   },
-  "next": "Inspect exact S21 candidate run 48952896186 build/static/browser logs and visual evidence, fix verified issues if necessary, then request separate publication approval.",
+  "next": "Complete S21 recording privacy review and projector readability validation; separate publication approval required",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
