@@ -184,8 +184,12 @@ test('shared deck wordmark removed while opening identity remains', () => {
 test('D2 documentation-based corrections preserve reported counts and avoid unsupported label merging claims', () => {
   const source=p=>readFileSync(join(__dirname,'../src/slides',p),'utf8');
   assert.ok(source('06-architecture/ArchitectureSlide.tsx').includes('Feature Preparation'));
-  assert.ok(source('07-dataset/DatasetSlide.tsx').includes('Enhanced CIC-IDS2017'));
+  const dataset=source('07-dataset/DatasetSlide.tsx');
+  assert.ok(dataset.includes('Traffic records from the CIC-IDS2017 flow dataset.'));
+  assert.ok(!dataset.includes('Enhanced CIC-IDS2017'));
   const pre=source('08-preprocessing/PreprocessingSlide.tsx');
+  assert.ok(pre.includes('Original cleaning run: clean each CSV, then combine records.'));
+  assert.ok(pre.includes('ORIGINAL CLEANED DATASET'));
   assert.ok(pre.includes('t: "CLEANED DATA", s: "2,084,722 rows"'));
   assert.ok(!pre.includes('MERGE LABELS'));
   const fx=source('09-features/FeaturesSlide.tsx');
