@@ -1,5 +1,9 @@
 # X-IDS | Project Memory — START HERE
 
+## 2026-12-12 — D-65 S17 A and historical V4 display approved
+
+User explicitly approved the proposed A clarification and display of historical V4 importance in S17 after archive audit. Scope: retain approved B+C layout and stagger, clearly label saved V4 and normalized average gain across 84 inputs; separate historical evidence from rebuilt projectResults manifest (D-52 remains in force for all other slides and final rebuilt results). Implement on isolated ChatGPT branch based on 219b70aaa22f16ce25bce58aac49e6a3c95d8dd5; use all 84 actual raw booster gain scores from uploaded audited JSON, check provenance and ordering, compute top four dynamically. No fabricated comparison/run/test-split metadata. Preserve Main e3efc191, Arena 11ffeb515, legacy preview 350f174d, draft hosting c4f8944f, S11 c1f6a1e9. Test build, required/expanded regressions, actual populated and pending fallback, desktop/mobile landscape, normal/reduced motion, replay/fullscreen and visible geometry. Physical projector separate; no deployment or S18 implementation inferred. Archive SHA256 a286ce8153da6ba56569ff88671937bf7cd91fe1a92cd718270b9c12781e88d4 confirmed again. Model not reloaded. No new Codex extraction.
+
 ## 2026-12-12 — S17 evidence archive audited; display approval pending
 
 The user uploaded the existing Codex evidence ZIP. Archive SHA-256 a286ce8153da6ba56569ff88671937bf7cd91fe1a92cd718270b9c12781e88d4 (28,505 bytes); CRC passed and all 11 listed SHA256 checksums passed. JSON/CSV consistency passed: 84 unique features per method, 88 API fields, 168/168 rows match, normalized sums 1.0, same top-20 order, four zero scores and one zero-tie group. GitHub independently confirmed pinned SentinalAI commit/tree and all ten provenance blob IDs/sizes; the commit is unsigned.

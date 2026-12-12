@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "S17 saved V4 evidence archive audited; historical values verified for integrity; A and D-52 approvals pending; no presentation changes",
+  "last_task": "D-65 S17 A and historical V4 display approved; isolated implementation pending",
   "next_candidate": {
     "id": "combined_original_shield_review",
     "status": "live_verified_combined_original_shield_review",
@@ -3875,9 +3875,9 @@
     "prior_design": "B+C approved",
     "recommendation": "A retain B+C and clarify global method",
     "approval": {
-      "design_BC": "previously approved and retained",
-      "design_A": "recommendation only; pending user approval",
-      "D52": "pending historical data display approval"
+      "design_BC": "retained",
+      "design_A": "approved D-65",
+      "D52": "S17 saved V4 historical importance only approved; rebuilt manifest and remaining gates unchanged"
     },
     "codex_task": "completed_archive_received_and_audited",
     "source_edits": false,
@@ -3928,7 +3928,7 @@
       "python": "3.12.10",
       "xgboost": "3.4.1"
     },
-    "next": "Recover and audit existing ZIP; explicit A revision and D-52 display gates remain pending; then S18 read-only review",
+    "next": "Implement isolated S17 candidate and QA, no deployment",
     "archive": {
       "filename": "s17-v4-importance-evidence.zip",
       "bytes": 28505,
@@ -3962,5 +3962,5 @@
       "no_deployment": true
     }
   },
-  "next": "Obtain explicit user approval before populating S17 with historical V4 values or applying A clarification; then isolated populated-state S17 browser/visual QA. S18 read-only review follows S17 disposition."
+  "next": "Implement isolated S17 candidate and QA, no deployment"
 }
