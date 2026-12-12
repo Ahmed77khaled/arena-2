@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D83 exact candidate QA/visual review passed; user approved scoped continuation",
+  "last_task": "D83 exact candidate QA passed and scoped release workflow launched",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -3297,7 +3297,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "D83_QA_passed_release_authorized",
+  "status": "D83_stable_release_queued",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -4561,7 +4561,7 @@
       "live_errors": 0
     }
   },
-  "next": "Publish exact D83 candidate on existing stable route with rollback and staged/live verification, then reconcile explanation materials",
+  "next": "Check D83 release prepare/publish/verify jobs; reconcile master and personal explanation after verified live; then individual speaker review and defense",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5653,6 +5653,11 @@
     },
     "browserErrors": 0,
     "minimumFooterGap": 5.328125,
-    "minimumMobileSubtitleGap": 1.625
+    "minimumMobileSubtitleGap": 1.625,
+    "releaseHost": "53177d4eead249cc77615bc28fc19163659f82f2",
+    "releaseParent": "f14c471cdd484a2a82771ec453f92e7584169d11",
+    "releaseRun": 48994858676,
+    "releaseStatus": "queued_at_observation",
+    "liveVerified": false
   }
 }
