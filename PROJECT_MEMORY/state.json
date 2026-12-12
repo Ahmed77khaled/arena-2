@@ -41,10 +41,10 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D-74 S21 browser step passed; full CI and visual QA pending; final readiness inventory",
+  "last_task": "D-74 full QA and screenshot review passed; final closure checklist established",
   "next_candidate": {
     "id": "S21_System_Demonstration",
-    "status": "D74_s21_browser_pass_full_qa_pending",
+    "status": "D74_qa_visual_pass_privacy_publication_pending",
     "base": "ad18475e39652b1522a4b213866789cd1887f200",
     "implementation_authorized": true,
     "publication_authorized": false,
@@ -109,7 +109,7 @@
     "notion_verified_previous_checkpoint": true,
     "playback_enlargement": {
       "decision": "D-74",
-      "status": "s21_browser_step_passed_full_qa_pending",
+      "status": "ci_and_visual_review_passed_privacy_publication_pending",
       "base": "9772dcca51044795355f8b26fc086a88cb2a13b0",
       "publication_authorized": false,
       "candidate_sha": "76ae8767a9f593f1b6238bf8c484934d92fbf9a9",
@@ -155,7 +155,41 @@
       "readback_verified": true,
       "s21_browser_step": "success",
       "minimum_media_height_ratio_assertion": 0.5,
-      "exact_dimensions_pending": true
+      "exact_dimensions_pending": false,
+      "run_conclusion": "success",
+      "required_tests": "127/127",
+      "expanded_tests": "139/139",
+      "chromium": "24/24",
+      "browser_errors": 0,
+      "artifact": {
+        "id": 16608688932,
+        "bytes": 12359016,
+        "sha256": "992ad71da17394cb16c889f25387ea1fd2e8e55f54bb343a29e04d0102245dc5",
+        "crc": "pass",
+        "entries": 92,
+        "pngs": 66,
+        "candidate_verified": true
+      },
+      "visual_review": {
+        "s21_captures": 18,
+        "desktop_full_size": true,
+        "obvious_overlap": false
+      },
+      "video_css_px": {
+        "desktop_1440": [
+          738.75,
+          461.71875
+        ],
+        "desktop_1280": [
+          656.65,
+          410.40625
+        ],
+        "mobile": [
+          330.725,
+          206.703125
+        ]
+      },
+      "min_footer_gap": 9.234375
     },
     "previous_qa_passed_sha": "9772dcca51044795355f8b26fc086a88cb2a13b0"
   },
@@ -4285,7 +4319,7 @@
       "live_errors": 0
     }
   },
-  "next": "Review D-74 exact-candidate QA and screenshots, privacy and separate publication gate",
+  "next": "Complete S21 recording privacy review and user visual acceptance; seek separate publication approval",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -4925,5 +4959,12 @@
       "final presenter allocation/packs/scripts",
       "actual app/projector/backup rehearsal"
     ]
+  },
+  "final_closure": {
+    "path": "PROJECT_MEMORY/FINAL_CLOSURE_CHECKLIST.md",
+    "active_stage": 1,
+    "total_stages": 10,
+    "stages_closed": 0,
+    "rule": "Sequential gates, no omissions; evidence and verified documentation; separate approvals remain mandatory"
   }
 }

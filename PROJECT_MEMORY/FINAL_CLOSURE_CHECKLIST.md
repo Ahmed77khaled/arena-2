@@ -1,0 +1,52 @@
+# X-IDS — Final Closure Checklist
+
+2026-12-12. Ordered tracking index established at user direction; does not supersede existing approval gates, authorize redesign, production Main or Arena changes, or authorize publication. ChatGPT active variant only; Arena preserved. Use latest CURRENT_STATE and state.json for progress. Update this checklist on each completed gate, link exact evidence and record unresolved issues. Never silently skip an item; a deferred item remains open unless user explicitly agrees to disposition. Preparatory read-only work may not be confused with completion or permission to implement. 
+
+## 01 — Close S21 (ACTIVE)
+- [x] D-74 isolated implementation and exact recording bytes preserved.
+- [x] Exact-candidate build/127 required/139 expanded/24 Chromium, artifact integrity and 18 S21 screenshots reviewed. Run 48955142317, artifact 16608688932, source 76ae8767a9f593f1b6238bf8c484934d92fbf9a9.
+- [ ] Complete privacy review of original recording; address any concrete issues with approval. 27 sampled frames reviewed previously; no exhaustive clearance.
+- [ ] Confirm user visual acceptance; record remaining physical projector caveat and any approved disposition of transient recording resize near 21s.
+- [ ] Obtain explicit scoped publication approval, preserve rollback and archive routes, deploy exact tested source and verify live HTTP hashes/browser.
+- [ ] Read back GitHub and Notion and close stage. Hardware rehearsal also tracked in 08.
+
+## 02 — Scientific corrections
+- [ ] Reconcile S07/S08 dataset lineage, original cleaning counts versus V4 evidence and feature counts.
+- [ ] Review and integrate approved D-62 S11 correction on current source, validate actual dataset/training/test figures and sample, test before publishing.
+- [ ] Resolve S15/S16 saved V4 versus rebuilt evidence scope and manifest; no invented metrics, labels or results; obtain decisions as needed.
+- [ ] Review S17 gain and provenance, S18 model packaging, S19 runtime-pending copy, S20/S21 actual evidence, and remaining S01–24 scientific claims against pinned SentinalAI source; distinguish prediction share from accuracy.
+- [ ] Verify every scientific change through source, regression, user approval as applicable and live deployment; reconcile master explanation and stale records.
+
+## 03 — Deferred improvements
+- [ ] Recover all unresolved design notes and historic QA exceptions; review S18 deferred refinement with user.
+- [ ] Propose only needed changes, record explicit approval, test and document each. No automatic redesign.
+
+## 04 — Whole-deck review
+- [ ] Inspect all S01–24, opening, unnumbered supervision and closing; visual, scientific, narrative, readability, transitions, motion and presenter handoff.
+- [ ] Log a disposition per slide; any new change requires applicable approval and regression.
+
+## 05 — Scientific explanation
+- [x] Master v2.2 contains 19 sections S01–19 (not necessarily final reconciled).
+- [ ] Complete S20–24 and closing; reconcile all earlier sections and index against exact final source and validated results, add verified visual/animation cues and evidence links.
+
+## 06 — Allocation
+- [x] Nasr S01–06 approved, pack ready.
+- [ ] Confirm remaining provisional ranges Ahmed S07–11, Elrefaiy S12–17, Elmowafy S18–24 + closing; balance time and difficulty, keep five team members vs four presenters distinct.
+
+## 07 — Scripts and defense
+- [ ] Prepare four speaker packs/scripts after allocation and verified scientific explanations; use approved flexible AI-coach workflow, handoffs, definitions, anticipated committee questions and evidence-based answers.
+- [ ] Each presenter review/approval; do not mark rehearsal done from written script.
+
+## 08 — Final QA and live demo
+- [ ] Full-deck exact SHA build/static/browser, navigation, timing, fullscreen, reduced motion, desktop/mobile/portrait as relevant, screenshots and live verification.
+- [ ] Test real presentation laptop, physical projector and readability; configure/pre-open actual SentinalAI app and run real sample; test recorded fallback and offline copy; privacy and no leaked secrets.
+- [ ] Preserve tested version, rollback archive, stable link, evidence. User verifies final visual/hardware acceptance.
+
+## 09 — Rehearsal
+- [ ] Four speakers practice understanding and delivery; measure actual timing, handoffs and demo/fallback.
+- [ ] Practice questions and failure recovery; fix only approved issues, retest as needed.
+
+## 10 — Final handover
+- [ ] Confirm permanent link exact version and final user acceptance, backup and local fallback, explanation/scripts/accessibility.
+- [ ] Verify all ten stages and each item either completed with evidence or explicitly deferred with reason/user acceptance.
+- [ ] Sync GitHub Project Memory, Notion, state and handoff; no Main merge without separate permission.
