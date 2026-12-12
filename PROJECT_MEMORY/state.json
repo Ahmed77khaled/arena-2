@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-64 S16 candidate build and static QA passed; browser in progress",
+  "last_task": "D-64 S16 exact CI and 12 screenshots verified; next S17 read-only scientific audit",
   "next_candidate": {
     "id": "combined_original_shield_review",
     "status": "live_verified_combined_original_shield_review",
@@ -3808,7 +3808,7 @@
     "master_version": "1.2"
   },
   "s16_scientific_audit": {
-    "status": "candidate_build_static_pass_browser_in_progress",
+    "status": "candidate_qa_passed_isolated",
     "source": "d974ced467f9a30a3566ba5b26deabc05660a569",
     "scientific_ref": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "manifest": "pending",
@@ -3825,7 +3825,7 @@
     "static_ci": 48882600481,
     "static_required": "120/120",
     "static_expanded": "132/132",
-    "s16_browser_rerun": false,
+    "s16_browser_rerun": true,
     "prior_repair_ci": 48591844000,
     "recommendation": "A guided reading, retain existing layout",
     "approval": "A approved D-64",
@@ -3835,11 +3835,25 @@
     "candidate": "219b70aaa22f16ce25bce58aac49e6a3c95d8dd5",
     "branch": "chatgpt/s16-guided-reading",
     "ci_run": 48904980733,
-    "ci_status": "in_progress",
+    "ci_status": "success",
     "candidate_build": "pass",
-    "candidate_required_suite": "pass_step_status_counts_unverified",
-    "candidate_expanded_suite": "pass_step_status_counts_unverified",
-    "candidate_browser": "in_progress",
-    "job_id": 150405437437
+    "candidate_required_suite": "122/122",
+    "candidate_expanded_suite": "134/134",
+    "candidate_browser": "8/8 pending_and_synthetic",
+    "job_id": 150405437437,
+    "candidate_replay": "8/8",
+    "candidate_fullscreen": "4/4 normal only",
+    "min_footer_css_px": 5.328125,
+    "artifact": {
+      "id": 16585733435,
+      "bytes": 2147260,
+      "sha256": "a05699b26739db0ef159bc0507d46ec02291741147a6f8eff33594ae6414d259",
+      "entries": 21,
+      "screenshots_inspected": 12,
+      "crc": "pass"
+    },
+    "physical_projector_verified": false,
+    "real_populated_browser_verified": false,
+    "visual_user_acceptance": false
   }
 }
