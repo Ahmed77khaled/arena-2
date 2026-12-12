@@ -6,7 +6,8 @@ Approved 2026-12-12. This is the active four-phase checklist. The original ten-s
 - [x] S21, S07/S08 and D-78 published and live verified; S10 and S17–S20 prior verified releases retained unless a material issue is found.
 - [x] D-62 S11 exact approved patch applied to isolated D79 batch commit 56a3990effc0d164a6f09aa2ce9fcbe74abd5664; build/browser pending consolidated QA.
 - [x] D63/D64 approved S15/S16 layouts and validation integrated; exact seven-file diff, candidate d0eb30dae4fc9dfe7dd702259f04d773c830b284. Saved reports and matrix independently recomputed; D52 manifest remains pending.
-- [ ] Single data-scope approval: clearly labeled saved SentinalAI results for S15/S16, separate from rebuilt manifest; remaining material science review and consolidated QA.
+- [x] D80 saved evaluation approved and integrated on f58c4eb51c1588e225508b70226a74c7ea4a649f; S11 lineage explicit, S15/S16 real saved metrics/matrix separate from pending rebuilt manifest; S18/S19 local runtime evidence wording corrected.
+- [ ] Consolidated QA workflow cf7dbed1f31b99febdd285c37d1e540c199f91b0 submitted; run not yet visible at observation. Verify build/static/browser results and fix only material failures.
 - [ ] One isolated candidate, scoped regression and browser checks, consolidated evidence. No separate per-slide releases.
 
 ## Phase 2 — Final deck review and release
