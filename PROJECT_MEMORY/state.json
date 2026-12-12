@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D83 no-spoiler S20 candidate, personal explanation packs prepared; QA pending",
+  "last_task": "D83 exact candidate QA/visual review passed; user approved scoped continuation",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -3297,7 +3297,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "D83_candidate_QA_running",
+  "status": "D83_QA_passed_release_authorized",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -4561,7 +4561,7 @@
       "live_errors": 0
     }
   },
-  "next": "Review D83 completed QA and screenshots, obtain scoped release approval, then individual speaker review and defense practice",
+  "next": "Publish exact D83 candidate on existing stable route with rollback and staged/live verification, then reconcile explanation materials",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5634,14 +5634,25 @@
     "job": 150694269343,
     "scopePaths": 5,
     "build": "pass",
-    "required": "pass_step",
-    "expanded": "pass_step",
-    "s20Browser": "pass_step",
-    "s21Browser": "in_progress",
-    "screenshotReview": false,
+    "required": "132/132",
+    "expanded": "144/144",
+    "s20Browser": "4/4",
+    "s21Browser": "4/4",
+    "screenshotReview": true,
     "published": false,
-    "releaseApproval": false,
+    "releaseApproval": true,
     "notionVerified": true,
-    "docsCommit": "b91755ca403be0de12e78efffcebe35312646918"
+    "docsCommit": "b91755ca403be0de12e78efffcebe35312646918",
+    "artifact": {
+      "id": 16624807053,
+      "bytes": 5995609,
+      "sha256": "346377d7cc0f89898886a9ed8c372ac15b4a3e404f35ec3bad1e17ce561b211d",
+      "crc": "pass",
+      "entries": 39,
+      "stillsReviewed": 32
+    },
+    "browserErrors": 0,
+    "minimumFooterGap": 5.328125,
+    "minimumMobileSubtitleGap": 1.625
   }
 }
