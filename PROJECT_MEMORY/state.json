@@ -37,13 +37,11 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D70 staging QA passed; publication/live verification pending",
+  "last_task": "D70 live CI verified, 130/130 hashes; S20/S21 evidence gate remains",
   "next_candidate": {
-    "id": "D69_S19",
-    "branch": "chatgpt/s19-v4-api-clarity",
-    "source_sha": "7995a3a2be0b08c6a3638eab9c8140527281de33",
-    "status": "hosting_workflow_submitted",
-    "published": false
+    "id": "S20_S21_evidence_gate",
+    "status": "blocked_pending_actual_dashboard_and_inference",
+    "implementation_authorized": false
   },
   "open_browser_qa": [
     {
@@ -2959,7 +2957,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "D70_S19_hosting_workflow_submitted",
+  "status": "D70_S19_published_live_verified",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -3496,14 +3494,14 @@
     "report": "PROJECT_MEMORY/FINAL_SHIELD_PUBLICATION_REPORT.md"
   },
   "stable_presentation": {
-    "status": "live_S18_D68_verified",
+    "status": "live_S19_D70_verified",
     "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/",
-    "current_live_source": "d279bf02383d00ca9aebc0179bfba04d0c8513db",
-    "source_branch": "chatgpt/s18-v4-integration-clarity",
-    "previous_live_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
+    "current_live_source": "7995a3a2be0b08c6a3638eab9c8140527281de33",
+    "source_branch": "chatgpt/s19-v4-api-clarity",
+    "previous_live_source": "d279bf02383d00ca9aebc0179bfba04d0c8513db",
     "content_source": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
-    "host": "ac11028ee3cb66ade22fd97d3197843c91b75c69",
-    "hosting_run": 48940636534,
+    "host": "fbcb59f3a9c43e87711b3f4caee587817bc99e2a",
+    "hosting_run": 48943238409,
     "deployment_id": 8483942715,
     "required": "121/121",
     "expanded": "133/133",
@@ -3562,7 +3560,7 @@
     "user_visual_approval": "pending",
     "notion_synced": true,
     "run": 48860933943,
-    "verification": "D-68 live HTTP and Chromium CI logs verified",
+    "verification": "D-70 live HTTP and Chromium CI logs verified",
     "report_received": true,
     "clean_stage": {
       "decision": "D-60",
@@ -3594,8 +3592,8 @@
       "notion_sync": "verified_readback",
       "verified_live_clean_stage": true
     },
-    "current_host": "ac11028ee3cb66ade22fd97d3197843c91b75c69",
-    "current_hosting_run": 48940636534,
+    "current_host": "fbcb59f3a9c43e87711b3f4caee587817bc99e2a",
+    "current_hosting_run": 48943238409,
     "s10_v4": {
       "decision": "D-61",
       "source": "9ac5f5eddf1dad73c2492f3e1e6cd84947a0b48c",
@@ -3697,7 +3695,18 @@
       "expanded": "130/130",
       "verification": "Codex live Chromium and HTTP manifest; CI success independently checked, no independent browser rerun this task"
     },
-    "s17_live_browser": "4/4"
+    "s17_live_browser": "4/4",
+    "s19_live_browser": "4/4",
+    "s19_D70": {
+      "run": 48943238409,
+      "live_artifact": {
+        "id": 16604515433,
+        "bytes": 10608661,
+        "sha256": "a65aa5cd0454f4e09415d811e4c7b43d05bdd2f9f02f6628809335a0305acfa2",
+        "metadata_and_log_verified": true,
+        "independently_downloaded": false
+      }
+    }
   },
   "s11_approved_correction": {
     "decision": "D-62",
@@ -4038,7 +4047,7 @@
       "live_errors": 0
     }
   },
-  "next": "Verify D70 hosting completion; collect actual UI and runtime evidence from teammate before S20/S21",
+  "next": "Obtain real dashboard screenshot/URL and verified 100-row inference evidence; no S20/S21 implementation without applicable approval",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -4204,7 +4213,7 @@
     "publication_report": "PROJECT_MEMORY/ORIGINAL_SHIELD_REVIEW_PUBLICATION.md"
   },
   "s19_scientific_audit": {
-    "status": "QA_passed_visual_evidence_reviewed_publication_pending",
+    "status": "D70_published_live_verified",
     "presentation_source": "d279bf02383d00ca9aebc0179bfba04d0c8513db",
     "ml_source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "api_fields": 88,
@@ -4235,7 +4244,7 @@
           "conclusion": "success"
         }
       ],
-      "publication": false,
+      "publication": true,
       "ci_job": 150527994843,
       "build": "success",
       "required_step": "success",
@@ -4275,9 +4284,9 @@
     "publication": {
       "decision": "D-70",
       "authorized": true,
-      "status": "pages_deployed_live_verification_pending",
+      "status": "published_live_verified",
       "published": true,
-      "live_verified": false,
+      "live_verified": true,
       "host": "fbcb59f3a9c43e87711b3f4caee587817bc99e2a",
       "host_parent": "ac11028ee3cb66ade22fd97d3197843c91b75c69",
       "run": 48943238409,
@@ -4297,8 +4306,8 @@
         {
           "id": 150534466397,
           "name": "verify",
-          "status": "in_progress",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
         }
       ],
       "baseline_http": "130/130 pass",
@@ -4331,7 +4340,28 @@
           "bytes": 10825404,
           "digest": "sha256:ea4a43e347b3708a7f75ef4c19377afd4c2282f2084fd09f2c4ceac088fd3603"
         }
-      ]
+      ],
+      "live_http": "130/130",
+      "preserved_archive_files": 117,
+      "preserved_routes": 9,
+      "live_browser": {
+        "s19": "4/4",
+        "s18": "4/4",
+        "s17": "4/4",
+        "replay": "12/12",
+        "fullscreen_normal": "6/6",
+        "errors": 0,
+        "minimum_footer_gap_css_px": 5.328125,
+        "s10": "pass",
+        "shield": "pass"
+      },
+      "live_artifact": {
+        "id": 16604515433,
+        "bytes": 10608661,
+        "sha256": "a65aa5cd0454f4e09415d811e4c7b43d05bdd2f9f02f6628809335a0305acfa2",
+        "metadata_and_log_verified": true,
+        "independently_downloaded": false
+      }
     }
   },
   "s20_scientific_audit": {
