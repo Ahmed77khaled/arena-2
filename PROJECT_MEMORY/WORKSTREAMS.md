@@ -1,4 +1,9 @@
 
+## 2026-12-12 — S20/S21 isolated runtime QA retry submitted
+
+Retry commit 267d0018c658323a5c58f703248e622bd90f792e on qa/s20-s21-real-runtime, verified one-line Playwright QA pin change 1.56.1 to 1.56.0 only. [Run 48946981336](https://github.com/Ahmed77khaled/arena-2/actions/runs/48946981336) observed in_progress; no conclusion, API tests or actual UI results claimed. Exact external source 9d825580ac4653cfb84d9c61ed8dffd2db54b848 and ML dependency pins unchanged. Next inspect jobs/logs and artifacts, validate actual 100 returned predictions, timing, health, screenshots and recording before any slide implementation. No production, Arena, hosting, app source, model or slide changes. First failed run preserved above.
+
+
 ## 2026-12-12 — S20/S21 isolated real runtime evidence attempt (scope)
 
 User approved proceeding with evidence gathering and documentation. SentinalAI main rechecked exact 9d825580ac4653cfb84d9c61ed8dffd2db54b848. Direct local git ls-remote failed DNS (Could not resolve host github.com); local Python/Node available but no checkout. Plan: read-only, isolated GitHub Actions QA in own repository, exact pinned public teammate source sparse checkout, no source/backend/model modification or training; run pinned backend dependencies and eight API tests, build actual frontend, run localhost /health and 100-row normal sample through real UI, capture aggregate responses, timing, screenshots and errors, no raw flow fields in public logs or evidence. No 1000-row run until measured first sample; no mock routes or data, no deployment, no Main/Arena change, no S20/S21 implementation. Dependency/artifact or CI failures remain blockers. Verify results independently before using screenshots or predictions.

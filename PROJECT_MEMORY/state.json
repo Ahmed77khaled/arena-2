@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "S20/S21 isolated runtime evidence gathering authorized; no implementation",
+  "last_task": "S20/S21 isolated real runtime QA retry submitted; results pending",
   "next_candidate": {
     "id": "S20_S21_evidence_gate",
     "status": "blocked_pending_actual_dashboard_and_inference",
@@ -4047,7 +4047,7 @@
       "live_errors": 0
     }
   },
-  "next": "Obtain real dashboard screenshot/URL and verified 100-row inference evidence; no S20/S21 implementation without applicable approval",
+  "next": "Inspect run 48946981336 jobs/logs and actual dashboard evidence; do not implement slides until verified",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -4391,7 +4391,7 @@
       "runtime_verified": false
     },
     "runtime_attempt": {
-      "status": "first_ci_failed_dependency",
+      "status": "retry_in_progress",
       "source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
       "local_checkout": "DNS failed",
       "qa_branch": "qa/s20-s21-real-runtime",
@@ -4401,7 +4401,11 @@
       "first_job": 150544710566,
       "error": "playwright==1.56.1 not available",
       "api_tests_executed": false,
-      "runtime_verified": false
+      "runtime_verified": false,
+      "retry_commit": "267d0018c658323a5c58f703248e622bd90f792e",
+      "retry_run": 48946981336,
+      "retry_status": "in_progress",
+      "qa_browser_pin": "1.56.0"
     }
   }
 }

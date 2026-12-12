@@ -1012,3 +1012,7 @@ Reconciled hosting run [48943238409](https://github.com/Ahmed77khaled/arena-2-dr
 ## 2026-12-12 — S20/S21 runtime QA first attempt blocked by browser dependency
 
 Isolated branch qa/s20-s21-real-runtime commit 7bfca53990d1f5d022bf01dd58f1d3da938e3263, one ahead of 7995a3a2 and only two QA paths added. [Run 48946885474](https://github.com/Ahmed77khaled/arena-2/actions/runs/48946885474) job 150544710566 completed FAILURE. Both source checkouts and Python/Node setup passed; dependency step failed: no distribution playwright==1.56.1, available 1.56.0. API tests and actual browser inference skipped; no runtime evidence. Correct only QA Playwright pin to 1.56.0 and retry on same isolated branch, preserving ML dependencies and exact external source. No model, app, production, or Arena changes.
+
+## 2026-12-12 — S20/S21 isolated runtime QA retry submitted
+
+Retry commit 267d0018c658323a5c58f703248e622bd90f792e on qa/s20-s21-real-runtime, verified one-line Playwright QA pin change 1.56.1 to 1.56.0 only. [Run 48946981336](https://github.com/Ahmed77khaled/arena-2/actions/runs/48946981336) observed in_progress; no conclusion, API tests or actual UI results claimed. Exact external source 9d825580ac4653cfb84d9c61ed8dffd2db54b848 and ML dependency pins unchanged. Next inspect jobs/logs and artifacts, validate actual 100 returned predictions, timing, health, screenshots and recording before any slide implementation. No production, Arena, hosting, app source, model or slide changes. First failed run preserved above.
