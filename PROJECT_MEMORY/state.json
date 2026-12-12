@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D78 prepare and Pages publish success; live verification pending",
+  "last_task": "D79 Final Closure Mode approved; D78 live verified and closed",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -3811,14 +3811,14 @@
     "report": "PROJECT_MEMORY/FINAL_SHIELD_PUBLICATION_REPORT.md"
   },
   "stable_presentation": {
-    "status": "live_S21_D76_verified",
+    "status": "live_D78_verified",
     "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/",
-    "current_live_source": "76ae8767a9f593f1b6238bf8c484934d92fbf9a9",
-    "source_branch": "chatgpt/s21-cyber-handoff",
-    "previous_live_source": "ad18475e39652b1522a4b213866789cd1887f200",
+    "current_live_source": "c234105164c65a194ed9148514a9bb535056d1c0",
+    "source_branch": "chatgpt/d77-s07-s08-lineage",
+    "previous_live_source": "76ae8767a9f593f1b6238bf8c484934d92fbf9a9",
     "content_source": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
-    "host": "98577fb87451efdf148624572066a2f198ef1356",
-    "hosting_run": 48958251528,
+    "host": "fcdf668da9c3a231ba53a2d07b28d78d6a8aefe5",
+    "hosting_run": 48981478595,
     "deployment_id": 8483942715,
     "required": "127/127",
     "expanded": "139/139",
@@ -3877,7 +3877,7 @@
     "user_visual_approval": "pending",
     "notion_synced": true,
     "run": 48860933943,
-    "verification": "D-72 live HTTP/Chromium logs and independent artifact verification",
+    "verification": "D78 CI live hashes and browser logs verified; independent ZIP not repeated under D79",
     "report_received": true,
     "clean_stage": {
       "decision": "D-60",
@@ -3909,8 +3909,8 @@
       "notion_sync": "verified_readback",
       "verified_live_clean_stage": true
     },
-    "current_host": "98577fb87451efdf148624572066a2f198ef1356",
-    "current_hosting_run": 48958251528,
+    "current_host": "fcdf668da9c3a231ba53a2d07b28d78d6a8aefe5",
+    "current_hosting_run": 48981478595,
     "s10_v4": {
       "decision": "D-61",
       "source": "9ac5f5eddf1dad73c2492f3e1e6cd84947a0b48c",
@@ -4123,14 +4123,7 @@
       }
     },
     "s20_live_browser": "4/4",
-    "built_slides": 24,
-    "pending_verification": {
-      "source": "c234105164c65a194ed9148514a9bb535056d1c0",
-      "host": "fcdf668da9c3a231ba53a2d07b28d78d6a8aefe5",
-      "run": 48981478595,
-      "publication": "success",
-      "live_verification": "in_progress"
-    }
+    "built_slides": 24
   },
   "s11_approved_correction": {
     "decision": "D-62",
@@ -4471,7 +4464,7 @@
       "live_errors": 0
     }
   },
-  "next": "Complete D78 live verification and artifact integrity checks before S07/S08 closure and D62 S11",
+  "next": "Phase 1: reconcile D62 S11 on live D78 source and assess remaining material scientific evidence in one batch",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5114,13 +5107,15 @@
   },
   "final_closure": {
     "path": "PROJECT_MEMORY/FINAL_CLOSURE_CHECKLIST.md",
-    "active_stage": 2,
-    "total_stages": 10,
-    "stages_closed": 1,
-    "rule": "Sequential gates, no omissions; evidence and verified documentation; separate approvals remain mandatory"
+    "active_stage": 1,
+    "total_stages": 4,
+    "stages_closed": 0,
+    "rule": "Outcome batches, material defects only, concise checkpoint, proportionate QA, preserve existing scope and explicit release/final acceptance gates",
+    "decision": "D-79",
+    "previous_ten_stage_tracking": "historical reference only"
   },
   "stage02_s07_s08": {
-    "status": "D78_published_live_verification_pending",
+    "status": "D78_live_verified_closed",
     "source": "76ae8767a9f593f1b6238bf8c484934d92fbf9a9",
     "sentinalai": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "original": "b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2",
@@ -5210,8 +5205,7 @@
       {
         "id": 150656182214,
         "name": "verify",
-        "status": "in_progress",
-        "conclusion": null
+        "conclusion": "success"
       }
     ],
     "hosting_artifacts": {
@@ -5220,8 +5214,17 @@
       "staged": 16619770990,
       "rollback": 16619770645,
       "runner": 16620120540,
-      "independent_download_pending": true
-    }
+      "independent_download_pending": false,
+      "live": 16620375870,
+      "live_sha256": "7a15c2136a77aae1ba275ec871f82022eea15e20f00894b3508d835ee096a52d",
+      "independent_download_disposition": "not repeated under D79; CI integrity and metadata verified; recheck baseline for next release"
+    },
+    "live_hashes": 132,
+    "live_s07_s08": "4/4",
+    "live_s21": "4/4",
+    "live_errors": 0,
+    "archived_files": 117,
+    "unchanged_paths": 129
   },
   "continuation_handoff": {
     "date": "2026-12-12T14:04:00+02:00",
