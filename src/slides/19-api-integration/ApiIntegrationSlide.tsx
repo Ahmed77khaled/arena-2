@@ -20,7 +20,7 @@ export function ApiIntegrationSlide({ active }: { active: boolean }) {
     <div className="api-body">
       <div className="api-context api-stage" style={at(.45)}>
         <span>SCHEMATIC · REQUEST / RESPONSE</span>
-        <span className="api-status">Source reviewed · Runtime check pending</span>
+        <span className="api-status">Saved V4 · Local API tested</span>
       </div>
       <div className="api-journey">
         <div className="api-node api-client api-stage" style={at(.65)}>
