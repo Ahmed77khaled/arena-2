@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-65 S17 candidate QA passed; rendered evidence reviewed; not published",
+  "last_task": "D-66 S17 review accepted; isolate publication candidate from exact live source",
   "next_candidate": {
     "id": "combined_original_shield_review",
     "status": "live_verified_combined_original_shield_review",
@@ -3928,7 +3928,7 @@
       "python": "3.12.10",
       "xgboost": "3.4.1"
     },
-    "next": "Review S17 rendered evidence; preview publication only after authorization; S18 read-only audit next",
+    "next": "Create S17-only source candidate and run scoped CI; no hosting change until verified",
     "archive": {
       "filename": "s17-v4-importance-evidence.zip",
       "bytes": 28505,
@@ -3991,7 +3991,14 @@
       },
       "visual_review": "final/fullscreen stills inspected; no visible clipping; small mobile labels; physical projector and portrait untested"
     },
-    "verification_report": "PROJECT_MEMORY/S17_SAVED_V4_VERIFICATION_REPORT.md"
+    "verification_report": "PROJECT_MEMORY/S17_SAVED_V4_VERIFICATION_REPORT.md",
+    "review_acceptance": "D-66 accepted S17 design, publication review authorized",
+    "stable_route_candidate": {
+      "base": "9ac5f5eddf1dad73c2492f3e1e6cd84947a0b48c",
+      "prior_host": "c4f8944f0a57a2b9c065bda9725d0e5f3c7137d1",
+      "status": "planned",
+      "scope": "S17 only; do not publish S15/S16 changes"
+    }
   },
-  "next": "Review S17 rendered evidence; preview publication only after authorization; S18 read-only audit next"
+  "next": "Create S17-only source candidate and run scoped CI; no hosting change until verified"
 }
