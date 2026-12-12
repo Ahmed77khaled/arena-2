@@ -18,3 +18,7 @@ S16 asks where the model makes mistakes; S17 asks what inputs the trained model 
 
 ## Outstanding
 Local read-only extraction of trusted model with explicit method and mapping, independent score/provenance verification, then user approval before any display or gate revision. Saved V4 remains study evidence unless separately accepted under D-52. Test actual populated layout with long names, ancestor-visible replay/fullscreen/reduced, Windows and physical projector. No S17 change or deployment.
+
+## 2026-12-12 follow-up — reported extraction received
+
+Codex has now reported successful extraction and matching normalized gain. See [receipt and recovery checklist](S17_V4_IMPORTANCE_EVIDENCE_RECEIPT.md). Previous statements about no saved notebook output remain accurate for the pinned notebook; new scores are reported by Codex, full archive not received. No A revision or D-52 approval inferred. No source or publication changes.

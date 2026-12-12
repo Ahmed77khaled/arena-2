@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "S17 scientific audit complete; A recommendation and optional read-only Codex extraction pending",
+  "last_task": "S17 Codex extraction report received; full evidence archive recovery and explicit A/D-52 gates pending",
   "next_candidate": {
     "id": "combined_original_shield_review",
     "status": "live_verified_combined_original_shield_review",
@@ -3857,7 +3857,7 @@
     "visual_user_acceptance": false
   },
   "s17_scientific_audit": {
-    "status": "audit_complete_recommendation_pending",
+    "status": "codex_report_received_archive_review_pending",
     "source": "219b70aaa22f16ce25bce58aac49e6a3c95d8dd5",
     "scientific_ref": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "feature_count": 84,
@@ -3867,7 +3867,7 @@
     "notebook_cell_zero_based": 84,
     "execution_count": null,
     "outputs": 0,
-    "importance_scores": "not_verified",
+    "importance_scores": "reported_historical_not_independently_verified",
     "manifest": "pending",
     "static_ci": 48904980733,
     "static_tests": 5,
@@ -3875,9 +3875,41 @@
     "prior_design": "B+C approved",
     "recommendation": "A retain B+C and clarify global method",
     "approval": "pending",
-    "codex_task": "prepared_not_sent",
+    "codex_task": "reported_completed_archive_not_received",
     "source_edits": false,
     "publication": false,
-    "master_version": "1.4"
+    "master_version": "1.5",
+    "evidence_receipt": "PROJECT_MEMORY/S17_V4_IMPORTANCE_EVIDENCE_RECEIPT.md",
+    "model_blob": "e7438f4130e2ba64a55d1011656f2feb7b265350",
+    "model_blob_tree_verified": true,
+    "report": {
+      "method": "normalized average gain",
+      "top_four": [
+        [
+          "RST Flag Count",
+          18.3175
+        ],
+        [
+          "Packet Length Variance",
+          8.6991
+        ],
+        [
+          "Bwd Packet Length Max",
+          8.3311
+        ],
+        [
+          "Packet Length Min",
+          7.9861
+        ]
+      ],
+      "top_four_reported_sum_percent": 43.3338,
+      "reported_max_delta": 1.46e-8,
+      "reported_zero_scores": 4,
+      "reported_repeat_byte_identical": true,
+      "python": "3.12.10",
+      "xgboost": "3.4.1",
+      "full_archive_received": false
+    },
+    "next": "Recover and audit existing ZIP; explicit A revision and D-52 display gates remain pending; then S18 read-only review"
   }
 }
