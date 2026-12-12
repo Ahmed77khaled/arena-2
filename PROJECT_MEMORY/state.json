@@ -41,10 +41,10 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D-74 full QA and screenshot review passed; final closure checklist established",
+  "last_task": "Stage 01 S21 recording risk-based privacy/quality review completed; acceptance and publication pending",
   "next_candidate": {
     "id": "S21_System_Demonstration",
-    "status": "D74_qa_visual_pass_privacy_publication_pending",
+    "status": "D74_qa_visual_and_risk_based_privacy_review_complete_acceptance_publication_pending",
     "base": "ad18475e39652b1522a4b213866789cd1887f200",
     "implementation_authorized": true,
     "publication_authorized": false,
@@ -77,7 +77,32 @@
       "original_artifact_repo": "Ahmed77khaled/arena-2",
       "original_artifact_crc": "pass",
       "sample_review": "no obvious personal data or credentials in reviewed samples; not exhaustive",
-      "recording_visual_issue": "transient grey padding/viewport resize near 21s"
+      "recording_visual_issue": "transient grey padding/viewport resize near 21s",
+      "review_frames_decoded": 667,
+      "visual_sample_frames": 139,
+      "visual_sample_interval_frames": 6,
+      "change_selection": "fraction >0.018 pixels with grayscale abs difference >20",
+      "privacy_findings": "No visible personal data, credentials, IP addresses or private paths in reviewed samples; not exhaustive",
+      "metadata": "encoder/duration only",
+      "resize_intervals_seconds": [
+        [
+          19.44,
+          19.48
+        ],
+        [
+          21.44,
+          21.6
+        ],
+        [
+          23.68,
+          23.92
+        ],
+        [
+          26.2,
+          26.4
+        ]
+      ],
+      "resize_total_seconds": 0.64
     },
     "run": 48952896186,
     "pin_job": 150564054993,
@@ -191,7 +216,12 @@
       },
       "min_footer_gap": 9.234375
     },
-    "previous_qa_passed_sha": "9772dcca51044795355f8b26fc086a88cb2a13b0"
+    "previous_qa_passed_sha": "9772dcca51044795355f8b26fc086a88cb2a13b0",
+    "privacy_review": {
+      "status": "risk_based_review_completed_no_visible_sensitive_data_found",
+      "exhaustive_full_resolution_review": false,
+      "user_acceptance_pending": true
+    }
   },
   "open_browser_qa": [
     {
@@ -4319,7 +4349,7 @@
       "live_errors": 0
     }
   },
-  "next": "Complete S21 recording privacy review and user visual acceptance; seek separate publication approval",
+  "next": "Obtain user visual acceptance, disposition of brief recording resize and scoped publication approval; stage 01 remains active",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
