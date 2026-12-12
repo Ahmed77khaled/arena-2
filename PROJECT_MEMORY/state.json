@@ -40,7 +40,7 @@
   "last_task": "S20 live publication verified",
   "next_candidate": {
     "id": "S21_System_Demonstration",
-    "status": "implementation_authorized",
+    "status": "implemented_asset_pinned_qa_pending",
     "base": "ad18475e39652b1522a4b213866789cd1887f200",
     "implementation_authorized": true,
     "publication_authorized": false,
@@ -51,7 +51,29 @@
     "fallback_candidate_artifact": 16606000126,
     "fallback_duration_seconds": 26.68,
     "public_app_url_verified": false,
-    "decision": "D-73"
+    "decision": "D-73",
+    "branch": "chatgpt/s21-cyber-handoff",
+    "source_commit": "37b89ebd7b5472c47583ba001f1ced268e86f661",
+    "asset_commit": "9772dcca51044795355f8b26fc086a88cb2a13b0",
+    "candidate_sha": "9772dcca51044795355f8b26fc086a88cb2a13b0",
+    "candidate_built_slides": 24,
+    "asset": {
+      "path": "public/evidence/s21-recorded-demo.webm",
+      "bytes": 2239553,
+      "sha256": "6f3023cf1a578197f2e73108e105f86b2f70ed194304b88a8987300ed5ea8d75",
+      "width": 1440,
+      "height": 900,
+      "duration": 26.68,
+      "codec": "VP8",
+      "audio": false,
+      "sampled_frames": 13,
+      "pin_verified": true
+    },
+    "run": 48952896186,
+    "pin_job": 150564054993,
+    "pin_status": "success",
+    "verify_job": 150564126907,
+    "verify_status": "in_progress"
   },
   "open_browser_qa": [
     {
@@ -4157,7 +4179,7 @@
       "live_errors": 0
     }
   },
-  "next": "Verify actual fallback recording and implement isolated S21 Cyber Handoff from exact S20 base, then run full QA; no publication.",
+  "next": "Inspect exact S21 candidate run 48952896186 build/static/browser logs and visual evidence, fix verified issues if necessary, then request separate publication approval.",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
