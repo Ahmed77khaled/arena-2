@@ -22,7 +22,8 @@ Approved 2026-12-12. This is the active four-phase checklist. The original ten-s
 - [x] Master v3.0 completed S01–24 and closing, D80 current evidence summary; commit 15cc6381.
 - [x] Master v3.1 reconciled to D81, commit b958431c, 24 slides + closing.
 - [x] D82 approved ranges: S01–06, S07–13, S14–19, S20–24 + closing. Four chapter identities and first drafts/three handoffs/initial defense questions verified, index 62c3bcf3.
-- [ ] Individual script review/refinement, defense coaching and real timing/rehearsal.
+- [x] V2 narrative refinement, 25 visual-event cues/guards, three handoffs, four Q&A sets and demo fallback; five exact file readbacks; commit b28001a4.
+- [ ] Individual speaker review/approval, defense practice and measured timing/rehearsal.
 
 ## Phase 4 — Rehearsal and handover
 - [ ] Actual laptop/projector/demo and offline recording rehearsal, privacy and failure recovery; four-speaker timing and practice.

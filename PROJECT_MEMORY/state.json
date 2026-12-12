@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D81 live verified Phase 2 closed; D82 approved; master v3.1 and four initial speaker drafts ready",
+  "last_task": "D82 narrative V2 four speaker scripts verified; speaker review and measured timing pending",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -3297,7 +3297,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "D72_S20_published_live_verified",
+  "status": "D82_narrative_v2_ready_for_speaker_review",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -4561,7 +4561,7 @@
       "live_errors": 0
     }
   },
-  "next": "Phase 3 refine four chapter scripts and defense coaching; speaker review and rehearsal timing, then physical Phase 4",
+  "next": "Phase 3: individual speaker review and defense practice; measure delivery and handoffs in rehearsal; then physical Phase 4",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5439,7 +5439,8 @@
           "identity": "Discover",
           "path": "PROJECT_MEMORY/PRESENTERS/01-Abdul-Rahman-Nasr.md",
           "commit": "67c87c61efd8d82c62b18fd845d1504f4b6c191d",
-          "status": "draft_v1_review_rehearsal_pending"
+          "status": "v2_ready_for_individual_review_rehearsal_pending",
+          "v2Commit": "b28001a4597c706417ee90dfc63c30ea90bfb66d"
         },
         {
           "speaker": "Ahmed Khaled Elfalah",
@@ -5448,7 +5449,8 @@
           "identity": "Learn",
           "path": "PROJECT_MEMORY/PRESENTERS/02-Ahmed-Khaled-Elfalah.md",
           "commit": "38193949b51fec832ff1425943fd9a37f1827e14",
-          "status": "draft_v1_review_rehearsal_pending"
+          "status": "v2_ready_for_individual_review_rehearsal_pending",
+          "v2Commit": "b28001a4597c706417ee90dfc63c30ea90bfb66d"
         },
         {
           "speaker": "Amr Yasser Elrefaiy",
@@ -5457,7 +5459,8 @@
           "identity": "Build",
           "path": "PROJECT_MEMORY/PRESENTERS/03-Amr-Yasser-Elrefaiy.md",
           "commit": "42aa6dde338a71821c7e0779fd7225151ce38da4",
-          "status": "draft_v1_review_rehearsal_pending"
+          "status": "v2_ready_for_individual_review_rehearsal_pending",
+          "v2Commit": "b28001a4597c706417ee90dfc63c30ea90bfb66d"
         },
         {
           "speaker": "Amr Hossam Elmowafy",
@@ -5466,13 +5469,27 @@
           "identity": "Demonstrate",
           "path": "PROJECT_MEMORY/PRESENTERS/04-Amr-Hossam-Elmowafy.md",
           "commit": "530a72c07863bc507f2bdfa65f5eee46d48dd01a",
-          "status": "draft_v1_review_rehearsal_pending"
+          "status": "v2_ready_for_individual_review_rehearsal_pending",
+          "v2Commit": "b28001a4597c706417ee90dfc63c30ea90bfb66d"
         }
       ],
       "indexCommit": "62c3bcf38fce2240f35bebcc007ca0552006320a",
-      "scriptStatus": "draft_v1_all_slides",
+      "scriptStatus": "v2_narrative_all_slides_readback_verified",
       "timing": null,
-      "reviewedBySpeakers": false
+      "reviewedBySpeakers": false,
+      "v2Commit": "b28001a4597c706417ee90dfc63c30ea90bfb66d",
+      "scopeCommit": "4024357afff92e54ae7c7c07992a7ae4f64ed44d",
+      "v2Checks": {
+        "sections": 25,
+        "cues": 25,
+        "guards": 25,
+        "handoffs": 3,
+        "exactFileReadback": "5/5",
+        "contiguousCoverage": true,
+        "notionReadback": true,
+        "actualTimingMeasured": false,
+        "browserTestsNew": false
+      }
     }
   },
   "stage02_s07_s08": {
