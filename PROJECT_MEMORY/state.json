@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "S21 exact candidate automated QA and screenshot review completed",
+  "last_task": "S21 automated and screenshot QA completed; original recording recovered and 27 samples reviewed",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "automated_qa_passed_screenshot_reviewed_privacy_and_publication_pending",
@@ -71,7 +71,13 @@
       "codec": "VP8",
       "audio": false,
       "sampled_frames": 13,
-      "pin_verified": true
+      "pin_verified": true,
+      "extended_sampled_frames": 27,
+      "original_artifact_recovered": true,
+      "original_artifact_repo": "Ahmed77khaled/arena-2",
+      "original_artifact_crc": "pass",
+      "sample_review": "no obvious personal data or credentials in reviewed samples; not exhaustive",
+      "recording_visual_issue": "transient grey padding/viewport resize near 21s"
     },
     "run": 48952896186,
     "pin_job": 150564054993,
@@ -99,7 +105,8 @@
       "obvious_overlap": false,
       "video_readability_projector_pending": true
     },
-    "privacy_review_complete": false
+    "privacy_review_complete": false,
+    "notion_verified_previous_checkpoint": true
   },
   "open_browser_qa": [
     {
