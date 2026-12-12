@@ -20,7 +20,7 @@
 - [x] D-77 S07/S08 user disposition: three text changes approved; exact isolated candidate 82600729, two files/three replacements verified.
 - [x] D-77 exact candidate c2341051 build, 127/127 required, 139/139 expanded, 4/4 Chromium, zero errors, artifact 16616990976 and 20 screenshot review passed. First run 126/127 stale copy assertion retained; narrow mobile subtitle gap 0.203125 px disclosed.
 - [x] D-78 scoped publication approved for exact D-77 candidate.
-- [ ] D-78 stable route rollback/staged/live verification and documentation; then S11.
+- [ ] D-78 stable route rollback/staged/live verification and documentation; D76 archive verified 132/132, hosting run 48981208416 in progress; then S11.
 - [ ] Review and integrate approved D-62 S11 correction on current source, validate actual dataset/training/test figures and sample, test before publishing.
 - [ ] Resolve S15/S16 saved V4 versus rebuilt evidence scope and manifest; no invented metrics, labels or results; obtain decisions as needed.
 - [ ] Review S17 gain and provenance, S18 model packaging, S19 runtime-pending copy, S20/S21 actual evidence, and remaining S01–24 scientific claims against pinned SentinalAI source; distinguish prediction share from accuracy.
