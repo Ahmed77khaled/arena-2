@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 const at = (s: number) => ({ "--portal-at": s + "s" }) as CSSProperties;
-const screenshot = import.meta.env.BASE_URL + "evidence/s20-projector.png";
 
 export function DashboardSlide({ active }: { active: boolean }) {
   return <section className="portal-slide" data-playing={active} aria-labelledby="portal-heading">
@@ -20,27 +19,26 @@ export function DashboardSlide({ active }: { active: boolean }) {
               <g fill="none" stroke="#70dcf3" strokeWidth="1.5"><circle cx="300" cy="187.5" r="124" strokeDasharray="36 14 9 14"/><circle cx="300" cy="187.5" r="99" strokeDasharray="8 7"/><circle cx="300" cy="187.5" r="74" opacity=".5"/><path d="M300 115v-30M300 260v30M228 187.5h-30M372 187.5h30M300 146l35 14v32c0 22-35 39-35 39s-35-17-35-39v-32z"/></g>
               <path d="M23 62V23h44M533 23h44v39M23 313v39h44M533 352h44v-39" stroke="#9eeeff" strokeWidth="2" fill="none"/>
             </svg>
-            <div className="portal-capture">
-              <img src={screenshot} alt="Recorded SentinalAI projector dashboard: 50 analyzed flows, 10 benign, 40 predicted attacks, 80 percent attack prediction share, traffic mix and top attack categories." width={1440} height={900} draggable={false}/>
-              <span className="portal-focus portal-focus-metrics" aria-hidden="true"/>
-              <span className="portal-focus portal-focus-charts" aria-hidden="true"/>
+            <div className="portal-capture portal-concept">
+              <svg className="portal-output-symbol" viewBox="0 0 600 375" role="img" aria-label="Conceptual illustration: network flow predictions become understandable insights, not the application interface.">
+                <g fill="none" stroke="#366d82" strokeWidth="1.5"><circle cx="300" cy="178" r="112" strokeDasharray="8 10"/><circle cx="300" cy="178" r="91"/><path d="M105 178h104M391 178h104M300 269v35"/></g>
+                <g fill="#0e2d40" stroke="#78d9ed" strokeWidth="2"><circle cx="105" cy="178" r="34"/><circle cx="495" cy="178" r="34"/><circle cx="300" cy="304" r="25"/><circle cx="300" cy="178" r="65"/></g>
+                <g fill="none" stroke="#a1edff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M89 178l8 8 23-23"/><path d="M479 190v-24m0 24h32m-24-7 8-9 7 5 8-12"/><path d="M287 307l10 8 16-23"/><path d="M300 139l34 14v30c0 22-34 39-34 39s-34-17-34-39v-30z M283 178l12 12 23-26"/></g>
+              </svg>
+              <span className="portal-concept-label">CONCEPTUAL VIEW · NOT THE ACTUAL UI</span>
             </div>
             <i className="portal-scan" aria-hidden="true"/>
           </div>
         </div>
         <div className="portal-insights">
-          <div className="portal-stage portal-kicker" style={at(3.3)}>RECORDED DEMO · 50 SAMPLED FLOWS</div>
-          <div className="portal-stage portal-total" style={at(4)}><strong>50</strong><span>Analyzed flows</span></div>
-          <div className="portal-stage portal-split" style={at(4.45)}>
-            <div><strong className="portal-benign">10</strong><span>Benign predictions</span></div>
-            <div><strong className="portal-attacks">40</strong><span>Predicted attacks</span></div>
-          </div>
-          <div className="portal-stage portal-detail" style={at(5.15)}><strong>18</strong><span>Predicted attack categories</span></div>
-          <div className="portal-stage portal-detail" style={at(5.7)}><strong>80%</strong><span>Non-BENIGN prediction share</span></div>
-          <div className="portal-stage portal-caveat" style={at(6.15)}>Sample output, not model accuracy.</div>
+          <div className="portal-stage portal-kicker" style={at(3.3)}>WHAT THE USER CAN UNDERSTAND</div>
+          <div className="portal-stage portal-output" style={at(4)}><strong>Traffic overview</strong><span>Summarized network flow predictions</span></div>
+          <div className="portal-stage portal-output" style={at(4.7)}><strong>Predicted categories</strong><span>BENIGN and attack-related labels</span></div>
+          <div className="portal-stage portal-output" style={at(5.4)}><strong>Model confidence</strong><span>Highest predicted class probability</span></div>
+          <div className="portal-stage portal-caveat" style={at(6.15)}>Predictions are not confirmed incidents.</div>
         </div>
       </div>
-      <div className="portal-stage portal-take" style={at(6.45)}><strong>See the threat. Understand the traffic.</strong><span>Actual dashboard capture · XGBoost V4</span></div>
+      <div className="portal-stage portal-take" style={at(6.45)}><strong>See the intelligence in action.</strong><span>Actual application revealed in the next slide.</span></div>
     </div>
   </section>;
 }

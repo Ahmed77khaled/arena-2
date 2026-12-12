@@ -1,4 +1,4 @@
-/* S20: authentic recorded UI, finite automatic Cyber Portal, no live connection. */
+/* S20: conceptual output teaser, finite automatic Cyber Portal, no live connection. */
 .portal-slide { position:absolute; inset:0; }
 .frame[data-slide="dashboard"] .network-mesh { opacity:.24; }
 .frame .portal-slide .deck-title { left:4.8%; top:11%; }
@@ -11,7 +11,11 @@
 .portal-energy,.portal-capture { position:absolute; inset:0; width:100%; height:100%; }
 .portal-energy { opacity:0; }
 .portal-capture { opacity:0; overflow:hidden; }
-.portal-capture img { display:block; width:100%; height:100%; object-fit:contain; }
+.portal-output-symbol { display:block; width:100%; height:100%; }
+.portal-concept-label { position:absolute; left:0; right:0; top:5%; text-align:center; color:#94d9f4; font:700 max(8px,1cqw)/1.2 Arial,sans-serif; letter-spacing:.07em; }
+.portal-output { display:grid; gap:.25cqw; padding:.55cqw .65cqw; border-left:2px solid #69d9e8; background:#0d2638; }
+.portal-output strong { color:#e9faff; font:700 max(11px,1.6cqw)/1.15 Arial,sans-serif; }
+.portal-output span { color:#c1dbe9; font:500 max(9px,1.1cqw)/1.2 Arial,sans-serif; }
 .portal-focus { position:absolute; border:1px solid #89efff; border-radius:.25cqw; box-shadow:0 0 .7cqw #6be7ff80; pointer-events:none; opacity:0; }
 .portal-focus-metrics { left:19.3%; right:2%; top:52.8%; height:15.4%; }
 .portal-focus-charts { left:19.3%; right:2%; top:69.7%; bottom:1%; }
