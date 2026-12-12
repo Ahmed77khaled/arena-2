@@ -14,7 +14,8 @@ Approved 2026-12-12. This is the active four-phase checklist. The original ten-s
 - [x] D80 changed-slide archive independently verified SHA/CRC and 26 stills reviewed; no obvious material clipping, mobile secondary text small, physical projector pending.
 - [x] Whole-deck exact-candidate review 48984990267: 2/2 profiles, 50 capture records, 54 stills reviewed, 0 browser errors, archives SHA/CRC/exact source verified. No obvious material visual defect; mobile secondary text small and physical projector pending.
 - [x] D78 release baseline independently rechecked: Pages + manifest SHA/CRC, 132/132 tar path/hash pairs, 117 archived + 15 stable; live HTTP baseline recheck at release.
-- [ ] Exact-candidate whole-deck QA, user visual acceptance and scoped batch publication with rollback and live check; no production Main merge or Arena changes.
+- [x] D81 exact-candidate release approved by user; protected refs verified; D78 132 live baseline hashes passed and rollback artifact 16622120751 exists.
+- [ ] D81 run 48986197189 prepare/publish/live verification; host f14c471cdd484a2a82771ec453f92e7584169d11. Close phase 2 only on verified live release; no production Main merge or Arena changes.
 
 ## Phase 3 — Presenter readiness
 - [x] Master v3.0 completed S01–24 and closing, D80 current evidence summary; commit 15cc6381.
