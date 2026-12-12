@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-64 S16 exact CI and 12 screenshots verified; next S17 read-only scientific audit",
+  "last_task": "S17 scientific audit complete; A recommendation and optional read-only Codex extraction pending",
   "next_candidate": {
     "id": "combined_original_shield_review",
     "status": "live_verified_combined_original_shield_review",
@@ -3855,5 +3855,29 @@
     "physical_projector_verified": false,
     "real_populated_browser_verified": false,
     "visual_user_acceptance": false
+  },
+  "s17_scientific_audit": {
+    "status": "audit_complete_recommendation_pending",
+    "source": "219b70aaa22f16ce25bce58aac49e6a3c95d8dd5",
+    "scientific_ref": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+    "feature_count": 84,
+    "api_fields": 88,
+    "refit_rows": 500000,
+    "test_rows": 419996,
+    "notebook_cell_zero_based": 84,
+    "execution_count": null,
+    "outputs": 0,
+    "importance_scores": "not_verified",
+    "manifest": "pending",
+    "static_ci": 48904980733,
+    "static_tests": 5,
+    "browser_rerun": false,
+    "prior_design": "B+C approved",
+    "recommendation": "A retain B+C and clarify global method",
+    "approval": "pending",
+    "codex_task": "prepared_not_sent",
+    "source_edits": false,
+    "publication": false,
+    "master_version": "1.4"
   }
 }
