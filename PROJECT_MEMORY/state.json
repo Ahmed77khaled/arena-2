@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "S20/S21 mixed sample and settled visual evidence approved",
+  "last_task": "S20/S21 mixed 50-row QA and settled capture submitted",
   "next_candidate": {
     "id": "S20_S21_visual_evidence_refinement",
     "status": "normal_runtime_verified_mixed_and_settled_evidence_pending",
@@ -4047,7 +4047,7 @@
       "live_errors": 0
     }
   },
-  "next": "S20/S21 visual evidence refinement and malicious-sample demonstration scope; retain implementation gates",
+  "next": "Inspect run 48947823767, verify sample provenance, real results and visual evidence before slide implementation",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -4447,12 +4447,16 @@
     },
     "api_tests_executed": true,
     "mixed_sample_attempt": {
-      "status": "approved_scope_recorded",
+      "status": "mixed_qa_in_progress",
       "source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
       "source_sample": "attack_test.csv",
       "input_rows": 50,
       "selection": "zero-based floor(i*1000/50), i=0..49, independent of predictions",
-      "no_product_changes": true
+      "no_product_changes": true,
+      "qa_commit": "74416da687181a68bb96c6a02e571b1506284a3e",
+      "run": 48947823767,
+      "run_status": "in_progress",
+      "settle_ms": 1600
     }
   }
 }
