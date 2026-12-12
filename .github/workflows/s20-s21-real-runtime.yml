@@ -1,0 +1,77 @@
+name: S20 S21 actual dashboard evidence (isolated)
+on:
+  push:
+    branches: [qa/s20-s21-real-runtime]
+    paths: ['.github/workflows/s20-s21-real-runtime.yml', '.github/s20-s21-real-runtime/**']
+permissions:
+  contents: read
+jobs:
+  actual-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      SOURCE_SHA: 9d825580ac4653cfb84d9c61ed8dffd2db54b848
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: amrelref3iy/SentinalAI
+          ref: 9d825580ac4653cfb84d9c61ed8dffd2db54b848
+          path: actual
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /backend/
+            /frontend/
+            /tests/
+            /dataset/processed/feature_engineering/inference_schema.json
+            /dataset/processed/feature_engineering/preprocessing_pipeline.joblib
+            /models/random_forest/random_forest_model.joblib
+            /models/decision_tree/decision_tree_model.joblib
+            /models/xgboost/xgboost_model_v4_group_aware.joblib
+            /models/xgboost/label_encoder_v4_group_aware.joblib
+            /models/xgboost/preprocessing_pipeline_v4_group_aware.joblib
+            /models/xgboost/xgboost_v4_group_aware_config.json
+            /models/xgboost/xgboost_v4_group_aware_metadata.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact source and install pinned dependencies
+        shell: bash
+        run: |
+          mkdir -p evidence
+          test "$(git -C actual rev-parse HEAD)" = "$SOURCE_SHA"
+          git -C actual rev-parse HEAD > evidence/source-sha.txt
+          python -m pip install -r actual/backend/requirements.txt httpx==0.29.0 playwright==1.56.1
+          python -m pip freeze > evidence/python-versions.txt
+          cd actual/frontend
+          npm ci
+          npm run build
+      - name: Run the existing eight real API tests
+        working-directory: actual
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -p test_api.py -v 2>&1 | tee ../evidence/api-tests.txt
+      - name: Launch actual backend and frontend; record 100-row browser test
+        shell: bash
+        run: |
+          python -m playwright install --with-deps chromium
+          (cd actual && python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 > ../backend-runtime.log 2>&1) &
+          (cd actual/frontend && npm run dev -- --host 127.0.0.1 --port 5173 --strictPort > ../../frontend-runtime.log 2>&1) &
+          python .github/s20-s21-real-runtime/capture.py
+      - name: Upload actual evidence (no raw input rows)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s20-s21-real-runtime-evidence
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30
