@@ -4071,8 +4071,8 @@
       "host": "ac11028ee3cb66ade22fd97d3197843c91b75c69",
       "host_parent": "15a1388849c559503a2a5e782982ef761d275e10",
       "run": 48940636534,
-      "status": "staged_build_browser_and_pages_upload_passed_publish_pending",
-      "published": false,
+      "status": "pages_deployed_live_verification_running",
+      "published": true,
       "live_verified": false,
       "prepare_job": 150524474897,
       "baseline_http": "130/130 pass",
@@ -4134,7 +4134,13 @@
       "staged_step": "success",
       "staged_artifact": 16602607279,
       "manifest_artifact": 16602637117,
-      "pages_artifact": 16602925397
+      "pages_artifact": 16602925397,
+      "prepare_conclusion": "success",
+      "publish_job": 150525700677,
+      "publish_conclusion": "success",
+      "verify_job": 150525772824,
+      "verify_status": "in_progress",
+      "pages_deployed": true
     },
     "report": "PROJECT_MEMORY/S18_MODEL_INTEGRATION_AUDIT.md",
     "next": "Await user visual review and explicit scoped S18 publication approval; do not start S19",
@@ -4208,6 +4214,7 @@
     "approved": false,
     "source_edits": false,
     "report": "PROJECT_MEMORY/S19_API_INTEGRATION_AUDIT.md",
-    "master_version": "2.2"
+    "master_version": "2.2",
+    "notion_sync": "verified_readback"
   }
 }
