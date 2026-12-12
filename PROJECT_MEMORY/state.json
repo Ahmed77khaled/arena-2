@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-68 baseline and rollback passed; staged browser verification pending",
+  "last_task": "S19 read-only scientific audit completed during D-68",
   "next_candidate": {
     "id": "D67_S18",
     "branch": "chatgpt/s18-v4-integration-clarity",
@@ -4041,7 +4041,7 @@
       "live_errors": 0
     }
   },
-  "next": "Inspect hosting run 48940636534 prepare/publish/verify before S19 audit",
+  "next": "Verify D-68 publication; discuss S19 scenario A with user before implementation",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -4071,7 +4071,7 @@
       "host": "ac11028ee3cb66ade22fd97d3197843c91b75c69",
       "host_parent": "15a1388849c559503a2a5e782982ef761d275e10",
       "run": 48940636534,
-      "status": "prepare_baseline_passed",
+      "status": "staged_build_browser_and_pages_upload_passed_publish_pending",
       "published": false,
       "live_verified": false,
       "prepare_job": 150524474897,
@@ -4130,7 +4130,11 @@
           "digest": "sha256:bbc7295449f445b88f79895ce00701caff373b5d80b8e25cab8d0c04130c6a05"
         }
       ],
-      "notion_sync": "verified_readback"
+      "notion_sync": "verified_readback",
+      "staged_step": "success",
+      "staged_artifact": 16602607279,
+      "manifest_artifact": 16602637117,
+      "pages_artifact": 16602925397
     },
     "report": "PROJECT_MEMORY/S18_MODEL_INTEGRATION_AUDIT.md",
     "next": "Await user visual review and explicit scoped S18 publication approval; do not start S19",
@@ -4187,5 +4191,23 @@
     "hosting_observed_status": "success",
     "live_url": "https://ahmed77khaled.github.io/arena-2-draft-preview/original-shield-review/",
     "publication_report": "PROJECT_MEMORY/ORIGINAL_SHIELD_REVIEW_PUBLICATION.md"
+  },
+  "s19_scientific_audit": {
+    "status": "source_review_complete_scenario_approval_pending",
+    "presentation_source": "d279bf02383d00ca9aebc0179bfba04d0c8513db",
+    "ml_source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+    "api_fields": 88,
+    "v4_features": 84,
+    "classes": 27,
+    "endpoint": "POST /predict",
+    "frontend_concurrency_max": 4,
+    "api_tests_present": 8,
+    "api_tests_executed": false,
+    "runtime_verified": false,
+    "recommended": "A preserve approved A+C rails and clarify actual V4 request/response",
+    "approved": false,
+    "source_edits": false,
+    "report": "PROJECT_MEMORY/S19_API_INTEGRATION_AUDIT.md",
+    "master_version": "2.2"
   }
 }
