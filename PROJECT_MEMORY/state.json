@@ -37,10 +37,10 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "Mixed 50-row QA: build and API steps passed, browser evidence pending",
+  "last_task": "Mixed 50-flow actual runtime verified; settled visual candidate and S20 storyboard prepared",
   "next_candidate": {
-    "id": "S20_S21_visual_evidence_refinement",
-    "status": "normal_runtime_verified_mixed_and_settled_evidence_pending",
+    "id": "S20_Cyber_Portal",
+    "status": "actual_visual_evidence_ready_for_scoped_implementation",
     "implementation_authorized": false
   },
   "open_browser_qa": [
@@ -4047,7 +4047,7 @@
       "live_errors": 0
     }
   },
-  "next": "Inspect run 48947823767, verify sample provenance, real results and visual evidence before slide implementation",
+  "next": "S20 isolated Cyber Portal implementation approval; preserve original main/Arena/stable; S21 separate",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -4365,7 +4365,7 @@
     }
   },
   "s20_scientific_audit": {
-    "status": "actual_normal_sample_runtime_verified_visual_capture_refinement_pending",
+    "status": "normal_and_mixed_runtime_verified_s20_visual_candidate_ready",
     "ml_source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "frontend_blob": "acba230a7ee775390fdd575634fc89d4cf4d65b6",
     "concept": "Cyber Portal previously approved",
@@ -4373,7 +4373,7 @@
     "actual_ui_verified": true,
     "runtime_verified": true,
     "report": "PROJECT_MEMORY/S20_DASHBOARD_INTERFACE_AUDIT.md",
-    "next": "Review settled captures and mixed sample scope; no public dashboard URL, physical projector or final implementation yet",
+    "next": "Confirm S20 final portal placement and implement isolated candidate after scope approval; S21 separately gated",
     "demo_docs_reviewed": true,
     "actual_ui_evidence_gate": "teammate screenshot or accessible local dashboard plus real inference",
     "export_behavior": "complete latest results; runbook stale",
@@ -4447,7 +4447,7 @@
     },
     "api_tests_executed": true,
     "mixed_sample_attempt": {
-      "status": "build_api_steps_passed_browser_in_progress",
+      "status": "mixed_runtime_verified_visual_evidence_reviewed",
       "source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
       "source_sample": "attack_test.csv",
       "input_rows": 50,
@@ -4455,13 +4455,54 @@
       "no_product_changes": true,
       "qa_commit": "74416da687181a68bb96c6a02e571b1506284a3e",
       "run": 48947823767,
-      "run_status": "in_progress",
+      "run_status": "success",
       "settle_ms": 1600,
       "job": 150547722545,
       "build_step": "success",
       "api_test_step": "success",
-      "browser_step": "in_progress",
-      "notion_verified": true
+      "browser_step": "success",
+      "notion_verified": true,
+      "api_tests": "8/8",
+      "frontend_build": "pass",
+      "artifact": {
+        "id": 16606000126,
+        "bytes": 5301767,
+        "sha256": "583b253c2388faefc0b64d6a7b54dcc88e73e294915d195d7e610ee7af8a2e16",
+        "crc": "pass",
+        "entries": 15
+      },
+      "sample_provenance": {
+        "source_sha256": "25ee7a5afa5737b3c684b6096d05b80e0780e2d62e84574dcc1c495a0d73c316",
+        "subset_sha256": "8b5838ebd71f3f234ef8b008bc3ac26bc6e4210c710fdb5f72298e03e58da82d",
+        "headers": 88,
+        "exact_schema": true,
+        "has_ground_truth": false
+      },
+      "results": {
+        "input": 50,
+        "http200": 50,
+        "predictions": 50,
+        "benign": 10,
+        "non_benign": 40,
+        "non_benign_categories": 18,
+        "non_benign_share": 0.8,
+        "ui_seconds": 10.82,
+        "confidence_range": [
+          0.46824583411216736,
+          0.999996542930603
+        ],
+        "errors": 0,
+        "health_ready": true,
+        "cinematic_projector_counts_match": true
+      },
+      "visual_review": {
+        "screenshots": 10,
+        "contact_sheet_reviewed": true,
+        "video_duration_seconds": 26.68,
+        "video_sample_frames": 8,
+        "hero_asset": "overview-projector-after-viewport.png",
+        "physical_projector_tested": false
+      }
     }
   }
 }
