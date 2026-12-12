@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D83 exact candidate QA passed and scoped release workflow launched",
+  "last_task": "D83 release preflight, rollback and scoped build successful; staged browser verification running",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -3297,7 +3297,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "D83_stable_release_queued",
+  "status": "D83_release_prepare_running",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -5657,7 +5657,12 @@
     "releaseHost": "53177d4eead249cc77615bc28fc19163659f82f2",
     "releaseParent": "f14c471cdd484a2a82771ec453f92e7584169d11",
     "releaseRun": 48994858676,
-    "releaseStatus": "queued_at_observation",
-    "liveVerified": false
+    "releaseStatus": "prepare_staged_verification_in_progress",
+    "liveVerified": false,
+    "prepareJob": 150697537492,
+    "baseline": "pass_step",
+    "rollback": "upload_success_step",
+    "scopedBuild": "pass_step",
+    "staged": "in_progress"
   }
 }

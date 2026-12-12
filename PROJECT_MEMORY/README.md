@@ -1,5 +1,10 @@
 # X-IDS | Project Memory — START HERE
 
+## 2026-12-12 — D83 release preflight and build passed
+
+Run 48994858676 prepare job 150697537492 in progress: exact D81 baseline/protected-ref step, rollback upload, exact candidate build and scoped bundle replacement, and browser runner preparation all completed success. Staged hashes and browser verification in progress at last observation; publish and live verify not yet observed. Do not claim D83 live or update conditional scripts to live until release and live verification finish. No source changes or Codex.
+
+
 ## 2026-12-12 — D83 stable release initiated
 
 Hosting-only workflow commit 53177d4eead249cc77615bc28fc19163659f82f2 from D81 host f14c471cdd484a2a82771ec453f92e7584169d11, exactly one added path .github/workflows/d83-final-stable.yml, exact readback. Run 48994858676 queued at observation. Reuses D81 Pages artifact 16622130943 and manifest 16622240783 with pinned SHA256, CRC and tar digest, protected refs including D83 QA and previous source, 132 baseline live hashes, rollback artifact, exact candidate build, all 117 archived files/media unchanged, JS/CSS and HTML/marker replacement only. Staged/live full-deck navigation, S20 concept/no image-video-iframe/no sample outcome, S21 ready/no visible video and explicit recording playback required. No publication or live verification claimed yet. D83 explanatory notes remain conditional until verified live. No Codex; next inspect release jobs and reconcile docs only when live verified.
