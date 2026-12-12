@@ -22,7 +22,7 @@
     },
     "canonical_main": "e3efc1913f73d83e19ec174ec329634b2df2e7b9",
     "arena_main": "350f174d37a19a30cbcdcfff6fece2c92a5f2545",
-    "draft_preview_main": "f14c471cdd484a2a82771ec453f92e7584169d11",
+    "draft_preview_main": "53177d4eead249cc77615bc28fc19163659f82f2",
     "s23": {
       "branch": "chatgpt/s23-beyond-evidence-boundary",
       "sha": "8081998c4c0cbde6e3d7a9e6f4795f358d253f50",
@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "Ahmed S07–13 optional coaching prepared and verified",
+  "last_task": "Elrefaiy S14–19 optional coaching prepared and verified",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -4561,7 +4561,7 @@
       "live_errors": 0
     }
   },
-  "next": "Phase 3: prepare Elrefaiy S14–19 coaching, then Elmowafy S20–24 + closing; actual individual review, defense and measured rehearsal pending",
+  "next": "Phase 3: prepare Elmowafy S20–24 + closing coaching; individual speaker review, defense and measured rehearsal pending",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5516,7 +5516,16 @@
           "notionVerified": true
         },
         "Elrefaiy": {
-          "status": "pending"
+          "status": "prepared_not_rehearsed",
+          "path": "PROJECT_MEMORY/PRESENTERS/ELREFAIY_COACHING_D83.md",
+          "commit": "b591895f8742730d14cee6bc048d2750cc0fad4d",
+          "blob": "9e0cb4f7116b863634ff2a3cd267320528f85380",
+          "scopeCommit": "e0ef6d6e9acda285a14388b69e00cf24744d94bf",
+          "slideCards": 6,
+          "defenseQuestions": 15,
+          "numberCardRows": 13,
+          "readback": "4/4",
+          "notionVerified": true
         },
         "Elmowafy": {
           "status": "pending"
