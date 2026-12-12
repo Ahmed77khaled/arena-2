@@ -3,7 +3,9 @@
 **D82 — النطاق المعتمد:** S14–S19 | **Build**  
 **الهدف القصصي:** اختيار V4 وتقييمه ثم تحويله إلى خدمة توقع.  
 **الحالة:** V2 — نسخة تدريب قصصية، جاهزة لمراجعة المتحدث، غير معتمدة أو مقاسة بالبروفة.  
-**المصدر:** [D81 presentation](https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/) — `1921fc4baffab2f3f070fa978272d1e46451bdf1`. [الشرح العلمي الموحد v3.1](../PRESENTATION_EXPLANATION.md).
+**المصدر:** [D81 presentation](https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/) — `1921fc4baffab2f3f070fa978272d1e46451bdf1`. [الشرح العلمي الموحد v3.2](../PRESENTATION_EXPLANATION.md).
+
+**شرحك الشخصي المفصل:** [ملف الفهم قبل الإلقاء](03-Amr-Yasser-Elrefaiy-EXPLANATION.md).
 
 ## شخصية الفصل
 Build — نبرة تحليلية واثقة، أبرز الفرق بين الدليل والادعاء. اشرح أهم رقمين فقط ثم استخدم المصفوفة لإظهار حدود النتيجة.

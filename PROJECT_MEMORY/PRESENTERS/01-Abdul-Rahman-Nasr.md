@@ -3,7 +3,9 @@
 **D82 — النطاق المعتمد:** S01–S06 | **Discover**  
 **الهدف القصصي:** من مشكلة أمن الشبكات إلى خريطة الحل.  
 **الحالة:** V2 — نسخة تدريب قصصية، جاهزة لمراجعة المتحدث، غير معتمدة أو مقاسة بالبروفة.  
-**المصدر:** [D81 presentation](https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/) — `1921fc4baffab2f3f070fa978272d1e46451bdf1`. [الشرح العلمي الموحد v3.1](../PRESENTATION_EXPLANATION.md).
+**المصدر:** [D81 presentation](https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/) — `1921fc4baffab2f3f070fa978272d1e46451bdf1`. [الشرح العلمي الموحد v3.2](../PRESENTATION_EXPLANATION.md).
+
+**شرحك الشخصي المفصل:** [ملف الفهم قبل الإلقاء](01-Abdul-Rahman-Nasr-EXPLANATION.md).
 
 ## شخصية الفصل
 Discover — افتح بسؤال، اتكلم بهدوء، وخلّي الجمهور يكتشف المشكلة معاك. لا تسبق ظهور الدرع أو المشرفين.

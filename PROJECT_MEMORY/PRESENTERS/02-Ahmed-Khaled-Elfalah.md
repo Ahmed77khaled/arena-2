@@ -3,7 +3,9 @@
 **D82 — النطاق المعتمد:** S07–S13 | **Learn**  
 **الهدف القصصي:** تحويل البيانات إلى تعلم، ثم تمهيد RF إلى boosting.  
 **الحالة:** V2 — نسخة تدريب قصصية، جاهزة لمراجعة المتحدث، غير معتمدة أو مقاسة بالبروفة.  
-**المصدر:** [D81 presentation](https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/) — `1921fc4baffab2f3f070fa978272d1e46451bdf1`. [الشرح العلمي الموحد v3.1](../PRESENTATION_EXPLANATION.md).
+**المصدر:** [D81 presentation](https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/) — `1921fc4baffab2f3f070fa978272d1e46451bdf1`. [الشرح العلمي الموحد v3.2](../PRESENTATION_EXPLANATION.md).
+
+**شرحك الشخصي المفصل:** [ملف الفهم قبل الإلقاء](02-Ahmed-Khaled-Elfalah-EXPLANATION.md).
 
 ## شخصية الفصل
 Learn — أسلوب المهندس اللي بيشرح السبب قبل الرقم. أشر للأرقام بعد ظهورها، وافصل بوضوح بين مسار التنظيف الأصلي والتقييم المحفوظ.
