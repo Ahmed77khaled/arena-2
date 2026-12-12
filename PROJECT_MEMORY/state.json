@@ -37,11 +37,12 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-69 S19 A approved and D-68 live verification complete",
+  "last_task": "D-69 S19 scenario A implemented",
   "next_candidate": {
     "id": "D69_S19",
     "branch": "chatgpt/s19-v4-api-clarity",
-    "status": "approved_not_implemented",
+    "source_sha": "7995a3a2be0b08c6a3638eab9c8140527281de33",
+    "status": "candidate_committed_QA_pending",
     "published": false
   },
   "open_browser_qa": [
@@ -2958,7 +2959,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "D69_S19_approved_implementation_pending",
+  "status": "D69_S19_candidate_committed_QA_pending",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -4037,7 +4038,7 @@
       "live_errors": 0
     }
   },
-  "next": "Implement isolated S19, run QA, await review",
+  "next": "Inspect S19 CI and rendered evidence; repair scoped issues before review",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -4203,7 +4204,7 @@
     "publication_report": "PROJECT_MEMORY/ORIGINAL_SHIELD_REVIEW_PUBLICATION.md"
   },
   "s19_scientific_audit": {
-    "status": "scenario_A_approved_implementation_pending",
+    "status": "candidate_committed_QA_pending",
     "presentation_source": "d279bf02383d00ca9aebc0179bfba04d0c8513db",
     "ml_source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "api_fields": 88,
@@ -4216,11 +4217,26 @@
     "runtime_verified": false,
     "recommended": "A preserve approved A+C rails and clarify actual V4 request/response",
     "approved": true,
-    "source_edits": false,
+    "source_edits": true,
     "report": "PROJECT_MEMORY/S19_API_INTEGRATION_AUDIT.md",
     "master_version": "2.2",
     "notion_sync": "verified_readback",
     "decision": "D-69",
-    "candidate_branch": "chatgpt/s19-v4-api-clarity"
+    "candidate_branch": "chatgpt/s19-v4-api-clarity",
+    "candidate": {
+      "branch": "chatgpt/s19-v4-api-clarity",
+      "sha": "7995a3a2be0b08c6a3638eab9c8140527281de33",
+      "parent": "d279bf02383d00ca9aebc0179bfba04d0c8513db",
+      "changed_paths": 5,
+      "ci_runs": [
+        {
+          "id": 48941701650,
+          "name": "S19 V4 API Clarity QA (no deployment)",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ],
+      "publication": false
+    }
   }
 }
