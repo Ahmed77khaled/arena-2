@@ -1,4 +1,9 @@
 
+## 2026-12-12 — S20/S21 actual API passed; Chromium runner incompatible
+
+[Retry 48946981336](https://github.com/Ahmed77khaled/arena-2/actions/runs/48946981336), job 150545021354 completed FAILURE overall. Exact external source checkout, pinned backend dependency installation and actual frontend npm ci/build passed (Vite 8.4.2, 17 modules). Decoded logs confirm all eight existing real API tests passed, Ran 8 tests in 9.372s, OK, including model loading/health, V4 84 input order, comparison, unseen categories, validation and predictions. Browser step failed before startup: Playwright 1.56.0 does not support chromium on ubuntu26.04-x64 (ubuntu-latest). No 100-row predictions, screenshots, live localhost health or video verified yet. Correct only QA runner OS to ubuntu-24.04, preserve exact source and dependency pins; retry. No product or model change. No claim of 100-row demo success.
+
+
 ## 2026-12-12 — S20/S21 isolated runtime QA retry submitted
 
 Retry commit 267d0018c658323a5c58f703248e622bd90f792e on qa/s20-s21-real-runtime, verified one-line Playwright QA pin change 1.56.1 to 1.56.0 only. [Run 48946981336](https://github.com/Ahmed77khaled/arena-2/actions/runs/48946981336) observed in_progress; no conclusion, API tests or actual UI results claimed. Exact external source 9d825580ac4653cfb84d9c61ed8dffd2db54b848 and ML dependency pins unchanged. Next inspect jobs/logs and artifacts, validate actual 100 returned predictions, timing, health, screenshots and recording before any slide implementation. No production, Arena, hosting, app source, model or slide changes. First failed run preserved above.

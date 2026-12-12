@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "S20/S21 isolated real runtime QA retry submitted; results pending",
+  "last_task": "S20/S21 API tests 8/8 and build pass; browser setup blocked",
   "next_candidate": {
     "id": "S20_S21_evidence_gate",
     "status": "blocked_pending_actual_dashboard_and_inference",
@@ -4391,7 +4391,7 @@
       "runtime_verified": false
     },
     "runtime_attempt": {
-      "status": "retry_in_progress",
+      "status": "api_passed_browser_runner_incompatible",
       "source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
       "local_checkout": "DNS failed",
       "qa_branch": "qa/s20-s21-real-runtime",
@@ -4400,12 +4400,17 @@
       "first_run": 48946885474,
       "first_job": 150544710566,
       "error": "playwright==1.56.1 not available",
-      "api_tests_executed": false,
+      "api_tests_executed": true,
       "runtime_verified": false,
       "retry_commit": "267d0018c658323a5c58f703248e622bd90f792e",
       "retry_run": 48946981336,
-      "retry_status": "in_progress",
-      "qa_browser_pin": "1.56.0"
-    }
+      "retry_status": "failure",
+      "qa_browser_pin": "1.56.0",
+      "retry_job": 150545021354,
+      "api_tests": "8/8",
+      "frontend_build": "pass",
+      "browser_error": "Playwright does not support chromium on ubuntu26.04-x64"
+    },
+    "api_tests_executed": true
   }
 }
