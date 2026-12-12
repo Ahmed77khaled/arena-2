@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D-75 deployed; live QA pending; stale builtSlides metadata discrepancy tracked",
+  "last_task": "Stage 01 marker correction dry-run verified; live verification pending",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D75_deployed_live_verification_and_metadata_reconciliation_pending",
@@ -233,22 +233,22 @@
       "hosting_run": 48956727336,
       "jobs": [
         {
-          "id": 150576353603,
           "name": "prepare",
+          "id": 150576353603,
           "status": "completed",
           "conclusion": "success"
         },
         {
-          "id": 150578172902,
           "name": "publish",
+          "id": 150578172902,
           "status": "completed",
           "conclusion": "success"
         },
         {
-          "id": 150578241145,
           "name": "verify",
-          "status": "in_progress",
-          "conclusion": null
+          "id": 150578241145,
+          "status": "completed",
+          "conclusion": "success"
         }
       ],
       "prior_archive_verified": true,
@@ -275,8 +275,13 @@
           21
         ],
         "actual_array_length": 22,
-        "status": "open",
-        "source_deck_24": true
+        "status": "dry_run_verified_not_deployed",
+        "source_deck_24": true,
+        "before_sha256": "fed776cdd5939c00e6e39290af72c4bbb1b13f471516e1dd782486c46e86caa9",
+        "after_sha256": "76a87c1f5dcdc662d7bf51f446e7425c0e2562b35d9816a781fc615a5ed82505",
+        "changed_files": 1,
+        "unchanged_files": 131,
+        "new_builtSlides_count": 24
       }
     }
   },
@@ -4406,7 +4411,7 @@
       "live_errors": 0
     }
   },
-  "next": "Finish live verification; reconcile stale builtSlides marker before closing stage 01",
+  "next": "Complete D-75 live verification then publish tested marker-only correction with rollback and all-file hash checks; close stage 01 only after evidence",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
