@@ -1,0 +1,85 @@
+name: S21 Cyber Handoff isolated QA (no deployment)
+on:
+  push:
+    branches: ["chatgpt/s21-cyber-handoff"]
+permissions:
+  contents: read
+jobs:
+  pin-evidence:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      tested_sha: ${{ steps.pin.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin exact verified recording on isolated branch only
+        id: pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/chatgpt/s21-cyber-handoff
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p public/evidence
+          if [ ! -f public/evidence/s21-recorded-demo.webm ]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16606000126/zip" > "$RUNNER_TEMP/s20.zip"
+            echo "583b253c2388faefc0b64d6a7b54dcc88e73e294915d195d7e610ee7af8a2e16  $RUNNER_TEMP/s20.zip" | sha256sum -c -
+            unzip -t "$RUNNER_TEMP/s20.zip"
+            unzip -p "$RUNNER_TEMP/s20.zip" recording/9e424f0d49edbbc6460bada87e87992a.webm > public/evidence/s21-recorded-demo.webm
+            echo "6f3023cf1a578197f2e73108e105f86b2f70ed194304b88a8987300ed5ea8d75  public/evidence/s21-recorded-demo.webm" | sha256sum -c -
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- public/evidence/s21-recorded-demo.webm
+            git commit -m "assets(s21): pin verified actual demo recording"
+            test "$(git ls-remote origin refs/heads/chatgpt/s21-cyber-handoff | cut -f1)" = "$GITHUB_SHA"
+            git push origin HEAD:refs/heads/chatgpt/s21-cyber-handoff
+          fi
+          echo "6f3023cf1a578197f2e73108e105f86b2f70ed194304b88a8987300ed5ea8d75  public/evidence/s21-recorded-demo.webm" | sha256sum -c -
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  verify:
+    needs: pin-evidence
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.pin-evidence.outputs.tested_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Production build
+        run: npm run build
+      - name: Required slide and regression tests
+        run: node --test qa/test08.cjs qa/test09.cjs qa/testTouch.cjs qa/testStructure.cjs qa/testOpeningGate.cjs qa/testModelLayout.cjs qa/test-supervision.cjs qa/test15.cjs qa/test16.cjs qa/test17.cjs qa/test18.cjs qa/test19.cjs qa/test20.cjs qa/test21.cjs qa/test22.cjs qa/test22-integration.cjs qa/test23.cjs qa/test24.cjs
+      - name: Expanded regression tests
+        run: node --test qa/test08.cjs qa/test09.cjs qa/testTouch.cjs qa/testStructure.cjs qa/testOpeningGate.cjs qa/testModelLayout.cjs qa/test-supervision.cjs qa/test15.cjs qa/test16.cjs qa/test17.cjs qa/test18.cjs qa/test19.cjs qa/test20.cjs qa/test21.cjs qa/test22.cjs qa/test22-integration.cjs qa/test23.cjs qa/test24.cjs qa/test-display-mode.cjs qa/test-motion-timing.cjs qa/test-team-display.cjs qa/test-presenter01-copy.cjs
+      - name: Install Chromium for rendered QA
+        run: |
+          npm install --no-save --no-package-lock playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: S21 recording, replay, launch validation and navigation
+        run: node qa/s21-cyber-handoff-browser.cjs
+      - name: S20 real screenshot, portal, replay and reduced motion
+        run: node qa/s20-cyber-portal-browser.cjs
+      - name: S19 V4 request and response browser regression
+        run: node qa/s19-v4-api-browser.cjs
+      - name: S18 source clarity and hinge browser regression
+        run: node qa/s18-v4-integration-browser.cjs
+      - name: S17 historical and pending browser regression
+        run: node qa/s17-saved-v4-browser.cjs
+      - name: Record exact tested SHA
+        if: always()
+        run: mkdir -p artifacts && git rev-parse HEAD > artifacts/candidate-sha.txt
+      - name: Upload S21 and regression rendered evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s21-cyber-handoff-browser-evidence
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 14

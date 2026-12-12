@@ -10,15 +10,15 @@ test("S23 is appended after S22 with its true slot and planned 24-slide numberin
   const { slides, slideNumbers, slideNumber, plannedSlideCount } =
     await import(pathToFileURL(resolve(__dirname, "../src/deck.ts")).href);
   assert.equal(plannedSlideCount, 24);
-  assert.equal(slides.length, 23);
-  assert.deepEqual(slideNumbers, [...Array.from({ length:20 }, (_, i) => i + 1), 22, 23, 24]);
-  assert.equal(slides[20].id, "limitations");
-  assert.equal(slides[21].id, "future-work");
-  assert.equal(slideNumber(21), 23);
-  assert.ok(slideNumbers.includes(20) && !slideNumbers.includes(21));
+  assert.equal(slides.length, 24);
+  assert.deepEqual(slideNumbers, Array.from({length:24},(_,i)=>i+1));
+  assert.equal(slides[21].id, "limitations");
+  assert.equal(slides[22].id, "future-work");
+  assert.equal(slideNumber(22), 23);
+  assert.ok(slideNumbers.includes(20) && slideNumbers.includes(21));
   const scene = read("src/scene.tsx");
   assert.match(scene, /FutureWorkSlide active=\{deck\.slide\.id === "future-work"\}/);
-  assert.match(scene, /<DeckBar position=\{21\}/);
+  assert.match(scene, /<DeckBar position=\{22\}/);
   assert.match(read("src/slides.css"), /slides\/23-future-work\/styles\.css/);
 });
 

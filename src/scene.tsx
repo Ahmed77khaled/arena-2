@@ -31,6 +31,7 @@ import { ModelIntegrationSlide } from "./slides/18-model-integration/ModelIntegr
 import { LimitationsSlide } from "./slides/22-limitations/LimitationsSlide";
 import { ConclusionSlide } from "./slides/24-conclusion/ConclusionSlide";
 import { FutureWorkSlide } from "./slides/23-future-work/FutureWorkSlide";
+import { DemoSlide } from "./slides/21-system-demonstration/DemoSlide";
 import { DashboardSlide } from "./slides/20-dashboard-interface/DashboardSlide";
 import { ApiIntegrationSlide } from "./slides/19-api-integration/ApiIntegrationSlide";
 import { FeatureFlow } from "./shared/visuals/FeatureFlow";
@@ -454,20 +455,25 @@ function Scene() {
           <DeckBar position={19} navigate={deck.navigate} fullscreen={fullscreen} />
         </SlideCanvas>
 
+        <SlideCanvas active={deck.slide.id === "demo"} className="demo-canvas">
+          <DemoSlide active={deck.slide.id === "demo"} />
+          <DeckBar position={20} navigate={deck.navigate} fullscreen={fullscreen} />
+        </SlideCanvas>
+
         <SlideCanvas active={deck.slide.id === "limitations"} className="limitations-canvas">
           <LimitationsSlide active={deck.slide.id === "limitations"} />
-          <DeckBar position={20} navigate={deck.navigate} fullscreen={fullscreen} />
+          <DeckBar position={21} navigate={deck.navigate} fullscreen={fullscreen} />
         </SlideCanvas>
 
         <SlideCanvas active={deck.slide.id === "future-work"} className="future-work-canvas">
           <FutureWorkSlide active={deck.slide.id === "future-work"} />
-          <DeckBar position={21} navigate={deck.navigate} fullscreen={fullscreen} />
+          <DeckBar position={22} navigate={deck.navigate} fullscreen={fullscreen} />
         </SlideCanvas>
 
         <SlideCanvas active={deck.slide.id === "conclusion" || deck.slide.id === "closing"} className="conclusion-canvas">
           <ConclusionSlide active={deck.slide.id === "conclusion" || deck.slide.id === "closing"} closing={deck.slide.id === "closing"} />
           <div className="cv-numbered-controls" inert={deck.slide.id === "closing"} aria-hidden={deck.slide.id === "closing"}>
-            <DeckBar position={22} navigate={deck.navigate} fullscreen={fullscreen} />
+            <DeckBar position={23} navigate={deck.navigate} fullscreen={fullscreen} />
           </div>
           <div className="cv-ending-controls" inert={deck.slide.id !== "closing"} aria-hidden={deck.slide.id !== "closing"}>
             <button className="nav" aria-label="Previous slide" onClick={()=>deck.navigate(closingPosition-1)}><ControlIcon name="back"/></button>

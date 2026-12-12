@@ -1,16 +1,16 @@
 const assert=require("node:assert/strict"),test=require("node:test"),fs=require("node:fs"),path=require("node:path");
 const {pathToFileURL}=require("node:url");
 const read=p=>fs.readFileSync(path.join(__dirname,"..",p),"utf8");
-test("S24 is the last numbered academic slide; S21 still absent",async()=>{const d=await import(pathToFileURL(path.join(__dirname,"../src/deck.ts")));assert.equal(d.slides.length,23);assert.equal(d.slideNumber(22),24);assert.equal(d.slides.at(-1).id,"conclusion");assert.deepEqual(d.slideNumbers,[...Array.from({length:20},(_,i)=>i+1),22,23,24]);assert.match(read("src/scene.tsx"),/<DeckBar position=\{22\}/);});
+test("S24 is the last numbered academic slide; all 24 slides registered",async()=>{const d=await import(pathToFileURL(path.join(__dirname,"../src/deck.ts")));assert.equal(d.slides.length,24);assert.equal(d.slideNumber(23),24);assert.equal(d.slides.at(-1).id,"conclusion");assert.deepEqual(d.slideNumbers,Array.from({length:24},(_,i)=>i+1));assert.match(read("src/scene.tsx"),/<DeckBar position=\{23\}/);});
 test("S24 D uses original shield geometry, truthful class encoding and benchmark evidence",async()=>{const c=read("src/slides/24-conclusion/ConclusionSlide.tsx");for(const t of ["Original opening shield","XGBoost V4 Group-Aware","HELD-OUT BENCHMARK","Traffic classes","Accuracy","Macro F1","419,996 test flows","Real-world validation remains essential.","From research to an IDS prototype.","length:evidence.classes","arc(189,-126,175)"])assert.ok(c.includes(t),t);assert.doesNotMatch(c,/Questions &amp; Discussion|Thank You|fetch\(|setTimeout|setInterval|navigate\(/);const {conclusionEvidence:e}=await import(pathToFileURL(path.join(__dirname,"../src/slides/24-conclusion/evidence.ts")));assert.equal(e.classes,27);assert.equal(e.correct/e.rows,e.accuracy);assert.equal((e.macroF1*100).toFixed(2),"88.69");const css=read("src/slides/24-conclusion/styles.css");assert.match(css,/prefers-reduced-motion:reduce/);assert.doesNotMatch(css,/infinite/);});
 
 test("Closing card is an unnumbered, explicit navigation stop sharing the S24 shield",async()=>{
  const d=await import(pathToFileURL(path.join(__dirname,"../src/deck.ts")));
  assert.equal(d.presentationSlides.length,d.slides.length+1);
  assert.equal(d.presentationSlides[d.closingPosition].id,"closing");
- assert.equal(d.closingPosition,23);
+ assert.equal(d.closingPosition,24);
  assert.equal(d.plannedSlideCount,24);
- assert.equal(d.slideNumbers.length,23);
+ assert.equal(d.slideNumbers.length,24);
  const scene=read("src/scene.tsx"), c=read("src/slides/24-conclusion/ConclusionSlide.tsx"), close=read("src/slides/24-conclusion/ClosingScene.tsx"), css=read("src/slides/24-conclusion/styles.css");
  assert.match(scene,/active=\{deck\.slide\.id === "conclusion" \|\| deck\.slide\.id === "closing"\}/);
  assert.match(scene,/closing=\{deck\.slide\.id === "closing"\}/);

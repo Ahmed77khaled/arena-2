@@ -20,6 +20,7 @@ export const slides = [
   { id: 'integration', title: 'Model Integration', transition: 'gather' },
   { id: 'api', title: 'API Integration', transition: 'reorganize' },
   { id: 'dashboard', title: 'Dashboard Interface', transition: 'expand' },
+  { id: 'demo', title: 'System Demonstration', transition: 'reorganize' },
   { id: 'limitations', title: 'Limitations', transition: 'reorganize', number: 22 },
   { id: 'future-work', title: 'Future Work', transition: 'distribute', number: 23 },
   { id: 'conclusion', title: 'Conclusion', transition: 'gather', number: 24 },
