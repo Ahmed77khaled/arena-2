@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-66 isolated S17-only stable-route source committed; CI running",
+  "last_task": "D-66 S17 isolated QA verified; guarded publication preparation",
   "next_candidate": {
     "id": "combined_original_shield_review",
     "status": "live_verified_combined_original_shield_review",
@@ -3928,7 +3928,7 @@
       "python": "3.12.10",
       "xgboost": "3.4.1"
     },
-    "next": "Inspect scoped CI and rendered evidence; guarded stable route publication after verification",
+    "next": "Prepare and launch guarded hosting workflow; verify exact live source",
     "archive": {
       "filename": "s17-v4-importance-evidence.zip",
       "bytes": 28505,
@@ -3996,14 +3996,22 @@
     "stable_route_candidate": {
       "base": "9ac5f5eddf1dad73c2492f3e1e6cd84947a0b48c",
       "prior_host": "c4f8944f0a57a2b9c065bda9725d0e5f3c7137d1",
-      "status": "CI_in_progress",
+      "status": "QA_passed_publication_preparation",
       "scope": "S17 only; do not publish S15/S16 changes",
       "sha": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
       "branch": "chatgpt/s17-stable-route-review",
       "ci_run": 48936879958,
       "changed_paths": 6,
-      "published": false
+      "published": false,
+      "required": "120/120",
+      "expanded": "132/132",
+      "browser": "8/8",
+      "artifact": 16601176269,
+      "artifact_sha256": "d90c5d2b77b3184273289727e0bc587a774d57270483ba1f7e9f21c09e030a4e",
+      "json_equal": 9,
+      "png_pixel_identical": 10,
+      "baseline_files_verified": 130
     }
   },
-  "next": "Inspect scoped CI and rendered evidence; guarded stable route publication after verification"
+  "next": "Prepare and launch guarded hosting workflow; verify exact live source"
 }
