@@ -29,7 +29,7 @@ Approved 2026-12-12. This is the active four-phase checklist. The original ten-s
 - [x] Master V3.3 and four personal packs/scripts reconciled with D83 live (0378ab93/4c334123).
 - [x] Nasr S01–06 coaching material prepared, actual speaker review pending (4c334123).
 - [x] Ahmed S07–13 coaching material prepared, actual speaker review pending (a412a3d8).
-- [ ] Elrefaiy and Elmowafy individual coaching material.
+- [x] Elrefaiy S14–19 and Elmowafy S20–24 + closing coaching materials prepared and verified (b591895f/a7b37a1a); all four packs ready for individual review (8770a361).
 - [ ] Individual review, defense practice and measured timing/rehearsal.
 
 ## Phase 4 — Rehearsal and handover
