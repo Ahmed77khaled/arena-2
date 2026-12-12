@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-69 S19 scenario A implemented",
+  "last_task": "D-69 S19 browser step passed, regression pending",
   "next_candidate": {
     "id": "D69_S19",
     "branch": "chatgpt/s19-v4-api-clarity",
@@ -2959,7 +2959,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "D69_S19_candidate_committed_QA_pending",
+  "status": "D69_S19_browser_step_passed_regression_pending",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -4038,7 +4038,7 @@
       "live_errors": 0
     }
   },
-  "next": "Inspect S19 CI and rendered evidence; repair scoped issues before review",
+  "next": "Inspect completed CI logs and artifact screenshots before publication approval",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -4204,7 +4204,7 @@
     "publication_report": "PROJECT_MEMORY/ORIGINAL_SHIELD_REVIEW_PUBLICATION.md"
   },
   "s19_scientific_audit": {
-    "status": "candidate_committed_QA_pending",
+    "status": "S19_browser_step_passed_regression_pending",
     "presentation_source": "d279bf02383d00ca9aebc0179bfba04d0c8513db",
     "ml_source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "api_fields": 88,
@@ -4236,7 +4236,17 @@
           "conclusion": null
         }
       ],
-      "publication": false
+      "publication": false,
+      "ci_job": 150527994843,
+      "build": "success",
+      "required_step": "success",
+      "expanded_step": "success",
+      "s19_browser_step": "success",
+      "s18_regression_step": "in_progress",
+      "s17_regression_step": "pending",
+      "artifact": "pending",
+      "full_logs": "404 BlobNotFound while running",
+      "visual_review": "pending"
     }
   }
 }
