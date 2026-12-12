@@ -5,3 +5,7 @@ Target: amrelref3iy/SentinalAI @ 9d825580ac4653cfb84d9c61ed8dffd2db54b848. Use a
 3. Read actual estimator importance_type and feature_importances_ (as notebook 05 cell 84 intends); explicitly extract booster.get_score(importance_type="gain") as a separate, clearly labeled method. Map f0 etc only after verifying order; add missing unused features as zero. Record all 84 raw scores and normalized shares; compare normalized gain against estimator property only if its effective method is gain. Never conflate total_gain/weight. No ranking from guessed values.
 4. Export JSON/CSV with ordered feature names, score method, raw score, normalized share, rank, source SHA256 and commit, and concise report with top four/top twenty, sum and tie policy, zero count, cross-checks. Mark historical saved V4 descriptive evidence, not new model or final D-52 approval. If extraction fails, give error and exact limitation, not fabricated values.
 5. Return files and reproducible command/log; preserve repos and current live link. No write to presentation branches or hosting. 
+
+
+## Completion — 2026-12-12
+Codex returned the existing read-only extraction package; archive received and audited. No re-extraction, retraining, dataset access, notebook execution or additional Codex dispatch is needed. Output consistency and pinned provenance checks are documented in [S17_V4_IMPORTANCE_EVIDENCE_RECEIPT.md]. The evidence is historical and descriptive; D-52 remains pending and no presentation/manifest/deployment change is authorized by this task.

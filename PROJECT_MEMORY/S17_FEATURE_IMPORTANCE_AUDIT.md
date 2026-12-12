@@ -22,3 +22,14 @@ Local read-only extraction of trusted model with explicit method and mapping, in
 ## 2026-12-12 follow-up — reported extraction received
 
 Codex has now reported successful extraction and matching normalized gain. See [receipt and recovery checklist](S17_V4_IMPORTANCE_EVIDENCE_RECEIPT.md). Previous statements about no saved notebook output remain accurate for the pinned notebook; new scores are reported by Codex, full archive not received. No A revision or D-52 approval inferred. No source or publication changes.
+
+
+## 2026-12-12 follow-up — evidence archive received and audited
+
+The earlier extraction blocker is superseded. The uploaded ZIP passed CRC and all 11 listed checksums; archive SHA-256 is a286ce8153da6ba56569ff88671937bf7cd91fe1a92cd718270b9c12781e88d4. JSON/CSV reconciliation is 168/168. Both methods validate across 84 ordered features; normalized vectors sum to 1; top-20 order matches; four zero scores and one tied group are consistent. See [full evidence receipt](S17_V4_IMPORTANCE_EVIDENCE_RECEIPT.md).
+
+The exact top-four booster shares total 43.3338778399% (rounds 43.3339%). Earlier 43.3338% was the sum of individually rounded four-decimal rows; it is not the exact full-precision total. The top twenty total 82.3652%. The estimator effective method is gain; maximum estimator-vs-booster normalized-share delta is 4.8609e-09, and the direct comparison delta is 1.4545e-08.
+
+GitHub independently confirmed the pinned commit/tree and all ten provenance Git blob IDs/sizes. The commit is unsigned. Model bytes are absent from the ZIP, so this session did not deserialize the model or independently recompute the reported model SHA-256. The archive contains only an after-marker, so it does not independently demonstrate the report's before/after live-marker claim. No training, slide edits, manifest changes, S17 browser QA or deployment.
+
+S17 evidence archive audit: PASS for archive integrity and output consistency. Historical evidence only. B+C remains approved; A clarification and D-52 display authorization remain pending. No release approval inferred.

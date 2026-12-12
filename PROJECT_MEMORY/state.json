@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_date": "2026-12-11",
+  "checkpoint_date": "2026-12-12",
   "repo": "Ahmed77khaled/arena-2",
   "preview_repo": "Ahmed77khaled/arena-2-preview",
   "refs": {
@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "S17 Codex extraction report received; full evidence archive recovery and explicit A/D-52 gates pending",
+  "last_task": "S17 saved V4 evidence archive audited; historical values verified for integrity; A and D-52 approvals pending; no presentation changes",
   "next_candidate": {
     "id": "combined_original_shield_review",
     "status": "live_verified_combined_original_shield_review",
@@ -3857,7 +3857,7 @@
     "visual_user_acceptance": false
   },
   "s17_scientific_audit": {
-    "status": "codex_report_received_archive_review_pending",
+    "status": "evidence_archive_received_and_integrity_audited_d52_pending",
     "source": "219b70aaa22f16ce25bce58aac49e6a3c95d8dd5",
     "scientific_ref": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "feature_count": 84,
@@ -3867,49 +3867,100 @@
     "notebook_cell_zero_based": 84,
     "execution_count": null,
     "outputs": 0,
-    "importance_scores": "reported_historical_not_independently_verified",
+    "importance_scores": "archive_integrity_and_output_consistency_pass; no model re-execution in this review",
     "manifest": "pending",
     "static_ci": 48904980733,
     "static_tests": 5,
     "browser_rerun": false,
     "prior_design": "B+C approved",
     "recommendation": "A retain B+C and clarify global method",
-    "approval": "pending",
-    "codex_task": "reported_completed_archive_not_received",
+    "approval": {
+      "design_BC": "previously approved and retained",
+      "design_A": "recommendation only; pending user approval",
+      "D52": "pending historical data display approval"
+    },
+    "codex_task": "completed_archive_received_and_audited",
     "source_edits": false,
     "publication": false,
-    "master_version": "1.5",
+    "master_version": "1.6",
     "evidence_receipt": "PROJECT_MEMORY/S17_V4_IMPORTANCE_EVIDENCE_RECEIPT.md",
     "model_blob": "e7438f4130e2ba64a55d1011656f2feb7b265350",
     "model_blob_tree_verified": true,
     "report": {
-      "method": "normalized average gain",
+      "method": "booster.gain normalized share",
       "top_four": [
         [
           "RST Flag Count",
-          18.3175
+          18.31753846419678
         ],
         [
           "Packet Length Variance",
-          8.6991
+          8.699127718199257
         ],
         [
           "Bwd Packet Length Max",
-          8.3311
+          8.331103055073495
         ],
         [
           "Packet Length Min",
-          7.9861
+          7.986108602462635
         ]
       ],
-      "top_four_reported_sum_percent": 43.3338,
-      "reported_max_delta": 1.46e-8,
-      "reported_zero_scores": 4,
-      "reported_repeat_byte_identical": true,
+      "top_four_exact_sum_percent": 43.333877839932164,
+      "top_four_rounded_percent": 43.3339,
+      "rounded_four_decimal_rows_sum": 43.3338,
+      "top_twenty_percent": 82.36522826839776,
+      "estimator_raw_sum": 0.999999947132892,
+      "booster_gain_raw_sum": 33424.59202128649,
+      "estimator_booster_share_delta": 4.86085485751353e-9,
+      "direct_estimator_vs_booster_share_delta": 1.4544807441785323e-8,
+      "allclose": true,
+      "zero_features": [
+        "Bwd URG Flags",
+        "CWR Flag Count",
+        "ECE Flag Count",
+        "Subflow Bwd Packets"
+      ],
+      "csv_rows": 168,
+      "csv_json_differences": 0,
+      "notebook_cell_zero_based": 84,
+      "notebook_saved_outputs": 0,
       "python": "3.12.10",
-      "xgboost": "3.4.1",
-      "full_archive_received": false
+      "xgboost": "3.4.1"
     },
-    "next": "Recover and audit existing ZIP; explicit A revision and D-52 display gates remain pending; then S18 read-only review"
-  }
+    "next": "Recover and audit existing ZIP; explicit A revision and D-52 display gates remain pending; then S18 read-only review",
+    "archive": {
+      "filename": "s17-v4-importance-evidence.zip",
+      "bytes": 28505,
+      "sha256": "a286ce8153da6ba56569ff88671937bf7cd91fe1a92cd718270b9c12781e88d4",
+      "members": 12,
+      "zip_crc": "pass",
+      "sha256_manifest": "11/11 pass",
+      "json_sha256": "28b3bcdf171debbfbd0a81de6894356f0a57299e3fb7012d6652cca3bcc3eb11",
+      "csv_sha256": "018870f0bdedc33a7c2231130c7aa0ad971d4bcb333a74190069d487dc78594f"
+    },
+    "model": {
+      "source_commit": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+      "tree": "0b13d7acf2658cdc57b1d11a6a88de198006e8a7",
+      "blob": "e7438f4130e2ba64a55d1011656f2feb7b265350",
+      "bytes": 2413833,
+      "reported_sha256": "42a90ff2a9dae9896f99ca238bc944b1cfd906026e23c22aab953b7098c13a6f",
+      "sha256_independently_recomputed": false,
+      "source_commit_signed": false,
+      "provenance_blobs_and_sizes": "10/10 match GitHub tree",
+      "rounds": 400,
+      "classes": 27,
+      "features": 84,
+      "api_fields": 88
+    },
+    "limitations": {
+      "model_bytes_not_in_zip": true,
+      "live_marker_before_absent": true,
+      "no_new_s17_browser_qa": true,
+      "no_training": true,
+      "no_presentation_edits": true,
+      "no_deployment": true
+    }
+  },
+  "next": "Obtain explicit user approval before populating S17 with historical V4 values or applying A clarification; then isolated populated-state S17 browser/visual QA. S18 read-only review follows S17 disposition."
 }
