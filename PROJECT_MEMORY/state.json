@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D70 live CI verified, 130/130 hashes; S20/S21 evidence gate remains",
+  "last_task": "S20/S21 isolated runtime evidence gathering authorized; no implementation",
   "next_candidate": {
     "id": "S20_S21_evidence_gate",
     "status": "blocked_pending_actual_dashboard_and_inference",
@@ -4389,6 +4389,13 @@
       "missing_extra_duplicate": 0,
       "sample_routes": "Vite configureServer dev middleware",
       "runtime_verified": false
+    },
+    "runtime_attempt": {
+      "status": "scope_recorded_before_execution",
+      "source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+      "local_checkout": "DNS failed",
+      "qa_branch": "qa/s20-s21-real-runtime",
+      "no_source_edits": true
     }
   }
 }
