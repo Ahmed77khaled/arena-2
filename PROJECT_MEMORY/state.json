@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D79 Final Closure Mode approved; D78 live verified and closed",
+  "last_task": "D79 scientific batch started; D62 S11 exact patch applied",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -4127,7 +4127,7 @@
   },
   "s11_approved_correction": {
     "decision": "D-62",
-    "status": "source_candidate_committed_qa_pending",
+    "status": "applied_on_D79_batch_qa_pending",
     "base": "f1990ae7d0e12f7fa405bc08b351804235122a6d",
     "s10": "separate Codex pending verification",
     "scientific_ref": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
@@ -4141,7 +4141,18 @@
     "browser": "not_run",
     "published": false,
     "notion_scope_synced": true,
-    "notion_outcome_synced": true
+    "notion_outcome_synced": true,
+    "batch_integration": {
+      "branch": "chatgpt/d79-final-scientific-batch",
+      "base": "c234105164c65a194ed9148514a9bb535056d1c0",
+      "sha": "56a3990effc0d164a6f09aa2ce9fcbe74abd5664",
+      "blob": "b231588cf3009e66eecb3983720a520618a0f15c",
+      "changed_files": 1,
+      "readback_verified": true,
+      "build": "pending_batch",
+      "browser": "pending_batch",
+      "published": false
+    }
   },
   "s12_scientific_audit": {
     "status": "retained_continuation_authorized",
@@ -4464,7 +4475,7 @@
       "live_errors": 0
     }
   },
-  "next": "Phase 1: reconcile D62 S11 on live D78 source and assess remaining material scientific evidence in one batch",
+  "next": "Assess S15/S16 saved V4 vs rebuilt scope and remaining material discrepancies, then one consolidated QA",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5112,7 +5123,13 @@
     "stages_closed": 0,
     "rule": "Outcome batches, material defects only, concise checkpoint, proportionate QA, preserve existing scope and explicit release/final acceptance gates",
     "decision": "D-79",
-    "previous_ten_stage_tracking": "historical reference only"
+    "previous_ten_stage_tracking": "historical reference only",
+    "batch": {
+      "branch": "chatgpt/d79-final-scientific-batch",
+      "base": "c234105164c65a194ed9148514a9bb535056d1c0",
+      "sha": "56a3990effc0d164a6f09aa2ce9fcbe74abd5664",
+      "status": "S11_applied_other_science_pending"
+    }
   },
   "stage02_s07_s08": {
     "status": "D78_live_verified_closed",
