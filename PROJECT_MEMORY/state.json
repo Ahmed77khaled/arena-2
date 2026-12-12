@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-68 S18 guarded hosting workflow submitted",
+  "last_task": "D-68 baseline and rollback passed; staged browser verification pending",
   "next_candidate": {
     "id": "D67_S18",
     "branch": "chatgpt/s18-v4-integration-clarity",
@@ -4071,9 +4071,66 @@
       "host": "ac11028ee3cb66ade22fd97d3197843c91b75c69",
       "host_parent": "15a1388849c559503a2a5e782982ef761d275e10",
       "run": 48940636534,
-      "status": "submitted_queued_initially",
+      "status": "prepare_baseline_passed",
       "published": false,
-      "live_verified": false
+      "live_verified": false,
+      "prepare_job": 150524474897,
+      "baseline_http": "130/130 pass",
+      "rollback_upload": "success",
+      "jobs_observed": [
+        {
+          "id": 150524474897,
+          "name": "prepare",
+          "status": "in_progress",
+          "conclusion": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Restore exact clean-stage baseline and match the live site",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Rebuild only the stable route and render the staged result",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ]
+        }
+      ],
+      "artifacts_observed": [
+        {
+          "id": 16602436749,
+          "name": "s18-stable-rollback",
+          "bytes": 10832458,
+          "digest": "sha256:bbc7295449f445b88f79895ce00701caff373b5d80b8e25cab8d0c04130c6a05"
+        }
+      ],
+      "notion_sync": "verified_readback"
     },
     "report": "PROJECT_MEMORY/S18_MODEL_INTEGRATION_AUDIT.md",
     "next": "Await user visual review and explicit scoped S18 publication approval; do not start S19",
