@@ -16,7 +16,8 @@
 - [x] Stage 01 closure documented in this checkpoint; readback required. Hardware rehearsal tracked in 08.
 
 ## 02 — Scientific corrections (ACTIVE)
-- [ ] Reconcile S07/S08 dataset lineage, original cleaning counts versus V4 evidence and feature counts.
+- [x] S07/S08 direct saved-evidence reconciliation, original vs V4 counts and feature scope; STAGE02_S07_S08_RECONCILIATION.md.
+- [ ] S07/S08 user disposition of minimal scope wording clarifications; implement/test/publish only if approved, otherwise document retention and explanation caveat.
 - [ ] Review and integrate approved D-62 S11 correction on current source, validate actual dataset/training/test figures and sample, test before publishing.
 - [ ] Resolve S15/S16 saved V4 versus rebuilt evidence scope and manifest; no invented metrics, labels or results; obtain decisions as needed.
 - [ ] Review S17 gain and provenance, S18 model packaging, S19 runtime-pending copy, S20/S21 actual evidence, and remaining S01–24 scientific claims against pinned SentinalAI source; distinguish prediction share from accuracy.

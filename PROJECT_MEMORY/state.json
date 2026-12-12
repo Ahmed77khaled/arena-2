@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D-76 live verified; stage 01 closure documented",
+  "last_task": "Stage 02 S07/S08 direct evidence recheck completed; wording disposition pending",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -4464,7 +4464,7 @@
       "live_errors": 0
     }
   },
-  "next": "Stage 02 read-only S07/S08 dataset lineage reconciliation; evidence first",
+  "next": "Obtain S07/S08 wording disposition; then scoped implementation/QA if approved, before S11",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5111,5 +5111,24 @@
     "total_stages": 10,
     "stages_closed": 1,
     "rule": "Sequential gates, no omissions; evidence and verified documentation; separate approvals remain mandatory"
+  },
+  "stage02_s07_s08": {
+    "status": "read_only_reconciliation_complete_user_disposition_pending",
+    "source": "76ae8767a9f593f1b6238bf8c484934d92fbf9a9",
+    "sentinalai": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+    "original": "b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2",
+    "report": "PROJECT_MEMORY/STAGE02_S07_S08_RECONCILIATION.md",
+    "retain_D59": true,
+    "raw_variant_verified": false,
+    "original_cleaned_rows": 2084722,
+    "original_columns": 85,
+    "current_split_total": 2099976,
+    "train_partition": 1679980,
+    "test": 419996,
+    "v4_refit": 500000,
+    "api_fields": 88,
+    "numeric_features": 84,
+    "source_edits": false,
+    "publication_authorized": false
   }
 }
