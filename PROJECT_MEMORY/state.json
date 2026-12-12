@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D80 QA passed, Phase 1 closed, master v3.0 S01–24 + closing prepared",
+  "last_task": "Phase 2 D80 visual evidence independently reviewed, whole-deck exact candidate QA launched",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -4475,7 +4475,7 @@
       "live_errors": 0
     }
   },
-  "next": "Phase 2 whole-deck visual review and exact candidate final release acceptance; then scoped publication",
+  "next": "Review exact-candidate whole-deck screenshots and QA 48984990267, final visual/release acceptance; publish scoped batch with rollback",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5159,7 +5159,11 @@
           "id": 16620184081,
           "bytes": 4824089,
           "sha256": "9c07476702547e4348587abe2b1863982009650fa928f30714b3edf1962c653e",
-          "independentVisualReview": false
+          "independentVisualReview": true,
+          "crc": "pass",
+          "entries": 54,
+          "stillsReviewed": 26,
+          "visualLimitations": "small mobile secondary labels; physical projector untested"
         }
       }
     },
@@ -5208,6 +5212,23 @@
       "sections": 24,
       "closing": true,
       "status": "content_complete_final_visual_reconciliation_pending"
+    },
+    "wholeDeckReview": {
+      "source": "1921fc4baffab2f3f070fa978272d1e46451bdf1",
+      "branch": "qa/d80-whole-deck-final-review",
+      "workflowSha": "459aa826d9256bd6514a1f314de48d0f58fa3af5",
+      "run": 48984990267,
+      "jobs": [
+        150666279698,
+        150666279873
+      ],
+      "status": "in_progress",
+      "profiles": [
+        "desktop-normal",
+        "mobile-reduced"
+      ],
+      "changedSlideVisualReview": "pass_no_obvious_material_defect",
+      "published": false
     }
   },
   "stage02_s07_s08": {
