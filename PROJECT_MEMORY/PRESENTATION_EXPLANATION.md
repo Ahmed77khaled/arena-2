@@ -1,9 +1,32 @@
 # X-IDS — Presentation Explanation
 # الشرح العلمي الكامل للعرض
 
-**الإصدار:** 2.2 — 12 ديسمبر 2026  
-**المحتوى الحالي:** S01 إلى S19، تسعة عشر قسم شرح علمي؛ S08 معتمد دون تعديل، مع تنبيه بشأن توثيق مسار تدريب V4.  
+**الإصدار:** 3.0 — 12 ديسمبر 2026 (مرجع تحضيري للنسخة النهائية)  
+**المحتوى الحالي:** S01–S24 والختام؛ D59 محفوظ وD80 يوضح النتائج المحفوظة. مطابقة العرض النهائي بعد QA ما زالت مطلوبة.  
 **الهدف:** مرجع واحد متجدد لجميع أعضاء الفريق، مستقل عن تقسيم المتحدثين. هذا ليس سكريبت إلقاء ولا نصًا للحفظ. يمكن لاحقًا استخراج أي نطاق متتالٍ، مثل S03–S12، لإعداد سكريبت خاص بالمتحدث الذي سيقدمه.
+
+## مرجع الحالة الحالية — D79/D80 (يعلو على ملاحظات الحالة التاريخية في الأقسام)
+
+المصدر المرشح [1921fc4b](https://github.com/Ahmed77khaled/arena-2/tree/1921fc4baffab2f3f070fa978272d1e46451bdf1)؛ تم بناء النسخة ونجحت الاختبارات الأساسية والموسعة في [48984028026](https://github.com/Ahmed77khaled/arena-2/actions/runs/48984028026)، والمتصفح قيد التحقق وقت كتابة هذا التحديث. النسخة المنشورة D78 ما زالت منفصلة. الشرح يغطي جميع السلايدات والختام، لكنه يحتاج مطابقة النسخة المرئية النهائية بعد QA. لا يُفهم أي سطر تاريخي أدناه على أنه حالة نشر راهنة.
+
+| الجزء | التفسير الذي نعتمده في الشرح الحالي |
+|---|---|
+| S07–S08 | 2,099,976 تدفقًا في خمسة ملفات، 91 عمود مصدر؛ مسار التنظيف الأصلي D59 حذف 15,253 تكرارًا وسجلًا متعارضًا فأصبح 2,084,722 ×85. S07/S08 منشوران D78؛ لا ندّعي اتصال هذا الجدول مباشرة بتقسيم V4. |
+| S10–S11 | اختبار SentinalAI المحفوظ 419,996، قسم تدريب 1,679,980 من 2,099,976؛ التدريب الفعلي 500,000. 88 مدخل baseline مقابل 84 لـV4، وليس كل الـ1.68 مليون fit. التقسيم stratified random؛ group-aware للتحقق الداخلي من V4 فقط. |
+| S15–S16 | D80 يتيح عرض نتائج SentinalAI المحفوظة في وحدة منفصلة؛ ليست إعادة تدريب جديدة. المقارنة والمصفوفة لم تعودا Pending في المرشح. تقارير DT/RF تطابق دعم الفئات الـ27 في مصفوفة V4، لكن لم نفحص هوية الصفوف فرديًا. لا نختزل فرق الأداء في الخوارزمية وحدها. |
+| S17 | Gain من V4 المحفوظ، 43.33% لأعلى أربع ميزات؛ لا تعني دقة أو تفسيرًا سببيًا. |
+| S18–S19 | اختبارات التطبيق المحلي الفعلية نجحت سابقًا: 8/8 API، عينة normal 100 وعينة مختلطة 50، تشغيل محلي وليس خدمة إنتاج أو تجربة جديدة. D80 يحدّث الشارة إلى Local runtime/API tested. |
+| S20–S24 | عرض عملي لعينة غير موسومة، ثم حدود البحث والعمل المستقبلي وخلاصة benchmark المحفوظ؛ لا تعميم على شبكات خارجية أو إثبات منع هجمات. |
+
+### جدول S15 الحالي (نتائج محفوظة، لا rebuilt)
+
+| Model | Accuracy | Macro Precision | Macro Recall | Macro F1 |
+|---|---:|---:|---:|---:|
+| Decision Tree | 77.21% | 54.14% | 29.15% | 20.19% |
+| Random Forest | 99.90% | 82.53% | 81.68% | 81.50% |
+| XGBoost V4 | 99.91% | 90.98% | 87.68% | 88.69% |
+
+الجدول من baseline report وV4 final comparison المثبتين في [savedEvaluation.ts](https://github.com/Ahmed77khaled/arena-2/blob/1921fc4baffab2f3f070fa978272d1e46451bdf1/src/shared/data/savedEvaluation.ts). مجموعة الاختبار بحسب التقارير 419,996 و27 فئة. لا نؤكد تطابق كل صف أو مقارنة متحكمًا فيها للـfeatures؛ D52 rebuilt manifest يبقى Pending مستقلًا. في S16: 419,629 صحيحة، 367 خطأ، 142 Portscan→Infiltration - Portscan و100 عكسها و36 Web Attack - XSS - Attempted→Web Attack - Brute Force - Attempted؛ فئتان support موجب وrecall صفر (1 و7). كل الـ729 خانة أُعيد جمعها وطابقت المقاييس. الأرقام المعروضة من المصفوفة، لا من نتيجة الديمو.
 
 ## طريقة استخدام المرجع
 
@@ -939,6 +962,72 @@ GET /health يفحص readiness وتستعلم الواجهة كل 15 ثانية.
 - هل 95% confidence تعني 95% accuracy؟ لا، المثال افتراضي والثقة تخص التوقع، ليست مقياس تقييم عام أو شدة.
 - هل تم تشغيل الـAPI والتحقق من الرد؟ لا في هذه المراجعة؛ ثمانية اختبارات مكتوبة، لا تشغيل أو قياس latency أو إثبات production readiness. [التدقيق](S19_API_INTEGRATION_AUDIT.md).
 
+## S20 — Dashboard Interface
+
+### ما يظهر ولماذا
+بعد شرح API، تظهر واجهة التطبيق الفعلية من Cyber Portal؛ الالتقاط الأصلي نفسه محفوظ في evidence/s20-projector.png، وليس رسمًا جديدًا للمخرجات. الـDashboard يحول التوقعات إلى مؤشرات وملخص traffic mix وأبرز الفئات، وليس محركًا مستقلًا لاكتشاف الهجمات. تبرز البوابة المؤشرات والرسوم ثم تظهر الخلاصة: See the threat. Understand the traffic.
+
+### الدليل الحقيقي
+العينة المختلطة 50 flow مختارة مسبقًا من 1000 سجل في attack_test.csv بالفهرس floor(i×1000/50)، i=0..49، دون اختيار بناء على التوقع. عقد الإدخال 88 حقلًا؛ لا Label/ground truth في الملف. التشغيل المحلي المثبت SentinalAI 9d825580 نجح: 50 طلب HTTP 200، 50 توقعًا، 10 BENIGN و40 non-BENIGN، 18 فئة هجوم متوقعة. 40/50 = 80% **prediction share** وليس Accuracy أو نسبة هجمات مؤكدة. مجال confidence 46.82–99.9997% تقريبًا من التقرير؛ ليس severity أو احتمال حادث معايرًا. عينة normal المنفصلة: 100 توقع BENIGN من 100 طلب ناجح؛ ليست قياسًا للدقة لغياب الحقيقة المرجعية. [CI المختلط](https://github.com/Ahmed77khaled/arena-2/actions/runs/48947823767)، [CI normal](https://github.com/Ahmed77khaled/arena-2/actions/runs/48947143263)، [تدقيق S20](S20_DASHBOARD_INTERFACE_AUDIT.md).
+
+### سؤال المناقشة
+هل 80% دقة؟ No. It is the proportion of non-BENIGN predictions in this sample. لماذا 18 وليس 26؟ هذه الفئات التي ظهرت في هذه العينة، لا عدد الفئات التي يدعمها الموديل. هل 50/50 HTTP نجاح يعني 50 توقعًا صحيحًا؟ لا، نجاح الطلب يثبت التشغيل وليس صحة التصنيف.
+
+## S21 — System Demonstration
+
+### ما يظهر
+بوابة Input → Analyze → Prediction توضح رفع CSV، تحليل XGBoost V4، label + confidence. تظهر تلقائيًا، لكن فتح الديمو أو التسجيل خطوة متعمدة بيد المتحدث. Live Demo يتيح الانتقال لتطبيق محلي مُشغّل مسبقًا أو إدخال عنوان متحقق؛ لا يوجد رابط عام مؤكد. Recorded Demo يعرض WebM أصليًا لمدة 26.68 ثانية من العينة المختلطة نفسها، مع Pause/Replay/Back، ويوقف التشغيل عند مغادرة السلايد. لو فشل الفيديو تظهر لقطة أصلية بديلة؛ جهز نسخة محلية مستقلة أيضًا.
+
+### ما يقوله المتحدث
+هذه تجربة تشغيلية للنظام الحقيقي: واجهة React ترسل سجلات إلى FastAPI، يجهزها الـadapter ويشغل V4، ثم تظهر النتيجة والملخص. التسجيل دليل محفوظ على تشغيل محلي في CI، لا دليل شبكة مباشرة أو إثبات 40 حادثًا. لا نستخدم أسماء الهجمات كتأكيد مستقل من دون labels. العرض نفسه ليس التطبيق، ولا يعيد تدريب الموديل. التشغيل العادي من العينة المختلطة استغرق 10.82 ثانية في هذه التجربة، لا نعد ذلك SLA أو زمن تشغيل على جهاز المناقشة. اختبارات S21 الحية D78 مرت على أربعة profiles؛ البروفة الفعلية على اللابتوب والبروجكتور ما زالت مطلوبة.
+
+### أسئلة
+What if the demo fails? — Use the original recorded demo and offline fallback. Is this live packet capture? — No, CSV-based flow inference. Why show confidence? — It is the highest predicted class probability, not model accuracy. [مصدر S21](https://github.com/Ahmed77khaled/arena-2/blob/1921fc4baffab2f3f070fa978272d1e46451bdf1/src/slides/21-system-demonstration/DemoSlide.tsx).
+
+## S22 — Limitations
+
+### ما يظهر
+درع X-IDS داخل Evidence Boundary ثم ثلاث صور توضيحية: Unseen Networks، Rare Attacks، Input Quality. تظهر بالتتابع وتنتهي بعبارة A prediction is not a guarantee. الأيقونات ليست قياسًا أو حالات شبكة فعلية. الشارة Rebuilt evidence pending تخص تجربة إعادة البناء التي لم ندّعِ إكمالها؛ لا تلغي النتائج المحفوظة المعتمدة D80.
+
+### شرح القيود
+1. شبكة مختلفة في الزمن أو البيئة أو نوع الأجهزة قد تغير توزيع المدخلات؛ نتيجة الاختبار الداخلي لا تثبت generalization. التقسيم الخارجي المحفوظ stratified random، وليس دليلًا على انفصال كل الـgroups. التحقق group-aware الداخلي لا يعوض اختبار شبكة خارجية.
+2. الفئات النادرة: في V4، Infiltration دعمها 7 وrecall صفر؛ SQL Injection - Attempted دعمها 1 وrecall صفر. Accuracy 99.91% لا تعني نجاح كل الفئات؛ Macro F1 88.69% يُظهر فرقًا مهمًا لكنه لا يحل مشكلة الدعم الصغير.
+3. الـAPI يتوقع 88 حقلاً صحيحة، ثم V4 يستخدم 84 مرتبة. رفض الأعمدة الناقصة أو الخاطئة والتحقق من المدخلات لا يضمن أن القيمة صحيحة في العالم الحقيقي؛ جودة القياس وتغير المصدر يظلان مهمين.
+لا يوجد منع آلي للهجمات أو مراقبة حية في النموذج الحالي. Confidence غير معايرة بالضرورة.
+
+### أسئلة
+Does the result generalize to new networks? — Not established; external validation is needed. Why is rare-class recall important? — A high aggregate score can hide missed rare classes. [مصدر S22](https://github.com/Ahmed77khaled/arena-2/blob/1921fc4baffab2f3f070fa978272d1e46451bdf1/src/slides/22-limitations/LimitationsSlide.tsx).
+
+## S23 — Future Work
+
+### ما يظهر
+ثلاثة مسارات تخرج من حدود النظام الحالي: Test on New Networks، Improve Rare-Attack Detection، Real-Time Monitoring، ثم Explore IPS كاحتمال بعيد مشروط بالتحقق. الشارة PROPOSED / NOT IMPLEMENTED واضحة؛ Validate. Improve. Extend.
+
+### خطة علمية
+- اختبار خارجي ببيانات شبكات أخرى وأزمنة مختلفة، وعزل مجموعات/جلسات التدريب والاختبار عند الإمكان؛ قياس macro metrics وrecall لكل فئة مع support.
+- جمع أمثلة نادرة ممثلة، ثم تجارب وزن الفئات أو sampling داخل التدريب فقط، مع تقييم مستقل. لا نعيد وزن/توليد test data لإظهار أداء أفضل.
+- تطوير التقاط flow features في الزمن الحقيقي والتحقق من عقد الإدخال والكمون ومعدل المعالجة والتغير مع الزمن؛ هذا غير مطبق حاليًا.
+- بحث IPS لاحقًا: لا نحول كل توقع إلى منع تلقائي. يحتاج سياسة تحقق ومراقبة وتنفيذ تدريجي وتقييم false positives وأثرها قبل أي قرار منع.
+الأولوية تحقق خارجي ثم تحسين الاستدعاء للفئات النادرة ثم التشغيل اللحظي، وليس ادعاء اكتمالها.
+
+### سؤال المناقشة
+What is the difference between IDS and IPS? — IDS detects/flags suspicious activity; IPS may take preventive action. Our current prototype classifies stored flows; the IPS is a future research direction. [مصدر S23](https://github.com/Ahmed77khaled/arena-2/blob/1921fc4baffab2f3f070fa978272d1e46451bdf1/src/slides/23-future-work/FutureWorkSlide.tsx).
+
+## S24 — Conclusion
+
+### ما يظهر
+عودة الدرع الأصلي، 27 قطاعًا متساويًا يرمز كل واحد إلى فئة، وقوس مفتوح كرمز لبقاء التحقق الخارجي. ليست القطاعات مخطط نسب أو مقياس دقة. اليسار 27 Traffic classes / XGBoost V4 Group-Aware، اليمين Held-out Benchmark: 99.91% Accuracy و88.69% Macro F1 على 419,996 test flows. الخاتمة: From research to an IDS prototype. Real-world validation remains essential.
+
+### الخلاصة العلمية
+أنجزنا نموذج بحثي متكامل لتصنيف تدفقات الشبكة وواجهة لعرض نتائج الموديل، مع دليل اختبار داخلي محفوظ ودليل تشغيل محلي. المقاييس من V4 المحفوظ لا نتائج إعادة تدريب، ولا اختبار مستقل على شبكة خارجية. الفرق بين Accuracy وMacro F1 يشير إلى أهمية الفئات النادرة. ليست نتيجة 100% ولا دليل منع هجمات. تجنب وصف النظام production-ready أو ضمان الأمان. [evidence.ts](https://github.com/Ahmed77khaled/arena-2/blob/1921fc4baffab2f3f070fa978272d1e46451bdf1/src/slides/24-conclusion/evidence.ts)، [ConclusionSlide](https://github.com/Ahmed77khaled/arena-2/blob/1921fc4baffab2f3f070fa978272d1e46451bdf1/src/slides/24-conclusion/ConclusionSlide.tsx).
+
+### صياغة مختصرة للفهم
+Our XGBoost V4 prototype classifies network flows into 27 labels. On the saved held-out benchmark, it achieved 99.91% accuracy and 88.69% Macro F1. The local application demonstrates the prediction pipeline, but external-network validation and rare-class improvement remain essential.
+
+## Closing — Thank You (غير مرقمة)
+
+هذه ليست سلايد علمية إضافية أو نتيجة أخرى. يعود الدرع الأصلي وتظهر Thank You / Questions & Discussion، لاستقبال أسئلة اللجنة. ينتقل المتحدث إليها يدويًا بعد إنهاء S24؛ لا نضيف أرقامًا أو وعودًا جديدة. في المناقشة نعود للسلايد المناسبة عند الحاجة. [ClosingScene](https://github.com/Ahmed77khaled/arena-2/blob/1921fc4baffab2f3f070fa978272d1e46451bdf1/src/slides/24-conclusion/ClosingScene.tsx).
+
 ## سجل الشرح
 
 - 2026-12-11 — S01: شرح الهوية، طبيعة التدفق وIDS/IPS وحدود التطبيق.
@@ -972,4 +1061,4 @@ GET /health يفحص readiness وتستعلم الواجهة كل 15 ثانية.
 - 2026-12-12 — D-67: اعتماد A وتنفيذ المرشح المعزول، CI 48939633010 قيد التنفيذ.
 - 2026-12-12 — D-67 QA ناجح؛ D-68 النشر بدأ وstaged checks نجحت، live pending.
 - 2026-12-12 — S19 مراجعة المصدر والشرح والسيناريو A المقترح؛ لا تعديل.
-- **الخطوة التالية:** تحقق نشر S18، ومناقشة اعتماد S19.
+- 2026-12-12 — D80: مرجع v3.0 يكمل S20–24 والختام ويضيف تحديث الحالة الحالية للنتائج ومساري البيانات. النسخة المرشحة قيد QA المتصفح؛ المطابقة النهائية لاحقًا.
