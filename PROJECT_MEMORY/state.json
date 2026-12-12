@@ -22,7 +22,7 @@
     },
     "canonical_main": "e3efc1913f73d83e19ec174ec329634b2df2e7b9",
     "arena_main": "350f174d37a19a30cbcdcfff6fece2c92a5f2545",
-    "draft_preview_main": "19b159a71338da6daa12025820f25794abe2f3a4",
+    "draft_preview_main": "15a1388849c559503a2a5e782982ef761d275e10",
     "s23": {
       "branch": "chatgpt/s23-beyond-evidence-boundary",
       "sha": "8081998c4c0cbde6e3d7a9e6f4795f358d253f50",
@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-66 S17 isolated QA verified; guarded publication preparation",
+  "last_task": "D-66 scoped S17 QA verified; guarded hosting workflow launched",
   "next_candidate": {
     "id": "combined_original_shield_review",
     "status": "live_verified_combined_original_shield_review",
@@ -3928,7 +3928,7 @@
       "python": "3.12.10",
       "xgboost": "3.4.1"
     },
-    "next": "Prepare and launch guarded hosting workflow; verify exact live source",
+    "next": "Inspect hosting prepare/publish/live verification; then S18 read-only audit",
     "archive": {
       "filename": "s17-v4-importance-evidence.zip",
       "bytes": 28505,
@@ -3996,7 +3996,7 @@
     "stable_route_candidate": {
       "base": "9ac5f5eddf1dad73c2492f3e1e6cd84947a0b48c",
       "prior_host": "c4f8944f0a57a2b9c065bda9725d0e5f3c7137d1",
-      "status": "QA_passed_publication_preparation",
+      "status": "guarded_hosting_workflow_in_progress",
       "scope": "S17 only; do not publish S15/S16 changes",
       "sha": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
       "branch": "chatgpt/s17-stable-route-review",
@@ -4010,8 +4010,12 @@
       "artifact_sha256": "d90c5d2b77b3184273289727e0bc587a774d57270483ba1f7e9f21c09e030a4e",
       "json_equal": 9,
       "png_pixel_identical": 10,
-      "baseline_files_verified": 130
+      "baseline_files_verified": 130,
+      "hosting_sha": "15a1388849c559503a2a5e782982ef761d275e10",
+      "hosting_run": 48937679240,
+      "prepare_job": 150514840776,
+      "live_verified": false
     }
   },
-  "next": "Prepare and launch guarded hosting workflow; verify exact live source"
+  "next": "Inspect hosting prepare/publish/live verification; then S18 read-only audit"
 }
