@@ -5,9 +5,10 @@
 ## 01 — Close S21 (ACTIVE)
 - [x] D-74 isolated implementation and exact recording bytes preserved.
 - [x] Exact-candidate build/127 required/139 expanded/24 Chromium, artifact integrity and 18 S21 screenshots reviewed. Run 48955142317, artifact 16608688932, source 76ae8767a9f593f1b6238bf8c484934d92fbf9a9.
-- [x] Risk-based recording privacy review performed: all 667 frames decoded/change-screened, 139 visually sampled and key frames full-size, no visible sensitive data found. Not an exhaustive full-resolution review; user acceptance of residual limitation pending. See latest CURRENT_STATE.
-- [ ] Confirm user visual acceptance; record remaining physical projector caveat and any approved disposition of four brief recording resize intervals (19.44, 21.44, 23.68, 26.20s; 0.64s total). Recommend retain authentic bytes; user disposition pending.
-- [ ] Obtain explicit scoped publication approval, preserve rollback and archive routes, deploy exact tested source and verify live HTTP hashes/browser.
+- [x] Risk-based recording privacy review performed: all 667 frames decoded/change-screened, 139 visually sampled and key frames full-size, no visible sensitive data found. Not an exhaustive full-resolution review; user accepted disclosed limitation under D-75. See latest CURRENT_STATE.
+- [x] User accepted current layout and authentic recording under D-75; record remaining physical projector caveat and any approved disposition of four brief recording resize intervals (19.44, 21.44, 23.68, 26.20s; 0.64s total). Recommend retain authentic bytes; user accepted retention.
+- [x] Explicit scoped publication approval D-75.
+- [ ] Preserve rollback and archive routes, deploy exact tested source and verify live HTTP hashes/browser.
 - [ ] Read back GitHub and Notion and close stage. Hardware rehearsal also tracked in 08.
 
 ## 02 — Scientific corrections

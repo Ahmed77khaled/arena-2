@@ -41,13 +41,13 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "Stage 01 S21 recording risk-based privacy/quality review completed; acceptance and publication pending",
+  "last_task": "D-75 S21 final acceptance and scoped publication authorized",
   "next_candidate": {
     "id": "S21_System_Demonstration",
-    "status": "D74_qa_visual_and_risk_based_privacy_review_complete_acceptance_publication_pending",
+    "status": "D75_publication_authorized_preflight",
     "base": "ad18475e39652b1522a4b213866789cd1887f200",
     "implementation_authorized": true,
-    "publication_authorized": false,
+    "publication_authorized": true,
     "recommended": "C_Hybrid_Cyber_Handoff",
     "study": "PROJECT_MEMORY/S21_SCENARIO_STUDY.md",
     "concept_approved": true,
@@ -220,7 +220,15 @@
     "privacy_review": {
       "status": "risk_based_review_completed_no_visible_sensitive_data_found",
       "exhaustive_full_resolution_review": false,
-      "user_acceptance_pending": true
+      "user_acceptance_pending": false,
+      "acceptance": "user approved continuation after disclosed limitations"
+    },
+    "publication": {
+      "decision": "D-75",
+      "source": "76ae8767a9f593f1b6238bf8c484934d92fbf9a9",
+      "prior_host": "43eaf1fdcb00193e8e63c1e665b05e4849a00056",
+      "prior_run": 48950885707,
+      "status": "authorized_preflight"
     }
   },
   "open_browser_qa": [
@@ -4349,7 +4357,7 @@
       "live_errors": 0
     }
   },
-  "next": "Obtain user visual acceptance, disposition of brief recording resize and scoped publication approval; stage 01 remains active",
+  "next": "D75 exact scoped publication with staged and live verification",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
