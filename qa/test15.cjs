@@ -75,8 +75,8 @@ test("S15 registration and integration badge remain evidence-gated",async()=>{
   assert.equal(plannedSlideCount,24);
   assert.equal(slides[14].id,"comparison");
   const c=read("src/slides/15-model-comparison/ModelComparisonSlide.tsx");
-  assert.match(c,/SAVED SENTINALAI EVALUATION/);
-  assert.match(c,/DT\/RF 88 inputs · V4 84/);
+  assert.match(c,/SAVED EVALUATION/);
+  assert.match(c,/DT\/RF: 88 inputs · V4: 84/);
   assert.match(c,/rebuilt \? "Verified rebuilt results"/);
   assert.match(c,/results \? percent\(results\[id\]\[k\]\) : "Pending"/);
   assert.match(c,/verifiedIntegration\(projectResults\)/);
