@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "S20/S21 demo evidence gate documented; D70 staged QA running",
+  "last_task": "S21 sample input contract checked; D70 staging pending",
   "next_candidate": {
     "id": "D69_S19",
     "branch": "chatgpt/s19-v4-api-clarity",
@@ -4344,6 +4344,19 @@
     "next": "Obtain actual dashboard screenshot/URL and verified runtime; confirm S19 live QA before implementation",
     "demo_docs_reviewed": true,
     "actual_ui_evidence_gate": "teammate screenshot or accessible local dashboard plus real inference",
-    "export_behavior": "complete latest results; runbook stale"
+    "export_behavior": "complete latest results; runbook stale",
+    "sample_contract_verified": {
+      "source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+      "normal_rows": 100,
+      "attack_rows": 1000,
+      "normal_blob": "4b9f38cc8aeb6a89b40cf567dbcd2918d6d70603",
+      "attack_blob": "cb2249bf384d73a9d1307f6aafca80e913c01bf6",
+      "headers": 88,
+      "exact_order": true,
+      "optional_label": false,
+      "missing_extra_duplicate": 0,
+      "sample_routes": "Vite configureServer dev middleware",
+      "runtime_verified": false
+    }
   }
 }
