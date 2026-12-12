@@ -113,7 +113,7 @@
     "publication_authorized": true,
     "publication_decision": "D-72",
     "publication": {
-      "status": "baseline_rollback_passed_stage_in_progress",
+      "status": "deployed_live_verification_in_progress",
       "prior_host": "fbcb59f3a9c43e87711b3f4caee587817bc99e2a",
       "prior_run": 48943238409,
       "prior_pages": 16604405141,
@@ -143,7 +143,33 @@
         "tar_sha256": "9e2d9435b6e8043b1c7a8969e687afeb35c87231fa1d71c22bdca9f2dfa9355a",
         "regular_files": 130
       },
-      "log_status": "404 BlobNotFound while prepare in progress"
+      "log_status": "prepare final logs decoded",
+      "prepare_job": 150557550707,
+      "prepare_conclusion": "success",
+      "publish_job": 150559304700,
+      "publish_conclusion": "success",
+      "pages_deployed": true,
+      "verify_job": 150559382122,
+      "verify_status": "in_progress",
+      "stage_manifest": {
+        "id": 16607241283,
+        "bytes": 3741,
+        "sha256": "0dc74b2c3e0ba9a032aa635ca0084cf16874c146c243acd04f85c93d8641a894",
+        "crc": "pass"
+      },
+      "pages_artifact": {
+        "id": 16607202612,
+        "bytes": 11147230,
+        "sha256": "d0e317868c4d8864dbac6b1761c709ea020189482290b4bf9f7ef0b4e24b7c0e",
+        "crc": "pass",
+        "tar_sha256": "dbcf30b01d56f05d7c83d107d86805ef71fe3061dfe101b251631acb92bf5f35"
+      },
+      "staged_files_verified": 131,
+      "archived_files_preserved": 117,
+      "prior_files_unchanged": 126,
+      "staged_browser": "16/16",
+      "staged_browser_errors": 0,
+      "staged_artifact": 16607222335
     }
   },
   "open_browser_qa": [
@@ -4150,7 +4176,7 @@
       "live_errors": 0
     }
   },
-  "next": "Inspect S20 stable-route publication run 48950885707 prepare/publish/verify, evidence, live hashes. Only then plan S21 scenarios.",
+  "next": "Inspect final verify job 150559382122 of run 48950885707, exact public HTTP/browser results and live evidence, then S21 scenario planning.",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
