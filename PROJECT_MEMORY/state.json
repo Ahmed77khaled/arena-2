@@ -41,10 +41,10 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D-74 S21 enlarged playback candidate submitted; QA in progress",
+  "last_task": "D-74 S21 browser step passed; full CI and visual QA pending; final readiness inventory",
   "next_candidate": {
     "id": "S21_System_Demonstration",
-    "status": "D74_enlarged_playback_candidate_qa_pending",
+    "status": "D74_s21_browser_pass_full_qa_pending",
     "base": "ad18475e39652b1522a4b213866789cd1887f200",
     "implementation_authorized": true,
     "publication_authorized": false,
@@ -109,7 +109,7 @@
     "notion_verified_previous_checkpoint": true,
     "playback_enlargement": {
       "decision": "D-74",
-      "status": "implemented_qa_in_progress",
+      "status": "s21_browser_step_passed_full_qa_pending",
       "base": "9772dcca51044795355f8b26fc086a88cb2a13b0",
       "publication_authorized": false,
       "candidate_sha": "76ae8767a9f593f1b6238bf8c484934d92fbf9a9",
@@ -140,7 +140,11 @@
             "Run npm ci",
             "Production build",
             "Required slide and regression tests",
-            "Expanded regression tests"
+            "Expanded regression tests",
+            "Install Chromium for rendered QA",
+            "S21 recording, replay, launch validation and navigation",
+            "S20 real screenshot, portal, replay and reduced motion",
+            "S19 V4 request and response browser regression"
           ]
         }
       ],
@@ -148,7 +152,10 @@
         "src/slides/21-system-demonstration/styles.css",
         "qa/s21-cyber-handoff-browser.cjs"
       ],
-      "readback_verified": true
+      "readback_verified": true,
+      "s21_browser_step": "success",
+      "minimum_media_height_ratio_assertion": 0.5,
+      "exact_dimensions_pending": true
     },
     "previous_qa_passed_sha": "9772dcca51044795355f8b26fc086a88cb2a13b0"
   },
@@ -1284,7 +1291,29 @@
       ],
       "next": "Reconcile S10 Codex result; approve S11 update; S12 on direction.",
       "master_commit": "93eadeef6974a2004b31e176264e76c1bcbe6ad3",
-      "s08_visual_match": true
+      "s08_visual_match": true,
+      "observed_version": "2.2",
+      "observed_completed_slides": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
     },
     "s07": {
       "status": "numeric_content_verified_copy_proposal_pending",
@@ -4869,5 +4898,32 @@
         "physical_projector_tested": false
       }
     }
+  },
+  "final_readiness_inventory": {
+    "date": "2026-12-12",
+    "candidate": "76ae8767a9f593f1b6238bf8c484934d92fbf9a9",
+    "master_sections": 19,
+    "remaining_master_sections": [
+      "S20",
+      "S21",
+      "S22",
+      "S23",
+      "S24",
+      "closing"
+    ],
+    "s11_mismatch_verified": true,
+    "s11_candidate_blob": "883a20e9abc602cd48d1d0e8d15134d28fb16b9d",
+    "s11_approved_correction": "c1f6a1e972123b43e44c8fe5913007692f0bc3c5",
+    "no_new_implementation_authorization": true,
+    "remaining": [
+      "D74 final CI/screenshots",
+      "media privacy and readability",
+      "S21 separately approved publication",
+      "scientific and deferred change reconciliation",
+      "whole deck visual/scientific QA",
+      "explanation completion and visual cues",
+      "final presenter allocation/packs/scripts",
+      "actual app/projector/backup rehearsal"
+    ]
   }
 }
