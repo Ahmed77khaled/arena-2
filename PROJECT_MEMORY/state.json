@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D79 scientific batch started; D62 S11 exact patch applied",
+  "last_task": "D79 S15/S16 approved layouts integrated; saved evidence verified; scope approval pending",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -4475,7 +4475,7 @@
       "live_errors": 0
     }
   },
-  "next": "Assess S15/S16 saved V4 vs rebuilt scope and remaining material discrepancies, then one consolidated QA",
+  "next": "Single decision: allow clearly labeled saved SentinalAI results on S15/S16 without claiming rebuilt results; then complete batch and consolidated QA",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5127,8 +5127,43 @@
     "batch": {
       "branch": "chatgpt/d79-final-scientific-batch",
       "base": "c234105164c65a194ed9148514a9bb535056d1c0",
-      "sha": "56a3990effc0d164a6f09aa2ce9fcbe74abd5664",
-      "status": "S11_applied_other_science_pending"
+      "sha": "d0eb30dae4fc9dfe7dd702259f04d773c830b284",
+      "status": "S11_S15_S16_layouts_applied_saved_evidence_scope_pending",
+      "build": "not_run",
+      "browser": "not_run",
+      "published": false
+    },
+    "saved_evaluation_proposal": {
+      "status": "awaiting_explicit_scope_approval",
+      "source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
+      "scope": "S15/S16 saved results only, keep rebuilt manifest pending",
+      "testRows": 419996,
+      "correct": 419629,
+      "errors": 367,
+      "classCount": 27,
+      "allClassSupportsMatch": true,
+      "perClassReportMaxDiff": 1.11e-16,
+      "independentSplitIdentityVerified": false,
+      "metrics": {
+        "dt": [
+          0.7720573529271707,
+          0.5413928232712077,
+          0.29146484530968814,
+          0.20187826918038798
+        ],
+        "rf": [
+          0.9989928475509291,
+          0.8253079581400413,
+          0.8168021381554098,
+          0.8149602284858333
+        ],
+        "xgbV4": [
+          0.9991261821541157,
+          0.9098164897553742,
+          0.8767658221777986,
+          0.8869046615127296
+        ]
+      }
     }
   },
   "stage02_s07_s08": {
