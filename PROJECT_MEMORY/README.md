@@ -1,5 +1,10 @@
 # X-IDS | Project Memory — START HERE
 
+## 2026-12-12 — S20/S21 runtime QA first attempt blocked by browser dependency
+
+Isolated branch qa/s20-s21-real-runtime commit 7bfca53990d1f5d022bf01dd58f1d3da938e3263, one ahead of 7995a3a2 and only two QA paths added. [Run 48946885474](https://github.com/Ahmed77khaled/arena-2/actions/runs/48946885474) job 150544710566 completed FAILURE. Both source checkouts and Python/Node setup passed; dependency step failed: no distribution playwright==1.56.1, available 1.56.0. API tests and actual browser inference skipped; no runtime evidence. Correct only QA Playwright pin to 1.56.0 and retry on same isolated branch, preserving ML dependencies and exact external source. No model, app, production, or Arena changes.
+
+
 ## 2026-12-12 — S20/S21 isolated real runtime evidence attempt (scope)
 
 User approved proceeding with evidence gathering and documentation. SentinalAI main rechecked exact 9d825580ac4653cfb84d9c61ed8dffd2db54b848. Direct local git ls-remote failed DNS (Could not resolve host github.com); local Python/Node available but no checkout. Plan: read-only, isolated GitHub Actions QA in own repository, exact pinned public teammate source sparse checkout, no source/backend/model modification or training; run pinned backend dependencies and eight API tests, build actual frontend, run localhost /health and 100-row normal sample through real UI, capture aggregate responses, timing, screenshots and errors, no raw flow fields in public logs or evidence. No 1000-row run until measured first sample; no mock routes or data, no deployment, no Main/Arena change, no S20/S21 implementation. Dependency/artifact or CI failures remain blockers. Verify results independently before using screenshots or predictions.

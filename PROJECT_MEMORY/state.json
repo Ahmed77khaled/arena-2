@@ -4391,11 +4391,17 @@
       "runtime_verified": false
     },
     "runtime_attempt": {
-      "status": "scope_recorded_before_execution",
+      "status": "first_ci_failed_dependency",
       "source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
       "local_checkout": "DNS failed",
       "qa_branch": "qa/s20-s21-real-runtime",
-      "no_source_edits": true
+      "no_source_edits": true,
+      "qa_commit": "7bfca53990d1f5d022bf01dd58f1d3da938e3263",
+      "first_run": 48946885474,
+      "first_job": 150544710566,
+      "error": "playwright==1.56.1 not available",
+      "api_tests_executed": false,
+      "runtime_verified": false
     }
   }
 }
