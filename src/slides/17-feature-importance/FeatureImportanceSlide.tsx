@@ -1,16 +1,17 @@
 import type { CSSProperties } from "react";
 import {projectResults, verifiedImportance, rankedImportance, plannedModels, percent, type ImportanceMethod} from "../../shared/data/projectResults";
+import {historicalV4Importance} from "../../shared/data/savedV4Importance";
 const at=(s:number)=>({"--fi-at":s+"s"}) as CSSProperties;
 const methods:Record<ImportanceMethod,string>={gain:"Gain",impurity:"Impurity decrease",split_count:"Split count"};
 const rowAt=(i:number)=>2+i*.45;
 function ImportanceFlow({count}:{count:number}){
-  return <svg className="fi-flow" viewBox="0 0 360 320" preserveAspectRatio="none" role="img" aria-label="Illustrative network flow to global model analysis and ranked feature slots; paths do not encode scores">
+  return <svg className="fi-flow" viewBox="0 0 360 320" preserveAspectRatio="none" role="img" aria-label="Illustrative trained model to global model analysis and ranked feature slots; paths do not encode scores">
     <g className="fi-stage fi-source" style={at(.6)}>
       <path d="M15 137 L43 160 L15 183 M15 160 H43" className="fi-wire"/>
       <circle cx="15" cy="137" r="4"/><circle cx="15" cy="160" r="4"/><circle cx="15" cy="183" r="4"/><circle cx="43" cy="160" r="6"/>
       <path d="M43 160 H100" className="fi-wire fi-input"/>
       <circle cx="43" cy="160" r="4" className="fi-packet"/>
-      <text x="48" y="116" textAnchor="middle" className="fi-flow-label"><tspan x="48">NETWORK</tspan><tspan x="48" dy="17">TRAFFIC</tspan></text>
+      <text x="48" y="116" textAnchor="middle" className="fi-flow-label"><tspan x="48">TRAINED</tspan><tspan x="48" dy="17">MODEL</tspan></text>
     </g>
     <g className="fi-stage" style={at(1)}>
       <rect x="100" y="126" width="139" height="68" rx="9" className="fi-node"/>
@@ -33,16 +34,18 @@ function ImportanceFlow({count}:{count:number}){
   </svg>
 }
 export function FeatureImportanceSlide({active}:{active:boolean}){
-  const evidence=verifiedImportance(projectResults);
+  const rebuilt=verifiedImportance(projectResults);
+  const historical=projectResults.status==="pending"?historicalV4Importance():null;
+  const evidence=rebuilt??historical;
   const rows=evidence?rankedImportance(evidence):[];
   const model=evidence?plannedModels.find(m=>m.id===evidence.modelId)?.label:null;
   const slots=evidence?rows:[null,null,null,null];
-  return <section className="fi-slide" aria-labelledby="fi-heading" data-playing={active} data-verified={!!evidence}>
+  return <section className="fi-slide" aria-labelledby="fi-heading" data-playing={active} data-verified={!!rebuilt} data-historical={!!historical}>
     <div className="deck-title reveal" style={{"--at":"0.15s"} as CSSProperties}><div className="eyebrow"><em/> MODEL INTERPRETATION</div><h2 id="fi-heading">Feature Importance</h2><p className="deck-subtitle">Which Inputs Matter Most?</p></div>
     <div className="slide-figure reveal" style={{"--at":"0.3s"} as CSSProperties}><span>FIG. 17</span></div>
     <div className="fi-body">
-      <div className="fi-context fi-stage" style={at(.6)}><strong>{model??"Model & method pending"}</strong><span className="fi-status">{evidence?"VERIFIED IMPORTANCE":"DRAFT · DATA PENDING"}</span></div>
-      <div className="fi-chart-label fi-stage" style={at(.9)}>{evidence?`Top ${rows.length} features · ${methods[evidence.method]} · share of total importance`:"Global feature ranking · awaiting verified scores"}</div>
+      <div className="fi-context fi-stage" style={at(.6)}><strong>{historical?"XGBoost V4 · saved model":model??"Model & method pending"}</strong><span className="fi-status">{historical?"HISTORICAL V4":rebuilt?"VERIFIED IMPORTANCE":"DRAFT · DATA PENDING"}</span></div>
+      <div className="fi-chart-label fi-stage" style={at(.9)}>{evidence?`Top ${rows.length} · ${evidence.method==="gain"?"Average split gain":methods[evidence.method]} · share across all ${evidence.scores.length} inputs`:"Global feature ranking · awaiting verified scores"}</div>
       <div className="fi-main">
         <ImportanceFlow count={slots.length}/>
         <div className="fi-chart">
