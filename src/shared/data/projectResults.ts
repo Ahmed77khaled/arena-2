@@ -117,13 +117,13 @@ export function verifiedConfusion(m: ResultsManifest): ConfusionEvidence | null 
   if(!metricKeys.every(k=>Math.abs(derived[k]-c[e.modelId][k])<=0.00000051))return null;
   return e;
 }
-export function classRecalls(e: ConfusionEvidence) {
+export function classRecalls(e: Pick<ConfusionEvidence, "labels" | "counts">) {
   return e.labels.map((label,i)=>{
     const support=e.counts[i].reduce((a,b)=>a+b,0);
     return {label,support,recall:support>0?e.counts[i][i]/support:null};
   });
 }
-export function largestErrors(e: ConfusionEvidence) {
+export function largestErrors(e: Pick<ConfusionEvidence, "labels" | "counts">) {
   return e.counts.flatMap((row,i)=>row.map((count,j)=>({actual:e.labels[i],predicted:e.labels[j],count,i,j})))
     .filter(x=>x.i!==x.j&&x.count>0).sort((a,b)=>b.count-a.count||a.i-b.i||a.j-b.j).slice(0,3);
 }
