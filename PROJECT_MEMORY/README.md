@@ -1,5 +1,10 @@
 # X-IDS | Project Memory — START HERE
 
+## 2026-12-12 — D-69 S19 scenario A approved; D-68 S18 live verification complete
+
+User explicitly approved S19 scenario A. Implement only S19 source-specific request/response labels on isolated chatgpt/s19-v4-api-clarity from exact live source d279bf02383d00ca9aebc0179bfba04d0c8513db; retain A+C three nodes/directional rails, prior rail overflow repair, existing timing and reduced-motion final state. Show React Frontend, Flow record/88 fields, POST /predict, FastAPI Backend service, 84 ordered features, XGBoost V4, JSON response, Label + confidence, source reviewed/runtime check pending and illustrative caveat. No invented results, real API calls, backend/model changes, Main/Arena or hosting edits; S20/21/22 not authorized. Require build, full required/expanded regression, four Chromium desktop/mobile landscape normal/reduced cases including text fit/rail overflow/navigation/replay/fullscreen and S18/S17 regression. No publication before separate approval. D-68 run 48940636534 prepare/publish/verify all success, decoded live logs confirm 130/130 exact HTTP hashes, 117 archived files/nine routes, S18 4/4 and historical S17 4/4, replay 8/8, fullscreen 4/4 normal, S18 hinge 2/2 normal, zero browser errors; min mobile footer 5.328125 CSS px; S10 and original shield smoke passed, closing displacement 0. Host ac11028ee3cb66ade22fd97d3197843c91b75c69; live artifact 16603155484, 8858844 bytes, API digest 6e21985cb8fff08a20fbfda7e927c42596d20e4965413aa50bc5de28c65465c8 (metadata/logs verified, not downloaded). Physical projector/portrait and real ML runtime still pending. S19 source changes not yet made.
+
+
 ## 2026-12-12 — D-68 Pages publish succeeded; live verification running
 
 Run 48940636534 prepare 150524474897 and publish 150525700677 completed SUCCESS; verify 150525772824 in progress at check. S18 Pages deployed by CI, but 130 live hashes and Chromium verification not yet confirmed. Prior S17 remains last fully live-verified source until verify succeeds. S19 audit/master v2.2 saved and Notion synced/read back. No S19 edits. Next inspect final verify, then scoped S19 scenario approval.
