@@ -37,23 +37,14 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-67 S18 isolated source clarity candidate committed",
+  "last_task": "D-67 S18 exact CI and rendered evidence verified",
   "next_candidate": {
-    "id": "combined_original_shield_review",
-    "status": "live_verified_combined_original_shield_review",
-    "source_sha": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
-    "branch": "chatgpt/combined-original-shield-review",
-    "source_shield": "cec9c9d9340d5d5f89e46025e7e82b1d53974899",
-    "source_presenter": "97707d187c2f96f278db383108eb5233e855c422",
-    "published": true,
-    "combined_qa": "passed",
-    "host_sha": "2a0f1a52c652087d07a42bc4573b8c577591ceba",
-    "preview_observed": "user_visual_acceptance_original_shield_review",
-    "hosting_run_observed": 48840946584,
-    "hosting_head_observed": "2a0f1a52c652087d07a42bc4573b8c577591ceba",
-    "hosting_observed_status": "success",
-    "live_url": "https://ahmed77khaled.github.io/arena-2-draft-preview/original-shield-review/",
-    "publication_report": "PROJECT_MEMORY/ORIGINAL_SHIELD_REVIEW_PUBLICATION.md"
+    "id": "D67_S18",
+    "branch": "chatgpt/s18-v4-integration-clarity",
+    "source_sha": "d279bf02383d00ca9aebc0179bfba04d0c8513db",
+    "status": "QA_verified_awaiting_user_publication_approval",
+    "published": false,
+    "ci_run": 48939633010
   },
   "open_browser_qa": [
     {
@@ -2969,7 +2960,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "full_circle_review_live_verified_presenter01_priority",
+  "status": "D67_S18_QA_verified_awaiting_user_publication_approval",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -3506,17 +3497,17 @@
     "report": "PROJECT_MEMORY/FINAL_SHIELD_PUBLICATION_REPORT.md"
   },
   "stable_presentation": {
-    "status": "live_v4_s10_verified_pending_user_visual_review",
+    "status": "live_S17_D66_verified_S18_unpublished",
     "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/",
-    "current_live_source": "9ac5f5eddf1dad73c2492f3e1e6cd84947a0b48c",
-    "source_branch": "codex/s10-v4-test-support",
-    "previous_live_source": "f1990ae7d0e12f7fa405bc08b351804235122a6d",
+    "current_live_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
+    "source_branch": "chatgpt/s17-stable-route-review",
+    "previous_live_source": "9ac5f5eddf1dad73c2492f3e1e6cd84947a0b48c",
     "content_source": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
-    "host": "c4f8944f0a57a2b9c065bda9725d0e5f3c7137d1",
-    "hosting_run": 48880893504,
+    "host": "15a1388849c559503a2a5e782982ef761d275e10",
+    "hosting_run": 48937679240,
     "deployment_id": 8483942715,
-    "required": "118/118",
-    "expanded": "130/130",
+    "required": "120/120",
+    "expanded": "132/132",
     "presenter_chromium": "6/6",
     "shield_chromium": "6/6",
     "supervisor_s03_chromium": "3/3",
@@ -3572,7 +3563,7 @@
     "user_visual_approval": "pending",
     "notion_synced": true,
     "run": 48860933943,
-    "verification": "Codex live Chromium and HTTP manifest; CI success independently checked, no independent browser rerun this task",
+    "verification": "D-66 prior live CI verified; host ref rechecked D-67, no new live Chromium",
     "report_received": true,
     "clean_stage": {
       "decision": "D-60",
@@ -3604,8 +3595,8 @@
       "notion_sync": "verified_readback",
       "verified_live_clean_stage": true
     },
-    "current_host": "c4f8944f0a57a2b9c065bda9725d0e5f3c7137d1",
-    "current_hosting_run": 48880893504,
+    "current_host": "15a1388849c559503a2a5e782982ef761d275e10",
+    "current_hosting_run": 48937679240,
     "s10_v4": {
       "decision": "D-61",
       "source": "9ac5f5eddf1dad73c2492f3e1e6cd84947a0b48c",
@@ -3693,7 +3684,21 @@
           "expires_utc": "2026-12-12T21:42:34Z"
         }
       }
-    }
+    },
+    "historical_s10_summary": {
+      "status": "live_v4_s10_verified_pending_user_visual_review",
+      "current_live_source": "9ac5f5eddf1dad73c2492f3e1e6cd84947a0b48c",
+      "source_branch": "codex/s10-v4-test-support",
+      "previous_live_source": "f1990ae7d0e12f7fa405bc08b351804235122a6d",
+      "host": "c4f8944f0a57a2b9c065bda9725d0e5f3c7137d1",
+      "current_host": "c4f8944f0a57a2b9c065bda9725d0e5f3c7137d1",
+      "hosting_run": 48880893504,
+      "current_hosting_run": 48880893504,
+      "required": "118/118",
+      "expanded": "130/130",
+      "verification": "Codex live Chromium and HTTP manifest; CI success independently checked, no independent browser rerun this task"
+    },
+    "s17_live_browser": "4/4"
   },
   "s11_approved_correction": {
     "decision": "D-62",
@@ -4034,9 +4039,9 @@
       "live_errors": 0
     }
   },
-  "next": "Inspect CI and rendered evidence; repair scoped failures before review",
+  "next": "Await user visual review and explicit scoped S18 publication approval; do not start S19",
   "s18_scientific_audit": {
-    "status": "D67_candidate_committed_QA_running",
+    "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
     "ml_source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "api_fields": 88,
@@ -4060,7 +4065,7 @@
     "source_edits": true,
     "publication": false,
     "report": "PROJECT_MEMORY/S18_MODEL_INTEGRATION_AUDIT.md",
-    "next": "Inspect CI and rendered evidence; repair scoped failures before review",
+    "next": "Await user visual review and explicit scoped S18 publication approval; do not start S19",
     "decision": "D-67",
     "candidate": {
       "branch": "chatgpt/s18-v4-integration-clarity",
@@ -4068,8 +4073,49 @@
       "parent": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
       "changed_paths": 5,
       "ci_run": 48939633010,
-      "ci_status": "in_progress",
-      "publication": false
+      "ci_status": "completed",
+      "publication": false,
+      "ci_conclusion": "success",
+      "ci_job": 150521182693,
+      "build": "pass",
+      "required": "121/121",
+      "expanded": "133/133",
+      "s18_browser": "4/4",
+      "s17_regression": "8/8",
+      "browser_errors": 0,
+      "replay": "12/12",
+      "normal_fullscreen": "6/6",
+      "normal_s18_hinge": "2/2",
+      "min_footer_clearance_css_px": 5.328125,
+      "artifact": {
+        "id": 16602042068,
+        "bytes": 3803378,
+        "sha256": "98debfef8eb075032574f834fffb52549223d1c59629f1573331d1f6f79d9c83",
+        "crc": "pass",
+        "entries": 36,
+        "pngs_reviewed": 22,
+        "expires_utc": "2026-12-26T06:08:25Z"
+      },
+      "visual_review": "contact sheets reviewed; no obvious clipping; small mobile text; physical projector and portrait untested",
+      "user_visual_approval": "pending",
+      "notion_sync": "verified_readback"
     }
+  },
+  "previous_next_candidate": {
+    "id": "combined_original_shield_review",
+    "status": "live_verified_combined_original_shield_review",
+    "source_sha": "3c9987a4e3a5c38a30dd9dfcee67e84f47ed21af",
+    "branch": "chatgpt/combined-original-shield-review",
+    "source_shield": "cec9c9d9340d5d5f89e46025e7e82b1d53974899",
+    "source_presenter": "97707d187c2f96f278db383108eb5233e855c422",
+    "published": true,
+    "combined_qa": "passed",
+    "host_sha": "2a0f1a52c652087d07a42bc4573b8c577591ceba",
+    "preview_observed": "user_visual_acceptance_original_shield_review",
+    "hosting_run_observed": 48840946584,
+    "hosting_head_observed": "2a0f1a52c652087d07a42bc4573b8c577591ceba",
+    "hosting_observed_status": "success",
+    "live_url": "https://ahmed77khaled.github.io/arena-2-draft-preview/original-shield-review/",
+    "publication_report": "PROJECT_MEMORY/ORIGINAL_SHIELD_REVIEW_PUBLICATION.md"
   }
 }
