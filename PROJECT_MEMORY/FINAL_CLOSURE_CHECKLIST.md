@@ -10,18 +10,19 @@ Approved 2026-12-12. This is the active four-phase checklist. The original ten-s
 - [x] Consolidated QA retry 48984028026 passed build, 132/132 required, 144/144 expanded, 26/26 browser records across 4 profiles, 0 errors; artifact 16620184081; visual review deferred to Phase 2. First failure was stale test only.
 - [x] One isolated candidate 1921fc4b, scoped regression/browser checks and consolidated evidence; no per-slide release.
 
-## Phase 2 — Final deck review and release (ACTIVE)
+## Phase 2 — Final deck review and release (CLOSED)
 - [x] D80 changed-slide archive independently verified SHA/CRC and 26 stills reviewed; no obvious material clipping, mobile secondary text small, physical projector pending.
 - [x] Whole-deck exact-candidate review 48984990267: 2/2 profiles, 50 capture records, 54 stills reviewed, 0 browser errors, archives SHA/CRC/exact source verified. No obvious material visual defect; mobile secondary text small and physical projector pending.
 - [x] D78 release baseline independently rechecked: Pages + manifest SHA/CRC, 132/132 tar path/hash pairs, 117 archived + 15 stable; live HTTP baseline recheck at release.
 - [x] D81 exact-candidate release approved by user; protected refs verified; D78 132 live baseline hashes passed and rollback artifact 16622120751 exists.
 - [x] D81 prepare/publish success; independent Pages/manifest SHA/CRC and 132/132 tar file digests verified, 128 unchanged paths, 117 archived files intact; staged navigation 48/48 and S21 4/4.
-- [ ] D81 live verification job 150671021190 in progress; close Phase 2 only after final success.
+- [x] D81 live verification 150671021190 success; 132/132 hashes, 24/24 marker, 48/48 navigation records, S21 4/4, zero errors. Phase 2 closed.
 
-## Phase 3 — Presenter readiness
+## Phase 3 — Presenter readiness (ACTIVE)
 - [x] Master v3.0 completed S01–24 and closing, D80 current evidence summary; commit 15cc6381.
-- [ ] Final visual-source reconciliation of master explanation after Phase 2 release.
-- [ ] Confirm four presenter ranges (Nasr S01–06 approved; others provisional), scripts, handoffs, timing, defense questions and speaker review.
+- [x] Master v3.1 reconciled to D81, commit b958431c, 24 slides + closing.
+- [x] D82 approved ranges: S01–06, S07–13, S14–19, S20–24 + closing. Four chapter identities and first drafts/three handoffs/initial defense questions verified, index 62c3bcf3.
+- [ ] Individual script review/refinement, defense coaching and real timing/rehearsal.
 
 ## Phase 4 — Rehearsal and handover
 - [ ] Actual laptop/projector/demo and offline recording rehearsal, privacy and failure recovery; four-speaker timing and practice.
