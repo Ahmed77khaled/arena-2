@@ -37,12 +37,12 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-69 S19 complete CI and visual evidence reviewed",
+  "last_task": "D-70 approval and baseline archive verification",
   "next_candidate": {
     "id": "D69_S19",
     "branch": "chatgpt/s19-v4-api-clarity",
     "source_sha": "7995a3a2be0b08c6a3638eab9c8140527281de33",
-    "status": "QA_passed_awaiting_user_publication_approval",
+    "status": "publication_authorized",
     "published": false
   },
   "open_browser_qa": [
@@ -2959,7 +2959,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "D69_S19_QA_passed_publication_pending",
+  "status": "D70_S19_publication_authorized",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -4038,7 +4038,7 @@
       "live_errors": 0
     }
   },
-  "next": "Await explicit user approval for scoped S19 publication; no S20 edits",
+  "next": "Submit guarded S19 publication and read-only S20 scope audit",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -4264,13 +4264,20 @@
       "fullscreen_normal": "8/8",
       "request_response_normal": "2/2",
       "min_footer_css_px": 5.328125,
-      "user_visual_approval": "pending",
+      "user_visual_approval": "publication authorized",
       "final_checkpoint_recheck": {
         "ci": "success",
         "artifact_crc": "pass",
         "desktop_and_mobile_stills": "reviewed",
         "publication_approval": "pending"
       }
+    },
+    "publication": {
+      "decision": "D-70",
+      "authorized": true,
+      "status": "authorized_not_started",
+      "published": false,
+      "live_verified": false
     }
   }
 }
