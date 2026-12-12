@@ -47,3 +47,6 @@
   .slide[data-active="true"] .api-stage,.slide[data-active="true"] .api-slide .reveal { animation:none!important; opacity:1!important; transform:none!important; }
   .slide[data-active="true"] .api-pulse { animation:none!important; opacity:0!important; }
 }
+/* D-69: reserve output icon space and allow the longer ordered-feature rail label to wrap. */
+.api-output { padding-right:2.4cqw; }
+.api-rail-label { max-width:100%; overflow-wrap:normal; }
