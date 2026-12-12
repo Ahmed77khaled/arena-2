@@ -130,8 +130,8 @@ test('E4-A scientific copy matches the documented notebook pipeline and preserve
 });
 test('E4-A model-specific preparation and RF probability aggregation are explicit',()=>{
  const ml=read('src/slides/11-ml-approach/MLApproachSlide.tsx'),rf=read('src/slides/13-random-forest/RandomForestSlide.tsx');
- for(const phrase of ['27 classes','Scaled inputs · balanced weights','Unscaled · balanced subsamples','Unscaled · encoded labels','Same Stratified Split. Shared Test Set.','1,667,777','416,945']) assert.ok(ml.includes(phrase),phrase);
- assert.doesNotMatch(ml,/Fair Model Comparison|labels 0–26/);
+ for(const phrase of ['27 classes','Single tree baseline','Ensemble baseline','Boosted trees · V4: 84 inputs','Shared Training Sample. Held-out Test Set.','2,099,976','1,679,980','419,996','500,000 used to train','Saved training run: 80/20 split, 500,000-flow sample.']) assert.ok(ml.includes(phrase),phrase);
+ assert.doesNotMatch(ml,/Fair Model Comparison|labels 0–26|1,667,777|416,945/);
  for(const phrase of ['ILLUSTRATIVE VOTE','Toy votes; actual RF averages class probabilities.','not actual X-IDS predictions']) assert.ok(rf.includes(phrase),phrase);
 });
 
