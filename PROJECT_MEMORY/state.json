@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D81 deployed; exact archive independently verified; live verify pending",
+  "last_task": "D81 live verified Phase 2 closed; D82 approved; master v3.1 and four initial speaker drafts ready",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -1199,7 +1199,7 @@
   },
   "presenter_preparation": {
     "decision": "D-43",
-    "status": "master_s01_s11_complete_s10_codex_unverified_s11_choice_pending",
+    "status": "D82_final_allocation_master_reconciled_four_initial_scripts_ready",
     "parallel": true,
     "phase1": "Audit each existing slide against the exact reviewed presentation source and pinned scientific/application repository; reconcile unpublished copy changes before explaining.",
     "phase2": "Create one detailed explanation per slide in a single persistent file per presenter. Defer spoken scripts until final allocation is fixed and the user requests a segment-specific script.",
@@ -1217,32 +1217,52 @@
       "retrained": false,
       "raw_dataset_available": false
     },
-    "scope": "S01–S11; S10 V4 approved implementation unverified; S11 proposal pending.",
+    "scope": "S01–S24 + closing",
     "source_repo": "amrelref3iy/SentinalAI",
     "source_sha": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
-    "presentation_sha": "8da7684eec96d821be4b29be6087ca67b237ff4a",
+    "presentation_sha": "1921fc4baffab2f3f070fa978272d1e46451bdf1",
     "plan": "PROJECT_MEMORY/PRESENTER_PREPARATION_PLAN.md",
     "first_audit": "PROJECT_MEMORY/PRESENTER_01_EVIDENCE_AUDIT.md",
-    "allocation_status": "first_speaker_01_06_confirmed_other_ranges_provisional",
+    "allocation_status": "D82_approved_all",
     "allocation": [
       {
         "speaker": "Abdul Rahman Nasr Aboelhamayel",
-        "range": "01–06"
+        "range": "01–06",
+        "chapter": "The Beginning",
+        "identity": "Discover",
+        "path": "PROJECT_MEMORY/PRESENTERS/01-Abdul-Rahman-Nasr.md",
+        "commit": "67c87c61efd8d82c62b18fd845d1504f4b6c191d",
+        "status": "draft_v1_review_rehearsal_pending"
       },
       {
         "speaker": "Ahmed Khaled Elfalah",
-        "range": "07–11"
+        "range": "07–13",
+        "chapter": "The Learning Journey",
+        "identity": "Learn",
+        "path": "PROJECT_MEMORY/PRESENTERS/02-Ahmed-Khaled-Elfalah.md",
+        "commit": "38193949b51fec832ff1425943fd9a37f1827e14",
+        "status": "draft_v1_review_rehearsal_pending"
       },
       {
         "speaker": "Amr Yasser Elrefaiy",
-        "range": "12–17"
+        "range": "14–19",
+        "chapter": "The Intelligence Engine",
+        "identity": "Build",
+        "path": "PROJECT_MEMORY/PRESENTERS/03-Amr-Yasser-Elrefaiy.md",
+        "commit": "42aa6dde338a71821c7e0779fd7225151ce38da4",
+        "status": "draft_v1_review_rehearsal_pending"
       },
       {
         "speaker": "Amr Hossam Elmowafy",
-        "range": "18–24 + closing"
+        "range": "20–24 + closing",
+        "chapter": "Intelligence in Action",
+        "identity": "Demonstrate",
+        "path": "PROJECT_MEMORY/PRESENTERS/04-Amr-Hossam-Elmowafy.md",
+        "commit": "530a72c07863bc507f2bdfa65f5eee46d48dd01a",
+        "status": "draft_v1_review_rehearsal_pending"
       }
     ],
-    "script_written": false,
+    "script_written": true,
     "corrections_pending": [],
     "s01": {
       "status": "user_confirmed_credits_content_locked",
@@ -1353,34 +1373,46 @@
       "files": [
         {
           "speaker": "Abdul Rahman Nasr Aboelhamayel",
-          "range": "S01–S06",
+          "range": "01–06",
+          "chapter": "The Beginning",
+          "identity": "Discover",
           "path": "PROJECT_MEMORY/PRESENTERS/01-Abdul-Rahman-Nasr.md",
-          "status": "explanation_first_s01_review_pending"
+          "commit": "67c87c61efd8d82c62b18fd845d1504f4b6c191d",
+          "status": "draft_v1_review_rehearsal_pending"
         },
         {
           "speaker": "Ahmed Khaled Elfalah",
-          "range": "S07–S11 (provisional)",
+          "range": "07–13",
+          "chapter": "The Learning Journey",
+          "identity": "Learn",
           "path": "PROJECT_MEMORY/PRESENTERS/02-Ahmed-Khaled-Elfalah.md",
-          "status": "scaffold_only"
+          "commit": "38193949b51fec832ff1425943fd9a37f1827e14",
+          "status": "draft_v1_review_rehearsal_pending"
         },
         {
           "speaker": "Amr Yasser Elrefaiy",
-          "range": "S12–S17 (provisional)",
+          "range": "14–19",
+          "chapter": "The Intelligence Engine",
+          "identity": "Build",
           "path": "PROJECT_MEMORY/PRESENTERS/03-Amr-Yasser-Elrefaiy.md",
-          "status": "scaffold_only"
+          "commit": "42aa6dde338a71821c7e0779fd7225151ce38da4",
+          "status": "draft_v1_review_rehearsal_pending"
         },
         {
           "speaker": "Amr Hossam Elmowafy",
-          "range": "S18–S24 + unnumbered closing (provisional)",
+          "range": "20–24 + closing",
+          "chapter": "Intelligence in Action",
+          "identity": "Demonstrate",
           "path": "PROJECT_MEMORY/PRESENTERS/04-Amr-Hossam-Elmowafy.md",
-          "status": "scaffold_only"
+          "commit": "530a72c07863bc507f2bdfa65f5eee46d48dd01a",
+          "status": "draft_v1_review_rehearsal_pending"
         }
       ]
     },
     "workflow": {
-      "mode": "explanation_first",
-      "per_slide_scripts": "deferred_until_final_allocation_and_explicit_request",
-      "single_file_per_presenter": false,
+      "mode": "explanation_first_then_D82_chapter_drafts",
+      "per_slide_scripts": "v1_written_review_pending",
+      "single_file_per_presenter": true,
       "explanation_sections": [
         "visible content",
         "meaning and scientific explanation",
@@ -1389,7 +1421,7 @@
         "likely understanding questions",
         "source references"
       ],
-      "source_candidate": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
+      "source_candidate": "1921fc4baffab2f3f070fa978272d1e46451bdf1",
       "published_shield_source": "d0afa2810445f45cc42fe69fa5fb633cdfe89e33",
       "research_source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
       "master_reference": "PROJECT_MEMORY/PRESENTATION_EXPLANATION.md",
@@ -1454,25 +1486,8 @@
     },
     "master_explanation": {
       "path": "PROJECT_MEMORY/PRESENTATION_EXPLANATION.md",
-      "version": "0.7",
+      "version": "3.1",
       "completed_slides": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
-      ],
-      "next": "Reconcile S10 Codex result; approve S11 update; S12 on direction.",
-      "master_commit": "93eadeef6974a2004b31e176264e76c1bcbe6ad3",
-      "s08_visual_match": true,
-      "observed_version": "2.2",
-      "observed_completed_slides": [
         1,
         2,
         3,
@@ -1491,8 +1506,16 @@
         16,
         17,
         18,
-        19
-      ]
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "master_commit": "b958431c7d0a2575a712e043c0a6f7f2755f74a2",
+      "closing": true,
+      "status": "reconciled_to_D81"
     },
     "s07": {
       "status": "numeric_content_verified_copy_proposal_pending",
@@ -3811,17 +3834,17 @@
     "report": "PROJECT_MEMORY/FINAL_SHIELD_PUBLICATION_REPORT.md"
   },
   "stable_presentation": {
-    "status": "D81_published_live_verification_pending",
+    "status": "live_D81_verified",
     "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/",
-    "current_live_source": "c234105164c65a194ed9148514a9bb535056d1c0",
-    "source_branch": "chatgpt/d77-s07-s08-lineage",
-    "previous_live_source": "76ae8767a9f593f1b6238bf8c484934d92fbf9a9",
+    "current_live_source": "1921fc4baffab2f3f070fa978272d1e46451bdf1",
+    "source_branch": "chatgpt/d79-final-scientific-batch",
+    "previous_live_source": "c234105164c65a194ed9148514a9bb535056d1c0",
     "content_source": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
-    "host": "fcdf668da9c3a231ba53a2d07b28d78d6a8aefe5",
-    "hosting_run": 48981478595,
+    "host": "f14c471cdd484a2a82771ec453f92e7584169d11",
+    "hosting_run": 48986197189,
     "deployment_id": 8483942715,
-    "required": "127/127",
-    "expanded": "139/139",
+    "required": "132/132",
+    "expanded": "144/144",
     "presenter_chromium": "6/6",
     "shield_chromium": "6/6",
     "supervisor_s03_chromium": "3/3",
@@ -3874,10 +3897,10 @@
     },
     "production_merge": false,
     "physical_projector_verified": false,
-    "user_visual_approval": "pending",
+    "user_visual_approval": "approved_D81",
     "notion_synced": true,
     "run": 48860933943,
-    "verification": "D78 CI live hashes and browser logs verified; independent ZIP not repeated under D79",
+    "verification": "D81 three jobs success, live 132 hashes and 48 nav records, S21 4 profiles, independent pages comparison, live evidence logs/metadata",
     "report_received": true,
     "clean_stage": {
       "decision": "D-60",
@@ -3909,8 +3932,8 @@
       "notion_sync": "verified_readback",
       "verified_live_clean_stage": true
     },
-    "current_host": "fcdf668da9c3a231ba53a2d07b28d78d6a8aefe5",
-    "current_hosting_run": 48981478595,
+    "current_host": "f14c471cdd484a2a82771ec453f92e7584169d11",
+    "current_hosting_run": 48986197189,
     "s10_v4": {
       "decision": "D-61",
       "source": "9ac5f5eddf1dad73c2492f3e1e6cd84947a0b48c",
@@ -4124,7 +4147,69 @@
     },
     "s20_live_browser": "4/4",
     "built_slides": 24,
-    "pending_live_source": "1921fc4baffab2f3f070fa978272d1e46451bdf1"
+    "d81": {
+      "decision": "D-81",
+      "approved": true,
+      "source": "1921fc4baffab2f3f070fa978272d1e46451bdf1",
+      "host": "f14c471cdd484a2a82771ec453f92e7584169d11",
+      "parent": "fcdf668da9c3a231ba53a2d07b28d78d6a8aefe5",
+      "run": 48986197189,
+      "prepareJob": 150670123630,
+      "status": "live_verified_phase2_closed",
+      "baseline": "132 live hashes and protected refs passed",
+      "rollback": {
+        "id": 16622120751,
+        "bytes": 13300153,
+        "sha256": "3b1f0aab4c18eb895e3fe5ae06304a845a7e2e3cecdb74b99338f669cd62e7d7"
+      },
+      "published": true,
+      "liveVerified": true,
+      "publishJob": 150670883000,
+      "verifyJob": 150671021190,
+      "prepare": "success",
+      "publish": "success",
+      "staged": {
+        "hashes": 132,
+        "archived": 117,
+        "unchangedPaths": 128,
+        "navRecords": 48,
+        "browserErrors": 0,
+        "s21Profiles": 4,
+        "artifact": 16621024886
+      },
+      "pages": {
+        "id": 16622130943,
+        "bytes": 13302104,
+        "sha256": "b15b61c5dbddb35cf0e67118184fe554e632a0543bb8b609df533bc946930e41",
+        "tarSha256": "698ff55e10bca8ff3ddff15ef5e4b9d04bcb72cc6b802a774207e1c83fbdb058",
+        "crc": "pass",
+        "exactFiles": 132,
+        "independentComparison": true
+      },
+      "manifest": {
+        "id": 16622240783,
+        "bytes": 3883,
+        "sha256": "34740d1bcb0301d8dd47b00daf115bdd0c51ae73bf2e3d4830546bc0fde94eea",
+        "crc": "pass"
+      },
+      "browserRunner": 16622300215,
+      "verify": "success",
+      "live": {
+        "hashes": 132,
+        "archived": 117,
+        "marker": 24,
+        "navRecords": 48,
+        "s21Profiles": 4,
+        "browserErrors": 0,
+        "artifact": {
+          "id": 16622206497,
+          "bytes": 10061530,
+          "sha256": "cbf257ce9250b839d6618705f23079dd506919c95316a44c7d307eff582ca3ec",
+          "logsAndMetadataVerified": true,
+          "independentlyDownloaded": false
+        }
+      }
+    }
   },
   "s11_approved_correction": {
     "decision": "D-62",
@@ -4476,7 +4561,7 @@
       "live_errors": 0
     }
   },
-  "next": "Read final D81 live verification job 150671021190 and close Phase 2 on success; then master reconciliation and presenter packs",
+  "next": "Phase 3 refine four chapter scripts and defense coaching; speaker review and rehearsal timing, then physical Phase 4",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5119,9 +5204,9 @@
   },
   "final_closure": {
     "path": "PROJECT_MEMORY/FINAL_CLOSURE_CHECKLIST.md",
-    "active_stage": 2,
+    "active_stage": 3,
     "total_stages": 4,
-    "stages_closed": 1,
+    "stages_closed": 2,
     "rule": "Outcome batches, material defects only, concise checkpoint, proportionate QA, preserve existing scope and explicit release/final acceptance gates",
     "decision": "D-79",
     "previous_ten_stage_tracking": "historical reference only",
@@ -5132,7 +5217,7 @@
       "status": "D80_QA_passed_phase1_closed",
       "build": "pass",
       "browser": "4 profiles/26 records pass",
-      "published": false,
+      "published": true,
       "changedPaths": 15,
       "qa": {
         "branch": "qa/d80-final-scientific-batch",
@@ -5208,11 +5293,12 @@
       ]
     },
     "masterExplanation": {
-      "version": "3.0",
-      "commit": "15cc6381f58e0229002e01118f838e0a876cc335",
+      "version": "3.1",
+      "commit": "b958431c7d0a2575a712e043c0a6f7f2755f74a2",
+      "blob": "b2c2d467e5f6440c669551360a4526e7f2ed3680",
       "sections": 24,
       "closing": true,
-      "status": "content_complete_final_visual_reconciliation_pending"
+      "status": "reconciled_to_D81"
     },
     "wholeDeckReview": {
       "source": "1921fc4baffab2f3f070fa978272d1e46451bdf1",
@@ -5229,7 +5315,7 @@
         "mobile-reduced"
       ],
       "changedSlideVisualReview": "pass_no_obvious_material_defect",
-      "published": false,
+      "published": true,
       "numberedSlides": 24,
       "profilesPassed": 2,
       "captureRecords": 50,
@@ -5287,7 +5373,7 @@
       "parent": "fcdf668da9c3a231ba53a2d07b28d78d6a8aefe5",
       "run": 48986197189,
       "prepareJob": 150670123630,
-      "status": "published_live_verification_pending",
+      "status": "live_verified_phase2_closed",
       "baseline": "132 live hashes and protected refs passed",
       "rollback": {
         "id": 16622120751,
@@ -5295,7 +5381,7 @@
         "sha256": "3b1f0aab4c18eb895e3fe5ae06304a845a7e2e3cecdb74b99338f669cd62e7d7"
       },
       "published": true,
-      "liveVerified": false,
+      "liveVerified": true,
       "publishJob": 150670883000,
       "verifyJob": 150671021190,
       "prepare": "success",
@@ -5324,7 +5410,69 @@
         "sha256": "34740d1bcb0301d8dd47b00daf115bdd0c51ae73bf2e3d4830546bc0fde94eea",
         "crc": "pass"
       },
-      "browserRunner": 16622300215
+      "browserRunner": 16622300215,
+      "verify": "success",
+      "live": {
+        "hashes": 132,
+        "archived": 117,
+        "marker": 24,
+        "navRecords": 48,
+        "s21Profiles": 4,
+        "browserErrors": 0,
+        "artifact": {
+          "id": 16622206497,
+          "bytes": 10061530,
+          "sha256": "cbf257ce9250b839d6618705f23079dd506919c95316a44c7d307eff582ca3ec",
+          "logsAndMetadataVerified": true,
+          "independentlyDownloaded": false
+        }
+      }
+    },
+    "presenterAllocation": {
+      "decision": "D-82",
+      "approved": true,
+      "allocation": [
+        {
+          "speaker": "Abdul Rahman Nasr Aboelhamayel",
+          "range": "01–06",
+          "chapter": "The Beginning",
+          "identity": "Discover",
+          "path": "PROJECT_MEMORY/PRESENTERS/01-Abdul-Rahman-Nasr.md",
+          "commit": "67c87c61efd8d82c62b18fd845d1504f4b6c191d",
+          "status": "draft_v1_review_rehearsal_pending"
+        },
+        {
+          "speaker": "Ahmed Khaled Elfalah",
+          "range": "07–13",
+          "chapter": "The Learning Journey",
+          "identity": "Learn",
+          "path": "PROJECT_MEMORY/PRESENTERS/02-Ahmed-Khaled-Elfalah.md",
+          "commit": "38193949b51fec832ff1425943fd9a37f1827e14",
+          "status": "draft_v1_review_rehearsal_pending"
+        },
+        {
+          "speaker": "Amr Yasser Elrefaiy",
+          "range": "14–19",
+          "chapter": "The Intelligence Engine",
+          "identity": "Build",
+          "path": "PROJECT_MEMORY/PRESENTERS/03-Amr-Yasser-Elrefaiy.md",
+          "commit": "42aa6dde338a71821c7e0779fd7225151ce38da4",
+          "status": "draft_v1_review_rehearsal_pending"
+        },
+        {
+          "speaker": "Amr Hossam Elmowafy",
+          "range": "20–24 + closing",
+          "chapter": "Intelligence in Action",
+          "identity": "Demonstrate",
+          "path": "PROJECT_MEMORY/PRESENTERS/04-Amr-Hossam-Elmowafy.md",
+          "commit": "530a72c07863bc507f2bdfa65f5eee46d48dd01a",
+          "status": "draft_v1_review_rehearsal_pending"
+        }
+      ],
+      "indexCommit": "62c3bcf38fce2240f35bebcc007ca0552006320a",
+      "scriptStatus": "draft_v1_all_slides",
+      "timing": null,
+      "reviewedBySpeakers": false
     }
   },
   "stage02_s07_s08": {
