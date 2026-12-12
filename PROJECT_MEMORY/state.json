@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D80 saved results integrated, consolidated QA submitted",
+  "last_task": "D80 first build passed; stale S11 test fixed; retry in progress",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -4475,7 +4475,7 @@
       "live_errors": 0
     }
   },
-  "next": "Check exact consolidated D80 build/regressions/browser, then final whole-deck review; no publication until approval",
+  "next": "Check retry 48984028026, address actual failures only; phase 2 after QA",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5127,17 +5127,28 @@
     "batch": {
       "branch": "chatgpt/d79-final-scientific-batch",
       "base": "c234105164c65a194ed9148514a9bb535056d1c0",
-      "sha": "f58c4eb51c1588e225508b70226a74c7ea4a649f",
-      "status": "D80_saved_results_integrated_qa_submitted",
-      "build": "not_run_verified",
-      "browser": "not_run_verified",
+      "sha": "1921fc4baffab2f3f070fa978272d1e46451bdf1",
+      "status": "D80_QA_retry_in_progress",
+      "build": "retry_in_progress",
+      "browser": "pending",
       "published": false,
-      "changedPaths": 14,
+      "changedPaths": 15,
       "qa": {
         "branch": "qa/d80-final-scientific-batch",
-        "sha": "cf7dbed1f31b99febdd285c37d1e540c199f91b0",
-        "run": null,
-        "status": "workflow_submitted_run_not_yet_visible"
+        "sha": "f02cd820b4e38e96caf35b0ce3abdbd9e8853a79",
+        "run": 48984028026,
+        "job": 150663238907,
+        "status": "in_progress",
+        "first": {
+          "run": 48983682885,
+          "job": 150662146974,
+          "sha": "f58c4eb51c1588e225508b70226a74c7ea4a649f",
+          "build": "pass",
+          "required": "131/132",
+          "failure": "stale qa/test09.cjs original-run S11 copy",
+          "expanded": "skipped",
+          "browser": "skipped"
+        }
       }
     },
     "saved_evaluation_proposal": {
