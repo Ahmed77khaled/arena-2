@@ -110,7 +110,15 @@
     "correction_artifact_bytes": 9018522,
     "correction_artifact_status": "downloaded SHA256 and CRC verified; exact candidate",
     "correction_log_status": "decoded final logs verified",
-    "publication_authorized": false
+    "publication_authorized": true,
+    "publication_decision": "D-72",
+    "publication": {
+      "status": "authorized_not_started",
+      "prior_host": "fbcb59f3a9c43e87711b3f4caee587817bc99e2a",
+      "prior_run": 48943238409,
+      "prior_pages": 16604405141,
+      "prior_manifest": 16603224777
+    }
   },
   "open_browser_qa": [
     {
@@ -4116,7 +4124,7 @@
       "live_errors": 0
     }
   },
-  "next": "Request separate scoped S20 publication authorization for exact candidate ad18475e39652b1522a4b213866789cd1887f200 after successful corrected QA and visual review; S21 not yet authorized.",
+  "next": "Publish exact S20 candidate via guarded stable-route workflow; verify stage and live before S21 scenario planning.",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
