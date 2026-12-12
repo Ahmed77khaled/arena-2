@@ -37,10 +37,10 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-71 S20 source and original asset pinned; build passed; 3 stale static assertions",
+  "last_task": "D-71 S20 implemented and screenshot pinned; test registration correction in CI",
   "next_candidate": {
     "id": "S20_Cyber_Portal",
-    "status": "implemented_candidate_static_regression_fix_pending",
+    "status": "implemented_isolated_candidate_retry_in_progress",
     "implementation_authorized": true,
     "base": "7995a3a2be0b08c6a3638eab9c8140527281de33",
     "branch": "chatgpt/s20-cyber-portal",
@@ -53,7 +53,11 @@
     "verify_job": 150551418582,
     "build": "pass",
     "required_tests": "121/124",
-    "browser": "skipped"
+    "browser": "skipped",
+    "candidate_sha": "1b1de8e9bfbb9739025c28781e0314764f73d53e",
+    "retry_run": 48949118391,
+    "retry_status": "in_progress",
+    "initial_required_tests": "121/124"
   },
   "open_browser_qa": [
     {
@@ -4059,7 +4063,7 @@
       "live_errors": 0
     }
   },
-  "next": "Correct three stale numbering assertions then rerun exact S20 QA",
+  "next": "Inspect retry 48949118391, independently review screenshots and test logs before any S20 publication",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
