@@ -52,7 +52,7 @@ export function DatasetSlide({ active }: { active: boolean }) {
           <strong className="ds-stat-value">
             <Count active={active} target={2_099_976} delay={700} duration={1600} format={comma} />
           </strong>
-          <span className="ds-stat-sub">Traffic records from Enhanced CIC-IDS2017</span>
+          <span className="ds-stat-sub">Traffic records from the CIC-IDS2017 flow dataset.</span>
         </div>
         <div className="ds-stat-row">
           <div className="ds-stat reveal" style={at(0.65)}>
