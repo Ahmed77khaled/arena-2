@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D79 S15/S16 approved layouts integrated; saved evidence verified; scope approval pending",
+  "last_task": "D80 saved results integrated, consolidated QA submitted",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -4475,7 +4475,7 @@
       "live_errors": 0
     }
   },
-  "next": "Single decision: allow clearly labeled saved SentinalAI results on S15/S16 without claiming rebuilt results; then complete batch and consolidated QA",
+  "next": "Check exact consolidated D80 build/regressions/browser, then final whole-deck review; no publication until approval",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5127,14 +5127,21 @@
     "batch": {
       "branch": "chatgpt/d79-final-scientific-batch",
       "base": "c234105164c65a194ed9148514a9bb535056d1c0",
-      "sha": "d0eb30dae4fc9dfe7dd702259f04d773c830b284",
-      "status": "S11_S15_S16_layouts_applied_saved_evidence_scope_pending",
-      "build": "not_run",
-      "browser": "not_run",
-      "published": false
+      "sha": "f58c4eb51c1588e225508b70226a74c7ea4a649f",
+      "status": "D80_saved_results_integrated_qa_submitted",
+      "build": "not_run_verified",
+      "browser": "not_run_verified",
+      "published": false,
+      "changedPaths": 14,
+      "qa": {
+        "branch": "qa/d80-final-scientific-batch",
+        "sha": "cf7dbed1f31b99febdd285c37d1e540c199f91b0",
+        "run": null,
+        "status": "workflow_submitted_run_not_yet_visible"
+      }
     },
     "saved_evaluation_proposal": {
-      "status": "awaiting_explicit_scope_approval",
+      "status": "approved_implemented",
       "source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
       "scope": "S15/S16 saved results only, keep rebuilt manifest pending",
       "testRows": 419996,
@@ -5163,7 +5170,14 @@
           0.8767658221777986,
           0.8869046615127296
         ]
-      }
+      },
+      "decision": "D-80",
+      "sourceModule": "src/shared/data/savedEvaluation.ts",
+      "rebuiltManifest": "pending",
+      "runtimeEvidence": [
+        48947143263,
+        48947823767
+      ]
     }
   },
   "stage02_s07_s08": {
