@@ -1,3 +1,7 @@
+## 2026-12-12 — D-77 narrow test maintenance implemented
+
+New exact source candidate c234105164c65a194ed9148514a9bb535056d1c0 on chatgpt/d77-s07-s08-lineage, previous 82600729d4a76cfb91c9e1fc2c0876b59bd62f42. Only qa/testModelLayout.cjs changed in this increment (5 added, 1 removed; readback exact blob b3a00a5537965e6d84fa57696c06438225e1a9e0). Replaces the superseded D2 Enhanced assertion with exact new S07 sentence, rejects old label, asserts exact two S08 strings, retains all original numeric and scientific checks. Presentation files remain exact prior two-file/three-line patch. Next re-pin QA workflow and exact scope guard, repeat full suites; no publishing or S11.
+
 ## 2026-12-12 — D-77 first CI: stale D2 copy assertion identified
 
 Run 48974142096 job 150631524990 completed FAILURE. Exact scope guard, npm ci and production build passed; required 126/127, one failure at qa/testModelLayout.cjs:187 expecting literal Enhanced CIC-IDS2017 (D2). Expanded and browser stages skipped, not failures or passes. Decoded logs confirm sole failed assertion; old test contradicts explicit D-77. Plan narrowly update only the stale test expectation to exact approved new S07 copy, reject old Enhanced label, add assertions for both approved S08 strings while retaining all original scientific/count/other assertions. This is test maintenance within D-77, not weakening tests or changing slide design. Re-pin CI to new candidate, scope guard to include exact test-only changes, re-run full suites and browser. No publish or S11.
