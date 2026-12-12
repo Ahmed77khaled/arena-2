@@ -1,3 +1,28 @@
+# X-IDS — Final Closure Mode (D-79)
+
+Approved 2026-12-12. This is the active four-phase checklist. The original ten-stage checklist is retained below for traceability; completed D-78 is closed by successful CI/live logs, with independent ZIP comparison not repeated (check baseline on next release). No cosmetic churn, no re-opening closed work without material evidence, no per-slide publication. Preserve protected refs, rollback, factual accuracy, and explicit final release/acceptance gates. No invented rebuilt metrics.
+
+## Phase 1 — Remaining scientific corrections (ACTIVE)
+- [x] S21, S07/S08 and D-78 published and live verified; S10 and S17–S20 prior verified releases retained unless a material issue is found.
+- [ ] Reconcile approved D-62 S11 patch on current live source; S15/S16 real saved V4 vs rebuilt manifest disposition; review remaining material scientific claims against pinned evidence. Present any new scope decisions together.
+- [ ] One isolated candidate, scoped regression and browser checks, consolidated evidence. No separate per-slide releases.
+
+## Phase 2 — Final deck review and release
+- [ ] Review all 24 slides, supervision/opening/closing, visual readability, narrative, transitions and controls; only fix material defects. Address/defer historic design notes explicitly.
+- [ ] Exact-candidate whole-deck QA, user visual acceptance and scoped batch publication with rollback and live check; no production Main merge or Arena changes.
+
+## Phase 3 — Presenter readiness
+- [ ] Reconcile master explanation S01–24/closing; finish S20–24 and update earlier sections to final source.
+- [ ] Confirm four presenter ranges (Nasr S01–06 approved; others provisional), scripts, handoffs, timing, defense questions and speaker review.
+
+## Phase 4 — Rehearsal and handover
+- [ ] Actual laptop/projector/demo and offline recording rehearsal, privacy and failure recovery; four-speaker timing and practice.
+- [ ] Final link, exact version, rollback/offline copy, explanation and scripts, explicit user acceptance, GitHub/Notion handoff and remaining limitations.
+
+---
+
+## Historical ten-stage checklist (reference only; superseded as execution sequence)
+
 # X-IDS — Final Closure Checklist
 
 2026-12-12. Ordered tracking index established at user direction; does not supersede existing approval gates, authorize redesign, production Main or Arena changes, or authorize publication. ChatGPT active variant only; Arena preserved. Use latest CURRENT_STATE and state.json for progress. Update this checklist on each completed gate, link exact evidence and record unresolved issues. Never silently skip an item; a deferred item remains open unless user explicitly agrees to disposition. Preparatory read-only work may not be confused with completion or permission to implement. 
@@ -20,7 +45,7 @@
 - [x] D-77 S07/S08 user disposition: three text changes approved; exact isolated candidate 82600729, two files/three replacements verified.
 - [x] D-77 exact candidate c2341051 build, 127/127 required, 139/139 expanded, 4/4 Chromium, zero errors, artifact 16616990976 and 20 screenshot review passed. First run 126/127 stale copy assertion retained; narrow mobile subtitle gap 0.203125 px disclosed.
 - [x] D-78 scoped publication approved for exact D-77 candidate.
-- [ ] D-78 stable route rollback/staged/live verification and documentation; first run 48981208416 failed missing SOURCE_BRANCH before publish, workflow-only retry 48981478595 prepare/publish SUCCESS, 132 staged files/129 unchanged/117 archived, rollback 16619770645; final live verify job 150656182214 in progress; independent artifact comparison pending; then S11.
+- [x] D-78 all three jobs success; live 132/132, 117 archived, 129 unchanged, S07/S08 and S21 4/4 each, marker 24/24. Independent ZIP comparison not repeated under D79; baseline recheck at next release.
 - [ ] Review and integrate approved D-62 S11 correction on current source, validate actual dataset/training/test figures and sample, test before publishing.
 - [ ] Resolve S15/S16 saved V4 versus rebuilt evidence scope and manifest; no invented metrics, labels or results; obtain decisions as needed.
 - [ ] Review S17 gain and provenance, S18 model packaging, S19 runtime-pending copy, S20/S21 actual evidence, and remaining S01–24 scientific claims against pinned SentinalAI source; distinguish prediction share from accuracy.
