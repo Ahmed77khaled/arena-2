@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-67 S18 scenario A approved",
+  "last_task": "D-67 S18 isolated source clarity candidate committed",
   "next_candidate": {
     "id": "combined_original_shield_review",
     "status": "live_verified_combined_original_shield_review",
@@ -4034,9 +4034,9 @@
       "live_errors": 0
     }
   },
-  "next": "Implement isolated S18 candidate and QA",
+  "next": "Inspect CI and rendered evidence; repair scoped failures before review",
   "s18_scientific_audit": {
-    "status": "scenario_A_approved_implementation_pending",
+    "status": "D67_candidate_committed_QA_running",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
     "ml_source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "api_fields": 88,
@@ -4057,10 +4057,19 @@
     "prior_design": "B+C open-package retained",
     "recommended": "A clarify real V4 roles and inference sequence; preserve hinge",
     "approved": true,
-    "source_edits": false,
+    "source_edits": true,
     "publication": false,
     "report": "PROJECT_MEMORY/S18_MODEL_INTEGRATION_AUDIT.md",
-    "next": "Implement isolated S18 candidate and QA",
-    "decision": "D-67"
+    "next": "Inspect CI and rendered evidence; repair scoped failures before review",
+    "decision": "D-67",
+    "candidate": {
+      "branch": "chatgpt/s18-v4-integration-clarity",
+      "sha": "d279bf02383d00ca9aebc0179bfba04d0c8513db",
+      "parent": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
+      "changed_paths": 5,
+      "ci_run": 48939633010,
+      "ci_status": "in_progress",
+      "publication": false
+    }
   }
 }
