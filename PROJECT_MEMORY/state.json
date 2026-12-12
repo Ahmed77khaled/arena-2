@@ -22,7 +22,7 @@
     },
     "canonical_main": "e3efc1913f73d83e19ec174ec329634b2df2e7b9",
     "arena_main": "350f174d37a19a30cbcdcfff6fece2c92a5f2545",
-    "draft_preview_main": "ac11028ee3cb66ade22fd97d3197843c91b75c69",
+    "draft_preview_main": "fbcb59f3a9c43e87711b3f4caee587817bc99e2a",
     "s23": {
       "branch": "chatgpt/s23-beyond-evidence-boundary",
       "sha": "8081998c4c0cbde6e3d7a9e6f4795f358d253f50",
@@ -37,12 +37,12 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-70 approval and baseline archive verification",
+  "last_task": "D70 hosting submitted; S20 approved portal scope recovered",
   "next_candidate": {
     "id": "D69_S19",
     "branch": "chatgpt/s19-v4-api-clarity",
     "source_sha": "7995a3a2be0b08c6a3638eab9c8140527281de33",
-    "status": "publication_authorized",
+    "status": "hosting_workflow_submitted",
     "published": false
   },
   "open_browser_qa": [
@@ -2959,7 +2959,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "D70_S19_publication_authorized",
+  "status": "D70_S19_hosting_workflow_submitted",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -4038,7 +4038,7 @@
       "live_errors": 0
     }
   },
-  "next": "Submit guarded S19 publication and read-only S20 scope audit",
+  "next": "Verify S19 publication and perform S20 read-only scientific source audit",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -4275,9 +4275,57 @@
     "publication": {
       "decision": "D-70",
       "authorized": true,
-      "status": "authorized_not_started",
+      "status": "workflow_submitted",
       "published": false,
-      "live_verified": false
+      "live_verified": false,
+      "host": "fbcb59f3a9c43e87711b3f4caee587817bc99e2a",
+      "host_parent": "ac11028ee3cb66ade22fd97d3197843c91b75c69",
+      "run": 48943238409,
+      "jobs_observed": [
+        {
+          "id": 150532954875,
+          "name": "prepare",
+          "status": "in_progress",
+          "conclusion": null,
+          "steps": [
+            [
+              "Set up job",
+              "completed",
+              "success"
+            ],
+            [
+              "Run actions/checkout@v4",
+              "completed",
+              "success"
+            ],
+            [
+              "Run actions/checkout@v4",
+              "completed",
+              "success"
+            ],
+            [
+              "Run actions/setup-node@v4",
+              "completed",
+              "success"
+            ],
+            [
+              "Restore exact clean-stage baseline and match the live site",
+              "completed",
+              "success"
+            ],
+            [
+              "Run actions/upload-artifact@v4",
+              "completed",
+              "success"
+            ],
+            [
+              "Rebuild only the stable route and render the staged result",
+              "in_progress",
+              null
+            ]
+          ]
+        }
+      ]
     }
   }
 }
