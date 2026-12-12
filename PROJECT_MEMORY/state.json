@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D77 exact candidate technical QA and visual evidence review passed; publication approval pending",
+  "last_task": "D78 scoped D77 publication authorized",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -4464,7 +4464,7 @@
       "live_errors": 0
     }
   },
-  "next": "Obtain scoped D77 publication approval; publish stable route with rollback/live verification before S11",
+  "next": "Preflight D76 archive, prepare and verify D78 stable publication",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5113,7 +5113,7 @@
     "rule": "Sequential gates, no omissions; evidence and verified documentation; separate approvals remain mandatory"
   },
   "stage02_s07_s08": {
-    "status": "D77_qa_and_visual_review_passed_publication_pending",
+    "status": "D78_publication_authorized_preflight",
     "source": "76ae8767a9f593f1b6238bf8c484934d92fbf9a9",
     "sentinalai": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "original": "b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2",
@@ -5129,7 +5129,7 @@
     "api_fields": 88,
     "numeric_features": 84,
     "source_edits": true,
-    "publication_authorized": false,
+    "publication_authorized": true,
     "decision": "D-77",
     "implementation_authorized": true,
     "branch": "chatgpt/d77-s07-s08-lineage",
@@ -5173,7 +5173,10 @@
     },
     "minimum_s08_mobile_subtitle_gap_css_px": 0.203125,
     "minimum_s08_mobile_footer_gap_css_px": 9.015625,
-    "physical_projector_verified": false
+    "physical_projector_verified": false,
+    "publication_decision": "D-78",
+    "prior_host": "98577fb87451efdf148624572066a2f198ef1356",
+    "prior_run": 48958251528
   },
   "continuation_handoff": {
     "date": "2026-12-12T14:04:00+02:00",
