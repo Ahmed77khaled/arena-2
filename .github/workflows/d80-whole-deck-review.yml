@@ -1,0 +1,91 @@
+name: D80 final whole-deck visual evidence (no deployment)
+on:
+  push:
+    branches: ["qa/d80-whole-deck-final-review"]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: desktop-normal
+            width: 1440
+            height: 810
+            reduced: "false"
+          - profile: mobile-reduced
+            width: 844
+            height: 390
+            reduced: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1921fc4baffab2f3f070fa978272d1e46451bdf1
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Confirm exact candidate
+        run: test "$(git rev-parse HEAD)" = "1921fc4baffab2f3f070fa978272d1e46451bdf1"
+      - run: npm ci
+      - run: npm run build
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Capture all numbered slides and closing
+        env:
+          PROFILE: ${{ matrix.profile }}
+          WIDTH: ${{ matrix.width }}
+          HEIGHT: ${{ matrix.height }}
+          REDUCED: ${{ matrix.reduced }}
+        run: |
+          cat > full-deck.cjs <<'JS'
+          const {chromium}=require('playwright'),{spawn}=require('node:child_process'),assert=require('node:assert/strict'),fs=require('node:fs');
+          const reduced=process.env.REDUCED==='true',name=process.env.PROFILE||'desktop',width=Number(process.env.WIDTH),height=Number(process.env.HEIGHT);
+          const out='artifacts/'+name,url='http://127.0.0.1:4174/';
+          fs.mkdirSync(out,{recursive:true});
+          const ids=['opening','team','intro','problem','objectives','architecture','dataset','preprocessing','features','imbalance','ml','dt','rf','xgb','comparison','confusion','importance','integration','api','dashboard','demo','limitations','future-work','conclusion','closing'];
+          const checks={dataset:['2,099,976'],preprocessing:['15,253','2,084,722'],ml:['1,679,980','419,996','500,000'],comparison:['99.91%','88.69%','SAVED EVALUATION'],confusion:['142','100','36','419,996'],importance:['18.32%','8.70%','8.33%','7.99%'],integration:['Local runtime tested'],api:['Local API tested'],dashboard:['50','40','80%'],demo:['Play Recorded Demo'],limitations:['A prediction is not a guarantee'], 'future-work':['PROPOSED / NOT IMPLEMENTED'],conclusion:['99.91%','88.69%','419,996'],closing:['THANK','YOU']};
+          async function ready(){for(let i=0;i<60;i++){try{if((await fetch(url)).ok)return}catch{}await new Promise(r=>setTimeout(r,500))}throw Error('preview unavailable')}
+          async function main(){const server=spawn('node',['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4174','--strictPort'],{stdio:'ignore'});let browser;try{
+           await ready();browser=await chromium.launch({headless:true});const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,reducedMotion:reduced?'reduce':'no-preference'}),page=await ctx.newPage(),errors=[],records=[];
+           page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+           const key=async k=>{await page.keyboard.press(k);await page.waitForTimeout(160)};
+           const slide=id=>page.waitForFunction(id=>document.querySelector('.frame')?.dataset.slide===id,id,{timeout:25000});
+           async function shot(label){await page.screenshot({path:out+'/'+label+'.png'});}
+           async function capture(id,i,label){
+            const n=String(i+1).padStart(2,'0');
+            if(i>0)await page.waitForTimeout(reduced?500:({intro:16000,problem:16000,integration:12000,architecture:12000,conclusion:11000,closing:6000}[id]||9500));
+            await slide(id);
+            const g=await page.evaluate(()=>{const frame=document.querySelector('.frame'),root=frame.querySelector('.slide[data-active="true"]'),head=frame.querySelector('header .edition');const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}};return {id:frame.dataset.slide,edition:head.innerText,body:root?.innerText||'',activeCount:frame.querySelectorAll('.slide[data-active="true"]').length,frame:rect(frame),scroll:[document.documentElement.scrollWidth-innerWidth,document.documentElement.scrollHeight-innerHeight],images:Array.from(root?.querySelectorAll('img')||[]).filter(e=>e.getBoundingClientRect().width>0&&getComputedStyle(e).visibility!=='hidden').map(e=>({complete:e.complete,loaded:e.naturalWidth>0})),motion:frame.dataset.motion}});
+            await shot(label||n+'-'+id);fs.writeFileSync(out+'/'+(label||n+'-'+id)+'.json',JSON.stringify(g,null,2));
+            assert.equal(g.activeCount,1);assert.deepEqual(g.scroll,[0,0]);assert.ok(g.frame.width>0&&g.frame.height>0);assert.ok(g.body.trim().length>0,id+' blank');
+            if(i<24)assert.ok(g.edition.includes(n),id+' wrong number '+g.edition);else assert.ok(g.edition.includes('PRESENTATION COMPLETE'));
+            for(const t of checks[id]||[])assert.ok(g.body.includes(t),id+' missing '+t);
+            assert.ok(g.images.every(x=>x.complete&&x.loaded),id+' visible image failed to load');
+            const rec={id,number:i<24?i+1:null,errors:errors.length,visibleImages:g.images.length,documentOverflow:g.scroll,motion:g.motion};records.push(rec);console.log('FULL DECK RESULT',JSON.stringify(rec));
+            fs.writeFileSync(out+'/summary.json',JSON.stringify({profile:name,records,errors},null,2));
+           }
+           try{await page.goto(url,{waitUntil:'networkidle'});await key('ArrowRight');await page.waitForFunction(()=>document.querySelector('.frame')?.dataset.openingState==='complete',null,{timeout:30000});await page.waitForTimeout(500);await capture('opening',0);
+           await key('ArrowRight');await page.waitForFunction(()=>document.querySelector('.frame')?.dataset.supervision==='active',null,{timeout:5000});await page.waitForTimeout(reduced?700:3100);await shot('01b-supervision');await slide('team');await page.waitForFunction(()=>document.querySelector('.frame')?.dataset.supervision==='idle',null,{timeout:20000});await capture('team',1);
+           for(let i=2;i<ids.length;i++){await key('ArrowRight');await slide(ids[i]);await capture(ids[i],i);}
+           await key('ArrowLeft');await slide('conclusion');await key('End');await slide('conclusion');await key('f');await page.waitForFunction(()=>!!document.fullscreenElement,null,{timeout:5000});await page.waitForTimeout(1000);await shot('24-fullscreen');await key('Escape');await page.waitForFunction(()=>!document.fullscreenElement,null,{timeout:5000});assert.deepEqual(errors,[]);assert.equal(records.length,25);console.log('FULL DECK COMPLETE',JSON.stringify({profile:name,slides:24,closing:1,supervision:true,reverse:true,fullscreen:true,errors}));}
+           catch(e){await shot('failure').catch(()=>{});throw e}finally{await ctx.close()}
+           }finally{if(browser)await browser.close();server.kill()}}
+          main().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node full-deck.cjs
+      - name: Exact source marker
+        if: always()
+        run: mkdir -p artifacts && git rev-parse HEAD > artifacts/candidate-sha.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d80-whole-deck-${{ matrix.profile }}
+          path: artifacts/
+          retention-days: 30
