@@ -135,8 +135,15 @@
         "bytes": 10831097,
         "sha256": "8dfc39cf732c29219279204d50625abba11285bfe9a296c790d572bba60b901e",
         "expires": "2027-03-12T08:11:20Z",
-        "outer_archive_independently_downloaded": false
-      }
+        "outer_archive_independently_downloaded": true,
+        "outer_crc": "pass",
+        "inner_crc": "pass",
+        "inner_bytes": 10827699,
+        "inner_sha256": "45498000f3511047f07ab9400f46476c95889f8143f6d639f8957629666b13d3",
+        "tar_sha256": "9e2d9435b6e8043b1c7a8969e687afeb35c87231fa1d71c22bdca9f2dfa9355a",
+        "regular_files": 130
+      },
+      "log_status": "404 BlobNotFound while prepare in progress"
     }
   },
   "open_browser_qa": [
