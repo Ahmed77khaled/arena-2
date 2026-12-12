@@ -26,7 +26,9 @@ Approved 2026-12-12. This is the active four-phase checklist. The original ten-s
 - [x] Shared master v3.2 retains full S01–24 and closing, adds overview and 24 narrative bridges; exact readback (3962dd22).
 - [x] Four personal chapter explanation packs derived from master, individualized story and handoffs, exact readback b91755ca.
 - [x] D83 no-spoiler S20 candidate: QA, visual review, approval, stable release and live verification completed (48994858676).
-- [ ] Reconcile master/scripts with D83 live; prepare and review individual coaching.
+- [x] Master V3.3 and four personal packs/scripts reconciled with D83 live (0378ab93/4c334123).
+- [x] Nasr S01–06 coaching material prepared, actual speaker review pending (4c334123).
+- [ ] Ahmed, Elrefaiy and Elmowafy individual coaching material.
 - [ ] Individual review, defense practice and measured timing/rehearsal.
 
 ## Phase 4 — Rehearsal and handover

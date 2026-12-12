@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D83 stable release completed and live logs verified",
+  "last_task": "D83 master v3.3 and speaker materials reconciled; Nasr coaching pack prepared",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -3297,7 +3297,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "D83_live_verified_docs_reconciliation_next",
+  "status": "D83_live_verified_Nasr_coaching_ready",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -4561,7 +4561,7 @@
       "live_errors": 0
     }
   },
-  "next": "Reconcile master and personal packs with published D83, then prepare Nasr S01–06 coaching",
+  "next": "Phase 3: prepare Ahmed S07–13 coaching, then Elrefaiy and Elmowafy; actual individual review, defense and measured rehearsal pending",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5293,12 +5293,12 @@
       ]
     },
     "masterExplanation": {
-      "version": "3.2",
-      "commit": "3962dd228608cb76973786df760009efdda7318b",
-      "blob": "0606bf27851d03dafb72fe3a245ddec18cdcf912",
+      "version": "3.3",
+      "commit": "4c334123fc540bdb6c49bea241b9c502a9dcda54",
+      "blob": "17d8e159b42646338c7fd8929490b6753fb16d47",
       "sections": 24,
       "closing": true,
-      "status": "shared_master_ready_review_pending",
+      "status": "D83_live_reconciled_review_pending",
       "storyBridges": 24,
       "originalV31Preserved": true,
       "d83ConditionalUpdate": "b91755ca403be0de12e78efffcebe35312646918"
@@ -5477,7 +5477,7 @@
         }
       ],
       "indexCommit": "62c3bcf38fce2240f35bebcc007ca0552006320a",
-      "scriptStatus": "v2_narrative_all_slides_readback_verified",
+      "scriptStatus": "v2_D83_live_aligned_speaker_review_pending",
       "timing": null,
       "reviewedBySpeakers": false,
       "v2Commit": "b28001a4597c706417ee90dfc63c30ea90bfb66d",
@@ -5493,8 +5493,26 @@
         "actualTimingMeasured": false,
         "browserTestsNew": false
       },
-      "individualExplanationStatus": "four_detailed_packs_prepared_readback_verified_review_pending",
-      "individualExplanationCommit": "b91755ca403be0de12e78efffcebe35312646918"
+      "individualExplanationStatus": "four_detailed_packs_D83_aligned_review_pending",
+      "individualExplanationCommit": "0378ab933eb3b4190860672959d489b1f65a85d6",
+      "coaching": {
+        "Nasr": {
+          "path": "PROJECT_MEMORY/PRESENTERS/NASR_COACHING_D83.md",
+          "commit": "4c334123fc540bdb6c49bea241b9c502a9dcda54",
+          "status": "prepared_not_rehearsed",
+          "slideCards": 6,
+          "defenseQuestions": 10
+        },
+        "Ahmed": {
+          "status": "pending"
+        },
+        "Elrefaiy": {
+          "status": "pending"
+        },
+        "Elmowafy": {
+          "status": "pending"
+        }
+      }
     }
   },
   "stage02_s07_s08": {
@@ -5693,6 +5711,9 @@
     "manifest": {
       "id": 16624763121,
       "sha256": "7fd55a2382d81c88cd655146ccc91a5e04abe01bec0939bc84c6ae29f03e168d"
-    }
+    },
+    "docsReconciled": true,
+    "docsReconciledCommit": "0378ab933eb3b4190860672959d489b1f65a85d6",
+    "coachingCommit": "4c334123fc540bdb6c49bea241b9c502a9dcda54"
   }
 }
