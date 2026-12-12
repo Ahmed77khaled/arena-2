@@ -35,16 +35,16 @@
     },
     "s21": {
       "branch": "chatgpt/s21-cyber-handoff",
-      "sha": "9772dcca51044795355f8b26fc086a88cb2a13b0"
+      "sha": "76ae8767a9f593f1b6238bf8c484934d92fbf9a9"
     }
   },
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D-74 recorded playback enlargement authorized",
+  "last_task": "D-74 S21 enlarged playback candidate submitted; QA in progress",
   "next_candidate": {
     "id": "S21_System_Demonstration",
-    "status": "automated_qa_passed_screenshot_reviewed_privacy_and_publication_pending",
+    "status": "D74_enlarged_playback_candidate_qa_pending",
     "base": "ad18475e39652b1522a4b213866789cd1887f200",
     "implementation_authorized": true,
     "publication_authorized": false,
@@ -59,7 +59,7 @@
     "branch": "chatgpt/s21-cyber-handoff",
     "source_commit": "37b89ebd7b5472c47583ba001f1ced268e86f661",
     "asset_commit": "9772dcca51044795355f8b26fc086a88cb2a13b0",
-    "candidate_sha": "9772dcca51044795355f8b26fc086a88cb2a13b0",
+    "candidate_sha": "76ae8767a9f593f1b6238bf8c484934d92fbf9a9",
     "candidate_built_slides": 24,
     "asset": {
       "path": "public/evidence/s21-recorded-demo.webm",
@@ -109,10 +109,48 @@
     "notion_verified_previous_checkpoint": true,
     "playback_enlargement": {
       "decision": "D-74",
-      "status": "authorized",
+      "status": "implemented_qa_in_progress",
       "base": "9772dcca51044795355f8b26fc086a88cb2a13b0",
-      "publication_authorized": false
-    }
+      "publication_authorized": false,
+      "candidate_sha": "76ae8767a9f593f1b6238bf8c484934d92fbf9a9",
+      "run": 48955142317,
+      "jobs": [
+        {
+          "id": 150571298893,
+          "name": "pin-evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "completed": [
+            "Set up job",
+            "Run actions/checkout@v4",
+            "Pin exact verified recording on isolated branch only",
+            "Post Run actions/checkout@v4",
+            "Complete job"
+          ]
+        },
+        {
+          "id": 150571321505,
+          "name": "verify",
+          "status": "in_progress",
+          "conclusion": null,
+          "completed": [
+            "Set up job",
+            "Run actions/checkout@v4",
+            "Run actions/setup-node@v4",
+            "Run npm ci",
+            "Production build",
+            "Required slide and regression tests",
+            "Expanded regression tests"
+          ]
+        }
+      ],
+      "source_paths": [
+        "src/slides/21-system-demonstration/styles.css",
+        "qa/s21-cyber-handoff-browser.cjs"
+      ],
+      "readback_verified": true
+    },
+    "previous_qa_passed_sha": "9772dcca51044795355f8b26fc086a88cb2a13b0"
   },
   "open_browser_qa": [
     {
@@ -4218,7 +4256,7 @@
       "live_errors": 0
     }
   },
-  "next": "Complete S21 recording privacy review and projector readability validation; separate publication approval required",
+  "next": "Review D-74 exact-candidate QA and screenshots, privacy and separate publication gate",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
