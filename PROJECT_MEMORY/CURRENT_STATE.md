@@ -1,3 +1,7 @@
+## 2026-12-12 — D-78 hosting retry launched after preflight correction
+
+Host workflow-only fix fcdf668da9c3a231ba53a2d07b28d78d6a8aefe5, previous 512ca1b56f9012881850e7cd6737b9ef9b86a2fa. Compare exactly one workflow modified (3 additions/1 deletion), readback exact: declare SOURCE_BRANCH and EXPECTED_PARENT, preserve prior successful D76 host/run and all checks. Retry run 48981478595 in progress at observation. Exact source c234105164c65a194ed9148514a9bb535056d1c0 unchanged. First failed attempt remains documented; no deployment success or S11 claimed. Next verify prepare/publish/live jobs, artifact integrity and readback. No Codex.
+
 ## 2026-12-12 — D-78 first hosting run stopped safely before staging
 
 Run 48981208416 prepare job 150654261698 FAILED at inherited protected-ref guard: .github/stable-presentation/verify-refs.sh line 6 SOURCE_BRANCH unbound. Logs decoded; publish and verify jobs skipped, no artifact or deployment, prior D76 live remains authoritative. Subsequent evidence upload also failed because prepare had not created evidence/. Root cause is missing workflow env variable, not candidate source or failed visual test. Correct host workflow only: declare SOURCE_BRANCH=chatgpt/d77-s07-s08-lineage, pin expected parent to failed host 512ca1b5 separately from prior successful D76 host 98577fb8, retain all original protected checks and baseline/rollback/visual gates; do not bypass any guard. Retry in approved D78 scope. No source edits, S11 or Codex.
