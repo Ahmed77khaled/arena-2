@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: f58c4eb51c1588e225508b70226a74c7ea4a649f
+          ref: 1921fc4baffab2f3f070fa978272d1e46451bdf1
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -23,9 +23,9 @@ jobs:
           python - <<'PY'
           import subprocess
           def git(*args): return subprocess.check_output(["git",*args],text=True)
-          assert git("rev-parse","HEAD").strip()=="f58c4eb51c1588e225508b70226a74c7ea4a649f"
-          assert set(git("diff","--name-only","c234105164c65a194ed9148514a9bb535056d1c0","f58c4eb51c1588e225508b70226a74c7ea4a649f").splitlines())==set(["qa/test15.cjs","qa/test16.cjs","qa/test18.cjs","qa/test19.cjs","qa/testModelLayout.cjs","src/shared/data/projectResults.ts","src/shared/data/savedEvaluation.ts","src/slides/11-ml-approach/MLApproachSlide.tsx","src/slides/15-model-comparison/ModelComparisonSlide.tsx","src/slides/15-model-comparison/styles.css","src/slides/16-confusion-matrix/ConfusionMatrixSlide.tsx","src/slides/16-confusion-matrix/styles.css","src/slides/18-model-integration/ModelIntegrationSlide.tsx","src/slides/19-api-integration/ApiIntegrationSlide.tsx"])
-          print("Exact source and 14-path change scope confirmed; S08, Main and Arena unchanged by this batch.")
+          assert git("rev-parse","HEAD").strip()=="1921fc4baffab2f3f070fa978272d1e46451bdf1"
+          assert set(git("diff","--name-only","c234105164c65a194ed9148514a9bb535056d1c0","1921fc4baffab2f3f070fa978272d1e46451bdf1").splitlines())==set(["qa/test09.cjs","qa/test15.cjs","qa/test16.cjs","qa/test18.cjs","qa/test19.cjs","qa/testModelLayout.cjs","src/shared/data/projectResults.ts","src/shared/data/savedEvaluation.ts","src/slides/11-ml-approach/MLApproachSlide.tsx","src/slides/15-model-comparison/ModelComparisonSlide.tsx","src/slides/15-model-comparison/styles.css","src/slides/16-confusion-matrix/ConfusionMatrixSlide.tsx","src/slides/16-confusion-matrix/styles.css","src/slides/18-model-integration/ModelIntegrationSlide.tsx","src/slides/19-api-integration/ApiIntegrationSlide.tsx"])
+          print("Exact source and 15-path change scope confirmed; S08, Main and Arena unchanged by this batch.")
           PY
       - run: npm ci
       - name: Production build
