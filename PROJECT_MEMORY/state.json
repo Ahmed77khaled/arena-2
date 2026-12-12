@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D83 release preflight, rollback and scoped build successful; staged browser verification running",
+  "last_task": "D83 stable release completed and live logs verified",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -3297,7 +3297,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "D83_release_prepare_running",
+  "status": "D83_live_verified_docs_reconciliation_next",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -4561,7 +4561,7 @@
       "live_errors": 0
     }
   },
-  "next": "Check D83 release prepare/publish/verify jobs; reconcile master and personal explanation after verified live; then individual speaker review and defense",
+  "next": "Reconcile master and personal packs with published D83, then prepare Nasr S01–06 coaching",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5639,7 +5639,7 @@
     "s20Browser": "4/4",
     "s21Browser": "4/4",
     "screenshotReview": true,
-    "published": false,
+    "published": true,
     "releaseApproval": true,
     "notionVerified": true,
     "docsCommit": "b91755ca403be0de12e78efffcebe35312646918",
@@ -5657,12 +5657,42 @@
     "releaseHost": "53177d4eead249cc77615bc28fc19163659f82f2",
     "releaseParent": "f14c471cdd484a2a82771ec453f92e7584169d11",
     "releaseRun": 48994858676,
-    "releaseStatus": "prepare_staged_verification_in_progress",
-    "liveVerified": false,
+    "releaseStatus": "live_verified",
+    "liveVerified": true,
     "prepareJob": 150697537492,
-    "baseline": "pass_step",
-    "rollback": "upload_success_step",
-    "scopedBuild": "pass_step",
-    "staged": "in_progress"
+    "baseline": "132/132",
+    "rollback": {
+      "id": 16624698368,
+      "bytes": 13306249,
+      "sha256": "69095fb9ea604d4a5d3f34b496d6e3ce272b2f03e862c8506e3a06d930f5a7cc"
+    },
+    "scopedBuild": "pass",
+    "staged": {
+      "hashes": 132,
+      "navRecords": 48,
+      "s21Profiles": 4,
+      "errors": 0
+    },
+    "publishJob": 150698364928,
+    "verifyJob": 150698442363,
+    "live": {
+      "hashes": 132,
+      "archived": 117,
+      "marker": 24,
+      "navRecords": 48,
+      "s21Profiles": 4,
+      "errors": 0,
+      "artifact": 16625107949,
+      "independentZipReview": false
+    },
+    "pages": {
+      "id": 16625292402,
+      "bytes": 13298905,
+      "sha256": "18bf66dff491d567c702849976c71b80f304d2e1314027376c950e388a8e2e3e"
+    },
+    "manifest": {
+      "id": 16624763121,
+      "sha256": "7fd55a2382d81c88cd655146ccc91a5e04abe01bec0939bc84c6ae29f03e168d"
+    }
   }
 }

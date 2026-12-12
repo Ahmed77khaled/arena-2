@@ -25,7 +25,8 @@ Approved 2026-12-12. This is the active four-phase checklist. The original ten-s
 - [x] V2 narrative refinement, 25 visual-event cues/guards, three handoffs, four Q&A sets and demo fallback; five exact file readbacks; commit b28001a4.
 - [x] Shared master v3.2 retains full S01–24 and closing, adds overview and 24 narrative bridges; exact readback (3962dd22).
 - [x] Four personal chapter explanation packs derived from master, individualized story and handoffs, exact readback b91755ca.
-- [ ] D83 no-spoiler S20 candidate: complete QA, visual review, separate release authorization and verification; master/scripts currently conditional.
+- [x] D83 no-spoiler S20 candidate: QA, visual review, approval, stable release and live verification completed (48994858676).
+- [ ] Reconcile master/scripts with D83 live; prepare and review individual coaching.
 - [ ] Individual review, defense practice and measured timing/rehearsal.
 
 ## Phase 4 — Rehearsal and handover
