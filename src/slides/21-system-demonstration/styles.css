@@ -44,3 +44,18 @@
 @keyframes demo-orbit-in{from{opacity:0;transform:scale(.92)}to{opacity:.55;transform:none}}
 @media (max-width:950px) and (orientation:landscape){.demo-body{inset:30% 8% 17%}.demo-ready,.demo-launch{gap:.55cqw}.demo-gateway{padding:.65cqw 4cqw;gap:.55cqw}.demo-phase{padding:.45cqw .3cqw}.demo-phase svg{width:3cqw;height:3cqw}.demo-slide button{padding:.45cqw .8cqw}.demo-launch{padding:.6cqw 3cqw}}
 @media (prefers-reduced-motion:reduce){.slide.demo-canvas{transition:none!important}.slide[data-active="true"] .demo-stage,.slide[data-active="true"] .demo-slide .reveal{animation:none!important;opacity:1!important;transform:none!important}.slide[data-active="true"] .demo-orbit{animation:none!important;opacity:.4!important;transform:none!important}}
+
+/* D-74: prioritize the original, uncropped recording in playback mode only. */
+.demo-slide[data-mode="recorded"] .demo-body{inset:29% 5% 14%}
+.demo-slide[data-mode="recorded"] .demo-recording{grid-template-columns:minmax(0,1fr) minmax(0,24%);grid-template-rows:auto minmax(0,1fr) auto;gap:.7cqw 1.3cqw;justify-items:stretch}
+.demo-slide[data-mode="recorded"] .demo-video-frame{grid-column:1;grid-row:1/4}
+.demo-slide[data-mode="recorded"] .demo-video-frame video,.demo-slide[data-mode="recorded"] .demo-video-frame img{background:transparent}
+.demo-slide[data-mode="recorded"] .demo-record-top{grid-column:2;grid-row:1;align-items:flex-start;flex-direction:column;gap:.5cqw;text-align:left;line-height:1.25}
+.demo-slide[data-mode="recorded"] .demo-record-controls{grid-column:2;grid-row:2;align-self:center;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65cqw}
+.demo-slide[data-mode="recorded"] .demo-record-controls span,.demo-slide[data-mode="recorded"] .demo-record-controls button:last-child{grid-column:1/-1}
+.demo-slide[data-mode="recorded"] .demo-record-controls button{min-width:0;padding:.6cqw .5cqw}
+.demo-slide[data-mode="recorded"] .demo-caption{grid-column:2;grid-row:3;align-self:end;text-align:left;overflow-wrap:anywhere}
+@media (max-width:950px) and (orientation:landscape){
+  .demo-slide[data-mode="recorded"] .demo-body{inset:30% 5% 17%}
+  .demo-slide[data-mode="recorded"] .demo-recording{grid-template-columns:minmax(0,1fr) minmax(0,30%);gap:.6cqw 1cqw}
+}
