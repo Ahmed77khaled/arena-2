@@ -157,7 +157,7 @@ test('D1-F01 keeps mobile ML summary clear and restores wire registration withou
   assert.match(css, /grid-template-columns: minmax\(0, 1\.85fr\) minmax\(0, 1fr\)/);
   assert.ok(slide.includes('M625 590H1242V506'));
   assert.ok(slide.includes('Held out from training'));
-  assert.ok(slide.includes('Start with one balanced Decision Tree, then compare it with Random Forest and XGBoost.'));
+  assert.ok(slide.includes('Compare Decision Tree, Random Forest and XGBoost; V4 uses 84 numeric inputs.'));
 });
 
 test('D1-F02 keeps the approved V4 logarithmic chart readable on mobile', () => {
