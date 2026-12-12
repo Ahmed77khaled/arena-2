@@ -1127,3 +1127,8 @@ Independently downloaded D76 Pages 16609838578 (13,301,059 bytes SHA256 15fe760f
 
 Host workflow-only fix fcdf668da9c3a231ba53a2d07b28d78d6a8aefe5, previous 512ca1b56f9012881850e7cd6737b9ef9b86a2fa. Compare exactly one workflow modified (3 additions/1 deletion), readback exact: declare SOURCE_BRANCH and EXPECTED_PARENT, preserve prior successful D76 host/run and all checks. Retry run 48981478595 in progress at observation. Exact source c234105164c65a194ed9148514a9bb535056d1c0 unchanged. First failed attempt remains documented; no deployment success or S11 claimed. Next verify prepare/publish/live jobs, artifact integrity and readback. No Codex.
 
+
+## 2026-12-12 — D-79 scientific batch started: D-62 S11 applied
+
+Isolated branch chatgpt/d79-final-scientific-batch from exact live D78 c234105164c65a194ed9148514a9bb535056d1c0. Original D62 base S11 blob 883a20e9abc602cd48d1d0e8d15134d28fb16b9d byte-identical to D78 S11; approved candidate c1f6a1e972123b43e44c8fe5913007692f0bc3c5 blob b231588cf3009e66eecb3983720a520618a0f15c carried exactly. New commit 56a3990effc0d164a6f09aa2ce9fcbe74abd5664; comparison one file src/slides/11-ml-approach/MLApproachSlide.tsx, +12/-12, full readback exact. S11 now states 2,099,976 total, 1,679,980 train partition, 419,996 held-out test, 500,000 training sample and 84 numeric V4 inputs, retaining existing geometry and motion code. This is source implementation only; build/browser not yet run, no publication. Next resolve S15/S16 real saved V4 versus rebuilt scope and remaining material scientific claims, then batch QA. No Main/Arena/live changes, no Codex.
+
