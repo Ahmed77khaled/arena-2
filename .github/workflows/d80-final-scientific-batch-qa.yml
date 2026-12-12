@@ -1,0 +1,84 @@
+name: D80 consolidated scientific batch QA (no deployment)
+on:
+  push:
+    branches: ["qa/d80-final-scientific-batch"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f58c4eb51c1588e225508b70226a74c7ea4a649f
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Exact candidate and scoped diff
+        run: |
+          python - <<'PY'
+          import subprocess
+          def git(*args): return subprocess.check_output(["git",*args],text=True)
+          assert git("rev-parse","HEAD").strip()=="f58c4eb51c1588e225508b70226a74c7ea4a649f"
+          assert set(git("diff","--name-only","c234105164c65a194ed9148514a9bb535056d1c0","f58c4eb51c1588e225508b70226a74c7ea4a649f").splitlines())==set(["qa/test15.cjs","qa/test16.cjs","qa/test18.cjs","qa/test19.cjs","qa/testModelLayout.cjs","src/shared/data/projectResults.ts","src/shared/data/savedEvaluation.ts","src/slides/11-ml-approach/MLApproachSlide.tsx","src/slides/15-model-comparison/ModelComparisonSlide.tsx","src/slides/15-model-comparison/styles.css","src/slides/16-confusion-matrix/ConfusionMatrixSlide.tsx","src/slides/16-confusion-matrix/styles.css","src/slides/18-model-integration/ModelIntegrationSlide.tsx","src/slides/19-api-integration/ApiIntegrationSlide.tsx"])
+          print("Exact source and 14-path change scope confirmed; S08, Main and Arena unchanged by this batch.")
+          PY
+      - run: npm ci
+      - name: Production build
+        run: npm run build
+      - name: Required regression suite
+        run: node --test qa/test08.cjs qa/test09.cjs qa/testTouch.cjs qa/testStructure.cjs qa/testOpeningGate.cjs qa/testModelLayout.cjs qa/test-supervision.cjs qa/test15.cjs qa/test16.cjs qa/test17.cjs qa/test18.cjs qa/test19.cjs qa/test20.cjs qa/test21.cjs qa/test22.cjs qa/test22-integration.cjs qa/test23.cjs qa/test24.cjs
+      - name: Expanded regression suite
+        run: node --test qa/test08.cjs qa/test09.cjs qa/testTouch.cjs qa/testStructure.cjs qa/testOpeningGate.cjs qa/testModelLayout.cjs qa/test-supervision.cjs qa/test15.cjs qa/test16.cjs qa/test17.cjs qa/test18.cjs qa/test19.cjs qa/test20.cjs qa/test21.cjs qa/test22.cjs qa/test22-integration.cjs qa/test23.cjs qa/test24.cjs qa/test-display-mode.cjs qa/test-motion-timing.cjs qa/test-team-display.cjs qa/test-presenter01-copy.cjs
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Real saved result and changed-slide browser checks
+        run: |
+          cat > d80-browser.cjs <<'JS'
+          const {chromium}=require('playwright'),{spawn}=require('node:child_process'),assert=require('node:assert/strict'),fs=require('node:fs');
+          const out='artifacts/d80',url='http://127.0.0.1:4174/';
+          fs.mkdirSync(out,{recursive:true});
+          const slides=['opening','team','intro','problem','objectives','architecture','dataset','preprocessing','features','imbalance','ml','dt','rf','xgb','comparison','confusion','importance','integration','api','dashboard','demo','limitations','future-work','conclusion','closing'];
+          const checks={ml:{selector:'.ml-summary-band',tokens:['Saved training run','2,099,976','1,679,980','419,996','500,000','84 numeric inputs'],settle:6500},comparison:{selector:'.mc-insight',tokens:['SAVED EVALUATION','419,996','XGBoost V4','77.21%','99.90%','99.91%','54.14%','82.53%','90.98%','29.15%','81.68%','87.68%','20.19%','81.50%','88.69%','DT/RF: 88 inputs · V4: 84'],settle:6200},confusion:{selector:'.cm-take',tokens:['SAVED V4','419,996','XGBoost V4','142','100','36','0.00%','n=7','n=1'],settle:6200},integration:{selector:'.mi-take',tokens:['Saved V4 · Local runtime tested','88 fields','84 ordered features','27 possible classes'],settle:11500},api:{selector:'.api-take',tokens:['Saved V4 · Local API tested','88 fields','84 ordered features','POST /predict'],settle:9500}};
+          async function ready(){for(let i=0;i<60;i++){try{if((await fetch(url)).ok)return}catch{}await new Promise(r=>setTimeout(r,500))}throw Error('preview unavailable')}
+          async function profile(browser,[name,width,height,reduced]){
+           const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce'}),page=await ctx.newPage(),errors=[],records=[];
+           page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+           const slide=id=>page.waitForFunction(id=>document.querySelector('.frame')?.dataset.slide===id,id,{timeout:15000});
+           const key=async k=>{await page.keyboard.press(k);await page.waitForTimeout(120)};
+           const shot=label=>page.screenshot({path:out+'/'+name+'-'+label+'.png'});
+           async function inspect(id,label){
+            const c=checks[id];await page.waitForTimeout(reduced?250:c.settle);
+            const g=await page.evaluate(({id,selector})=>{const root=document.querySelector('.slide[data-active="true"]'),frame=document.querySelector('.frame'),footer=root.querySelector('.deck-bar'),el=root.querySelector(selector);const rect=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}};const selected=id==='confusion'?['.cm-top','.cm-grid','.cm-legend','.cm-scale','.cm-card','.cm-take']:id==='comparison'?['.mc-context','.mc-table','.mc-insight']:[selector];return {body:root.innerText,frame:rect(frame),footer:rect(footer),elements:selected.flatMap(s=>Array.from(root.querySelectorAll(s)).map(e=>({selector:s,...rect(e)}))),opacity:Number(getComputedStyle(el).opacity),overflow:[document.documentElement.scrollWidth-innerWidth,document.documentElement.scrollHeight-innerHeight],cells:root.querySelectorAll('.mc-table td').length,pending:root.querySelectorAll('.mc-table td[data-pending="true"]').length,matrixGrid:!!root.querySelector('.cm-grid'),saved:root.querySelector('.mc-slide,.cm-slide')?.dataset.saved};},{id,selector:c.selector});
+            await shot(label);fs.writeFileSync(out+'/'+name+'-'+label+'.json',JSON.stringify(g,null,2));for(const token of c.tokens)assert.ok(g.body.includes(token),id+' missing '+token);
+            assert.deepEqual(g.overflow,[0,0]);assert.ok(g.opacity>=.98,id+' takeaway not visible');
+            if(id==='comparison'){assert.equal(g.cells,12);assert.equal(g.pending,0);assert.equal(g.saved,'true');}
+            if(id==='confusion'){assert.ok(g.matrixGrid);assert.equal(g.saved,'true');}
+            for(const e of g.elements){assert.ok(e.left>=g.frame.left-1&&e.right<=g.frame.right+1,e.selector+' horizontal overflow');assert.ok(e.bottom<=g.footer.top+1,e.selector+' footer overlap '+(e.bottom-g.footer.top));}
+            const result={id,label,minimumFooterGap:Math.min(...g.elements.map(e=>g.footer.top-e.bottom)),errors:errors.length};records.push(result);console.log('D80 RESULT',JSON.stringify({name,...result}));
+           }
+           try{await page.goto(url,{waitUntil:'networkidle'});await key('ArrowRight');await page.waitForFunction(()=>document.querySelector('.frame')?.dataset.openingState==='complete',null,{timeout:8000});await key('ArrowRight');await slide('team');await page.waitForFunction(()=>document.querySelector('.frame')?.dataset.supervision==='idle',null,{timeout:12000});let current=1;
+           async function go(id){const target=slides.indexOf(id);while(current!==target){const step=target>current?1:-1;await key(step===1?'ArrowRight':'ArrowLeft');current+=step;await slide(slides[current]);}}
+           for(const id of Object.keys(checks)){await page.emulateMedia({reducedMotion:'reduce'});await go(slides[slides.indexOf(id)-1]);await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});await go(id);await inspect(id,id);}
+           await page.emulateMedia({reducedMotion:'reduce'});await go('importance');await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});await go('confusion');await inspect('confusion','confusion-reentry');
+           if(!reduced){await key('f');await page.waitForFunction(()=>!!document.fullscreenElement,null,{timeout:5000});await inspect('confusion','confusion-fullscreen');await key('f');await page.waitForFunction(()=>!document.fullscreenElement,null,{timeout:5000});}
+           assert.deepEqual(errors,[]);return {name,records,errors,reentry:true,fullscreen:!reduced};}catch(e){await shot('failure').catch(()=>{});throw e}finally{await ctx.close()}
+          }
+          (async()=>{const server=spawn('node',['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4174','--strictPort'],{stdio:'ignore'});let browser;try{await ready();browser=await chromium.launch({headless:true});const results=[];for(const p of [['desktop-1440',1440,810,false],['desktop-1280-reduced',1280,720,true],['mobile-landscape',844,390,false],['mobile-landscape-reduced',844,390,true]]){results.push(await profile(browser,p));fs.writeFileSync(out+'/summary.json',JSON.stringify(results,null,2));}}finally{if(browser)await browser.close();server.kill()}})().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node d80-browser.cjs
+      - name: Exact candidate marker
+        if: always()
+        run: mkdir -p artifacts && git rev-parse HEAD > artifacts/candidate-sha.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d80-final-scientific-batch-evidence
+          path: artifacts/
+          retention-days: 30
