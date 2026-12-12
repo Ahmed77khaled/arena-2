@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D80 first build passed; stale S11 test fixed; retry in progress",
+  "last_task": "D80 QA passed, Phase 1 closed, master v3.0 S01–24 + closing prepared",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -4475,7 +4475,7 @@
       "live_errors": 0
     }
   },
-  "next": "Check retry 48984028026, address actual failures only; phase 2 after QA",
+  "next": "Phase 2 whole-deck visual review and exact candidate final release acceptance; then scoped publication",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5118,9 +5118,9 @@
   },
   "final_closure": {
     "path": "PROJECT_MEMORY/FINAL_CLOSURE_CHECKLIST.md",
-    "active_stage": 1,
+    "active_stage": 2,
     "total_stages": 4,
-    "stages_closed": 0,
+    "stages_closed": 1,
     "rule": "Outcome batches, material defects only, concise checkpoint, proportionate QA, preserve existing scope and explicit release/final acceptance gates",
     "decision": "D-79",
     "previous_ten_stage_tracking": "historical reference only",
@@ -5128,9 +5128,9 @@
       "branch": "chatgpt/d79-final-scientific-batch",
       "base": "c234105164c65a194ed9148514a9bb535056d1c0",
       "sha": "1921fc4baffab2f3f070fa978272d1e46451bdf1",
-      "status": "D80_QA_retry_in_progress",
-      "build": "retry_in_progress",
-      "browser": "pending",
+      "status": "D80_QA_passed_phase1_closed",
+      "build": "pass",
+      "browser": "4 profiles/26 records pass",
       "published": false,
       "changedPaths": 15,
       "qa": {
@@ -5138,7 +5138,7 @@
         "sha": "f02cd820b4e38e96caf35b0ce3abdbd9e8853a79",
         "run": 48984028026,
         "job": 150663238907,
-        "status": "in_progress",
+        "status": "success",
         "first": {
           "run": 48983682885,
           "job": 150662146974,
@@ -5148,6 +5148,18 @@
           "failure": "stale qa/test09.cjs original-run S11 copy",
           "expanded": "skipped",
           "browser": "skipped"
+        },
+        "required": "132/132",
+        "expanded": "144/144",
+        "profiles": 4,
+        "browserRecords": 26,
+        "browserErrors": 0,
+        "minimumFooterClearanceCssPx": 5.328125,
+        "artifact": {
+          "id": 16620184081,
+          "bytes": 4824089,
+          "sha256": "9c07476702547e4348587abe2b1863982009650fa928f30714b3edf1962c653e",
+          "independentVisualReview": false
         }
       }
     },
@@ -5189,6 +5201,13 @@
         48947143263,
         48947823767
       ]
+    },
+    "masterExplanation": {
+      "version": "3.0",
+      "commit": "15cc6381f58e0229002e01118f838e0a876cc335",
+      "sections": 24,
+      "closing": true,
+      "status": "content_complete_final_visual_reconciliation_pending"
     }
   },
   "stage02_s07_s08": {
