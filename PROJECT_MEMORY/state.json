@@ -4264,7 +4264,13 @@
       "fullscreen_normal": "8/8",
       "request_response_normal": "2/2",
       "min_footer_css_px": 5.328125,
-      "user_visual_approval": "pending"
+      "user_visual_approval": "pending",
+      "final_checkpoint_recheck": {
+        "ci": "success",
+        "artifact_crc": "pass",
+        "desktop_and_mobile_stills": "reviewed",
+        "publication_approval": "pending"
+      }
     }
   }
 }
