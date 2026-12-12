@@ -22,7 +22,7 @@
     },
     "canonical_main": "e3efc1913f73d83e19ec174ec329634b2df2e7b9",
     "arena_main": "350f174d37a19a30cbcdcfff6fece2c92a5f2545",
-    "draft_preview_main": "fcdf668da9c3a231ba53a2d07b28d78d6a8aefe5",
+    "draft_preview_main": "f14c471cdd484a2a82771ec453f92e7584169d11",
     "s23": {
       "branch": "chatgpt/s23-beyond-evidence-boundary",
       "sha": "8081998c4c0cbde6e3d7a9e6f4795f358d253f50",
@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "Phase 2 whole-deck QA and visual review complete; exact candidate release approval pending",
+  "last_task": "D81 approved and release started; baseline live hashes passed, rollback artifact exists",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -4475,7 +4475,7 @@
       "live_errors": 0
     }
   },
-  "next": "Await final explicit approval of exact 1921fc4b candidate, then one scoped stable route release with D78 rollback/hash/QA guards",
+  "next": "Verify D81 prepare/publish/live jobs and exact release hashes; close phase 2 only after live success",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5257,7 +5257,7 @@
       ],
       "limitations": "small mobile secondary labels; still review not frame-by-frame; physical projector untested",
       "visualReview": "no obvious material defect",
-      "releaseApproval": "pending"
+      "releaseApproval": "approved_D81"
     },
     "releaseBaseline": {
       "source": "c234105164c65a194ed9148514a9bb535056d1c0",
@@ -5277,6 +5277,24 @@
       "archived": 117,
       "stable": 15,
       "liveRecheck": "required_at_release"
+    },
+    "release": {
+      "decision": "D-81",
+      "approved": true,
+      "source": "1921fc4baffab2f3f070fa978272d1e46451bdf1",
+      "host": "f14c471cdd484a2a82771ec453f92e7584169d11",
+      "parent": "fcdf668da9c3a231ba53a2d07b28d78d6a8aefe5",
+      "run": 48986197189,
+      "prepareJob": 150670123630,
+      "status": "prepare_in_progress",
+      "baseline": "132 live hashes and protected refs passed",
+      "rollback": {
+        "id": 16622120751,
+        "bytes": 13300153,
+        "sha256": "3b1f0aab4c18eb895e3fe5ae06304a845a7e2e3cecdb74b99338f669cd62e7d7"
+      },
+      "published": false,
+      "liveVerified": false
     }
   },
   "stage02_s07_s08": {
