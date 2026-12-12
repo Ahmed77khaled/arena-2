@@ -64,7 +64,7 @@ export function PreprocessingSlide({ active }: { active: boolean }) {
           <em /> CLEANING PIPELINE
         </div>
         <h2 id="pre-heading">Data Preprocessing</h2>
-        <p className="plain-lead">Clean each CSV first, then prepare and combine the records.</p>
+        <p className="plain-lead">Original cleaning run: clean each CSV, then combine records.</p>
       </div>
 
       <div className="slide-figure reveal" style={at(0.3)}>
@@ -123,7 +123,7 @@ export function PreprocessingSlide({ active }: { active: boolean }) {
         <span className="pre-rows-label">
           ROWS REMAINING
           <span className="pre-tag reveal" style={at(PRE_TIMING.cleanedReveal / 1000)}>
-            CLEANED DATASET
+            ORIGINAL CLEANED DATASET
           </span>
         </span>
         <strong className="pre-rows-value">
