@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-69 S19 browser step passed, regression pending",
+  "last_task": "D-69 S19 and S18 browser steps passed, S17 pending",
   "next_candidate": {
     "id": "D69_S19",
     "branch": "chatgpt/s19-v4-api-clarity",
@@ -4242,8 +4242,8 @@
       "required_step": "success",
       "expanded_step": "success",
       "s19_browser_step": "success",
-      "s18_regression_step": "in_progress",
-      "s17_regression_step": "pending",
+      "s18_regression_step": "success",
+      "s17_regression_step": "in_progress",
       "artifact": "pending",
       "full_logs": "404 BlobNotFound while running",
       "visual_review": "pending"

@@ -1,5 +1,9 @@
 # X-IDS | Project Memory — START HERE
 
+## 2026-12-12 — D-69 S18 regression also passed
+
+CI 48941701650/job 150527994843: subsequent job-step readback confirmed S18 source clarity and hinge browser regression SUCCESS. S17 historical/pending browser regression in progress and artifact upload pending. Notion previous checkpoint updated and verified. Exact counts and visual evidence still pending; no source or hosting mutation. Next inspect completed CI and screenshots.
+
 ## 2026-12-12 — D-69 S19 browser step passed; regression and evidence pending
 
 User requested continuing QA and documentation. Exact candidate 7995a3a2be0b08c6a3638eab9c8140527281de33, CI 48941701650/job 150527994843. Job-step readback confirms Production build, required/expanded tests, Chromium setup and S19 V4 request and response browser QA completed SUCCESS. S18 hinge regression in progress; S17 historical/pending regression and artifact upload pending. Full job log fetch returned HTTP 404 BlobNotFound while job running; exact test totals, profile measurements and screenshots not yet independently reviewed. No new source edit, deployment, Main/Arena changes, model/API execution, Codex or next slide. Latest live source remains S18 d279bf0. Next inspect completed exact CI and downloaded evidence; address scoped issues if any; separate approval before publication.
