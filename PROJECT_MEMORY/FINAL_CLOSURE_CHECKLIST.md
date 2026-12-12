@@ -9,8 +9,10 @@
 - [x] User accepted current layout and authentic recording under D-75; record remaining physical projector caveat and any approved disposition of four brief recording resize intervals (19.44, 21.44, 23.68, 26.20s; 0.64s total). Recommend retain authentic bytes; user accepted retention.
 - [x] Explicit scoped publication approval D-75.
 - [x] Prior archive and manifest checked independently: 131/131 exact files, 117 archived. D-75 hosting workflow started (run 48956727336).
-- [ ] Confirm rollback artifact, staged tests, deployment, exact live HTTP hashes/browser; do not close on workflow start.
-- [ ] Read back GitHub and Notion and close stage. Hardware rehearsal also tracked in 08.
+- [x] D-75 rollback, staged tests, deployment, live verification: all 132 HTTP hashes, S17–S21 20/20 Chromium, S10 and shield passed; artifact 16610181344 verified.
+- [x] D-76 dry-run and scoped authorization: builtSlides 22→24, exactly one JSON file changed and 131 preserved.
+- [ ] Publish D-76 marker-only correction, verify all 132 live hashes and corrected marker.
+- [ ] Read back GitHub and Notion and close stage. Hardware rehearsal tracked in 08.
 
 ## 02 — Scientific corrections
 - [ ] Reconcile S07/S08 dataset lineage, original cleaning counts versus V4 evidence and feature counts.

@@ -41,10 +41,10 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "Stage 01 marker correction dry-run verified; live verification pending",
+  "last_task": "D-75 verified live; D-76 marker-only publication authorized",
   "next_candidate": {
     "id": "S21_System_Demonstration",
-    "status": "D75_deployed_live_verification_and_metadata_reconciliation_pending",
+    "status": "D75_live_verified_D76_marker_pending",
     "base": "ad18475e39652b1522a4b213866789cd1887f200",
     "implementation_authorized": true,
     "publication_authorized": true,
@@ -228,7 +228,7 @@
       "source": "76ae8767a9f593f1b6238bf8c484934d92fbf9a9",
       "prior_host": "43eaf1fdcb00193e8e63c1e665b05e4849a00056",
       "prior_run": 48950885707,
-      "status": "deployed_live_verification_pending",
+      "status": "live_verified_metadata_pending",
       "hosting_commit": "6039cea8712bb8d52748cb9e681a43d479592d4d",
       "hosting_run": 48956727336,
       "jobs": [
@@ -275,13 +275,26 @@
           21
         ],
         "actual_array_length": 22,
-        "status": "dry_run_verified_not_deployed",
+        "status": "authorized_metadata_only_publication",
         "source_deck_24": true,
         "before_sha256": "fed776cdd5939c00e6e39290af72c4bbb1b13f471516e1dd782486c46e86caa9",
         "after_sha256": "76a87c1f5dcdc662d7bf51f446e7425c0e2562b35d9816a781fc615a5ed82505",
         "changed_files": 1,
         "unchanged_files": 131,
-        "new_builtSlides_count": 24
+        "new_builtSlides_count": 24,
+        "decision": "D-76",
+        "prior_host": "6039cea8712bb8d52748cb9e681a43d479592d4d"
+      },
+      "live_artifact": {
+        "id": 16610181344,
+        "bytes": 17403412,
+        "sha256": "e86d732427d390b3892c1c4b74e626092a4db32322db25014de4107fe52c076f",
+        "crc": "pass",
+        "entries": 99,
+        "pngs": 75,
+        "exact_hashes": 132,
+        "browser_s17_s21": "20/20",
+        "errors": 0
       }
     }
   },
@@ -3758,23 +3771,23 @@
     "report": "PROJECT_MEMORY/FINAL_SHIELD_PUBLICATION_REPORT.md"
   },
   "stable_presentation": {
-    "status": "live_S20_D72_verified",
+    "status": "live_S21_D75_verified_metadata_correction_pending",
     "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/",
-    "current_live_source": "ad18475e39652b1522a4b213866789cd1887f200",
-    "source_branch": "chatgpt/s20-cyber-portal",
-    "previous_live_source": "7995a3a2be0b08c6a3638eab9c8140527281de33",
+    "current_live_source": "76ae8767a9f593f1b6238bf8c484934d92fbf9a9",
+    "source_branch": "chatgpt/s21-cyber-handoff",
+    "previous_live_source": "ad18475e39652b1522a4b213866789cd1887f200",
     "content_source": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
-    "host": "43eaf1fdcb00193e8e63c1e665b05e4849a00056",
-    "hosting_run": 48950885707,
+    "host": "6039cea8712bb8d52748cb9e681a43d479592d4d",
+    "hosting_run": 48956727336,
     "deployment_id": 8483942715,
-    "required": "124/124",
-    "expanded": "136/136",
+    "required": "127/127",
+    "expanded": "139/139",
     "presenter_chromium": "6/6",
     "shield_chromium": "6/6",
     "supervisor_s03_chromium": "3/3",
     "prior_routes_preserved": 9,
     "prior_files_preserved": 117,
-    "all_live_files_verified": 131,
+    "all_live_files_verified": 132,
     "footer_minima_css_px": {
       "s04": 3.890625,
       "s05": 9.0625,
@@ -3856,8 +3869,8 @@
       "notion_sync": "verified_readback",
       "verified_live_clean_stage": true
     },
-    "current_host": "43eaf1fdcb00193e8e63c1e665b05e4849a00056",
-    "current_hosting_run": 48950885707,
+    "current_host": "6039cea8712bb8d52748cb9e681a43d479592d4d",
+    "current_hosting_run": 48956727336,
     "s10_v4": {
       "decision": "D-61",
       "source": "9ac5f5eddf1dad73c2492f3e1e6cd84947a0b48c",
@@ -4070,7 +4083,7 @@
       }
     },
     "s20_live_browser": "4/4",
-    "built_slides": 23
+    "built_slides": 24
   },
   "s11_approved_correction": {
     "decision": "D-62",
@@ -4411,7 +4424,7 @@
       "live_errors": 0
     }
   },
-  "next": "Complete D-75 live verification then publish tested marker-only correction with rollback and all-file hash checks; close stage 01 only after evidence",
+  "next": "Execute and verify D-76 marker-only publication",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
