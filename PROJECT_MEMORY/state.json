@@ -37,11 +37,14 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "Mixed 50-flow actual runtime verified; settled visual candidate and S20 storyboard prepared",
+  "last_task": "D-71 S20 isolated implementation approved",
   "next_candidate": {
     "id": "S20_Cyber_Portal",
-    "status": "actual_visual_evidence_ready_for_scoped_implementation",
-    "implementation_authorized": false
+    "status": "approved_implementation_pending",
+    "implementation_authorized": true,
+    "base": "7995a3a2be0b08c6a3638eab9c8140527281de33",
+    "branch": "chatgpt/s20-cyber-portal",
+    "asset_sha256": "31fb6952baa23b1b91547ba1aa12677543c65e587bf93da02c79753de5386eda"
   },
   "open_browser_qa": [
     {
@@ -4047,7 +4050,7 @@
       "live_errors": 0
     }
   },
-  "next": "S20 isolated Cyber Portal implementation approval; preserve original main/Arena/stable; S21 separate",
+  "next": "Implement and verify S20 isolated candidate; S21 and publication not authorized",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
