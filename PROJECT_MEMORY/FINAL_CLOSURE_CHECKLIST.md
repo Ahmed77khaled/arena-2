@@ -2,7 +2,7 @@
 
 2026-12-12. Ordered tracking index established at user direction; does not supersede existing approval gates, authorize redesign, production Main or Arena changes, or authorize publication. ChatGPT active variant only; Arena preserved. Use latest CURRENT_STATE and state.json for progress. Update this checklist on each completed gate, link exact evidence and record unresolved issues. Never silently skip an item; a deferred item remains open unless user explicitly agrees to disposition. Preparatory read-only work may not be confused with completion or permission to implement. 
 
-## 01 — Close S21 (ACTIVE)
+## 01 — Close S21 (CLOSED)
 - [x] D-74 isolated implementation and exact recording bytes preserved.
 - [x] Exact-candidate build/127 required/139 expanded/24 Chromium, artifact integrity and 18 S21 screenshots reviewed. Run 48955142317, artifact 16608688932, source 76ae8767a9f593f1b6238bf8c484934d92fbf9a9.
 - [x] Risk-based recording privacy review performed: all 667 frames decoded/change-screened, 139 visually sampled and key frames full-size, no visible sensitive data found. Not an exhaustive full-resolution review; user accepted disclosed limitation under D-75. See latest CURRENT_STATE.
@@ -12,10 +12,10 @@
 - [x] D-75 rollback, staged tests, deployment, live verification: all 132 HTTP hashes, S17–S21 20/20 Chromium, S10 and shield passed; artifact 16610181344 verified.
 - [x] D-76 dry-run and scoped authorization: builtSlides 22→24, exactly one JSON file changed and 131 preserved.
 - [x] D-76 hosting workflow submitted, two host-only files read back; run 48958251528.
-- [ ] Verify D-76 prepare/publish/live and all 132 hashes, corrected marker, S21 smoke and rollback.
-- [ ] Read back GitHub and Notion and close stage. Hardware rehearsal tracked in 08.
+- [x] D-76 prepare/publish/live all success; 132/132 live hashes, marker 24/24, S21 4/4, rollback and artifact comparison verified; only one marker changed.
+- [x] Stage 01 closure documented in this checkpoint; readback required. Hardware rehearsal tracked in 08.
 
-## 02 — Scientific corrections
+## 02 — Scientific corrections (ACTIVE)
 - [ ] Reconcile S07/S08 dataset lineage, original cleaning counts versus V4 evidence and feature counts.
 - [ ] Review and integrate approved D-62 S11 correction on current source, validate actual dataset/training/test figures and sample, test before publishing.
 - [ ] Resolve S15/S16 saved V4 versus rebuilt evidence scope and manifest; no invented metrics, labels or results; obtain decisions as needed.

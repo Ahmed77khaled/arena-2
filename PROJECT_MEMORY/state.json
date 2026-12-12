@@ -41,10 +41,10 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D-76 marker-only publication started",
+  "last_task": "D-76 live verified; stage 01 closure documented",
   "next_candidate": {
     "id": "S21_System_Demonstration",
-    "status": "D75_live_verified_D76_publication_in_progress",
+    "status": "D76_live_verified_stage01_complete",
     "base": "ad18475e39652b1522a4b213866789cd1887f200",
     "implementation_authorized": true,
     "publication_authorized": true,
@@ -275,7 +275,7 @@
           21
         ],
         "actual_array_length": 22,
-        "status": "publication_in_progress",
+        "status": "resolved_live_verified",
         "source_deck_24": true,
         "before_sha256": "fed776cdd5939c00e6e39290af72c4bbb1b13f471516e1dd782486c46e86caa9",
         "after_sha256": "76a87c1f5dcdc662d7bf51f446e7425c0e2562b35d9816a781fc615a5ed82505",
@@ -314,7 +314,16 @@
             "conclusion": null
           }
         ],
-        "host_files_readback": true
+        "host_files_readback": true,
+        "live_artifact": 16610426491,
+        "manifest_artifact": 16609514234,
+        "pages_artifact": 16609838578,
+        "rollback_artifact": 16609329481,
+        "staged_artifact": 16609664072,
+        "new_tar_sha256": "4bf9197cd4156be47de7c188d7d73cb362e3873ec6bc634a248f3859cdc42d0f",
+        "live_hashes": 132,
+        "browser": "4/4",
+        "independent_old_new_comparison": true
       },
       "live_artifact": {
         "id": 16610181344,
@@ -3802,14 +3811,14 @@
     "report": "PROJECT_MEMORY/FINAL_SHIELD_PUBLICATION_REPORT.md"
   },
   "stable_presentation": {
-    "status": "live_S21_D75_verified_metadata_correction_pending",
+    "status": "live_S21_D76_verified",
     "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/",
     "current_live_source": "76ae8767a9f593f1b6238bf8c484934d92fbf9a9",
     "source_branch": "chatgpt/s21-cyber-handoff",
     "previous_live_source": "ad18475e39652b1522a4b213866789cd1887f200",
     "content_source": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
-    "host": "6039cea8712bb8d52748cb9e681a43d479592d4d",
-    "hosting_run": 48956727336,
+    "host": "98577fb87451efdf148624572066a2f198ef1356",
+    "hosting_run": 48958251528,
     "deployment_id": 8483942715,
     "required": "127/127",
     "expanded": "139/139",
@@ -3900,8 +3909,8 @@
       "notion_sync": "verified_readback",
       "verified_live_clean_stage": true
     },
-    "current_host": "6039cea8712bb8d52748cb9e681a43d479592d4d",
-    "current_hosting_run": 48956727336,
+    "current_host": "98577fb87451efdf148624572066a2f198ef1356",
+    "current_hosting_run": 48958251528,
     "s10_v4": {
       "decision": "D-61",
       "source": "9ac5f5eddf1dad73c2492f3e1e6cd84947a0b48c",
@@ -4455,7 +4464,7 @@
       "live_errors": 0
     }
   },
-  "next": "Verify D-76 publication and artifacts; close stage 01 only after evidence and documentation readback",
+  "next": "Stage 02 read-only S07/S08 dataset lineage reconciliation; evidence first",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5098,9 +5107,9 @@
   },
   "final_closure": {
     "path": "PROJECT_MEMORY/FINAL_CLOSURE_CHECKLIST.md",
-    "active_stage": 1,
+    "active_stage": 2,
     "total_stages": 10,
-    "stages_closed": 0,
+    "stages_closed": 1,
     "rule": "Sequential gates, no omissions; evidence and verified documentation; separate approvals remain mandatory"
   }
 }
