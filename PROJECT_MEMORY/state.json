@@ -37,7 +37,7 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-66 scoped S17 QA verified; guarded hosting workflow launched",
+  "last_task": "D-66 Pages deployment succeeded; final live verification running",
   "next_candidate": {
     "id": "combined_original_shield_review",
     "status": "live_verified_combined_original_shield_review",
@@ -3928,7 +3928,7 @@
       "python": "3.12.10",
       "xgboost": "3.4.1"
     },
-    "next": "Inspect hosting prepare/publish/live verification; then S18 read-only audit",
+    "next": "Verify final live file hashes and browser smoke; then S18 read-only scientific audit",
     "archive": {
       "filename": "s17-v4-importance-evidence.zip",
       "bytes": 28505,
@@ -3996,7 +3996,7 @@
     "stable_route_candidate": {
       "base": "9ac5f5eddf1dad73c2492f3e1e6cd84947a0b48c",
       "prior_host": "c4f8944f0a57a2b9c065bda9725d0e5f3c7137d1",
-      "status": "guarded_hosting_workflow_in_progress",
+      "status": "pages_deploy_success_live_verification_running",
       "scope": "S17 only; do not publish S15/S16 changes",
       "sha": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
       "branch": "chatgpt/s17-stable-route-review",
@@ -4014,8 +4014,18 @@
       "hosting_sha": "15a1388849c559503a2a5e782982ef761d275e10",
       "hosting_run": 48937679240,
       "prepare_job": 150514840776,
-      "live_verified": false
+      "live_verified": false,
+      "prepare_conclusion": "success",
+      "publish_job": 150515742006,
+      "publish_conclusion": "success",
+      "verify_job": 150515868993,
+      "pages_deployed": true,
+      "staged_files": 130,
+      "unchanged_files": 126,
+      "rollback_artifact": 16601440018,
+      "manifest_artifact": 16601277353,
+      "manifest_digest": "4a705265ded0760ae941dae9ffd627002fe100c6ee566c508217ad23288a799d"
     }
   },
-  "next": "Inspect hosting prepare/publish/live verification; then S18 read-only audit"
+  "next": "Verify final live file hashes and browser smoke; then S18 read-only scientific audit"
 }
