@@ -77,8 +77,8 @@
     "visual_correction_commit": "56194efb860ab9d8f2be9eb8c767a6cea9a892b3",
     "visual_qa_commit": "ad18475e39652b1522a4b213866789cd1887f200",
     "correction_run": 48949891418,
-    "correction_run_status": "in_progress",
-    "correction_visual_verification": "pending",
+    "correction_run_status": "success",
+    "correction_visual_verification": "passed: 16 S20 captures contact sheet and desktop 1440 settled full size, no obvious overlap; projector and portrait untested",
     "correction_pin_job": 150554343863,
     "correction_verify_job": 150554375328,
     "correction_successful_steps": [
@@ -91,7 +91,26 @@
       "Expanded regression tests",
       "Install Chromium for rendered QA",
       "S20 real screenshot, portal, replay and reduced motion"
-    ]
+    ],
+    "correction_required_tests": "124/124",
+    "correction_expanded_tests": "136/136",
+    "correction_browser": "20/20",
+    "correction_browser_errors": 0,
+    "correction_replay": "20/20",
+    "correction_fullscreen_normal": "10/10",
+    "correction_subtitle_gaps_css_px": {
+      "desktop_1440": 8.625,
+      "desktop_1280_reduced": 8.65625,
+      "mobile_landscape": 1.625,
+      "mobile_landscape_reduced": 1.625
+    },
+    "correction_min_footer_gap_css_px": 5.328125,
+    "correction_artifact": 16606048969,
+    "correction_artifact_sha256": "4727fd9ba483a7435ab78f8c5521cbdfaae9b7b10f4721081ea134c3ae32202e",
+    "correction_artifact_bytes": 9018522,
+    "correction_artifact_status": "downloaded SHA256 and CRC verified; exact candidate",
+    "correction_log_status": "decoded final logs verified",
+    "publication_authorized": false
   },
   "open_browser_qa": [
     {
@@ -4097,7 +4116,7 @@
       "live_errors": 0
     }
   },
-  "next": "Inspect corrected run 48949891418 final logs and new rendered evidence for ad18475e; request separate scoped S20 publication approval only if visual QA passes.",
+  "next": "Request separate scoped S20 publication authorization for exact candidate ad18475e39652b1522a4b213866789cd1887f200 after successful corrected QA and visual review; S21 not yet authorized.",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
