@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 82600729d4a76cfb91c9e1fc2c0876b59bd62f42
+          ref: c234105164c65a194ed9148514a9bb535056d1c0
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -23,12 +23,13 @@ jobs:
           python - <<'PY'
           import subprocess, pathlib
           base="76ae8767a9f593f1b6238bf8c484934d92fbf9a9"
-          head="82600729d4a76cfb91c9e1fc2c0876b59bd62f42"
+          head="c234105164c65a194ed9148514a9bb535056d1c0"
           def git(*args): return subprocess.check_output(["git",*args],text=True)
           assert git("rev-parse","HEAD").strip()==head
           pairs={
            "src/slides/07-dataset/DatasetSlide.tsx":[("Traffic records from Enhanced CIC-IDS2017","Traffic records from the CIC-IDS2017 flow dataset.")],
            "src/slides/08-preprocessing/PreprocessingSlide.tsx":[("Clean each CSV first, then prepare and combine the records.","Original cleaning run: clean each CSV, then combine records."),("\n            CLEANED DATASET","\n            ORIGINAL CLEANED DATASET")]}
+          pairs['qa/testModelLayout.cjs']=[("  assert.ok(source('07-dataset/DatasetSlide.tsx').includes('Enhanced CIC-IDS2017'));\n  const pre=source('08-preprocessing/PreprocessingSlide.tsx');","  const dataset=source('07-dataset/DatasetSlide.tsx');\n  assert.ok(dataset.includes('Traffic records from the CIC-IDS2017 flow dataset.'));\n  assert.ok(!dataset.includes('Enhanced CIC-IDS2017'));\n  const pre=source('08-preprocessing/PreprocessingSlide.tsx');\n  assert.ok(pre.includes('Original cleaning run: clean each CSV, then combine records.'));\n  assert.ok(pre.includes('ORIGINAL CLEANED DATASET'));")]
           assert set(git("diff","--name-only",base,head).splitlines())==set(pairs)
           for p,replacements in pairs.items():
            old=git("show",base+":"+p)
@@ -36,7 +37,7 @@ jobs:
             assert old.count(a)==1
             old=old.replace(a,b)
            assert pathlib.Path(p).read_text()==old,p
-          print("Exact three text replacements; all other source files unchanged.")
+          print("Exact three slide text replacements and approved test maintenance; all other source files unchanged.")
           PY
       - run: npm ci
       - name: Production build
