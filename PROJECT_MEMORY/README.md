@@ -1,5 +1,10 @@
 # X-IDS | Project Memory — START HERE
 
+## 2026-12-12 — D-78 first hosting run stopped safely before staging
+
+Run 48981208416 prepare job 150654261698 FAILED at inherited protected-ref guard: .github/stable-presentation/verify-refs.sh line 6 SOURCE_BRANCH unbound. Logs decoded; publish and verify jobs skipped, no artifact or deployment, prior D76 live remains authoritative. Subsequent evidence upload also failed because prepare had not created evidence/. Root cause is missing workflow env variable, not candidate source or failed visual test. Correct host workflow only: declare SOURCE_BRANCH=chatgpt/d77-s07-s08-lineage, pin expected parent to failed host 512ca1b5 separately from prior successful D76 host 98577fb8, retain all original protected checks and baseline/rollback/visual gates; do not bypass any guard. Retry in approved D78 scope. No source edits, S11 or Codex.
+
+
 ## 2026-12-12 — D-78 scoped hosting workflow launched
 
 Independently downloaded D76 Pages 16609838578 (13,301,059 bytes SHA256 15fe760fe9738a3a015020d6c38ebf47d136d7e8e912c9d9bf61e52c613ed701) and manifest 16609514234 (3703 bytes SHA256 ddd3a09fc68b9439571ad043c37439f958d7bc979a4ba38ccbf477268e39e146), CRC clean; inner tar SHA256 4bf9197cd4156be47de7c188d7d73cb362e3873ec6bc634a248f3859cdc42d0f, all 132 regular files matched manifest. D76 three jobs and D77 QA job success confirmed. Host main advanced from 98577fb87451efdf148624572066a2f198ef1356 to 512ca1b56f9012881850e7cd6737b9ef9b86a2fa; compare exactly one added workflow .github/workflows/d78-s07-s08-stable.yml, full readback exact. Run 48981208416 in progress. Guards require exact prior host/QA ref, baseline live hashes, rollback, exact candidate build, 129 same-path files unchanged (all CSS/media and 117 archived files), old/new JS plus HTML and marker only, marker 24/24, staged/live S07/S08 four profiles and S21 smoke. No source changes; no live deployment claimed yet, no S11 or Codex.
