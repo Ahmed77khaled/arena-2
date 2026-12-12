@@ -54,7 +54,7 @@ export function ModelIntegrationSlide({ active }: { active: boolean }) {
 
       <div className="mi-body">
         <div className="mi-context mi-stage" style={at(.45)}>
-          <span className="mi-status">{evidence ? "Compatibility evidence verified" : savedV4 ? "V4 source reviewed · Runtime check pending" : "Implementation evidence pending"}</span>
+          <span className="mi-status">{evidence ? "Compatibility evidence verified" : savedV4 ? "Saved V4 · Local runtime tested" : "Implementation evidence pending"}</span>
         </div>
 
         <div className="mi-main">
