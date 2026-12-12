@@ -40,17 +40,18 @@
   "last_task": "S20 live publication verified",
   "next_candidate": {
     "id": "S21_System_Demonstration",
-    "status": "scenario_research_completed_pending_concept_approval",
+    "status": "implementation_authorized",
     "base": "ad18475e39652b1522a4b213866789cd1887f200",
-    "implementation_authorized": false,
+    "implementation_authorized": true,
     "publication_authorized": false,
     "recommended": "C_Hybrid_Cyber_Handoff",
     "study": "PROJECT_MEMORY/S21_SCENARIO_STUDY.md",
-    "concept_approved": false,
+    "concept_approved": true,
     "verified_mixed_runtime_run": 48947823767,
     "fallback_candidate_artifact": 16606000126,
     "fallback_duration_seconds": 26.68,
-    "public_app_url_verified": false
+    "public_app_url_verified": false,
+    "decision": "D-73"
   },
   "open_browser_qa": [
     {
@@ -4156,7 +4157,7 @@
       "live_errors": 0
     }
   },
-  "next": "Request separate S21 hybrid Cyber Handoff concept and isolated implementation approval; validate exact launch destination and fallback media before publishing.",
+  "next": "Verify actual fallback recording and implement isolated S21 Cyber Handoff from exact S20 base, then run full QA; no publication.",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",

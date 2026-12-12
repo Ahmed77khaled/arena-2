@@ -1,3 +1,7 @@
+## 2026-12-12 — D-73 S21 Hybrid Cyber Handoff approved
+
+User explicitly approved scenario C and isolated S21 implementation. Base exact published S20 ad18475e39652b1522a4b213866789cd1887f200; no changes to S20 or protected Main/Arena/legacy preview. Automatic finite 0–5s gateway and Input / Analyze / Prediction reveal, intentional live launch or recorded fallback, no automatic redirect. Use actual verified mixed-50 runtime recording 16606000126; verify provenance, privacy, playback and media bytes before inclusion. No public app URL verified; allow deliberately configured local app or task-switch, never fake a live endpoint. Real predictions not accuracy/confirmed attacks. Navigation S20→S21→S22, keyboard/fullscreen/reduced-motion and replay/return, no background playback after leaving. Full regression and visual QA, separately authorized publication only. Physical projector and actual presentation machine remain unverified. No Codex dispatch unless needed. Notion sync follows.
+
 
 ## 2026-12-12 — S21 scenario research completed; hybrid concept proposed (not approved)
 
