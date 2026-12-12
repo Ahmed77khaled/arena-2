@@ -22,7 +22,7 @@
     },
     "canonical_main": "e3efc1913f73d83e19ec174ec329634b2df2e7b9",
     "arena_main": "350f174d37a19a30cbcdcfff6fece2c92a5f2545",
-    "draft_preview_main": "15a1388849c559503a2a5e782982ef761d275e10",
+    "draft_preview_main": "ac11028ee3cb66ade22fd97d3197843c91b75c69",
     "s23": {
       "branch": "chatgpt/s23-beyond-evidence-boundary",
       "sha": "8081998c4c0cbde6e3d7a9e6f4795f358d253f50",
@@ -37,14 +37,16 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-68 scoped S18 publication approved",
+  "last_task": "D-68 S18 guarded hosting workflow submitted",
   "next_candidate": {
     "id": "D67_S18",
     "branch": "chatgpt/s18-v4-integration-clarity",
     "source_sha": "d279bf02383d00ca9aebc0179bfba04d0c8513db",
-    "status": "publication_authorized_not_started",
+    "status": "hosting_workflow_submitted",
     "published": false,
-    "ci_run": 48939633010
+    "ci_run": 48939633010,
+    "host_sha": "ac11028ee3cb66ade22fd97d3197843c91b75c69",
+    "hosting_run": 48940636534
   },
   "open_browser_qa": [
     {
@@ -2960,7 +2962,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "D68_S18_publication_authorized_not_started",
+  "status": "D68_S18_hosting_workflow_submitted_pending_verification",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -4039,7 +4041,7 @@
       "live_errors": 0
     }
   },
-  "next": "Prepare guarded hosting workflow; verify before S19",
+  "next": "Inspect hosting run 48940636534 prepare/publish/verify before S19 audit",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -4063,7 +4065,16 @@
     "recommended": "A clarify real V4 roles and inference sequence; preserve hinge",
     "approved": true,
     "source_edits": true,
-    "publication": false,
+    "publication": {
+      "decision": "D-68",
+      "authorized": true,
+      "host": "ac11028ee3cb66ade22fd97d3197843c91b75c69",
+      "host_parent": "15a1388849c559503a2a5e782982ef761d275e10",
+      "run": 48940636534,
+      "status": "submitted_queued_initially",
+      "published": false,
+      "live_verified": false
+    },
     "report": "PROJECT_MEMORY/S18_MODEL_INTEGRATION_AUDIT.md",
     "next": "Await user visual review and explicit scoped S18 publication approval; do not start S19",
     "decision": "D-67",
