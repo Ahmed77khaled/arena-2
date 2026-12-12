@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D77 isolated QA running",
+  "last_task": "D77 first QA failed outdated D2 wording assertion; test maintenance needed",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -4464,7 +4464,7 @@
       "live_errors": 0
     }
   },
-  "next": "Check D77 CI 48974142096 and rendered artifacts; no publication or S11 yet",
+  "next": "Update stale D2 test assertion only, add exact S08 assertions, re-pin and rerun full QA",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5113,7 +5113,7 @@
     "rule": "Sequential gates, no omissions; evidence and verified documentation; separate approvals remain mandatory"
   },
   "stage02_s07_s08": {
-    "status": "D77_qa_in_progress",
+    "status": "D77_first_qa_failed_stale_D2_assertion",
     "source": "76ae8767a9f593f1b6238bf8c484934d92fbf9a9",
     "sentinalai": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "original": "b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2",
@@ -5139,7 +5139,16 @@
     "qa_commit": "b8e85439065d872e0d80e06eb5cb76b7b7779b11",
     "qa_run": 48974142096,
     "qa_job": 150631524990,
-    "qa_status": "in_progress"
+    "qa_status": "failure",
+    "first_qa": {
+      "run": 48974142096,
+      "build": "pass",
+      "scope": "pass",
+      "required": "126/127",
+      "failure": "qa/testModelLayout.cjs:187 Enhanced CIC-IDS2017",
+      "expanded": "skipped",
+      "browser": "skipped"
+    }
   },
   "continuation_handoff": {
     "date": "2026-12-12T14:04:00+02:00",
