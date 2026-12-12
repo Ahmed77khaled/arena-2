@@ -37,14 +37,23 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-71 S20 isolated implementation approved",
+  "last_task": "D-71 S20 source and original asset pinned; build passed; 3 stale static assertions",
   "next_candidate": {
     "id": "S20_Cyber_Portal",
-    "status": "approved_implementation_pending",
+    "status": "implemented_candidate_static_regression_fix_pending",
     "implementation_authorized": true,
     "base": "7995a3a2be0b08c6a3638eab9c8140527281de33",
     "branch": "chatgpt/s20-cyber-portal",
-    "asset_sha256": "31fb6952baa23b1b91547ba1aa12677543c65e587bf93da02c79753de5386eda"
+    "asset_sha256": "31fb6952baa23b1b91547ba1aa12677543c65e587bf93da02c79753de5386eda",
+    "source_commit": "d84a838c5bc425b501af33bbdd53d461776d61c5",
+    "asset_commit": "626b8be3ae32b2884f162e310c52296e9731c94f",
+    "candidate_built_slides": 23,
+    "run": 48948955648,
+    "pin_job": 150551346051,
+    "verify_job": 150551418582,
+    "build": "pass",
+    "required_tests": "121/124",
+    "browser": "skipped"
   },
   "open_browser_qa": [
     {
@@ -4050,7 +4059,7 @@
       "live_errors": 0
     }
   },
-  "next": "Implement and verify S20 isolated candidate; S21 and publication not authorized",
+  "next": "Correct three stale numbering assertions then rerun exact S20 QA",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
