@@ -1,5 +1,10 @@
 # X-IDS | Project Memory — START HERE
 
+## 2026-12-12 — D-77 isolated CI started
+
+QA-only branch qa/d77-s07-s08-lineage, workflow commit b8e85439065d872e0d80e06eb5cb76b7b7779b11, exactly one added .github/workflows/d77-s07-s08-lineage-qa.yml, workflow readback exact. [Run 48974142096](https://github.com/Ahmed77khaled/arena-2/actions/runs/48974142096), verify job 150631524990 in progress; checkout succeeded at observation. Read-only permissions, exact source candidate 82600729d4a76cfb91c9e1fc2c0876b59bd62f42, full diff guard, prior required/expanded regression suites, four Chromium profiles normal/reduced desktop/mobile landscape, exact text/counts, clearance, navigation/reentry/fullscreen, screenshots and candidate marker. No results inferred from previous runs. Await actual CI outcome and review evidence before publication approval, S11, or stage closure. Source branch remains two-file patch only; no Main/Arena/hosting changes, no Codex.
+
+
 ## 2026-12-12 — D-77 exact isolated implementation, static diff verified
 
 Candidate 82600729d4a76cfb91c9e1fc2c0876b59bd62f42 on chatgpt/d77-s07-s08-lineage, base 76ae8767a9f593f1b6238bf8c484934d92fbf9a9. S07 commit 6fa6d93849134f6985231b66af92f706343a2fd5; S08 final candidate. GitHub compare ahead 2 behind 0, exactly two files, three replaced lines; both full file contents read back equal intended text-only replacements. New blobs 98a494fb34963107279ff33b543fa6c5ba5febe1 and 13b9f29eef76087627e28be91b0b213e29131f05. Numbers/timing/CSS unchanged. Build and browser not yet run. Next separate QA-only branch with read-only CI pinned to candidate, exact diff guard, existing regression suites and rendered S07/S08 navigation, replay, reduced motion, fullscreen and mobile geometry. No publication, Main/Arena/hosting changes or S11.
