@@ -37,10 +37,10 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "D-71 S20 implemented and screenshot pinned; test registration correction in CI",
+  "last_task": "D-71 S20 retry build and required/expanded static gates passed",
   "next_candidate": {
     "id": "S20_Cyber_Portal",
-    "status": "implemented_isolated_candidate_retry_in_progress",
+    "status": "static_gates_passed_browser_pending",
     "implementation_authorized": true,
     "base": "7995a3a2be0b08c6a3638eab9c8140527281de33",
     "branch": "chatgpt/s20-cyber-portal",
@@ -57,7 +57,14 @@
     "candidate_sha": "1b1de8e9bfbb9739025c28781e0314764f73d53e",
     "retry_run": 48949118391,
     "retry_status": "in_progress",
-    "initial_required_tests": "121/124"
+    "initial_required_tests": "121/124",
+    "retry_pin_job": 150551860468,
+    "retry_verify_job": 150551916899,
+    "retry_build_step": "success",
+    "retry_required_step": "success",
+    "retry_expanded_step": "success",
+    "retry_browser": "installing_chromium",
+    "notion_verified": true
   },
   "open_browser_qa": [
     {
@@ -4063,7 +4070,7 @@
       "live_errors": 0
     }
   },
-  "next": "Inspect retry 48949118391, independently review screenshots and test logs before any S20 publication",
+  "next": "Inspect run 48949118391 browser and exact test counts, review rendered screenshots before publication approval",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
