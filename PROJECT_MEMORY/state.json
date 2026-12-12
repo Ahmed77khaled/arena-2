@@ -37,10 +37,10 @@
   "planned_slides": 24,
   "implemented_slides": 22,
   "current_phase": "E",
-  "last_task": "S20/S21 8 API tests and build passed; browser-compatible runner retry",
+  "last_task": "S20/S21 actual normal-sample runtime verified, artifact and screenshots reviewed",
   "next_candidate": {
-    "id": "S20_S21_evidence_gate",
-    "status": "blocked_pending_actual_dashboard_and_inference",
+    "id": "S20_S21_visual_evidence_refinement",
+    "status": "normal_runtime_verified_mixed_and_settled_evidence_pending",
     "implementation_authorized": false
   },
   "open_browser_qa": [
@@ -4047,7 +4047,7 @@
       "live_errors": 0
     }
   },
-  "next": "Inspect run 48947143263 and independently verify real 100-row UI evidence before slide implementation",
+  "next": "S20/S21 visual evidence refinement and malicious-sample demonstration scope; retain implementation gates",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -4365,15 +4365,15 @@
     }
   },
   "s20_scientific_audit": {
-    "status": "source_review_complete_actual_UI_runtime_pending",
+    "status": "actual_normal_sample_runtime_verified_visual_capture_refinement_pending",
     "ml_source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "frontend_blob": "acba230a7ee775390fdd575634fc89d4cf4d65b6",
     "concept": "Cyber Portal previously approved",
     "source_edits": false,
-    "actual_ui_verified": false,
-    "runtime_verified": false,
+    "actual_ui_verified": true,
+    "runtime_verified": true,
     "report": "PROJECT_MEMORY/S20_DASHBOARD_INTERFACE_AUDIT.md",
-    "next": "Obtain actual dashboard screenshot/URL and verified runtime; confirm S19 live QA before implementation",
+    "next": "Review settled captures and mixed sample scope; no public dashboard URL, physical projector or final implementation yet",
     "demo_docs_reviewed": true,
     "actual_ui_evidence_gate": "teammate screenshot or accessible local dashboard plus real inference",
     "export_behavior": "complete latest results; runbook stale",
@@ -4391,7 +4391,7 @@
       "runtime_verified": false
     },
     "runtime_attempt": {
-      "status": "api_passed_browser_compatible_runner_retry",
+      "status": "normal_sample_runtime_verified_artifact_reviewed",
       "source": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
       "local_checkout": "DNS failed",
       "qa_branch": "qa/s20-s21-real-runtime",
@@ -4401,7 +4401,7 @@
       "first_job": 150544710566,
       "error": "playwright==1.56.1 not available",
       "api_tests_executed": true,
-      "runtime_verified": false,
+      "runtime_verified": true,
       "retry_commit": "267d0018c658323a5c58f703248e622bd90f792e",
       "retry_run": 48946981336,
       "retry_status": "failure",
@@ -4412,8 +4412,38 @@
       "browser_error": "Playwright does not support chromium on ubuntu26.04-x64",
       "third_commit": "37ee8f7d52f133bb18d3093c2e0a5f0d6f3c663e",
       "third_run": 48947143263,
-      "third_status": "in_progress",
-      "runner": "ubuntu-24.04"
+      "third_status": "success",
+      "runner": "ubuntu-24.04",
+      "third_job": 150545549443,
+      "artifact": {
+        "id": 16605382357,
+        "bytes": 3549330,
+        "sha256": "9262949ed3f4683ff663a03340cd016df4028ae5c059ea3700be498bb11927f9",
+        "crc": "pass",
+        "entries": 10
+      },
+      "normal_sample": {
+        "input": 100,
+        "http200": 100,
+        "predictions": 100,
+        "labels": {
+          "BENIGN": 100
+        },
+        "confidence_range": [
+          0.9914094805717468,
+          0.9999916553497314
+        ],
+        "ui_seconds": 18.895,
+        "errors": 0,
+        "health_ready": true
+      },
+      "visual_review": {
+        "screenshots": 5,
+        "contact_sheet_reviewed": true,
+        "video_duration_seconds": 25.8,
+        "video_sample_frames": 6,
+        "settled_capture_needed": true
+      }
     },
     "api_tests_executed": true
   }
