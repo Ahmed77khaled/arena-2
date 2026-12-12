@@ -28,7 +28,7 @@ export function MLApproachSlide({active}:{active:boolean}){
    <div className="deck-title reveal" style={at(.15)}>
      <div className="eyebrow"><em/> MODELING STRATEGY</div>
      <h2 id="ml-heading">Machine Learning Approach</h2>
-     <p className="deck-subtitle">Split 80/20. Train on a 500,000-flow sample.</p>
+     <p className="deck-subtitle">Saved training run: 80/20 split, 500,000-flow sample.</p>
    </div>
    <div className="slide-figure reveal" style={at(.3)}><span>FIG. 11</span>&nbsp;/&nbsp; SUPERVISED LEARNING PIPELINE</div>
    <div className="ml-stage-heading reveal" style={{...at(.45),left:"5%"}}>01 · PREPARE &amp; SPLIT</div>
