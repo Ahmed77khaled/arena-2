@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D78 scoped hosting workflow running; D76 baseline archive independently verified",
+  "last_task": "D78 first hosting prepare failed missing SOURCE_BRANCH; no publication",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -4464,7 +4464,7 @@
       "live_errors": 0
     }
   },
-  "next": "Check D78 prepare/publish/verify jobs, artifact integrity and live evidence before S11",
+  "next": "Correct host workflow env and expected parent only; repeat full D78 gates",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5113,7 +5113,7 @@
     "rule": "Sequential gates, no omissions; evidence and verified documentation; separate approvals remain mandatory"
   },
   "stage02_s07_s08": {
-    "status": "D78_hosting_in_progress",
+    "status": "D78_first_hosting_failed_preflight",
     "source": "76ae8767a9f593f1b6238bf8c484934d92fbf9a9",
     "sentinalai": "9d825580ac4653cfb84d9c61ed8dffd2db54b848",
     "original": "b1f4bb0e7e785bdcd82f1327da3165dee4ed83b2",
@@ -5180,7 +5180,15 @@
     "host_candidate": "512ca1b56f9012881850e7cd6737b9ef9b86a2fa",
     "hosting_run": 48981208416,
     "prior_archive_verified": true,
-    "prior_files": 132
+    "prior_files": 132,
+    "first_hosting": {
+      "run": 48981208416,
+      "job": 150654261698,
+      "host": "512ca1b56f9012881850e7cd6737b9ef9b86a2fa",
+      "failure": "SOURCE_BRANCH unbound",
+      "publish": "skipped",
+      "verify": "skipped"
+    }
   },
   "continuation_handoff": {
     "date": "2026-12-12T14:04:00+02:00",
