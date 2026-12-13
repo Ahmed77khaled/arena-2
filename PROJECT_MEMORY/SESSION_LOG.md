@@ -1,3 +1,7 @@
+## 2026-12-13 — D85 progress-only footer authorized
+
+User clarified screenshot annotation is a change to the actual presentation, not an image. Scope: hide shared numbered-footer previous/next arrows, slide name, bottom counter and fullscreen icon on desktop and touch; preserve original segmented progress rail, active segment lighting, position and transition behavior, keyboard navigation/F fullscreen and touch swipe. Opening, closing-specific controls and S21 demo controls remain outside scope. Base exact D84 cfad14157c9445d035e652117d66a38e384ffedb; isolated candidate branch chatgpt/d85-progress-only-footer. No Main/Arena changes, no scientific/content changes, and no stable release before scoped QA and release gate. Record outcomes separately.
+
 ## 2026-12-13 — Permanent continuation prompt reconciliation
 
 User requested repository cleanup. Existing presentation link index (16 routes) and corrected active D84 state at `9b477c4b8da001d4e86dc1e6d1a9da8b38a039a9` re-read; Notion tracker independently read back with matching entry. Updated CONTINUE_PROMPT.md to include dedicated final/draft hosting repository, link index and closure checklist, precedence of current checkpoint/status/next over historical fields, official-route selection and D-47 frozen Arena gate. No new decision, code, release, tests or live-link verification; no reopened work. D84 remains closed; operational rehearsal/projector/actual demo and offline checks remain unconfirmed. Documentation-only change, Notion sync to follow after readback.
