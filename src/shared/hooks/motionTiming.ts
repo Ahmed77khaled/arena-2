@@ -8,8 +8,11 @@ export const logicalSeconds = (start: number, elapsedMs: number) =>
 export const TEACHING_MOTION_RATE = 0.75;
 /** A modest 10% slower clock for the explanatory S05/S06 build only. */
 export const ROADMAP_MOTION_RATE = 1.35;
-export function presentationAnimationRate(slide: string | undefined, teachingAnimation: boolean, reduced: boolean, roadmapAnimation = false) {
+/** S12 only: shorten the complete authored sequence by about one real second. */
+export const DECISION_TREE_MOTION_RATE = 1.75;
+export function presentationAnimationRate(slide: string | undefined, teachingAnimation: boolean, reduced: boolean, roadmapAnimation = false, decisionTreeAnimation = false) {
   if (reduced) return 1;
+  if (slide === "dt" && decisionTreeAnimation) return DECISION_TREE_MOTION_RATE;
   if (roadmapAnimation && (slide === "objectives" || slide === "architecture")) return ROADMAP_MOTION_RATE;
   return teachingAnimation && (slide === "intro" || slide === "problem") ? TEACHING_MOTION_RATE : MOTION_RATE;
 }
