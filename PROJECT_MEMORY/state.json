@@ -36,6 +36,10 @@
     "s21": {
       "branch": "chatgpt/s21-cyber-handoff",
       "sha": "76ae8767a9f593f1b6238bf8c484934d92fbf9a9"
+    },
+    "d84": {
+      "branch": "chatgpt/d84-visual-feedback",
+      "sha": "cfad14157c9445d035e652117d66a38e384ffedb"
     }
   },
   "planned_slides": 24,
@@ -3304,7 +3308,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "D83_live_verified_Nasr_Ahmed_coaching_ready",
+  "status": "D84_published_live_verified_team_ready_operational_checks_unconfirmed",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -4574,7 +4578,7 @@
       "live_errors": 0
     }
   },
-  "next": "Inspect D84 completed QA run and rendered evidence, resolve any failures, then visual review; no stable deployment until approval. Other feedback deferred.",
+  "next": "D84 release closed. Team and materials ready per user. Only timed team rehearsal, physical projector/venue and actual app endpoint/demo plus offline fallback readiness remain unconfirmed; check with team before any further work. Rebuilt ML results pending separately. No new code, deployment, Main merge or Arena reopening authorized.",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -6011,5 +6015,102 @@
         }
       }
     }
+  },
+  "continuation_reconciliation_2026_12_13": {
+    "previous_status": "D83_live_verified_Nasr_Ahmed_coaching_ready",
+    "previous_next": "Inspect D84 completed QA run and rendered evidence, resolve any failures, then visual review; no stable deployment until approval. Other feedback deferred.",
+    "previous_next_candidate_id": "S21_System_Demonstration",
+    "source_memory": "fb344485066b2795b98db7b242cffc556aa05e7c",
+    "scope": "documentation only",
+    "notion_intake": "matched D84 closed and user-confirmed team ready",
+    "new_browser_tests": false
+  },
+  "presentation_links": {
+    "path": "PROJECT_MEMORY/PRESENTATION_LINKS.md",
+    "official": "https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/",
+    "count": 16,
+    "verification": "recorded routes; prior D84 release verified, no fresh individual HTTP audit",
+    "routes": [
+      {
+        "name": "Final D84",
+        "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/",
+        "status": "official stable, 24 slides + closing"
+      },
+      {
+        "name": "Production Main",
+        "url": "https://ahmed77khaled.github.io/arena-2/",
+        "status": "historical production, protected"
+      },
+      {
+        "name": "ChatGPT legacy preview",
+        "url": "https://ahmed77khaled.github.io/arena-2-preview/",
+        "status": "historical legacy preview"
+      },
+      {
+        "name": "Arena",
+        "url": "https://ahmed77khaled.github.io/arena-2-preview/arena/",
+        "status": "frozen"
+      },
+      {
+        "name": "Instinct",
+        "url": "https://ahmed77khaled.github.io/arena-2-preview/instinct/",
+        "status": "frozen"
+      },
+      {
+        "name": "Readability",
+        "url": "https://ahmed77khaled.github.io/arena-2-preview/readability/",
+        "status": "frozen"
+      },
+      {
+        "name": "Arena Refined",
+        "url": "https://ahmed77khaled.github.io/arena-2-preview/arena-refined/",
+        "status": "frozen under D-47"
+      },
+      {
+        "name": "ChatGPT draft (S22)",
+        "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/",
+        "status": "archived"
+      },
+      {
+        "name": "Original Shield",
+        "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/original-shield-review/",
+        "status": "archived"
+      },
+      {
+        "name": "Full Circle",
+        "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/full-circle-review/",
+        "status": "archived"
+      },
+      {
+        "name": "Last Signal",
+        "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/last-signal-review/",
+        "status": "archived"
+      },
+      {
+        "name": "S24 Concept A",
+        "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/s24-review/",
+        "status": "archived"
+      },
+      {
+        "name": "S24 Concept B",
+        "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/s24b-review/",
+        "status": "archived"
+      },
+      {
+        "name": "S24 Concept C",
+        "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/s24c-review/",
+        "status": "archived"
+      },
+      {
+        "name": "S24 Concept D",
+        "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/s24d-review/",
+        "status": "archived"
+      },
+      {
+        "name": "S23 Future Work",
+        "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/s23-review/",
+        "status": "archived"
+      }
+    ]
   }
 }

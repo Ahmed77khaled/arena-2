@@ -1264,3 +1264,7 @@ Approved [release 49080563684](https://github.com/Ahmed77khaled/arena-2-draft-pr
 
 User reports the team is ready and has all required materials. Record presenter preparation/material delivery as user-confirmed ready; do not generate additional scripts or reopen D82 without request. This does not independently establish timed group rehearsal, physical projector readiness or actual application/demo endpoint verification. D84 stable release remains closed and unchanged. Remaining operational readiness checks only if not already performed by team. Reconciled stale top-level stable_presentation pointer (previously D81) with documented D84 live release, preserving historical D81 and earlier nested records. No source, hosting, design or scientific changes.
 
+
+## 2026-12-13 continuation intake
+
+D84 exact source `cfad14157c9445d035e652117d66a38e384ffedb` and dedicated host `eb0c23d7df1d547a8ed4213cada87ae00d36f0a7` rechecked unchanged; [QA](https://github.com/Ahmed77khaled/arena-2/actions/runs/49076594099) and [release](https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/49080563684) success. No new source commits.
