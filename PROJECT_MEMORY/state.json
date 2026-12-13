@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D84 approved release workflow launched; live verification pending",
+  "last_task": "D84 release staging in progress; new rollback independently verified",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -5791,7 +5791,7 @@
     "coachingCommit": "4c334123fc540bdb6c49bea241b9c502a9dcda54"
   },
   "d84": {
-    "status": "release_workflow_started",
+    "status": "release_staging_in_progress",
     "scopeCommit": "0c17c06684e1df9cea78f945d671e202adf19637",
     "branch": "chatgpt/d84-visual-feedback",
     "base": "17aa48d193d32fd4ed083dddb856c4586404f314",
@@ -5867,7 +5867,7 @@
         "screenshots": 0
       }
     },
-    "next": "inspect prepare/publish/verify and evidence; live verification pending",
+    "next": "inspect staging/publish/live jobs and evidence; no duplicate release",
     "retry": {
       "candidate": "cfad14157c9445d035e652117d66a38e384ffedb",
       "parent": "32363bd63c3e0a776371ed58a3dafa5ae86df494",
@@ -5920,7 +5920,7 @@
     "publicationAuthorized": true,
     "published": false,
     "release": {
-      "status": "workflow_started",
+      "status": "staging_in_progress",
       "priorHost": "53177d4eead249cc77615bc28fc19163659f82f2",
       "priorRun": 48994858676,
       "priorSource": "17aa48d193d32fd4ed083dddb856c4586404f314",
@@ -5941,26 +5941,39 @@
           "conclusion": null,
           "steps": [
             [
-              "Set up job",
+              "Restore exact D83 baseline and verify protected refs",
               "success"
             ],
             [
-              "Run actions/checkout@v4",
+              "Rollback upload",
               "success"
             ],
             [
-              "Run actions/checkout@v4",
+              "Build exact candidate and replace only stable bundles HTML and marker",
               "success"
             ],
             [
-              "Run actions/setup-node@v4",
+              "Prepare exact approved browser runner",
               "success"
+            ],
+            [
+              "Staged hashes and browser verification",
+              "in_progress"
             ]
           ]
         }
       ],
       "workflowPath": ".github/workflows/d84-final-stable.yml",
-      "workflowExactReadback": true
+      "workflowExactReadback": true,
+      "newRollback": {
+        "id": 16662370781,
+        "bytes": 13302988,
+        "sha256": "639bff872506f557051f6057b9cb49d79b22fa9f48fc5c1faae4ffda284a315c",
+        "digestMatched": true,
+        "crc": "pass",
+        "innerSha256": "18bf66dff491d567c702849976c71b80f304d2e1314027376c950e388a8e2e3e",
+        "identicalPriorPagesZip": true
+      }
     }
   }
 }
