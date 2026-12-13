@@ -22,7 +22,7 @@
     },
     "canonical_main": "e3efc1913f73d83e19ec174ec329634b2df2e7b9",
     "arena_main": "350f174d37a19a30cbcdcfff6fece2c92a5f2545",
-    "draft_preview_main": "53177d4eead249cc77615bc28fc19163659f82f2",
+    "draft_preview_main": "eb0c23d7df1d547a8ed4213cada87ae00d36f0a7",
     "s23": {
       "branch": "chatgpt/s23-beyond-evidence-boundary",
       "sha": "8081998c4c0cbde6e3d7a9e6f4795f358d253f50",
@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D84 release staging in progress; new rollback independently verified",
+  "last_task": "D84 release published and live verified; release closed",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -5791,13 +5791,13 @@
     "coachingCommit": "4c334123fc540bdb6c49bea241b9c502a9dcda54"
   },
   "d84": {
-    "status": "release_staging_in_progress",
+    "status": "published_live_verified",
     "scopeCommit": "0c17c06684e1df9cea78f945d671e202adf19637",
     "branch": "chatgpt/d84-visual-feedback",
     "base": "17aa48d193d32fd4ed083dddb856c4586404f314",
     "candidate": "cfad14157c9445d035e652117d66a38e384ffedb",
     "exactReadback": "4/4",
-    "liveUnchanged": true,
+    "liveUnchanged": false,
     "sourceCommit": "0902be1b56a42d4116c2bc8bc4b73f11e0be54a1",
     "qaRun": 49076594099,
     "qaJob": 150961929357,
@@ -5867,7 +5867,7 @@
         "screenshots": 0
       }
     },
-    "next": "inspect staging/publish/live jobs and evidence; no duplicate release",
+    "next": "D84 closed; presenter rehearsal, projector test and real demo endpoint rehearsal remain pending; agree priority",
     "retry": {
       "candidate": "cfad14157c9445d035e652117d66a38e384ffedb",
       "parent": "32363bd63c3e0a776371ed58a3dafa5ae86df494",
@@ -5918,9 +5918,9 @@
       ]
     },
     "publicationAuthorized": true,
-    "published": false,
+    "published": true,
     "release": {
-      "status": "staging_in_progress",
+      "status": "completed_live_verified",
       "priorHost": "53177d4eead249cc77615bc28fc19163659f82f2",
       "priorRun": 48994858676,
       "priorSource": "17aa48d193d32fd4ed083dddb856c4586404f314",
@@ -5937,30 +5937,20 @@
         {
           "id": 150974387257,
           "name": "prepare",
-          "status": "in_progress",
-          "conclusion": null,
-          "steps": [
-            [
-              "Restore exact D83 baseline and verify protected refs",
-              "success"
-            ],
-            [
-              "Rollback upload",
-              "success"
-            ],
-            [
-              "Build exact candidate and replace only stable bundles HTML and marker",
-              "success"
-            ],
-            [
-              "Prepare exact approved browser runner",
-              "success"
-            ],
-            [
-              "Staged hashes and browser verification",
-              "in_progress"
-            ]
-          ]
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150975236976,
+          "name": "publish",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150975313602,
+          "name": "verify",
+          "status": "completed",
+          "conclusion": "success"
         }
       ],
       "workflowPath": ".github/workflows/d84-final-stable.yml",
@@ -5973,6 +5963,39 @@
         "crc": "pass",
         "innerSha256": "18bf66dff491d567c702849976c71b80f304d2e1314027376c950e388a8e2e3e",
         "identicalPriorPagesZip": true
+      },
+      "live": {
+        "source": "cfad14157c9445d035e652117d66a38e384ffedb",
+        "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/",
+        "hashes": "132/132",
+        "archives": "117/117",
+        "archivedRoutes": 9,
+        "unchangedPaths": 128,
+        "slides": 24,
+        "closing": true,
+        "wholeDeckProfiles": "2/2",
+        "d84Profiles": "3/3",
+        "slideChecks": 69,
+        "s21Profiles": "4/4",
+        "browserErrors": 0,
+        "evidence": {
+          "id": 16662680736,
+          "bytes": 16090084,
+          "sha256": "28692b557ce14c58d9e6a8293e0b63d8622b14b44bacd7b5262a052d85e7c3d4",
+          "crc": "pass",
+          "digestMatched": true,
+          "entries": 77,
+          "pngs": 72,
+          "summaryReviewed": true,
+          "pngsIndependentlyReviewed": false
+        },
+        "manifest": {
+          "id": 16661039666,
+          "bytes": 3873,
+          "sha256": "55538011612fe4f42491ac1f64f60b37bbbbedc31ff2ecc2ac82a7a0d7c0e3f5",
+          "crc": "pass",
+          "digestMatched": true
+        }
       }
     }
   }
