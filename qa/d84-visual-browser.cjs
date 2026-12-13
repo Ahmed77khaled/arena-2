@@ -41,8 +41,8 @@ async function profile(browser,p){
      return {first,duplicatesDone,final,initial:samples[0]?.val,last,samples:samples.length,equation:root.querySelector(".pre-math").textContent};
     },p.reduced);
     assert.equal(timing.last,"2,084,722");assert.match(timing.equation,/2,099,976.*15,253.*1.*2,084,722/s);
-    if(!p.reduced){assert.equal(timing.initial,"2,099,976");assert.ok(timing.first>=2800&&timing.first<=3550,JSON.stringify(timing));assert.ok(timing.duplicatesDone-timing.first>=3700&&timing.duplicatesDone-timing.first<=4250,JSON.stringify(timing));assert.ok(timing.final>timing.duplicatesDone);assert.ok(timing.samples>30)}
-    console.log("D88 PREPROCESSING",p.name,JSON.stringify(timing));await shot("preprocessing-final");await page.emulateMedia({reducedMotion:"reduce"});
+    if(!p.reduced){assert.equal(timing.initial,"2,099,976");assert.ok(timing.first>=2800&&timing.first<=3550,JSON.stringify(timing));assert.ok(timing.duplicatesDone-timing.first>=2750&&timing.duplicatesDone-timing.first<=3250,JSON.stringify(timing));assert.ok(timing.final>timing.duplicatesDone);assert.ok(timing.samples>30)}
+    console.log("D90 PREPROCESSING",p.name,JSON.stringify(timing));await shot("preprocessing-final");await page.emulateMedia({reducedMotion:"reduce"});
    }
    if(id==="dt"&&!p.reduced){
     const dt=await page.evaluate(async()=>{
