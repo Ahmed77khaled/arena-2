@@ -3308,7 +3308,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "D85_live_D86_failed_D87_QA_passed_D88_QA_queued",
+  "status": "D85_live_D86_failed_D87_D88_QA_passed_release_pending",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -4578,7 +4578,7 @@
       "live_errors": 0
     }
   },
-  "next": "Verify D88 CI and browser-measured S08/S12 timing, then release approval; D86 isolated and excluded.",
+  "next": "D88 cumulative timing candidate passed measured browser QA; obtain release approval. D86 isolated failure requires correction and visual acceptance.",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -6208,7 +6208,7 @@
     "qaJob": 151087619238
   },
   "d88": {
-    "status": "candidate_implemented_qa_queued",
+    "status": "qa_success_release_pending",
     "base": "844607f0b97df57dab24b68304077761ab704422",
     "branch": "chatgpt/d88-preprocessing-timing",
     "candidate": "d115c8e6b26b1af588edc9f94a12c78a1829bda0",
@@ -6220,6 +6220,27 @@
     "removeEndLogicalMs": 10900,
     "countdownSeconds": 4,
     "conflictEndLogicalMs": 11950,
-    "equationRevealLogicalMs": 12550
+    "equationRevealLogicalMs": 12550,
+    "qaConclusion": "success",
+    "qaJob": 151090411557,
+    "required": "135/135",
+    "expanded": "148/148",
+    "footerChecks": 69,
+    "s20Profiles": "4/4",
+    "s21Profiles": "4/4",
+    "browserTiming": {
+      "firstMs": 3213.1,
+      "duplicateEndMs": 7212.9,
+      "durationMs": 3999.8,
+      "finalMs": 7912.8,
+      "samples": 243,
+      "s12SettledMs": 5672.1,
+      "s12Rate": 1.75
+    },
+    "evidence": {
+      "id": 16677896159,
+      "sha256": "b65f91a4a51ad7809b117fcb180c34e788456e708d9896de1fb8c17b9d50db41",
+      "independentlyReviewed": false
+    }
   }
 }
