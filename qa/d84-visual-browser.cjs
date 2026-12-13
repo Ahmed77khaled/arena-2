@@ -38,6 +38,9 @@ async function profile(browser,p){
     await page.waitForFunction(()=>[...document.querySelectorAll(".slide[data-active=true] .cm-cell,.slide[data-active=true] .cm-stage")].every(x=>+getComputedStyle(x).opacity>.98),null,{timeout:10000});
     await shot("matrix-final");await page.emulateMedia({reducedMotion:"reduce"});
    }
+   // The active-slide flag can change before its CSS visibility/opacity settles.
+   // Wait for the real rendered counter, not just the DOM text; never relax the assertion.
+   await page.waitForFunction(expected=>{const s=document.querySelector(".slide[data-active=true]"),t=s?.querySelector(".deck-bar time");if(!s||!t)return false;const css=getComputedStyle(t),r=t.getBoundingClientRect();return getComputedStyle(s).visibility==="visible"&&+getComputedStyle(s).opacity>.98&&css.visibility==="visible"&&css.display!=="none"&&r.width>0&&r.height>0&&t.innerText.replace(/\s/g,"")===expected},String(i+2).padStart(2,"0")+"/24",{timeout:5000});
    const m=await page.evaluate(()=>{const f=document.querySelector(".frame"),s=document.querySelector(".slide[data-active=true]"),b=s.querySelector(".deck-bar"),rail=b.querySelector(".deck-progress"),rc=e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height}};const notes=[...s.querySelectorAll(".dt-question,.rf-question,.ml-summary-band,.mi-take,.api-take,.portal-take,.cm-take,.fw-takeaway")].map(e=>({className:e.className,rect:rc(e)}));return {frame:rc(f),footer:rc(b),rail:rc(rail),counter:b.querySelector("time")?.innerText,rule:getComputedStyle(b).borderTopWidth,nav:[...b.querySelectorAll(".nav")].map(e=>getComputedStyle(e).display),segments:rail.children.length,current:rail.querySelectorAll("[data-state=current]").length,notes,overflow:[document.documentElement.scrollWidth-innerWidth,document.documentElement.scrollHeight-innerHeight]}});
    assert.equal(m.rule,"0px",id+" footer border");assert.equal(m.segments,24);assert.equal(m.current,1);assert.equal(m.counter.replace(/\s/g,""),String(i+2).padStart(2,"0")+"/24");
    assert.ok(m.rail.bottom<=m.frame.bottom+1&&m.frame.bottom-m.rail.bottom<m.frame.height*.045,id+" progress position");
@@ -49,6 +52,11 @@ async function profile(browser,p){
   await page.keyboard.press("ArrowLeft");await slide("future-work");await page.keyboard.press("ArrowRight");await slide("conclusion");
   if(!p.touch){await page.keyboard.press("f");await page.waitForFunction(()=>!!document.fullscreenElement,null,{timeout:5000});await page.keyboard.press("f");await page.waitForFunction(()=>!document.fullscreenElement,null,{timeout:5000})}
   assert.deepEqual(errors,[]);return {profile:p.name,slides:checks.length,checks,errors};
+ }catch(error){
+  const diagnostic=await page.evaluate(()=>{const f=document.querySelector(".frame"),s=document.querySelector(".slide[data-active=true]"),b=s?.querySelector(".deck-bar"),t=b?.querySelector("time");const info=e=>e?{text:e.innerText,domText:e.textContent,visibility:getComputedStyle(e).visibility,display:getComputedStyle(e).display,opacity:getComputedStyle(e).opacity,rect:e.getBoundingClientRect().toJSON()}:null;return {slide:f?.dataset.slide,supervision:f?.dataset.supervision,slideStyle:info(s),footer:info(b),counter:info(t)}}).catch(e=>({captureError:String(e)}));
+  fs.writeFileSync(path.join(out,p.name+"-failure.json"),JSON.stringify({error:String(error),diagnostic,completed:checks,errors},null,2));
+  await shot("failure").catch(()=>{});
+  throw error;
  }finally{await ctx.close()}
 }
 (async()=>{const server=spawn("node",["node_modules/vite/bin/vite.js","preview","--host","127.0.0.1","--port","4174","--strictPort"],{stdio:"ignore"});let b;try{await ready();b=await chromium.launch({headless:true});const results=[];for(const p of profiles){const r=await profile(b,p);results.push(r);fs.writeFileSync(path.join(out,"summary.json"),JSON.stringify(results,null,2));console.log("D84 profile passed",p.name,r.slides)} }finally{if(b)await b.close();server.kill()}})().catch(e=>{console.error(e);process.exitCode=1});
