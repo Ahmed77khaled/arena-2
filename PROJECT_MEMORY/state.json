@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D84 first QA failed; QA-only diagnostic retry launched; visual review pending",
+  "last_task": "D84 strict footer/matrix browser QA passed; final regression and visual evidence review pending",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -5791,7 +5791,7 @@
     "coachingCommit": "4c334123fc540bdb6c49bea241b9c502a9dcda54"
   },
   "d84": {
-    "status": "diagnostic_retry_pending_visual_review",
+    "status": "strict_browser_step_passed_visual_review_pending",
     "scopeCommit": "0c17c06684e1df9cea78f945d671e202adf19637",
     "branch": "chatgpt/d84-visual-feedback",
     "base": "17aa48d193d32fd4ed083dddb856c4586404f314",
@@ -5835,6 +5835,18 @@
       {
         "name": "Expanded regression suite",
         "conclusion": "success"
+      },
+      {
+        "name": "Install Chromium",
+        "conclusion": "success"
+      },
+      {
+        "name": "D84 footer and progressive matrix browser QA",
+        "conclusion": "success"
+      },
+      {
+        "name": "D83 S20 teaser regression",
+        "conclusion": "success"
       }
     ],
     "changedPaths": 6,
@@ -5855,7 +5867,7 @@
         "screenshots": 0
       }
     },
-    "next": "inspect retry logs and artifacts; correct actual defects if present; no publication until visual review and user approval",
+    "next": "confirm final regression and inspect screenshot evidence; user approval before publication",
     "retry": {
       "candidate": "cfad14157c9445d035e652117d66a38e384ffedb",
       "parent": "32363bd63c3e0a776371ed58a3dafa5ae86df494",
@@ -5864,7 +5876,11 @@
       "readback": true,
       "rootCause": "unconfirmed",
       "strictAssertionsRetained": true,
-      "failureScreenshot": true
+      "failureScreenshot": true,
+      "browserStep": "success",
+      "s20": "success",
+      "s21": null,
+      "visualReview": false
     }
   }
 }
