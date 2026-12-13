@@ -52,3 +52,11 @@
 .cm-slide[data-verified="true"] .cm-card,.cm-slide[data-verified="true"] .cm-take, .cm-slide[data-saved="true"] .cm-card,.cm-slide[data-verified="true"] .cm-take {padding:.5cqw .8cqw}
 .cm-slide[data-verified="true"] .cm-rows, .cm-slide[data-saved="true"] .cm-rows {gap:.22cqw}
 .cm-slide[data-verified="true"] .cm-rows>div, .cm-slide[data-saved="true"] .cm-rows>div {font-size:max(9px,.92cqw)}
+
+/* D84: reveal real diagonal cells, then the nonzero error cells in order.
+   The empty grid remains visible, and fillOpacity continues to encode actual-row share. */
+.cm-cell { opacity:0; }
+.slide[data-active="true"] .cm-cell { animation:cm-reveal .16s ease-out var(--cm-cell-at,0s) both; }
+@media(prefers-reduced-motion:reduce){
+  .slide[data-active="true"] .cm-cell { animation:none!important;opacity:1!important; }
+}

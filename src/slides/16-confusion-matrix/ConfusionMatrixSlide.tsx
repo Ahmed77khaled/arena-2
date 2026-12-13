@@ -3,6 +3,8 @@ import { projectResults, verifiedConfusion, classRecalls, largestErrors, planned
 import { savedV4Confusion } from "../../shared/data/savedEvaluation";
 const at=(s:number)=>({"--cm-at":s+"s"}) as CSSProperties;
 const id=(i:number)=>String(i+1);
+// Cell timing only: the saved counts, colors and row-relative intensity remain unchanged.
+const cellAt=(s:number)=>({"--cm-cell-at":s+"s"}) as CSSProperties;
 export function ConfusionMatrixSlide({active}:{active:boolean}) {
   const rebuilt=verifiedConfusion(projectResults);
   const evidence=rebuilt??savedV4Confusion;
@@ -30,10 +32,10 @@ export function ConfusionMatrixSlide({active}:{active:boolean}) {
             </g>
             {evidence.counts.flatMap((row,i)=>row.map((count,j)=><rect key={"grid:"+i+":"+j} x={j*cell} y={i*cell} width={cell} height={cell} fill="none" stroke="#28475c" strokeWidth={Math.min(.55,cell*.09)}/>))}
             <g className="cm-stage cm-diagonal" style={at(1.65)}>
-              {evidence.counts.map((row,i)=><rect key={i} x={i*cell} y={i*cell} width={cell} height={cell} fill="#57dbcf" fillOpacity={recalls[i].support?row[i]/recalls[i].support:0}><title>{evidence.labels[i]} → {evidence.labels[i]}: {row[i]}</title></rect>)}
+              {evidence.counts.map((row,i)=><rect key={i} className="cm-cell" style={cellAt(1.65+.48*i/Math.max(1,n-1))} x={i*cell} y={i*cell} width={cell} height={cell} fill="#57dbcf" fillOpacity={recalls[i].support?row[i]/recalls[i].support:0}><title>{evidence.labels[i]} → {evidence.labels[i]}: {row[i]}</title></rect>)}
             </g>
             <g className="cm-stage cm-offdiag" style={at(2.35)}>
-              {evidence.counts.flatMap((row,i)=>row.map((count,j)=>i!==j&&count>0?<rect key={i+":"+j} x={j*cell} y={i*cell} width={cell} height={cell} fill="#f1ab79" fillOpacity={count/recalls[i].support}><title>{evidence.labels[i]} → {evidence.labels[j]}: {count}</title></rect>:null))}
+              {evidence.counts.flatMap((row,i)=>row.map((count,j)=>i!==j&&count>0?<rect key={i+":"+j} className="cm-cell" style={cellAt(2.35+.25*(i*n+j)/Math.max(1,n*n-1))} x={j*cell} y={i*cell} width={cell} height={cell} fill="#f1ab79" fillOpacity={count/recalls[i].support}><title>{evidence.labels[i]} → {evidence.labels[j]}: {count}</title></rect>:null))}
             </g>
             {example&&<rect className="cm-stage cm-error-focus" style={at(2.65)} x={example.j*cell+.6} y={example.i*cell+.6} width={Math.max(0,cell-1.2)} height={Math.max(0,cell-1.2)} fill="none" stroke="#ffd3a6" strokeWidth="1.8"><title>{example.actual} → {example.predicted}: {example.count}</title></rect>}
           </svg>:<div className="cm-empty" role="img" aria-label="Matrix pending. Dashed diagonal is a reading guide, not data. No class counts or predictions are shown."><span className="cm-cross cm-stage" style={at(1.65)} aria-hidden="true"/><strong>Matrix pending</strong><small>Awaiting verified test predictions</small><small className="cm-guide-note cm-stage" style={at(1.65)}>Diagonal guide · no data</small></div>}

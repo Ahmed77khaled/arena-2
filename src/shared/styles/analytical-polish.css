@@ -108,3 +108,52 @@
 
 /* User visual revision: compact, centered S09 takeaway. */
 .frame .fx-slide .fx-policy { left: 0; right: 0; width: fit-content; max-width: 90.4%; margin-inline: auto; text-align: center; box-sizing: border-box; padding: .4cqw .65cqw; }
+
+/* D84 — isolated feedback pass. Keep all slide content and the D83 demo order.
+   Shared numbered footer: no upper rule, a single counter, low progress rail.
+   Existing keyboard navigation, fullscreen and touch targets are preserved. */
+.frame .deck-bar {
+  bottom: 1.7%; border-top: 0; padding: 0 0 .65cqw; gap: 1cqw;
+}
+.frame .deck-bar .deck-progress {
+  position: absolute; left: 0; right: 0; bottom: 0; margin: 0;
+  gap: .22cqw;
+}
+.frame .deck-bar time { margin-left: auto; white-space: nowrap; }
+.frame .deck-bar .seq { white-space: nowrap; }
+.frame .deck-bar .deck-progress li { height: 2px; }
+@media (pointer:fine) {
+  .frame .deck-bar .nav { display:none; }
+}
+/* Keep the click targets on touch displays, where a keyboard is unavailable. */
+@media (pointer:coarse) and (orientation:landscape) {
+  .frame .deck-bar { padding-bottom: max(5px,.65cqw); gap: .65cqw; }
+}
+/* Bottom statements remain readable; remove oversized decorative strips and
+   glow without relocating their approved text lanes or changing their timing. */
+.frame .dt-slide .dt-question,
+.frame .rf-slide .rf-question,
+.frame .ml-slide .ml-question {
+  background: transparent; border-color: transparent; box-shadow: none !important;
+  text-shadow: none;
+}
+.frame .rf-slide .rf-question::after { background: none; }
+.frame .mi-slide .mi-take,
+.frame .api-slide .api-take,
+.frame .portal-slide .portal-take,
+.frame .fi-slide .fi-take {
+  background: transparent; border-left-color: transparent; box-shadow: none;
+  padding-inline: 0; gap: .8cqw;
+}
+.frame .cm-slide .cm-take { background: transparent; border-left-color: transparent; box-shadow: none; }
+/* S18 — use the saved package's material, restrained edge and corners for
+   its two companion domains; the lid, tray, positions and motion are untouched. */
+.frame .mi-slide .mi-domain {
+  background: linear-gradient(160deg,#13394b,#0b2234 72%);
+  border: 1px solid #426f84; border-bottom: 2px solid #458aa3;
+  border-radius: .55cqw;
+}
+/* S23 — quieter evidence boundary, still visibly dashed and amber. */
+.frame .fw-slide .fw-boundary ellipse { stroke-width: 1.25; stroke-opacity: .78; stroke-dasharray: 5 8; }
+.frame .fw-slide .fw-takeaway::before,
+.frame .fw-slide .fw-takeaway::after { opacity: .45; width: 4.2cqw; }
