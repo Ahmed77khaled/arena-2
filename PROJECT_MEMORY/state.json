@@ -3308,7 +3308,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "D84_published_live_verified_team_ready_operational_checks_unconfirmed",
+  "status": "D84_live_D85_candidate_qa_pending",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -4578,7 +4578,7 @@
       "live_errors": 0
     }
   },
-  "next": "D84 release closed. Team and materials ready per user. Only timed team rehearsal, physical projector/venue and actual app endpoint/demo plus offline fallback readiness remain unconfirmed; check with team before any further work. Rebuilt ML results pending separately. No new code, deployment, Main merge or Arena reopening authorized.",
+  "next": "Verify D85 isolated build and browser QA and visual evidence; no stable publication until release gate. D84 remains live. Operational readiness checks remain unconfirmed.",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -6112,5 +6112,16 @@
         "status": "archived"
       }
     ]
+  },
+  "d85": {
+    "status": "candidate_implemented_qa_pending",
+    "base": "cfad14157c9445d035e652117d66a38e384ffedb",
+    "branch": "chatgpt/d85-progress-only-footer",
+    "candidate": "02f42573d4adc7191307f425f8c02dfe1b9e5dc7",
+    "source": "93d9cda6bb8d7284046a0ac2aaacf1a8c392ce9f",
+    "qa": "fd3964e0164cd711f8caa2f71c9135844d224b3d",
+    "readback": "3/3",
+    "published": false,
+    "qaRun": null
   }
 }
