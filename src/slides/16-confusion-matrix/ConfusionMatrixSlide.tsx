@@ -14,6 +14,9 @@ export function ConfusionMatrixSlide({active}:{active:boolean}) {
   const example=errors[0];
   const lowest=recalls.map((r,i)=>({...r,i})).filter(x=>x.recall!==null).sort((a,b)=>a.recall!-b.recall!||a.support-b.support).slice(0,2);
   const n=evidence?.labels.length??0;
+  const total=evidence?.counts.reduce((sum,row)=>sum+row.reduce((a,b)=>a+b,0),0)??0;
+  const correct=evidence?.counts.reduce((sum,row,i)=>sum+(row[i]??0),0)??0;
+  const count=(v:number)=>v.toLocaleString("en-US");
   const cell=n?320/n:0;
   const tickStep=Math.max(1,Math.ceil(n/8));
   const ticks=(i:number)=>i===0||i===n-1||i%tickStep===0||i===example?.i||i===example?.j;
@@ -44,10 +47,11 @@ export function ConfusionMatrixSlide({active}:{active:boolean}) {
         {evidence&&<p className="cm-scale cm-stage" style={at(2.35)}>Opacity: 0–100% of actual row · same class IDs on both axes</p>}
       </div>
       <aside className="cm-analysis">
-        <div className="cm-card cm-stage" style={at(1.65)}><h3>Read row → column</h3><p>Diagonal = correct. Off-diagonal = wrong class.</p><p className="cm-example cm-stage" style={at(2.65)}>{!evidence?"Error example pending":example?`Example: #${id(example.i)} → #${id(example.j)} · ${example.count.toLocaleString("en-US")} flows`:"No wrong-class example in this test set."}</p></div>
-        <div className="cm-card cm-stage" style={at(3.25)}><h3>Largest confusions <small>by count</small></h3>{!evidence?<p className="cm-pending">Pending verified counts</p>:errors.length?<div className="cm-rows">{errors.map(e=><div key={e.i+":"+e.j}><span><b>#{id(e.i)} → #{id(e.j)}</b> · {e.actual} → {e.predicted}</span><strong>{e.count.toLocaleString("en-US")}</strong></div>)}</div>:<p>No off-diagonal errors in this test set.</p>}</div>
+        {evidence&&<div className="cm-verdict cm-stage" style={at(1.65)} aria-label="Exact prediction totals"><div><small>CORRECT PREDICTIONS</small><strong>{count(correct)}</strong></div><div className="cm-verdict-error cm-stage" style={at(2.35)}><small>WRONG CLASS</small><strong>{count(total-correct)}</strong></div></div>}
+        <div className="cm-card cm-stage" style={at(1.65)}><h3>Read row → column</h3><p>Actual class → Predicted class</p><p className="cm-example cm-stage" style={at(2.65)}>{!evidence?"Error example pending":example?`Example: #${id(example.i)} → #${id(example.j)} · ${count(example.count)} flows`:"No wrong-class example in this test set."}</p></div>
+        <div className="cm-card cm-stage" style={at(3.25)}><h3>Largest confusions <small>by count</small></h3>{!evidence?<p className="cm-pending">Pending verified counts</p>:errors.length?<div className="cm-rows">{errors.map(e=><div key={e.i+":"+e.j}><span><b>#{id(e.i)} → #{id(e.j)}</b><span className="cm-pair"><span>{e.actual}</span><em>→</em><span>{e.predicted}</span></span></span><strong>{count(e.count)}</strong></div>)}</div>:<p>No off-diagonal errors in this test set.</p>}</div>
         <div className="cm-card cm-stage" style={at(4)}><h3>Low recall &amp; class support</h3>{!evidence?<p className="cm-pending">Pending per-class results</p>:lowest.length?<div className="cm-rows">{lowest.map(e=><div key={e.label}><span><b>#{id(e.i)}</b> · {e.label} · n={e.support.toLocaleString("en-US")}</span><strong>{percent(e.recall!)}</strong></div>)}</div>:<p>No supported classes.</p>}</div>
-        <div className="cm-take cm-stage" style={at(4.85)}>Look beyond overall accuracy.<br/><strong>Check which classes are missed.</strong></div>
+        <div className="cm-take cm-stage" style={at(4.85)}>Look beyond overall accuracy. <strong>Check which classes are missed.</strong></div>
       </aside>
     </div>
   </section>;
