@@ -60,3 +60,44 @@
 @media(prefers-reduced-motion:reduce){
   .slide[data-active="true"] .cm-cell { animation:none!important;opacity:1!important; }
 }
+
+/* D86 — matrix-first projector composition; actual counts and color mapping unchanged. */
+.frame .cm-slide .cm-body {top:26%;bottom:10.8%;left:5%;right:5%;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:2.1cqw}
+.frame .cm-slide .cm-matrix {padding:.65cqw .95cqw .55cqw;box-sizing:border-box;border:1px solid #365c71;border-radius:.65cqw;background:linear-gradient(150deg,#10283a80,#0b192980);gap:.45cqw}
+.frame .cm-slide .cm-top {font-size:max(10px,1.35cqw)}
+.frame .cm-slide .cm-plot {padding:1.35cqw .35cqw .15cqw 1.7cqw}
+.frame .cm-slide .cm-axis-x {left:51%;font-size:max(8px,.92cqw)}
+.frame .cm-slide .cm-axis-y {left:.1cqw;font-size:max(8px,.92cqw)}
+.frame .cm-slide .cm-legend {gap:1.4cqw;font-size:max(8px,1.03cqw)}
+.frame .cm-slide .cm-scale {font-size:max(7px,.87cqw)}
+.frame .cm-slide .cm-analysis {justify-content:flex-start;gap:.45cqw}
+.cm-verdict {display:grid;grid-template-columns:1fr 1fr;gap:.55cqw}
+.cm-verdict>div {min-width:0;padding:.65cqw .8cqw;border:1px solid #447f7f;border-radius:.5cqw;background:linear-gradient(140deg,#153c40,#0c2432);display:flex;flex-direction:column;gap:.2cqw}
+.cm-verdict small {color:#a7e8e3;font:700 max(8px,.9cqw)/1.12 Arial,sans-serif;letter-spacing:.035em}
+.cm-verdict strong {color:#a8ffe9;font:700 2.65cqw/1 Arial,sans-serif;font-variant-numeric:tabular-nums}
+.cm-verdict>div.cm-verdict-error {border-color:#a36e56;background:linear-gradient(140deg,#392a2d,#172332)}
+.cm-verdict-error small {color:#f4bea0}
+.cm-verdict-error strong {color:#ffd3a6}
+.frame .cm-slide .cm-card {background:#10283a;border:1px solid #42677d;border-radius:.42cqw;padding:.42cqw .7cqw}
+.frame .cm-slide .cm-card h3 {margin-bottom:.25cqw;font-size:max(10px,1.25cqw)}
+.frame .cm-slide .cm-card p {font-size:max(9px,1.02cqw);line-height:1.13}
+.frame .cm-slide .cm-rows {gap:.16cqw}
+.frame .cm-slide .cm-rows>div {gap:.45cqw;font-size:max(8px,1.04cqw);line-height:1.12}
+.frame .cm-slide .cm-rows>div>span {min-width:0}
+.cm-pair {display:inline; margin-left:.35cqw}
+.cm-pair em {font-style:normal;color:#f1ab79;margin:0 .28cqw}
+.frame .cm-slide .cm-rows strong {color:#ffd3a6}
+.frame .cm-slide .cm-card:nth-last-child(2) .cm-rows strong {color:#a8ffe9}
+.frame .cm-slide .cm-take {padding:.25cqw 0;margin:0;font-size:max(9px,1.1cqw);line-height:1.13;text-align:center}
+@media(max-width:950px) and (orientation:landscape) {
+ .frame .cm-slide .cm-body {top:27%;bottom:11.5%;gap:1.3cqw}
+ .frame .cm-slide .cm-matrix {padding:.5cqw .65cqw;gap:.25cqw}
+ .frame .cm-slide .cm-analysis {gap:.25cqw}
+ .frame .cm-slide .cm-card {padding:.25cqw .5cqw}
+ .frame .cm-slide .cm-card h3 {font-size:max(9px,1.19cqw);margin-bottom:.12cqw}
+ .frame .cm-slide .cm-card p,.frame .cm-slide .cm-rows>div {font-size:max(7px,.98cqw)}
+ .cm-verdict>div {padding:.35cqw .55cqw}
+ .cm-verdict small {font-size:max(7px,.86cqw)}
+ .cm-verdict strong {font-size:2.35cqw}
+ .frame .cm-slide .cm-take {font-size:max(8px,1cqw);padding:0}
+}
