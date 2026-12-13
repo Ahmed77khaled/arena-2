@@ -36,6 +36,8 @@ async function profile(browser,p){
      await shot("matrix-errors-progress");
     }
     await page.waitForFunction(()=>[...document.querySelectorAll(".slide[data-active=true] .cm-cell,.slide[data-active=true] .cm-stage")].every(x=>+getComputedStyle(x).opacity>.98),null,{timeout:10000});
+    const layout=await page.evaluate(()=>{const root=document.querySelector(".slide[data-active=true] .cm-slide"),q=s=>root.querySelector(s),rect=e=>e.getBoundingClientRect().toJSON();return {totals:[...q(".cm-verdict").querySelectorAll("strong")].map(e=>e.innerText),matrix:rect(q(".cm-grid")),body:rect(q(".cm-body")),analysis:rect(q(".cm-analysis")),take:rect(q(".cm-take")),cards:[...root.querySelectorAll(".cm-card,.cm-verdict")].map(e=>({r:rect(e),overflow:e.scrollWidth-e.clientWidth})),footer:rect(root.closest(".slide").querySelector(".deck-bar"))}});
+    assert.deepEqual(layout.totals,["419,629","367"]);assert.ok(layout.matrix.width>=layout.body.height*.65,"matrix too small");assert.ok(layout.take.bottom<=layout.footer.top+1,"S16 footer collision");assert.ok(layout.take.bottom<=layout.body.bottom+1,"S16 content overflows allocated body");assert.ok(layout.cards.every(x=>x.overflow<=1&&x.r.right<=layout.analysis.right+1),"S16 card overflow");console.log("D86 MATRIX",p.name,JSON.stringify(layout));
     await shot("matrix-final");await page.emulateMedia({reducedMotion:"reduce"});
    }
    // D85: wait for the visible progress rail and its exact active segment, not the hidden counter.
