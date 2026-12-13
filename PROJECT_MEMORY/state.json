@@ -1,15 +1,17 @@
 {
   "d89_matrix_first": {
-    "status": "replay_clearance_corrected_CI_in_progress",
+    "status": "approved_touch_clearance_corrected_CI_in_progress",
     "branch": "chatgpt/d89-matrix-first",
-    "sha": "bd4f6275f377fccaf6d839bc5038f5bca427d0b8",
+    "sha": "e895d5a698cffa60051cc8b9f8a865e607948a3a",
     "base": "d115c8e6b26b1af588edc9f94a12c78a1829bda0",
-    "run_id": 49139452794,
+    "run_id": 49141434224,
     "published": false,
-    "next": "Review new CI and screenshots; no release until approval.",
-    "previous_sha": "a0866adc63b1e971c0bb17c8232adc950b17e925",
-    "previous_run_id": 49139165111,
-    "previous_result": "136/136 required, 149/149 expanded, desktop normal geometry passed, replay title clearance failed by 4px"
+    "next": "Verify full QA and live publish with rollback; D85 remains live until then.",
+    "previous_sha": "bd4f6275f377fccaf6d839bc5038f5bca427d0b8",
+    "previous_run_id": 49139452794,
+    "previous_result": "136/136,149/149; both desktop profiles passed; touch footer overlap 16.64px",
+    "visual_approved": true,
+    "release_authorized_after_QA": true
   },
   "schema_version": 1,
   "checkpoint_date": "2026-12-13",
