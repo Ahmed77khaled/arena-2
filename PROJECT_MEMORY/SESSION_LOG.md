@@ -1,3 +1,7 @@
+## 2026-12-13 — D87 S12 acceleration candidate implemented
+
+Candidate 844607f0b97df57dab24b68304077761ab704422 on chatgpt/d87-decision-tree-timing, isolated from D86 and based on live D85 02f42573d4adc7191307f425f8c02dfe1b9e5dc7. S12 CSS animation rate 1.75× instead of 1.5×, approximately one second shorter across a ten-logical-second sequence; preserve reduced-motion, authored order, other slides, content and footer. Three code/test files plus scoped CI, exact readback 4/4. QA 49116422014 in progress; no live change, no measured browser duration or successful QA claimed yet. D86 browser QA 49106434240 failed on empty rendered total strings in reduced-motion profile; desktop normal totals and geometry passed. D86 root cause unconfirmed, not modified or published. Next inspect D87 CI and browser timing before release approval; D85 remains live.
+
 ## 2026-12-13 — D87 S12 one-second acceleration authorized
 
 User requests reducing Decision Tree animation by one second. Isolate from unapproved D86 S16 on exact live D85 source 02f42573d4adc7191307f425f8c02dfe1b9e5dc7. Apply targeted S12 CSS-animation playback rate 1.75 instead of 1.5, approximately one second shorter; preserve logical event order, geometry, text, reduced-motion, global navigation/other slides. Candidate branch chatgpt/d87-decision-tree-timing; no stable publication before QA/release approval. D86 CI 49106434240 failed browser stage after passing build/regressions, no D86 release; investigate separately. No Main/Arena edits.
