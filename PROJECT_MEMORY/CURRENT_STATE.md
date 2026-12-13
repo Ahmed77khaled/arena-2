@@ -1,3 +1,7 @@
+## 2026-12-13 — S16 simplification review and Work handoff
+
+Reviewed saved D85/D86 actual screenshots and failed D86 browser evidence; D86 subtitle/frame overlap, dense labels and excessive cards. Proposed Matrix First, full saved 27-class data and one actual error example (142), rare-class caveat. [Scoped review and Work brief](S16_SIMPLIFICATION_REVIEW_2026-12-13.md), commit 5d2b0bfa2aead140c5a0e5a72154717665b2c0a2. No implementation or publication; approval pending. D85 remains live, D88 QA passed and release pending, D86 failed browser QA. Main and Arena unchanged.
+
 ## 2026-12-13 — Dashboard cloud deployment feasibility (proposal)
 
 Read-only SentinalAI source review at 9d825580ac4653cfb84d9c61ed8dffd2db54b848. Proposed same-origin Docker hosting of React/Vite and FastAPI with saved V4 artifacts, pending user approval, owner access, resource measurements and provider selection. GitHub Pages alone cannot run backend; sample routes need production handling. [Full review and Work handoff requirements](DASHBOARD_DEPLOYMENT_REVIEW_2026-12-13.md), verified memory commit 76757953533051734c1c30b920c97887848d3eb6; Notion readback passed. Actual D85 host, D88 successful QA and D86 failed QA independently rechecked; no code, release, provider purchase or model changes. D88 publication and D86 correction remain separate pending work.
