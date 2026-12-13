@@ -3308,7 +3308,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "D85_live_D86_qa_in_progress",
+  "status": "D85_live_D86_QA_failed_D87_QA_in_progress",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -4578,7 +4578,7 @@
       "live_errors": 0
     }
   },
-  "next": "Verify D86 CI, inspect actual rendered visual evidence, obtain user design/release acceptance before stable publication.",
+  "next": "Verify D87 QA and measured S12 timing; release approval pending. D86 remains isolated, unapproved and failed browser QA.",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -6182,7 +6182,7 @@
     }
   },
   "d86": {
-    "status": "candidate_implemented_qa_in_progress",
+    "status": "browser_qa_failed",
     "base": "02f42573d4adc7191307f425f8c02dfe1b9e5dc7",
     "branch": "chatgpt/d86-confusion-matrix",
     "published": false,
@@ -6191,6 +6191,18 @@
     "sourceReadback": "4/4",
     "total": 419996,
     "correct": 419629,
-    "wrong": 367
+    "wrong": 367,
+    "qaConclusion": "failure",
+    "qaFailure": "Rendered totals empty in reduced-motion profile; root cause unconfirmed; not released."
+  },
+  "d87": {
+    "status": "candidate_implemented_qa_in_progress",
+    "base": "02f42573d4adc7191307f425f8c02dfe1b9e5dc7",
+    "branch": "chatgpt/d87-decision-tree-timing",
+    "candidate": "844607f0b97df57dab24b68304077761ab704422",
+    "qaRun": 49116422014,
+    "sourceReadback": "4/4",
+    "rate": 1.75,
+    "published": false
   }
 }
