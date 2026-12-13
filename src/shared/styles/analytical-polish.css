@@ -157,3 +157,13 @@
 .frame .fw-slide .fw-boundary ellipse { stroke-width: 1.25; stroke-opacity: .78; stroke-dasharray: 5 8; }
 .frame .fw-slide .fw-takeaway::before,
 .frame .fw-slide .fw-takeaway::after { opacity: .45; width: 4.2cqw; }
+
+/* D85 — progress-only shared numbered footer. Preserve the exact D84
+   layout and rail geometry; hidden controls are not focusable or clickable. */
+.frame .deck-bar > .nav,
+.frame .deck-bar > .seq,
+.frame .deck-bar > time,
+.frame .deck-bar > .full {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
