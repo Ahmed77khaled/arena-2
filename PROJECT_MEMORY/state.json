@@ -4578,7 +4578,7 @@
       "live_errors": 0
     }
   },
-  "next": "Verify D85 isolated build and browser QA and visual evidence; no stable publication until release gate. D84 remains live. Operational readiness checks remain unconfirmed.",
+  "next": "Publish exact D85 candidate only after staged baseline/hash/browser gates; verify live, then update stable pointers. D84 remains official until verification.",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -6114,7 +6114,7 @@
     ]
   },
   "d85": {
-    "status": "candidate_implemented_qa_pending",
+    "status": "qa_success_release_authorized",
     "base": "cfad14157c9445d035e652117d66a38e384ffedb",
     "branch": "chatgpt/d85-progress-only-footer",
     "candidate": "02f42573d4adc7191307f425f8c02dfe1b9e5dc7",
@@ -6123,6 +6123,20 @@
     "readback": "3/3",
     "published": false,
     "qaRun": 49104979448,
-    "qaStatus": "in_progress_at_observation"
+    "qaStatus": "completed",
+    "qaConclusion": "success",
+    "qaJob": 151051408969,
+    "required": "134/134",
+    "expanded": "146/146",
+    "footerProfiles": "3/3",
+    "contentSlideChecks": 69,
+    "s20Profiles": "4/4",
+    "s21Profiles": "4/4",
+    "publicationAuthorized": true,
+    "evidence": {
+      "id": 16672009540,
+      "sha256": "15262d8588a7b8096af22ac43c1ead1acc822db1bd393a8c3a45b02ef5954105",
+      "independentVisualReview": false
+    }
   }
 }
