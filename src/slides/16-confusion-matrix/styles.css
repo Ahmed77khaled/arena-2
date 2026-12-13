@@ -60,3 +60,45 @@
 @media(prefers-reduced-motion:reduce){
   .slide[data-active="true"] .cm-cell { animation:none!important;opacity:1!important; }
 }
+
+/* D89 — matrix first, one concrete example, no redundant cards. */
+.frame .cm-slide .cm-body {top:24.5%;bottom:10%;left:5%;right:5%;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:3.5cqw}
+.frame .cm-slide .cm-matrix {gap:.4cqw;min-height:0}
+.frame .cm-slide .cm-top {justify-content:center;gap:.9cqw;font-size:max(10px,1.25cqw)}
+.frame .cm-slide .cm-badge {font-size:max(8px,.92cqw);background:transparent;border:0;padding:0}
+.frame .cm-slide .cm-plot {padding:1.4cqw .2cqw .1cqw 2.1cqw;min-height:0}
+.frame .cm-slide .cm-axis-x {left:52%;font-size:max(8px,1cqw)}
+.frame .cm-slide .cm-axis-y {left:1%;font-size:max(8px,1cqw)}
+.frame .cm-slide .cm-legend {font-size:max(9px,1.05cqw);gap:1.3cqw}
+.frame .cm-slide .cm-scale {font-size:max(8px,.92cqw)}
+.frame .cm-slide .cm-index text {font-size:9px}
+.frame .cm-slide .cm-analysis {justify-content:center;gap:1.45cqw;min-width:0;align-items:stretch}
+.cm-summary {display:grid;grid-template-columns:1fr 1fr;gap:1.1cqw;border-bottom:1px solid #365c71;padding-bottom:1.15cqw}
+.cm-summary>div {display:flex;flex-direction:column;gap:.35cqw;min-width:0}
+.cm-summary strong {font:700 3.15cqw/1 Arial,sans-serif;color:#a8ffe9;font-variant-numeric:tabular-nums}
+.cm-summary small {font:600 max(10px,1.12cqw)/1.2 Arial,sans-serif;color:#c7e0ec}
+.cm-summary-error strong {color:#ffd3a6}
+.frame .cm-slide .cm-example {margin:0!important;padding:1.15cqw 1.3cqw;border-left:2px solid #f1ab79;background:#152638;color:#d7eaf5!important;min-width:0}
+.cm-example h3 {font:700 max(12px,1.65cqw)/1.15 Arial,sans-serif;margin:0 0 .9cqw;color:#ffd3a6}
+.cm-pair {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr);align-items:center;gap:.55cqw}
+.cm-pair span {display:flex;flex-direction:column;gap:.3cqw;min-width:0}
+.cm-pair small {font:700 max(8px,.95cqw)/1.2 Arial,sans-serif;color:#b4d7e9}
+.cm-pair strong {font:700 max(11px,1.48cqw)/1.18 Arial,sans-serif;overflow-wrap:break-word;color:#e5f1f8}
+.cm-pair b {color:#f1ab79;font-size:1.7cqw}
+.cm-example p {margin:.85cqw 0 0;font:500 max(10px,1.18cqw)/1.2 Arial,sans-serif;color:#d7eaf5}
+.cm-error-count {font:700 2.05cqw/1 Arial,sans-serif;color:#ffd3a6}
+.cm-rare {margin:0;color:#c7ddeb;font:500 max(10px,1.23cqw)/1.3 Arial,sans-serif}
+.cm-rare strong {color:#e3f1f9}
+.frame .cm-slide .cm-take {background:none;border:0;padding:0;margin:0;font:500 max(10px,1.3cqw)/1.25 Arial,sans-serif;color:#a9c8da}
+@media(max-width:950px) and (orientation:landscape) {
+ .frame .cm-slide .cm-body {top:25%;bottom:10%;gap:2.2cqw}
+ .frame .cm-slide .cm-matrix {gap:.2cqw}
+ .frame .cm-slide .cm-analysis {gap:.85cqw}
+ .cm-summary {padding-bottom:.6cqw}
+ .cm-summary small {font-size:max(8px,1.04cqw)}
+ .frame .cm-slide .cm-example {padding:.65cqw .9cqw}
+ .cm-example h3 {margin-bottom:.4cqw}
+ .cm-pair strong {font-size:max(9px,1.4cqw)}
+ .cm-example p {margin-top:.45cqw}
+ .cm-rare,.frame .cm-slide .cm-take {font-size:max(8px,1.16cqw)}
+}
