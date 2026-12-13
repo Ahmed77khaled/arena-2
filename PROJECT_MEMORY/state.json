@@ -6122,6 +6122,7 @@
     "qa": "fd3964e0164cd711f8caa2f71c9135844d224b3d",
     "readback": "3/3",
     "published": false,
-    "qaRun": null
+    "qaRun": 49104979448,
+    "qaStatus": "in_progress_at_observation"
   }
 }
