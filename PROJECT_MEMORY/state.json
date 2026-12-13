@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D84 release published and live verified; release closed",
+  "last_task": "User confirmed team ready and all materials received; D84 closed",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -1199,7 +1199,7 @@
   },
   "presenter_preparation": {
     "decision": "D-43",
-    "status": "D82_final_allocation_master_reconciled_four_initial_scripts_ready",
+    "status": "D82_team_ready_materials_received_user_confirmed",
     "parallel": true,
     "phase1": "Audit each existing slide against the exact reviewed presentation source and pinned scientific/application repository; reconcile unpublished copy changes before explaining.",
     "phase2": "Create one detailed explanation per slide in a single persistent file per presenter. Defer spoken scripts until final allocation is fixed and the user requests a segment-specific script.",
@@ -1671,6 +1671,13 @@
       "weighting": "sqrt_cap8",
       "source_modified": false,
       "notion_outcome_sync": "verified_readback"
+    },
+    "readiness": {
+      "status": "user_confirmed_ready",
+      "materialsReceived": true,
+      "reportedDate": "2026-12-13",
+      "independentRehearsalVerified": false,
+      "additionalScriptsRequested": false
     }
   },
   "system_design_review": {
@@ -3834,17 +3841,17 @@
     "report": "PROJECT_MEMORY/FINAL_SHIELD_PUBLICATION_REPORT.md"
   },
   "stable_presentation": {
-    "status": "live_D81_verified",
+    "status": "live_D84_verified",
     "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/",
-    "current_live_source": "1921fc4baffab2f3f070fa978272d1e46451bdf1",
-    "source_branch": "chatgpt/d79-final-scientific-batch",
-    "previous_live_source": "c234105164c65a194ed9148514a9bb535056d1c0",
+    "current_live_source": "cfad14157c9445d035e652117d66a38e384ffedb",
+    "source_branch": "chatgpt/d84-visual-feedback",
+    "previous_live_source": "17aa48d193d32fd4ed083dddb856c4586404f314",
     "content_source": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
-    "host": "f14c471cdd484a2a82771ec453f92e7584169d11",
-    "hosting_run": 48986197189,
+    "host": "eb0c23d7df1d547a8ed4213cada87ae00d36f0a7",
+    "hosting_run": 49080563684,
     "deployment_id": 8483942715,
-    "required": "132/132",
-    "expanded": "144/144",
+    "required": "134/134",
+    "expanded": "146/146",
     "presenter_chromium": "6/6",
     "shield_chromium": "6/6",
     "supervisor_s03_chromium": "3/3",
@@ -3897,7 +3904,7 @@
     },
     "production_merge": false,
     "physical_projector_verified": false,
-    "user_visual_approval": "approved_D81",
+    "user_visual_approval": "approved_D84",
     "notion_synced": true,
     "run": 48860933943,
     "verification": "D81 three jobs success, live 132 hashes and 48 nav records, S21 4 profiles, independent pages comparison, live evidence logs/metadata",
@@ -3932,8 +3939,8 @@
       "notion_sync": "verified_readback",
       "verified_live_clean_stage": true
     },
-    "current_host": "f14c471cdd484a2a82771ec453f92e7584169d11",
-    "current_hosting_run": 48986197189,
+    "current_host": "eb0c23d7df1d547a8ed4213cada87ae00d36f0a7",
+    "current_hosting_run": 49080563684,
     "s10_v4": {
       "decision": "D-61",
       "source": "9ac5f5eddf1dad73c2492f3e1e6cd84947a0b48c",
@@ -4209,6 +4216,12 @@
           "independentlyDownloaded": false
         }
       }
+    },
+    "d84": {
+      "source": "cfad14157c9445d035e652117d66a38e384ffedb",
+      "host": "eb0c23d7df1d547a8ed4213cada87ae00d36f0a7",
+      "run": 49080563684,
+      "status": "published_live_verified"
     }
   },
   "s11_approved_correction": {
@@ -5867,7 +5880,7 @@
         "screenshots": 0
       }
     },
-    "next": "D84 closed; presenter rehearsal, projector test and real demo endpoint rehearsal remain pending; agree priority",
+    "next": "D84 closed; team ready per user; operational projector/demo and group rehearsal checks not independently confirmed",
     "retry": {
       "candidate": "cfad14157c9445d035e652117d66a38e384ffedb",
       "parent": "32363bd63c3e0a776371ed58a3dafa5ae86df494",
