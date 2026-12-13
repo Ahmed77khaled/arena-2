@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D84 strict footer/matrix browser QA passed; final regression and visual evidence review pending",
+  "last_task": "D84 all automated QA passed; evidence independently reviewed; user acceptance/publication gate open",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -5791,7 +5791,7 @@
     "coachingCommit": "4c334123fc540bdb6c49bea241b9c502a9dcda54"
   },
   "d84": {
-    "status": "strict_browser_step_passed_visual_review_pending",
+    "status": "automated_qa_passed_visual_evidence_reviewed_awaiting_approval",
     "scopeCommit": "0c17c06684e1df9cea78f945d671e202adf19637",
     "branch": "chatgpt/d84-visual-feedback",
     "base": "17aa48d193d32fd4ed083dddb856c4586404f314",
@@ -5801,8 +5801,8 @@
     "sourceCommit": "0902be1b56a42d4116c2bc8bc4b73f11e0be54a1",
     "qaRun": 49076594099,
     "qaJob": 150961929357,
-    "qaStatus": "in_progress",
-    "qaConclusion": null,
+    "qaStatus": "completed",
+    "qaConclusion": "success",
     "completedSteps": [
       {
         "name": "Set up job",
@@ -5867,7 +5867,7 @@
         "screenshots": 0
       }
     },
-    "next": "confirm final regression and inspect screenshot evidence; user approval before publication",
+    "next": "user visual acceptance and explicit publication approval; no deployment yet",
     "retry": {
       "candidate": "cfad14157c9445d035e652117d66a38e384ffedb",
       "parent": "32363bd63c3e0a776371ed58a3dafa5ae86df494",
@@ -5879,8 +5879,45 @@
       "failureScreenshot": true,
       "browserStep": "success",
       "s20": "success",
-      "s21": null,
-      "visualReview": false
-    }
+      "s21": "success",
+      "visualReview": true,
+      "evidence": {
+        "id": 16660353149,
+        "bytes": 12155907,
+        "sha256": "a2ae435da485eb015135407d2f760238860c3561a8927aaad047064c6a8beea0",
+        "digestMatched": true,
+        "crc": "pass",
+        "candidateMarker": true,
+        "entries": 66,
+        "pngs": 58,
+        "contactSheetReview": 58,
+        "fullSizeTargeted": [
+          "S16",
+          "S18",
+          "S13 mobile"
+        ],
+        "d84Profiles": "3/3",
+        "contentSlideChecks": 69,
+        "s20Profiles": "4/4",
+        "s21Profiles": "4/4",
+        "browserErrors": 0,
+        "minNoteFooterGapCssPx": 4.046875,
+        "minRailBottomGapCssPx": 6.625
+      },
+      "buildArtifact": {
+        "id": 16660313256,
+        "bytes": 3559803,
+        "sha256": "a6ff55ff638262e65d6a3a01e749cfd00ac0247e504d4ad709cdf5a969353d2f",
+        "downloaded": false
+      },
+      "visualObservations": [
+        "small isolated cyan marks S16/S21",
+        "top edition number remains separate from footer counter",
+        "small secondary mobile text",
+        "S23 interpretation requires user acceptance"
+      ]
+    },
+    "publicationAuthorized": false,
+    "published": false
   }
 }
