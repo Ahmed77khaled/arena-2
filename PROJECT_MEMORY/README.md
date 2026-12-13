@@ -1,3 +1,7 @@
+## 2026-12-13 — D85 stable release workflow committed
+
+Scoped release authorized after passing D85 CI. Dedicated hosting repository only: workflow .github/workflows/d85-final-stable.yml, commit f003e393df7c15d28f24f26db10ae996ffcef58f, parent eb0c23d7df1d547a8ed4213cada87ae00d36f0a7. Exact workflow readback passed. Source 02f42573d4adc7191307f425f8c02dfe1b9e5dc7 unchanged. Guard prior D84 Pages ZIP and manifest against published artifact digests, CRC and 132/132 hashes, retain rollback, permit only stable changed bundles/HTML/marker, verify staged and live whole-deck, exact hidden-footer/active-segment browser QA and S21 smoke. Includes S04 screenshots. Inner tar digest derived from SHA-verified ZIP, not independently established. Release run 49105353431 observed in_progress; no live success claimed. Original Main/Arena/legacy unchanged. Next inspect workflow completion and evidence; no duplicate release.
+
 ## 2026-12-13 — D85 progress-only footer candidate
 
 Actual presentation CSS revised on isolated branch chatgpt/d85-progress-only-footer, exact candidate `02f42573d4adc7191307f425f8c02dfe1b9e5dc7`. D84 remains published. [D85 QA run 49104979448](https://github.com/Ahmed77khaled/arena-2/actions/runs/49104979448) observed in progress; no successful build/browser QA or publication claimed. See CURRENT_STATE.md, state.json and SESSION_LOG.md. Notion candidate entry read back. Preserve original rail and keyboard/swipe, no Main/Arena changes. Next inspect completed QA and visual evidence; separate release gate.
