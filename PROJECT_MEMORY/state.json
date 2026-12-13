@@ -1,17 +1,20 @@
 {
   "d89_matrix_first": {
-    "status": "approved_touch_clearance_corrected_CI_in_progress",
+    "status": "full_QA_passed_stable_release_in_progress",
     "branch": "chatgpt/d89-matrix-first",
     "sha": "e895d5a698cffa60051cc8b9f8a865e607948a3a",
     "base": "d115c8e6b26b1af588edc9f94a12c78a1829bda0",
     "run_id": 49141434224,
     "published": false,
-    "next": "Verify full QA and live publish with rollback; D85 remains live until then.",
+    "next": "Check release prepare/publish/verify and live source marker before declaring published.",
     "previous_sha": "bd4f6275f377fccaf6d839bc5038f5bca427d0b8",
     "previous_run_id": 49139452794,
     "previous_result": "136/136,149/149; both desktop profiles passed; touch footer overlap 16.64px",
     "visual_approved": true,
-    "release_authorized_after_QA": true
+    "release_authorized_after_QA": true,
+    "qa_passed": true,
+    "release_host_sha": "ceeabeea2ad654603cd03758d0bda01c0fd243e1",
+    "release_run_id": 49143668929
   },
   "schema_version": 1,
   "checkpoint_date": "2026-12-13",
