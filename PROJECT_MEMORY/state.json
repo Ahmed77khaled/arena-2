@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checkpoint_date": "2026-12-12",
+  "checkpoint_date": "2026-12-13",
   "repo": "Ahmed77khaled/arena-2",
   "preview_repo": "Ahmed77khaled/arena-2-preview",
   "refs": {
@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D84 isolated candidate and QA workflow committed; build and regression steps passed, browser visual review pending",
+  "last_task": "D84 first browser QA failed at S02; diagnostics and isolated retry pending",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -5791,7 +5791,7 @@
     "coachingCommit": "4c334123fc540bdb6c49bea241b9c502a9dcda54"
   },
   "d84": {
-    "status": "build_and_regression_steps_passed_browser_review_pending",
+    "status": "first_browser_qa_failed_s02_counter",
     "scopeCommit": "0c17c06684e1df9cea78f945d671e202adf19637",
     "branch": "chatgpt/d84-visual-feedback",
     "base": "17aa48d193d32fd4ed083dddb856c4586404f314",
@@ -5801,8 +5801,8 @@
     "sourceCommit": "0902be1b56a42d4116c2bc8bc4b73f11e0be54a1",
     "qaRun": 49074597606,
     "qaJob": 150955569210,
-    "qaStatus": "in_progress",
-    "qaConclusion": null,
+    "qaStatus": "completed",
+    "qaConclusion": "failure",
     "completedSteps": [
       {
         "name": "Set up job",
@@ -5842,6 +5842,23 @@
       }
     ],
     "changedPaths": 6,
-    "qaFilesReadback": "2/2"
+    "qaFilesReadback": "2/2",
+    "required": "134/134",
+    "expanded": "146/146",
+    "firstFailure": {
+      "run": 49074597606,
+      "job": 150955569210,
+      "assertion": "S02 counter innerText empty, expected 02/24",
+      "rootCause": "unconfirmed",
+      "s20": "skipped",
+      "s21": "skipped",
+      "artifact": {
+        "id": 16659382344,
+        "bytes": 189,
+        "sha256": "9dd1f38eac3ca29aa9ecfd515696ace439e9b48d1eadbf109c66c99679a22d09",
+        "screenshots": 0
+      }
+    },
+    "next": "diagnose visible counter, preserve strict checks, isolated retry and evidence review; no release approval"
   }
 }
