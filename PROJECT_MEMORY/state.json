@@ -3308,7 +3308,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "D85_live_D86_design_candidate_requested",
+  "status": "D85_live_D86_qa_in_progress",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -4578,7 +4578,7 @@
       "live_errors": 0
     }
   },
-  "next": "Develop isolated S16 D86 candidate and run scoped QA; obtain visual/release acceptance before publishing.",
+  "next": "Verify D86 CI, inspect actual rendered visual evidence, obtain user design/release acceptance before stable publication.",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -6182,9 +6182,15 @@
     }
   },
   "d86": {
-    "status": "isolated_design_candidate_authorized",
+    "status": "candidate_implemented_qa_in_progress",
     "base": "02f42573d4adc7191307f425f8c02dfe1b9e5dc7",
     "branch": "chatgpt/d86-confusion-matrix",
-    "published": false
+    "published": false,
+    "candidate": "319e8b7612b2e46036663afad5c89d1c8f9fa79d",
+    "qaRun": 49106434240,
+    "sourceReadback": "4/4",
+    "total": 419996,
+    "correct": 419629,
+    "wrong": 367
   }
 }
