@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "Ahmed Improved V2 speaking-flow guide generated and visually checked",
+  "last_task": "D84 isolated visual candidate source committed; QA not yet run",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -4561,7 +4561,7 @@
       "live_errors": 0
     }
   },
-  "next": "Phase 3: review revised Ahmed script, then shared rehearsal/defense plan after user authorization and actual measured rehearsal; Phase 4 hardware/offline checks pending",
+  "next": "D84 isolated build/regression and browser QA, then user visual review; no stable deployment authorized",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5789,5 +5789,14 @@
     "docsReconciled": true,
     "docsReconciledCommit": "0378ab933eb3b4190860672959d489b1f65a85d6",
     "coachingCommit": "4c334123fc540bdb6c49bea241b9c502a9dcda54"
+  },
+  "d84": {
+    "status": "source_implemented_qa_pending",
+    "scopeCommit": "0c17c06684e1df9cea78f945d671e202adf19637",
+    "branch": "chatgpt/d84-visual-feedback",
+    "base": "17aa48d193d32fd4ed083dddb856c4586404f314",
+    "candidate": "0902be1b56a42d4116c2bc8bc4b73f11e0be54a1",
+    "exactReadback": "4/4",
+    "liveUnchanged": true
   }
 }
