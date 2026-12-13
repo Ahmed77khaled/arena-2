@@ -1,3 +1,7 @@
+## 2026-12-13 — D87 S12 acceleration candidate implemented
+
+Candidate 844607f0b97df57dab24b68304077761ab704422 on chatgpt/d87-decision-tree-timing, isolated from D86 and based on live D85 02f42573d4adc7191307f425f8c02dfe1b9e5dc7. S12 CSS animation rate 1.75× instead of 1.5×, approximately one second shorter across a ten-logical-second sequence; preserve reduced-motion, authored order, other slides, content and footer. Three code/test files plus scoped CI, exact readback 4/4. QA 49116422014 in progress; no live change, no measured browser duration or successful QA claimed yet. D86 browser QA 49106434240 failed on empty rendered total strings in reduced-motion profile; desktop normal totals and geometry passed. D86 root cause unconfirmed, not modified or published. Next inspect D87 CI and browser timing before release approval; D85 remains live.
+
 ## 2026-12-13 — D86 S16 matrix-first candidate implemented
 
 Isolated branch chatgpt/d86-confusion-matrix, candidate 319e8b7612b2e46036663afad5c89d1c8f9fa79d. Only two S16 source files, existing QA runner and isolated QA workflow changed. Matrix area enlarged; real derived totals 419,629 correct and 367 wrong from 419,996 flows; readable actual→predicted class pairs, largest errors, low recall/support and progressive real cell reveal retained. D85 footer unchanged. Source readback 4/4, no changes to saved data or other slides. CI run 49106434240 in progress, no build/browser outcome or visual approval yet. D85 remains published; no stable release approved.
