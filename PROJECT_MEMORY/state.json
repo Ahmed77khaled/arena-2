@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D84 publication approved; rollback preflight verified",
+  "last_task": "D84 approved release workflow launched; live verification pending",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -5791,7 +5791,7 @@
     "coachingCommit": "4c334123fc540bdb6c49bea241b9c502a9dcda54"
   },
   "d84": {
-    "status": "release_approved_preflight_verified",
+    "status": "release_workflow_started",
     "scopeCommit": "0c17c06684e1df9cea78f945d671e202adf19637",
     "branch": "chatgpt/d84-visual-feedback",
     "base": "17aa48d193d32fd4ed083dddb856c4586404f314",
@@ -5867,7 +5867,7 @@
         "screenshots": 0
       }
     },
-    "next": "stage scoped release, verify staged then publish and verify live",
+    "next": "inspect prepare/publish/verify and evidence; live verification pending",
     "retry": {
       "candidate": "cfad14157c9445d035e652117d66a38e384ffedb",
       "parent": "32363bd63c3e0a776371ed58a3dafa5ae86df494",
@@ -5920,7 +5920,7 @@
     "publicationAuthorized": true,
     "published": false,
     "release": {
-      "status": "preflight_verified",
+      "status": "workflow_started",
       "priorHost": "53177d4eead249cc77615bc28fc19163659f82f2",
       "priorRun": 48994858676,
       "priorSource": "17aa48d193d32fd4ed083dddb856c4586404f314",
@@ -5930,7 +5930,37 @@
       "rollbackFiles": "132/132",
       "archiveFiles": 117,
       "crc": "pass",
-      "exactHashMatch": true
+      "exactHashMatch": true,
+      "hostCommit": "eb0c23d7df1d547a8ed4213cada87ae00d36f0a7",
+      "run": 49080563684,
+      "jobs": [
+        {
+          "id": 150974387257,
+          "name": "prepare",
+          "status": "in_progress",
+          "conclusion": null,
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "Run actions/checkout@v4",
+              "success"
+            ],
+            [
+              "Run actions/checkout@v4",
+              "success"
+            ],
+            [
+              "Run actions/setup-node@v4",
+              "success"
+            ]
+          ]
+        }
+      ],
+      "workflowPath": ".github/workflows/d84-final-stable.yml",
+      "workflowExactReadback": true
     }
   }
 }
