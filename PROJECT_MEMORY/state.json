@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D84 isolated visual candidate source committed; QA not yet run",
+  "last_task": "D84 isolated candidate and QA workflow committed; build and regression steps passed, browser visual review pending",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -4561,7 +4561,7 @@
       "live_errors": 0
     }
   },
-  "next": "D84 isolated build/regression and browser QA, then user visual review; no stable deployment authorized",
+  "next": "Inspect D84 completed QA run and rendered evidence, resolve any failures, then visual review; no stable deployment until approval. Other feedback deferred.",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -5791,12 +5791,57 @@
     "coachingCommit": "4c334123fc540bdb6c49bea241b9c502a9dcda54"
   },
   "d84": {
-    "status": "source_implemented_qa_pending",
+    "status": "build_and_regression_steps_passed_browser_review_pending",
     "scopeCommit": "0c17c06684e1df9cea78f945d671e202adf19637",
     "branch": "chatgpt/d84-visual-feedback",
     "base": "17aa48d193d32fd4ed083dddb856c4586404f314",
-    "candidate": "0902be1b56a42d4116c2bc8bc4b73f11e0be54a1",
+    "candidate": "32363bd63c3e0a776371ed58a3dafa5ae86df494",
     "exactReadback": "4/4",
-    "liveUnchanged": true
+    "liveUnchanged": true,
+    "sourceCommit": "0902be1b56a42d4116c2bc8bc4b73f11e0be54a1",
+    "qaRun": 49074597606,
+    "qaJob": 150955569210,
+    "qaStatus": "in_progress",
+    "qaConclusion": null,
+    "completedSteps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/setup-node@v4",
+        "conclusion": "success"
+      },
+      {
+        "name": "Exact candidate and scoped diff",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run npm ci",
+        "conclusion": "success"
+      },
+      {
+        "name": "Production build",
+        "conclusion": "success"
+      },
+      {
+        "name": "Required regression suite",
+        "conclusion": "success"
+      },
+      {
+        "name": "Expanded regression suite",
+        "conclusion": "success"
+      },
+      {
+        "name": "Install Chromium",
+        "conclusion": "success"
+      }
+    ],
+    "changedPaths": 6,
+    "qaFilesReadback": "2/2"
   }
 }
