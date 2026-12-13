@@ -3308,7 +3308,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "D85_live_D86_QA_failed_D87_QA_in_progress",
+  "status": "D85_live_D86_failed_D87_QA_passed_D88_QA_queued",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -4578,7 +4578,7 @@
       "live_errors": 0
     }
   },
-  "next": "Verify D87 QA and measured S12 timing; release approval pending. D86 remains isolated, unapproved and failed browser QA.",
+  "next": "Verify D88 CI and browser-measured S08/S12 timing, then release approval; D86 isolated and excluded.",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -6196,13 +6196,30 @@
     "qaFailure": "Rendered totals empty in reduced-motion profile; root cause unconfirmed; not released."
   },
   "d87": {
-    "status": "candidate_implemented_qa_in_progress",
+    "status": "qa_success_release_pending",
     "base": "02f42573d4adc7191307f425f8c02dfe1b9e5dc7",
     "branch": "chatgpt/d87-decision-tree-timing",
     "candidate": "844607f0b97df57dab24b68304077761ab704422",
     "qaRun": 49116422014,
     "sourceReadback": "4/4",
     "rate": 1.75,
-    "published": false
+    "published": false,
+    "qaConclusion": "success",
+    "qaJob": 151087619238
+  },
+  "d88": {
+    "status": "candidate_implemented_qa_queued",
+    "base": "844607f0b97df57dab24b68304077761ab704422",
+    "branch": "chatgpt/d88-preprocessing-timing",
+    "candidate": "d115c8e6b26b1af588edc9f94a12c78a1829bda0",
+    "qaRun": 49117304888,
+    "sourceReadback": "5/5",
+    "published": false,
+    "extraHoldSeconds": 1,
+    "removeStartLogicalMs": 4900,
+    "removeEndLogicalMs": 10900,
+    "countdownSeconds": 4,
+    "conflictEndLogicalMs": 11950,
+    "equationRevealLogicalMs": 12550
   }
 }
