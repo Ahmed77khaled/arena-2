@@ -107,7 +107,7 @@ export function PreprocessingSlide({ active }: { active: boolean }) {
             style={{
               ...at(stepRevealAt(i)),
               left: pctX(STEP_X[i]),
-              "--sd": `${i === 4 ? PRE_TIMING.conflictStart / 1000 : i === 5 ? PRE_TIMING.mergeReveal / 1000 : 2.25 + i * 0.3}s`,
+              "--sd": `${i === 4 ? PRE_TIMING.conflictStart / 1000 : i === 5 ? PRE_TIMING.mergeReveal / 1000 : i === 3 ? (PRE_TIMING.removeStart - 250) / 1000 : 2.25 + i * 0.3}s`,
               "--cut-duration": i === 3 ? `${(PRE_TIMING.removeEnd - PRE_TIMING.removeStart) / 1000}s` : "1s",
               "--fd": step.fd,
             } as CSSProperties}
