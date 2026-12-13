@@ -1,3 +1,7 @@
+## 2026-12-13 — D85 progress-only footer candidate implemented; QA pending
+
+User requested actual presentation footer cleanup. Exact D84 base cfad14157c9445d035e652117d66a38e384ffedb. Isolated branch chatgpt/d85-progress-only-footer: CSS-only app change 93d9cda6bb8d7284046a0ac2aaacf1a8c392ce9f hides the two arrows, title, counter and fullscreen icon on desktop/touch using visibility hidden and pointer-events none, retaining original footer/rail geometry; QA revision fd3964e0164cd711f8caa2f71c9135844d224b3d checks the five hidden controls and exact active segment on every numbered content slide; scoped no-deployment workflow 02f42573d4adc7191307f425f8c02dfe1b9e5dc7. Exact readback 3/3. D84 release remains live. QA workflow committed; no run returned at initial lookup, no build/browser/visual pass or publication claimed. No changes to Main, Arena, opening, closing or demo behavior. Next verify exact candidate CI and visual evidence, then release gate.
+
 # Decisions and design rules
 
 The status of each decision matters. A meeting idea is not permission to implement it.
