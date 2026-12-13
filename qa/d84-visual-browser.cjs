@@ -22,8 +22,39 @@ async function profile(browser,p){
   for(let i=0;i<ids.length;i++){
    const id=ids[i];
    if(i>0){
-    if(id==="confusion"&&!p.reduced)await page.emulateMedia({reducedMotion:"no-preference"});
+    if(["preprocessing","dt","confusion"].includes(id)&&!p.reduced)await page.emulateMedia({reducedMotion:"no-preference"});
     await page.keyboard.press("ArrowRight");await slide(id);
+   }
+   if(id==="preprocessing"){
+    const timing=await page.evaluate(async reduced=>{
+     const root=document.querySelector(".slide[data-active=true] .pre-slide"),node=root.querySelector(".pre-rows-value span");
+     const start=performance.now(),samples=[];let last="",first=null,duplicatesDone=null,final=null;
+     while(performance.now()-start<12000){
+      const val=node.textContent.trim(),ms=performance.now()-start;
+      if(val!==last){samples.push({val,ms});last=val}
+      if(!reduced&&val!=="2,099,976"&&first===null)first=ms;
+      if(val==="2,084,723"&&duplicatesDone===null)duplicatesDone=ms;
+      if(val==="2,084,722"&&final===null)final=ms;
+      if(final!==null&&getComputedStyle(root.querySelector(".pre-math")).opacity>.98&&getComputedStyle(root.closest(".slide")).visibility==="visible")break;
+      await new Promise(requestAnimationFrame);
+     }
+     return {first,duplicatesDone,final,initial:samples[0]?.val,last,samples:samples.length,equation:root.querySelector(".pre-math").textContent};
+    },p.reduced);
+    assert.equal(timing.last,"2,084,722");assert.match(timing.equation,/2,099,976.*15,253.*1.*2,084,722/s);
+    if(!p.reduced){assert.equal(timing.initial,"2,099,976");assert.ok(timing.first>=2800&&timing.first<=3550,JSON.stringify(timing));assert.ok(timing.duplicatesDone-timing.first>=3700&&timing.duplicatesDone-timing.first<=4250,JSON.stringify(timing));assert.ok(timing.final>timing.duplicatesDone);assert.ok(timing.samples>30)}
+    console.log("D88 PREPROCESSING",p.name,JSON.stringify(timing));await shot("preprocessing-final");await page.emulateMedia({reducedMotion:"reduce"});
+   }
+   if(id==="dt"&&!p.reduced){
+    const dt=await page.evaluate(async()=>{
+      const root=document.querySelector(".slide[data-active=true] .dt-slide"),q=root.querySelector(".dt-question"),start=performance.now();
+      let rate=null,settled=null;while(performance.now()-start<8500){
+       const anim=q.getAnimations().find(a=>"animationName" in a);
+       if(anim)rate=anim.playbackRate;
+       if(getComputedStyle(q).opacity>.98&&getComputedStyle(root.closest(".slide")).visibility==="visible"){settled=performance.now()-start;break}
+       await new Promise(requestAnimationFrame);
+      }return {rate,settled};
+    });
+    assert.equal(dt.rate,1.75);assert.ok(dt.settled>=4800&&dt.settled<=6900,JSON.stringify(dt));console.log("D87 DECISION TREE",JSON.stringify(dt));await shot("decision-tree-final");await page.emulateMedia({reducedMotion:"reduce"});
    }
    if(id==="confusion"){
     const m=await page.evaluate(()=>{const r=document.querySelector(".slide[data-active=true] .cm-slide");const d=[...r.querySelectorAll(".cm-diagonal .cm-cell")],e=[...r.querySelectorAll(".cm-offdiag .cm-cell")];return {diagonal:d.length,errors:e.length,delays:d.map(x=>getComputedStyle(x).animationDelay),errorDelays:e.map(x=>getComputedStyle(x).animationDelay),axis:r.querySelector(".cm-grid")?.getAttribute("aria-label"),text:r.textContent}});
