@@ -25,7 +25,9 @@ export function useProjectorMotion(frame: RefObject<HTMLDivElement | null>) {
           ("transitionProperty" in animation && !!target.closest(".journey .jline, .journey .jarrow") &&
             ["opacity", "stroke-dashoffset"].includes(String(animation.transitionProperty)))
         );
-        const rate = presentationAnimationRate(root.dataset.slide, teaching, reduced.matches, roadmap);
+        const decisionTree = "animationName" in animation && target instanceof Element &&
+          !!target.closest(".dt-slide");
+        const rate = presentationAnimationRate(root.dataset.slide, teaching, reduced.matches, roadmap, decisionTree);
         if (animation.playbackRate !== rate) animation.playbackRate = rate;
       }
     };
