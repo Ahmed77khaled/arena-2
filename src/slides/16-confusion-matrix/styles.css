@@ -91,7 +91,7 @@
 .cm-rare strong {color:#e3f1f9}
 .frame .cm-slide .cm-take {background:none;border:0;padding:0;margin:0;font:500 max(10px,1.3cqw)/1.25 Arial,sans-serif;color:#a9c8da}
 @media(max-width:950px) and (orientation:landscape) {
- .frame .cm-slide .cm-body {top:28%;bottom:10%;gap:2.2cqw}
+ .frame .cm-slide .cm-body {top:28%;bottom:16%;gap:2.2cqw}
  .frame .cm-slide .cm-matrix {gap:.2cqw}
  .frame .cm-slide .cm-analysis {gap:.85cqw}
  .cm-summary {padding-bottom:.6cqw}
