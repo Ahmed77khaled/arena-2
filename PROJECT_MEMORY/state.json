@@ -3308,7 +3308,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "D84_live_D85_release_pending",
+  "status": "D85_live_D86_design_candidate_requested",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -3845,14 +3845,14 @@
     "report": "PROJECT_MEMORY/FINAL_SHIELD_PUBLICATION_REPORT.md"
   },
   "stable_presentation": {
-    "status": "live_D84_verified",
+    "status": "live_D85_verified",
     "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/",
-    "current_live_source": "cfad14157c9445d035e652117d66a38e384ffedb",
-    "source_branch": "chatgpt/d84-visual-feedback",
-    "previous_live_source": "17aa48d193d32fd4ed083dddb856c4586404f314",
+    "current_live_source": "02f42573d4adc7191307f425f8c02dfe1b9e5dc7",
+    "source_branch": "chatgpt/d85-progress-only-footer",
+    "previous_live_source": "cfad14157c9445d035e652117d66a38e384ffedb",
     "content_source": "20200818fbdfd6bfa37799f91c8ade1a61644bb2",
-    "host": "eb0c23d7df1d547a8ed4213cada87ae00d36f0a7",
-    "hosting_run": 49080563684,
+    "host": "f003e393df7c15d28f24f26db10ae996ffcef58f",
+    "hosting_run": 49105353431,
     "deployment_id": 8483942715,
     "required": "134/134",
     "expanded": "146/146",
@@ -3943,8 +3943,8 @@
       "notion_sync": "verified_readback",
       "verified_live_clean_stage": true
     },
-    "current_host": "eb0c23d7df1d547a8ed4213cada87ae00d36f0a7",
-    "current_hosting_run": 49080563684,
+    "current_host": "f003e393df7c15d28f24f26db10ae996ffcef58f",
+    "current_hosting_run": 49105353431,
     "s10_v4": {
       "decision": "D-61",
       "source": "9ac5f5eddf1dad73c2492f3e1e6cd84947a0b48c",
@@ -4578,7 +4578,7 @@
       "live_errors": 0
     }
   },
-  "next": "Inspect D85 release workflow completion, staged/live checks and evidence; reconcile stable pointers only after verification. Do not trigger duplicate publication.",
+  "next": "Develop isolated S16 D86 candidate and run scoped QA; obtain visual/release acceptance before publishing.",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -6032,7 +6032,7 @@
     "verification": "recorded routes; prior D84 release verified, no fresh individual HTTP audit",
     "routes": [
       {
-        "name": "Final D84",
+        "name": "Final D85",
         "url": "https://ahmed77khaled.github.io/arena-2-draft-preview/final-shield-review/",
         "status": "official stable, 24 slides + closing"
       },
@@ -6114,14 +6114,14 @@
     ]
   },
   "d85": {
-    "status": "release_workflow_committed",
+    "status": "published_live_verified",
     "base": "cfad14157c9445d035e652117d66a38e384ffedb",
     "branch": "chatgpt/d85-progress-only-footer",
     "candidate": "02f42573d4adc7191307f425f8c02dfe1b9e5dc7",
     "source": "93d9cda6bb8d7284046a0ac2aaacf1a8c392ce9f",
     "qa": "fd3964e0164cd711f8caa2f71c9135844d224b3d",
     "readback": "3/3",
-    "published": false,
+    "published": true,
     "qaRun": 49104979448,
     "qaStatus": "completed",
     "qaConclusion": "success",
@@ -6139,7 +6139,7 @@
       "independentVisualReview": false
     },
     "release": {
-      "status": "in_progress",
+      "status": "completed_live_verified",
       "hostCommit": "f003e393df7c15d28f24f26db10ae996ffcef58f",
       "priorHost": "eb0c23d7df1d547a8ed4213cada87ae00d36f0a7",
       "priorRun": 49080563684,
@@ -6147,7 +6147,44 @@
       "priorManifest": 16661039666,
       "run": 49105353431,
       "workflowExactReadback": true,
-      "liveVerified": false
+      "liveVerified": true,
+      "jobs": [
+        {
+          "name": "prepare",
+          "id": 151052604255,
+          "conclusion": "success"
+        },
+        {
+          "name": "publish",
+          "id": 151053431703,
+          "conclusion": "success"
+        },
+        {
+          "name": "verify",
+          "id": 151053530673,
+          "conclusion": "success"
+        }
+      ],
+      "live": {
+        "hashes": "132/132",
+        "archives": "117/117",
+        "slides": 24,
+        "closing": true,
+        "wholeDeckProfiles": "2/2",
+        "footerProfiles": "3/3",
+        "checks": 69,
+        "evidence": 16672369136,
+        "independentVisualReview": false
+      },
+      "pages": 16672413555,
+      "manifest": 16672333742,
+      "rollback": 16672935383
     }
+  },
+  "d86": {
+    "status": "isolated_design_candidate_authorized",
+    "base": "02f42573d4adc7191307f425f8c02dfe1b9e5dc7",
+    "branch": "chatgpt/d86-confusion-matrix",
+    "published": false
   }
 }
