@@ -41,7 +41,7 @@
   "planned_slides": 24,
   "implemented_slides": 24,
   "current_phase": "E",
-  "last_task": "D84 first browser QA failed at S02; diagnostics and isolated retry pending",
+  "last_task": "D84 first QA failed; QA-only diagnostic retry launched; visual review pending",
   "next_candidate": {
     "id": "S21_System_Demonstration",
     "status": "D76_live_verified_stage01_complete",
@@ -5791,18 +5791,18 @@
     "coachingCommit": "4c334123fc540bdb6c49bea241b9c502a9dcda54"
   },
   "d84": {
-    "status": "first_browser_qa_failed_s02_counter",
+    "status": "diagnostic_retry_pending_visual_review",
     "scopeCommit": "0c17c06684e1df9cea78f945d671e202adf19637",
     "branch": "chatgpt/d84-visual-feedback",
     "base": "17aa48d193d32fd4ed083dddb856c4586404f314",
-    "candidate": "32363bd63c3e0a776371ed58a3dafa5ae86df494",
+    "candidate": "cfad14157c9445d035e652117d66a38e384ffedb",
     "exactReadback": "4/4",
     "liveUnchanged": true,
     "sourceCommit": "0902be1b56a42d4116c2bc8bc4b73f11e0be54a1",
-    "qaRun": 49074597606,
-    "qaJob": 150955569210,
-    "qaStatus": "completed",
-    "qaConclusion": "failure",
+    "qaRun": 49076594099,
+    "qaJob": 150961929357,
+    "qaStatus": "in_progress",
+    "qaConclusion": null,
     "completedSteps": [
       {
         "name": "Set up job",
@@ -5835,10 +5835,6 @@
       {
         "name": "Expanded regression suite",
         "conclusion": "success"
-      },
-      {
-        "name": "Install Chromium",
-        "conclusion": "success"
       }
     ],
     "changedPaths": 6,
@@ -5859,6 +5855,16 @@
         "screenshots": 0
       }
     },
-    "next": "diagnose visible counter, preserve strict checks, isolated retry and evidence review; no release approval"
+    "next": "inspect retry logs and artifacts; correct actual defects if present; no publication until visual review and user approval",
+    "retry": {
+      "candidate": "cfad14157c9445d035e652117d66a38e384ffedb",
+      "parent": "32363bd63c3e0a776371ed58a3dafa5ae86df494",
+      "run": 49076594099,
+      "onlyPath": "qa/d84-visual-browser.cjs",
+      "readback": true,
+      "rootCause": "unconfirmed",
+      "strictAssertionsRetained": true,
+      "failureScreenshot": true
+    }
   }
 }
