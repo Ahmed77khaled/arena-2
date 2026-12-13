@@ -3308,7 +3308,7 @@
     "automatic_redesign_authorized": false,
     "first_application": "S23 stage 1–2 complete"
   },
-  "status": "D84_live_D85_candidate_qa_pending",
+  "status": "D84_live_D85_release_pending",
   "s23_planning": {
     "status": "implementation_and_six_profile_qa_passed_ready_for_user_review",
     "brief": "PROJECT_MEMORY/S23_IMPLEMENTATION_BRIEF.md",
@@ -4578,7 +4578,7 @@
       "live_errors": 0
     }
   },
-  "next": "Publish exact D85 candidate only after staged baseline/hash/browser gates; verify live, then update stable pointers. D84 remains official until verification.",
+  "next": "Inspect D85 release workflow completion, staged/live checks and evidence; reconcile stable pointers only after verification. Do not trigger duplicate publication.",
   "s18_scientific_audit": {
     "status": "D67_candidate_QA_verified_awaiting_publication_approval",
     "presentation_source": "3b8ee9ee7ecfea1c9483320540e0972b5b074943",
@@ -6114,7 +6114,7 @@
     ]
   },
   "d85": {
-    "status": "qa_success_release_authorized",
+    "status": "release_workflow_committed",
     "base": "cfad14157c9445d035e652117d66a38e384ffedb",
     "branch": "chatgpt/d85-progress-only-footer",
     "candidate": "02f42573d4adc7191307f425f8c02dfe1b9e5dc7",
@@ -6137,6 +6137,17 @@
       "id": 16672009540,
       "sha256": "15262d8588a7b8096af22ac43c1ead1acc822db1bd393a8c3a45b02ef5954105",
       "independentVisualReview": false
+    },
+    "release": {
+      "status": "in_progress",
+      "hostCommit": "f003e393df7c15d28f24f26db10ae996ffcef58f",
+      "priorHost": "eb0c23d7df1d547a8ed4213cada87ae00d36f0a7",
+      "priorRun": 49080563684,
+      "priorPages": 16661039677,
+      "priorManifest": 16661039666,
+      "run": 49105353431,
+      "workflowExactReadback": true,
+      "liveVerified": false
     }
   }
 }
