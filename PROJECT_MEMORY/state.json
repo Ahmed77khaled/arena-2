@@ -6276,7 +6276,7 @@
     }
   },
   "d91_presenter_name": {
-    "status": "release_in_progress",
+    "status": "published_live_verified",
     "branch": "chatgpt/d91-presenter-name",
     "source": "7e161cbb7d1e1a8f33a1b80041cbf7d75a704884",
     "base": "c88bce36147b3d2573605805c83247f8f7b24bff",
@@ -6284,7 +6284,17 @@
     "source_readback": true,
     "host": "fdd28b4929a195063ad0a1ac61e68e0655d6d1b0",
     "release_run": 49218834777,
-    "published": false,
-    "next": "Inspect release tests and live verification"
+    "published": true,
+    "next": "D92 hybrid S08 proposal pending approval",
+    "qa_passed": true,
+    "live_verified": true
+  },
+  "d92_s08_hybrid_proposal": {
+    "status": "proposal_pending_approval",
+    "base": "7e161cbb7d1e1a8f33a1b80041cbf7d75a704884",
+    "fallback_real_seconds": 30,
+    "countdown_real_seconds": 3,
+    "manual": "first forward input on S08 triggers cleaning; next forward after completion advances",
+    "source_changed": false
   }
 }
