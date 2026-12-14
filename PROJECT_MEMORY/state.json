@@ -6298,7 +6298,7 @@
     "source_changed": false
   },
   "d92_s08_hybrid": {
-    "status": "isolated_QA_in_progress",
+    "status": "authorized_release_queued",
     "branch": "chatgpt/d92-preprocessing-hybrid",
     "base": "7e161cbb7d1e1a8f33a1b80041cbf7d75a704884",
     "source": "f9209bc4034109b678e88d4ee02ecdf4a2cc1b7d",
@@ -6307,6 +6307,10 @@
     "qa_run": 49221927772,
     "source_readback_paths": 8,
     "published": false,
-    "next": "Inspect isolated CI, fix failures, preserve D91 until gated release"
+    "next": "Verify exact isolated QA and gated release; preserve D91 until success",
+    "publication_authorized": true,
+    "host": "4ebcdefd0f48a2a614ba0d97df4e04bbc1153d03",
+    "release_run": 49222256375,
+    "full_deck_browser_passed": true
   }
 }
