@@ -3,7 +3,7 @@
 // Preserve approved presentation topics for later restoration. Presentation topics are visible.
 export const showPresentationTopics = true;
 export const teamDisplay: Readonly<Record<string, { name: string; role: string }>> = {
-  "01": { name: "Abdul Rahman Nasr", role: "Introduction & System Architecture" },
+  "01": { name: "Abdelrahman Nasr", role: "Introduction & System Architecture" },
   "02": { name: "Ahmed Elfalah", role: "Dataset & Data Preprocessing" },
   "03": { name: "Amr Elrefaiy", role: "ML Models & Evaluation" },
   "04": { name: "Amr Elmowafy", role: "System Implementation & Live Demo" },
