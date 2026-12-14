@@ -1,0 +1,64 @@
+name: D92 S08 hybrid isolated QA (no deployment)
+on:
+  push:
+    branches: ["chatgpt/d92-preprocessing-hybrid"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Exact candidate and scoped diff
+        run: |
+          python - <<'PY'
+          import subprocess, os
+          def git(*args): return subprocess.check_output(["git",*args],text=True)
+          assert git("rev-parse","HEAD").strip()==os.environ["GITHUB_SHA"]
+          expected={"src/shared/hooks/usePresentation.ts","src/scene.tsx","src/slides/08-preprocessing/PreprocessingSlide.tsx","src/slides/08-preprocessing/preprocessingTiming.ts","src/slides/08-preprocessing/styles.css","qa/d84-visual-browser.cjs","qa/d92-hybrid-browser.cjs",".github/workflows/d92-preprocessing-hybrid-qa.yml"}
+          actual=set(git("diff","--name-only","7e161cbb7d1e1a8f33a1b80041cbf7d75a704884","HEAD").splitlines())
+          assert actual==expected, (actual,expected)
+          print("Exact candidate and scoped diff confirmed")
+          PY
+      - run: npm ci
+      - name: Production build
+        run: npm run build
+      - name: Required regression suite
+        run: node --test qa/test08.cjs qa/test09.cjs qa/testTouch.cjs qa/testStructure.cjs qa/testOpeningGate.cjs qa/testModelLayout.cjs qa/test-supervision.cjs qa/test15.cjs qa/test16.cjs qa/test17.cjs qa/test18.cjs qa/test19.cjs qa/test20.cjs qa/test21.cjs qa/test22.cjs qa/test22-integration.cjs qa/test23.cjs qa/test24.cjs qa/test-d84-visual-feedback.cjs
+      - name: Expanded regression suite
+        run: node --test qa/test08.cjs qa/test09.cjs qa/testTouch.cjs qa/testStructure.cjs qa/testOpeningGate.cjs qa/testModelLayout.cjs qa/test-supervision.cjs qa/test15.cjs qa/test16.cjs qa/test17.cjs qa/test18.cjs qa/test19.cjs qa/test20.cjs qa/test21.cjs qa/test22.cjs qa/test22-integration.cjs qa/test23.cjs qa/test24.cjs qa/test-d84-visual-feedback.cjs qa/test-display-mode.cjs qa/test-motion-timing.cjs qa/test-team-display.cjs qa/test-presenter01-copy.cjs
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: D92 hybrid timing and full-deck footer/matrix browser QA
+        run: node qa/d84-visual-browser.cjs
+      - name: D92 manual, fallback, replay and reduced-motion controls
+        run: node qa/d92-hybrid-browser.cjs
+      - name: D83 S20 teaser regression
+        run: node qa/s20-cyber-portal-browser.cjs
+      - name: D83 S21 demo regression
+        run: node qa/s21-cyber-handoff-browser.cjs
+      - name: Exact candidate marker
+        if: always()
+        run: mkdir -p artifacts && git rev-parse HEAD > artifacts/candidate-sha.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d92-hybrid-evidence
+          path: artifacts/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: d92-local-review-build
+          path: dist/
+          retention-days: 30

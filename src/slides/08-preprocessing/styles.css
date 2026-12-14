@@ -252,3 +252,16 @@
   .frame[data-slide="preprocessing"] .pre-slide .pre-hub strong small { font-size: .92cqw; margin-left: 0; }
   .frame[data-slide="preprocessing"] .pre-slide .pre-step { padding-block: .3cqw; }
 }
+
+/* D92: hold only the cleaning/result timeline until the presenter cue. */
+@media (prefers-reduced-motion: no-preference) {
+  .frame[data-slide="preprocessing"] .pre-slide[data-pre-phase="waiting"] [data-pre-late] {
+    animation-play-state: paused !important;
+    visibility: hidden;
+  }
+  .frame[data-slide="preprocessing"] .pre-slide[data-pre-phase="waiting"] .pre-step[data-pre-late]::before,
+  .frame[data-slide="preprocessing"] .pre-slide[data-pre-phase="waiting"] .pre-step[data-pre-late]::after,
+  .frame[data-slide="preprocessing"] .pre-slide[data-pre-phase="waiting"] .pre-rows::before {
+    animation-play-state: paused !important;
+  }
+}

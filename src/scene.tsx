@@ -352,7 +352,7 @@ function Scene() {
           active={deck.slide.id === "preprocessing"}
           className="preprocessing-canvas"
         >
-          <PreprocessingSlide active={deck.slide.id === "preprocessing"} />
+          <PreprocessingSlide active={deck.slide.id === "preprocessing"} phase={deck.preprocessingPhase} />
           <DeckBar
             position={7}
             navigate={deck.navigate}

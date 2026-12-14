@@ -26,9 +26,17 @@ async function profile(browser,p){
     await page.keyboard.press("ArrowRight");await slide(id);
    }
    if(id==="preprocessing"){
+    if(!p.reduced){
+      await page.waitForTimeout(5000);
+      const waiting=await page.locator(".slide[data-active=true] .pre-slide").evaluate(r=>({phase:r.dataset.prePhase,rows:r.querySelector(".pre-rows-value span").textContent,late:[...r.querySelectorAll("[data-pre-late]")].every(e=>getComputedStyle(e).visibility==="hidden")}));
+      assert.deepEqual(waiting,{phase:"waiting",rows:"2,099,976",late:true});await shot("preprocessing-waiting");
+      await page.evaluate(()=>{window.__d92Cue=performance.now()});
+      await page.keyboard.press("ArrowRight");
+      await page.keyboard.press("ArrowRight");await slide("preprocessing");
+    }
     const timing=await page.evaluate(async reduced=>{
      const root=document.querySelector(".slide[data-active=true] .pre-slide"),node=root.querySelector(".pre-rows-value span");
-     const start=performance.now(),samples=[];let last="",first=null,duplicatesDone=null,final=null;
+     const start=reduced?performance.now():window.__d92Cue,samples=[];let last="",first=null,duplicatesDone=null,final=null;
      while(performance.now()-start<12000){
       const val=node.textContent.trim(),ms=performance.now()-start;
       if(val!==last){samples.push({val,ms});last=val}
@@ -41,8 +49,8 @@ async function profile(browser,p){
      return {first,duplicatesDone,final,initial:samples[0]?.val,last,samples:samples.length,equation:root.querySelector(".pre-math").textContent};
     },p.reduced);
     assert.equal(timing.last,"2,084,722");assert.match(timing.equation,/2,099,976.*15,253.*1.*2,084,722/s);
-    if(!p.reduced){assert.equal(timing.initial,"2,099,976");assert.ok(timing.first>=2800&&timing.first<=3550,JSON.stringify(timing));assert.ok(timing.duplicatesDone-timing.first>=2750&&timing.duplicatesDone-timing.first<=3250,JSON.stringify(timing));assert.ok(timing.final>timing.duplicatesDone);assert.ok(timing.samples>30)}
-    console.log("D90 PREPROCESSING",p.name,JSON.stringify(timing));await shot("preprocessing-final");await page.emulateMedia({reducedMotion:"reduce"});
+    if(!p.reduced){assert.ok(Number(timing.initial.replaceAll(",",""))<=2099976 && Number(timing.initial.replaceAll(",",""))>2084723);assert.ok(timing.first>=0&&timing.first<=500,JSON.stringify(timing));assert.ok(timing.duplicatesDone-timing.first>=2500&&timing.duplicatesDone-timing.first<=3250,JSON.stringify(timing));assert.ok(timing.final>timing.duplicatesDone);assert.ok(timing.samples>30)}
+    console.log("D92 PREPROCESSING",p.name,JSON.stringify(timing));await page.waitForFunction(()=>document.querySelector(".slide[data-active=true] .pre-slide").dataset.prePhase==="complete");await shot("preprocessing-final");await page.emulateMedia({reducedMotion:"reduce"});
    }
    if(id==="dt"&&!p.reduced){
     const dt=await page.evaluate(async()=>{

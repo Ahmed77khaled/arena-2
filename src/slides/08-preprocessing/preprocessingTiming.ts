@@ -23,3 +23,8 @@ export function remainingRowsAt(ms: number): number {
   if (ms < t.conflictEnd) return 2_084_723;
   return 2_084_722;
 }
+
+/** D92: the countdown clock starts on the presenter cue, or after 30 real seconds. */
+export const PRE_AUTO_START_MS = 30_000;
+export const PRE_FINISH_LOGICAL_MS = PRE_TIMING.equationReveal - PRE_TIMING.removeStart + 1_500;
+export type PreprocessingPhase = "waiting" | "running" | "complete";
