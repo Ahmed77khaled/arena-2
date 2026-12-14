@@ -1,14 +1,17 @@
 {
   "d90_countdown": {
-    "status": "candidate_CI_in_progress",
+    "status": "published_live_verified",
     "branch": "chatgpt/d90-preprocessing-countdown",
     "sha": "c88bce36147b3d2573605805c83247f8f7b24bff",
     "base": "e895d5a698cffa60051cc8b9f8a865e607948a3a",
     "run_id": 49145798763,
     "countdown_real_ms": 3000,
     "remove_start_logical_ms": 4900,
-    "published": false,
-    "next": "Verify actual browser timing and full regression before release."
+    "published": true,
+    "next": "D91 display name correction release",
+    "qa_passed": true,
+    "release_host_sha": "186d61d3c7bdb99cef2c821eff55504f31014e13",
+    "release_run_id": 49150812166
   },
   "d89_matrix_first": {
     "status": "published_live_verified",
@@ -29,7 +32,7 @@
     "host_sha": "ceeabeea2ad654603cd03758d0bda01c0fd243e1"
   },
   "schema_version": 1,
-  "checkpoint_date": "2026-12-13",
+  "checkpoint_date": "2026-12-14",
   "repo": "Ahmed77khaled/arena-2",
   "preview_repo": "Ahmed77khaled/arena-2-preview",
   "refs": {
@@ -6271,5 +6274,17 @@
       "sha256": "b65f91a4a51ad7809b117fcb180c34e788456e708d9896de1fb8c17b9d50db41",
       "independentlyReviewed": false
     }
+  },
+  "d91_presenter_name": {
+    "status": "release_in_progress",
+    "branch": "chatgpt/d91-presenter-name",
+    "source": "7e161cbb7d1e1a8f33a1b80041cbf7d75a704884",
+    "base": "c88bce36147b3d2573605805c83247f8f7b24bff",
+    "display_name": "Abdelrahman Nasr",
+    "source_readback": true,
+    "host": "fdd28b4929a195063ad0a1ac61e68e0655d6d1b0",
+    "release_run": 49218834777,
+    "published": false,
+    "next": "Inspect release tests and live verification"
   }
 }

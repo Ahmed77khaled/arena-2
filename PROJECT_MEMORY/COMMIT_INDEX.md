@@ -1316,3 +1316,8 @@ User reports the team is ready and has all required materials. Record presenter 
 ## 2026-12-13 continuation intake
 
 D84 exact source `cfad14157c9445d035e652117d66a38e384ffedb` and dedicated host `eb0c23d7df1d547a8ed4213cada87ae00d36f0a7` rechecked unchanged; [QA](https://github.com/Ahmed77khaled/arena-2/actions/runs/49076594099) and [release](https://github.com/Ahmed77khaled/arena-2-draft-preview/actions/runs/49080563684) success. No new source commits.
+
+
+## 2026-12-14 — D91 first presenter display name correction
+
+D90 reconciled: dedicated host 186d61d3c7bdb99cef2c821eff55504f31014e13, release run 49150812166 completed success; prepare/publish/verify all success. D90 source c88bce36147b3d2573605805c83247f8f7b24bff. User explicitly authorized correcting first presenter display name from Abdul Rahman Nasr to Abdelrahman Nasr and immediate stable publication. D91 source 7e161cbb7d1e1a8f33a1b80041cbf7d75a704884 on chatgpt/d91-presenter-name, exact readback of two files: src/slides/02-team/teamDisplay.ts and qa/test-team-display.cjs. Full identity record, portrait, roles, other names, Main and Arena remain unchanged. Dedicated host fdd28b4929a195063ad0a1ac61e68e0655d6d1b0, workflow .github/workflows/d91-final-stable.yml exact readback, run 49218834777 in progress at check; gates prior D90 hashes/rollback, regression, build, rendered S02 names and bounds desktop/mobile, full-deck and S20/S21/timing checks before publication and live verification. No D91 test or publication success claimed yet. Stable URL unchanged. Next: inspect run and reconcile results; physical projector not tested.
