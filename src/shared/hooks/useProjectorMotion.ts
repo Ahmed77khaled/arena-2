@@ -38,7 +38,7 @@ export function useProjectorMotion(frame: RefObject<HTMLDivElement | null>) {
         Array.from(record.removedNodes).some(node => node.nodeType === Node.ELEMENT_NODE))) sync();
     });
     observer.observe(root, { subtree: true, childList: true, attributes: true,
-      attributeFilter: ["data-active", "data-slide", "data-architecture-morph", "data-motion", "data-supervision", "data-complete", "data-playing", "class"] });
+      attributeFilter: ["data-active", "data-slide", "data-architecture-morph", "data-motion", "data-supervision", "data-supervision-phase", "data-complete", "data-playing", "class"] });
     const syncTarget = (event: Event) => {
       const element = event.target;
       if (element instanceof Element && typeof element.getAnimations === "function") sync(element.getAnimations());

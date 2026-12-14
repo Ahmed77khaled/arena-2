@@ -14,7 +14,7 @@ for(const [name,width,height,reduced] of [["desktop",1440,810,false],["mobile",8
  const next=()=>page.keyboard.press("ArrowRight");
  const snapshot=()=>root().evaluate(r=>({phase:r.dataset.prePhase,rows:r.querySelector(".pre-rows-value span").textContent,early:[...r.querySelectorAll(".pre-step")].slice(0,3).map(e=>+getComputedStyle(e).opacity),late:[...r.querySelectorAll("[data-pre-late]")].map(e=>getComputedStyle(e).visibility),mathOpacity:+getComputedStyle(r.querySelector(".pre-math")).opacity}));
  const ready=()=>page.waitForFunction(()=>document.querySelector(".slide[data-active=true] .pre-slide")?.dataset.prePhase==="complete",null,{timeout:38000});
- try{await page.goto(url,{waitUntil:"networkidle"});await next();await page.waitForFunction(()=>document.querySelector(".frame").dataset.openingState==="complete");await next();await id("team");await page.waitForFunction(()=>document.querySelector(".frame").dataset.supervision==="idle");
+ try{await page.goto(url,{waitUntil:"networkidle"});await next();await page.waitForFunction(()=>document.querySelector(".frame").dataset.openingState==="complete");await next();await page.waitForFunction(()=>document.querySelector(".frame").dataset.supervisionPhase==="holding");await next();await id("team");await page.waitForFunction(()=>document.querySelector(".frame").dataset.supervision==="idle");
  for(const s of ["intro","problem","objectives","architecture","dataset"]){await next();await id(s);}
  if(!reduced)await page.emulateMedia({reducedMotion:"no-preference"});
  await next();await id("preprocessing");const entered=Date.now();

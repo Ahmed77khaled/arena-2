@@ -149,6 +149,19 @@ function Scene() {
   const [supervision, setSupervision] = useState<TeamTarget[] | null>(null);
   useEffect(() => { preloadSupervisionPortraits(); }, []);
   const supervisionLock = useRef(false);
+  const supervisionCue = useRef(false);
+  const supervisionEnteredAt = useRef(0);
+  const supervisionCueTimer = useRef<number | undefined>(undefined);
+  const [supervisionExiting, setSupervisionExiting] = useState(false);
+  useEffect(() => () => window.clearTimeout(supervisionCueTimer.current), []);
+  function cueSupervisionHandoff() {
+    if (supervisionCue.current) return;
+    supervisionCue.current = true;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const delay = reduced ? 0 : Math.max(0, motionMs(SUPERVISION_TIMING.fullReveal) - (performance.now() - supervisionEnteredAt.current));
+    if (delay === 0) setSupervisionExiting(true);
+    else supervisionCueTimer.current = window.setTimeout(() => setSupervisionExiting(true), delay);
+  }
   const internalHandoff = useRef(false);
   const frameRef = useRef<HTMLDivElement>(null);
   useProjectorMotion(frameRef);
@@ -170,22 +183,29 @@ function Scene() {
     if (p.mode !== "complete") p.finish();
   }, fullscreen, (target) => {
     if (internalHandoff.current) return true;
+    if (supervisionLock.current) {
+      if (target === 1) cueSupervisionHandoff();
+      return false;
+    }
     const action = openingAdvance(p.mode);
     if (action === "start") p.start();
     if (action === "advance" && target === 1 && frameRef.current) {
       supervisionLock.current = true;
+      supervisionCue.current = false;
+      supervisionEnteredAt.current = performance.now();
+      setSupervisionExiting(false);
       setSupervision(measureTeamTargets(frameRef.current));
       return false;
     }
     return action === "advance";
-  }, () => !supervisionLock.current || internalHandoff.current, toggleDisplayMode);
+  }, () => !supervisionLock.current || internalHandoff.current || !supervisionCue.current, toggleDisplayMode);
 
   const onOpening = deck.index === 0;
   const supervisionActive = supervision !== null;
   const navigateRef = useRef(deck.navigate);
   navigateRef.current = deck.navigate;
   useEffect(() => {
-    if (!supervisionActive) return;
+    if (!supervisionActive || !supervisionExiting) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const handoff = () => {
       internalHandoff.current = true;
@@ -193,16 +213,18 @@ function Scene() {
     };
     const finish = () => {
       supervisionLock.current = false;
+      supervisionCue.current = false;
+      setSupervisionExiting(false);
       setSupervision(null);
     };
-    const handoffTimer = window.setTimeout(handoff, reduced ? SUPERVISION_TIMING.staticHold : motionMs(SUPERVISION_TIMING.team));
-    const finishTimer = window.setTimeout(finish, reduced ? SUPERVISION_TIMING.staticHold : motionMs(SUPERVISION_TIMING.scan));
+    const handoffTimer = window.setTimeout(handoff, reduced ? 0 : motionMs(SUPERVISION_TIMING.team - SUPERVISION_TIMING.clear));
+    const finishTimer = window.setTimeout(finish, reduced ? 0 : motionMs(SUPERVISION_TIMING.scan - SUPERVISION_TIMING.clear));
     return () => {
       window.clearTimeout(handoffTimer);
       window.clearTimeout(finishTimer);
       supervisionLock.current = false;
     };
-  }, [supervisionActive]);
+  }, [supervisionActive, supervisionExiting]);
 
   // A pointer click on a control should not leave it focused: otherwise the
   // next Space would re-trigger the control instead of advancing the deck.
@@ -239,6 +261,7 @@ function Scene() {
         ref={frameRef}
         className="frame"
         data-supervision={supervisionActive ? "active" : "idle"}
+        data-supervision-phase={supervisionActive ? supervisionExiting ? "exiting" : "holding" : "idle"}
         data-slide={deck.slide.id}
         data-opening-state={p.mode}
         data-motion={deck.motion}
@@ -481,7 +504,7 @@ function Scene() {
           </div>
         </SlideCanvas>
 
-        {supervision && <SupervisionBridge targets={supervision} />}
+        {supervision && <SupervisionBridge targets={supervision} exiting={supervisionExiting} />}
 
         {/* Shared09→10 classification pathway — sits above the slide
             canvases so the travelling node can overlap the donut ring. */}

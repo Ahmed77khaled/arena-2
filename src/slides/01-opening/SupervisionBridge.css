@@ -61,3 +61,10 @@
 @media (min-width:951px) {
   .sup-card { min-height:0; }
 }
+
+/* D93: entrance runs normally; exit effects start only on the presenter cue. */
+.supervision-bridge[data-supervision-phase="holding"] .sup-title { animation-name:sup-heading-in,none; }
+.supervision-bridge[data-supervision-phase="holding"] .sup-card { animation-name:sup-card-in,none; }
+.supervision-bridge[data-supervision-phase="holding"] .sup-card-content { animation-name:none; }
+.supervision-bridge[data-supervision-phase="holding"] .sup-connection { animation-name:sup-heading-in,none; }
+.supervision-bridge[data-supervision-phase="holding"] .sup-unit { animation-name:none; }

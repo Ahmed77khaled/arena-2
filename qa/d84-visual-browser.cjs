@@ -17,7 +17,7 @@ async function profile(browser,p){
  try{
   await page.goto(url,{waitUntil:"networkidle"});
   await page.keyboard.press("ArrowRight");await page.waitForFunction(()=>document.querySelector(".frame")?.dataset.openingState==="complete",null,{timeout:8000});
-  await page.keyboard.press("ArrowRight");await slide("team");
+  await page.keyboard.press("ArrowRight");await page.waitForFunction(()=>document.querySelector(".frame")?.dataset.supervisionPhase==="holding");await page.keyboard.press("ArrowRight");await slide("team");
   await page.waitForFunction(()=>document.querySelector(".frame")?.dataset.supervision==="idle",null,{timeout:12000});
   for(let i=0;i<ids.length;i++){
    const id=ids[i];

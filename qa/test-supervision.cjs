@@ -50,18 +50,25 @@ test('Confirmed supervisor portrait mapping and opening preload',()=>{
 });
 
 
-test('Supervision has equal wider crops and five seconds of fully readable hold',()=>{
+test('Supervision preserves reveal and handoff intervals but holds until a manual cue',()=>{
  const css=read('slides/01-opening/SupervisionBridge.css');
  const desktop=read('shared/styles/projector-layout-a.css');
  const raw=read('slides/01-opening/supervisionTiming.ts');
- const t=Object.fromEntries([...raw.matchAll(/(reveal|clear|decompose|distribute|team|scan|staticHold): (\d+)/g)].map(m=>[m[1],Number(m[2])]));
+ const t=Object.fromEntries([...raw.matchAll(/(reveal|fullReveal|clear|decompose|distribute|team|scan): (\d+)/g)].map(m=>[m[1],Number(m[2])]));
  const rate=Number(read('shared/hooks/motionTiming.ts').match(/MOTION_RATE = ([\d.]+)/)[1]);
  const fullReveal=3750;
  assert.equal(fullReveal/rate,2500);
- assert.equal((t.clear-fullReveal)/rate,5000);
+ assert.equal(t.fullReveal,4400);
  assert.equal((t.scan-t.clear)/rate,1600);
  assert.equal(t.team-t.decompose,(t.scan-t.decompose)*.75);
- assert.equal(t.staticHold,5000);
+ const scene=read('scene.tsx');
+ assert.match(scene,/if \(!supervisionActive \|\| !supervisionExiting\) return/);
+ assert.match(scene,/if \(target === 1\) cueSupervisionHandoff\(\)/);
+ assert.match(scene,/supervisionCue\.current = true/);
+ assert.match(scene,/SUPERVISION_TIMING\.scan - SUPERVISION_TIMING\.clear/);
+ assert.doesNotMatch(scene,/SUPERVISION_TIMING\.staticHold/);
+ assert.match(css,/data-supervision-phase="holding"\] \.sup-card \{ animation-name:sup-card-in,none/);
+ assert.match(css,/data-supervision-phase="holding"\] \.sup-unit \{ animation-name:none/);
  assert.match(css,/\.sup-portrait \{[^}]*aspect-ratio:5\/4/);
  assert.match(css,/\.sup-portrait img \{ object-fit:cover; object-position:50% 30%; \}/);
  assert.match(desktop,/\.sup-portrait \{ width: auto; height: 67%; max-width: 84%; \}/);

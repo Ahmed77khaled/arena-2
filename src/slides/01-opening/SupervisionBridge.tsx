@@ -91,10 +91,10 @@ function SupervisionCard({person}: {person: Supervisor}) {
   </article>;
 }
 
-export function SupervisionBridge({targets}: {targets: TeamTarget[]}) {
-  const timingStyle = {"--sup-reveal": T.reveal+"ms", "--sup-clear": T.clear+"ms", "--sup-decompose": T.decompose+"ms",
+export function SupervisionBridge({targets, exiting}: {targets: TeamTarget[]; exiting: boolean}) {
+  const timingStyle = {"--sup-reveal": T.reveal+"ms", "--sup-clear": "0ms", "--sup-decompose": (T.decompose-T.clear)+"ms",
     "--sup-unit-duration": (T.scan-T.decompose)+"ms"} as CSSProperties;
-  return <section className="supervision-bridge" aria-labelledby="sup-heading" style={timingStyle}>
+  return <section className="supervision-bridge" data-supervision-phase={exiting ? "exiting" : "holding"} aria-labelledby="sup-heading" style={timingStyle}>
     <div className="sup-title">
       <span>ACADEMIC SUPERVISION</span>
       <h2 id="sup-heading">Under the Supervision of</h2>
