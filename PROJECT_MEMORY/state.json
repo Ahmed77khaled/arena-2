@@ -6298,7 +6298,7 @@
     "source_changed": false
   },
   "d92_s08_hybrid": {
-    "status": "authorized_release_queued",
+    "status": "published_live_verified",
     "branch": "chatgpt/d92-preprocessing-hybrid",
     "base": "7e161cbb7d1e1a8f33a1b80041cbf7d75a704884",
     "source": "f9209bc4034109b678e88d4ee02ecdf4a2cc1b7d",
@@ -6306,11 +6306,24 @@
     "countdown_real_seconds": 3,
     "qa_run": 49221927772,
     "source_readback_paths": 8,
-    "published": false,
-    "next": "Verify exact isolated QA and gated release; preserve D91 until success",
+    "published": true,
+    "next": "D93 manual supervision cue candidate",
     "publication_authorized": true,
     "host": "4ebcdefd0f48a2a614ba0d97df4e04bbc1153d03",
     "release_run": 49222256375,
-    "full_deck_browser_passed": true
+    "full_deck_browser_passed": true,
+    "qa_passed": true,
+    "live_verified": true
+  },
+  "d93_supervision_manual": {
+    "status": "isolated_QA_in_progress",
+    "branch": "chatgpt/d93-supervision-manual-cue",
+    "source": "0bf35927160218ca11069ff9a2b0ce2508842c0c",
+    "base": "f9209bc4034109b678e88d4ee02ecdf4a2cc1b7d",
+    "qa_run": 49235670495,
+    "automatic_transition": false,
+    "exit_real_ms": 1600,
+    "published": false,
+    "next": "Inspect QA; retain D92 live until D93 release authorized"
   }
 }
