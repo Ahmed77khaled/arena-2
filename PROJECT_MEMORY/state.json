@@ -6316,7 +6316,7 @@
     "live_verified": true
   },
   "d93_supervision_manual": {
-    "status": "authorized_release_queued",
+    "status": "release_retry_in_progress",
     "branch": "chatgpt/d93-supervision-manual-cue",
     "source": "0bf35927160218ca11069ff9a2b0ce2508842c0c",
     "base": "f9209bc4034109b678e88d4ee02ecdf4a2cc1b7d",
@@ -6324,11 +6324,15 @@
     "automatic_transition": false,
     "exit_real_ms": 1600,
     "published": false,
-    "next": "Verify isolated QA and gated stable release; D92 remains live",
+    "next": "Verify retry prepare, publish and live; preserve D92 until success",
     "publication_authorized": true,
     "dedicated_browser_passed": true,
     "full_deck_browser_passed": true,
-    "host": "137fa315b9a26168a380a3a3e9856866763006f9",
-    "release_run": 49236081570
+    "host": "9f59ee3522c970d754acd03abcf5eb6978232223",
+    "release_run": 49236956838,
+    "qa_passed": true,
+    "failed_host": "137fa315b9a26168a380a3a3e9856866763006f9",
+    "failed_release_run": 49236081570,
+    "failed_release_reason": "Legacy hosted S21 smoke did not issue supervision forward cue"
   }
 }
