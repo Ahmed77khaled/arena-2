@@ -6316,7 +6316,7 @@
     "live_verified": true
   },
   "d93_supervision_manual": {
-    "status": "isolated_QA_in_progress",
+    "status": "authorized_release_queued",
     "branch": "chatgpt/d93-supervision-manual-cue",
     "source": "0bf35927160218ca11069ff9a2b0ce2508842c0c",
     "base": "f9209bc4034109b678e88d4ee02ecdf4a2cc1b7d",
@@ -6324,6 +6324,11 @@
     "automatic_transition": false,
     "exit_real_ms": 1600,
     "published": false,
-    "next": "Inspect QA; retain D92 live until D93 release authorized"
+    "next": "Verify isolated QA and gated stable release; D92 remains live",
+    "publication_authorized": true,
+    "dedicated_browser_passed": true,
+    "full_deck_browser_passed": true,
+    "host": "137fa315b9a26168a380a3a3e9856866763006f9",
+    "release_run": 49236081570
   }
 }
