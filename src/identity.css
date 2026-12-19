@@ -6,8 +6,8 @@ body,
 #root {
   margin: 0;
   min-height: 100%;
-  background: #030914;
-  color: #edf8ff;
+  background: #f6f7f9;
+  color: #0d5787;
   font-family: Arial, Helvetica, sans-serif;
 }
 .screen {
@@ -15,7 +15,7 @@ body,
   min-height: 100svh;
   display: grid;
   place-items: center;
-  background: #030914;
+  background: #f6f7f9;
 }
 .frame {
   width: 100%;
@@ -26,10 +26,10 @@ body,
   overflow: hidden;
   background: radial-gradient(
     ellipse at 76% 50%,
-    #08243a 0%,
-    #081523 42%,
-    #08111f 75%,
-    #060e1b 100%
+    #f6f7f9 0%,
+    #f6f7f9 42%,
+    #f6f7f9 75%,
+    #f6f7f9 100%
   );
   isolation: isolate;
 }
@@ -72,22 +72,22 @@ header {
 }
 .brand span,
 .edition {
-  color: #9baebb;
+  color: #536a79;
 }
 .brand i,
 .edition i {
   width: 1px;
   height: 1cqw;
-  background: #405064;
+  background: #d6dbe1;
 }
 .edition b {
-  color: #82c6da;
+  color: #2f849d;
   font-weight: 400;
 }
 .edition i {
   width: 2cqw;
   height: 1px;
-  background: #447089;
+  background: #d5dde2;
 }
 main {
   position: absolute;
@@ -109,12 +109,12 @@ time {
   font-size: 0.84cqw;
   font-weight: bold;
   letter-spacing: 0.19em;
-  color: #70deef;
+  color: #16a0b6;
 }
 .eyebrow em {
   width: 2.3cqw;
   height: 2px;
-  background: #53dcee;
+  background: #16a3b6;
 }
 h1 {
   font-size: 11.45cqw;
@@ -122,7 +122,7 @@ h1 {
   letter-spacing: -0.075em;
   margin: 1.25cqw 0 1.1cqw -0.6cqw;
   font-weight: 700;
-  background: linear-gradient(155deg, #fff 12%, #deeff8 50%, #9bbacc 95%);
+  background: linear-gradient(155deg, #193148 12%, #1a597a 50%, #456f87 95%);
   color: transparent;
   background-clip: text;
 }
@@ -132,16 +132,16 @@ h2 {
   line-height: 1.23;
   letter-spacing: -0.042em;
   margin: 0;
-  color: #ebf5fb;
+  color: #19567b;
 }
 p {
   margin: 1.55cqw 0 0;
-  border-left: 2px solid #267e92;
+  border-left: 2px solid #33a8c2;
   padding-left: 1cqw;
   font-size: 1.15cqw;
   line-height: 1.55;
   letter-spacing: 0.006em;
-  color: #a6bbc9;
+  color: #4d6b7f;
 }
 aside,
 .caption {
@@ -150,7 +150,7 @@ aside,
   font-size: 0.75cqw;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #96b3c5;
+  color: #496d83;
 }
 aside {
   left: 6.45%;
@@ -161,41 +161,41 @@ aside {
 .dot {
   width: 0.42cqw;
   height: 0.42cqw;
-  background: #60eddd;
+  background: #16b6a4;
   border-radius: 50%;
-  box-shadow: 0 0 9px #37cfcf;
+  box-shadow: 0 0 9px #27a5a5;
 }
 .caption {
   right: 23%;
   transform: translateX(50%);
-  color: #7e9dac;
+  color: #506e7c;
 }
 .caption span {
-  color: #64cee2;
+  color: #2096ac;
 }
 footer {
   bottom: 4.7%;
-  border-top: 1px solid #293b4d;
+  border-top: 1px solid #f6f7f8;
   padding-top: 1.55cqw;
   gap: 1.3cqw;
 }
 button {
   background: transparent;
-  color: #dce8f3;
+  color: #264c6e;
   cursor: pointer;
   border: 0;
   font: inherit;
 }
 button:focus-visible {
-  outline: 2px solid #78e3ff;
+  outline: 2px solid #1695b6;
   outline-offset: 3px;
 }
 button:hover {
-  color: #80ebff;
-  background: #102838;
+  color: #169db6;
+  background: #f6f8f9;
 }
 .play {
-  border: 1px solid #354955;
+  border: 1px solid #f7f8f8;
   width: 2.5cqw;
   height: 2.5cqw;
   display: grid;
@@ -206,29 +206,29 @@ button:hover {
 .seq {
   font-size: 0.69cqw;
   letter-spacing: 0.16em;
-  color: #b0bfcc;
+  color: #50687c;
 }
 .track {
   height: 2px;
-  background: #233a49;
+  background: #f6f8f8;
   flex: 1;
   margin: 0 0.6cqw;
 }
 .track div {
   height: 100%;
-  background: #43c4d8;
-  box-shadow: 0 0 6px #29a6c64d;
+  background: #2397a9;
+  box-shadow: 0 0 6px #2aaacb4d;
 }
 time {
   font-size: 0.8cqw;
-  color: #c7dde8;
+  color: #2b5469;
 }
 time span {
-  color: #8196a7;
+  color: #546878;
 }
 .skip {
   font-size: 0.87cqw;
-  border: 1px solid #334857;
+  border: 1px solid #f7f7f8;
   border-radius: 5px;
   padding: 0.58cqw 1.05cqw;
 }

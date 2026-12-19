@@ -29,8 +29,8 @@ const LABEL_R = 212;
 const GAP_DEG = 0.7;
 
 const COLORS = [
-  "#9df3ff", "#74e6fb", "#4bdcf5", "#3ec6ee", "#3fa9e8",
-  "#558ef0", "#6f7ff2", "#8f7af3", "#b48cff",
+  "#0d7887", "#169db6", "#169eb6", "#1691b6", "#167ab6",
+  "#1651b6", "#162ab6", "#3216b6", "#370d87",
 ];
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
@@ -68,13 +68,13 @@ type Tick = { x: number; cy: number; fill: string; td: number; dx: number; dy: n
 const TICKS: Tick[] = [];
 for (let i = 0; i < 84; i++) {
   const x = 100 + i * 3;
-  TICKS.push({ x, cy: LANE_CY[0], fill: "#4bdcf5", td: 0.5 + i * 0.006, dx: -40 - x, dy: 290 - LANE_CY[0] });
+  TICKS.push({ x, cy: LANE_CY[0], fill: "#169eb6", td: 0.5 + i * 0.006, dx: -40 - x, dy: 290 - LANE_CY[0] });
 }
 for (let j = 0; j < 6; j++) {
   const x = 100 + j * 9;
-  TICKS.push({ x, cy: LANE_CY[1], fill: "#5d7686", td: 0.5 + (84 + j) * 0.006, dx: -40 - x, dy: 290 - LANE_CY[1] });
+  TICKS.push({ x, cy: LANE_CY[1], fill: "#d7dce0", td: 0.5 + (84 + j) * 0.006, dx: -40 - x, dy: 290 - LANE_CY[1] });
 }
-TICKS.push({ x: 100, cy: LANE_CY[2], fill: "#b48cff", td: 0.5 + 90 * 0.006, dx: -140, dy: 0 });
+TICKS.push({ x: 100, cy: LANE_CY[2], fill: "#370d87", td: 0.5 + 90 * 0.006, dx: -140, dy: 0 });
 
 /* Inputs converging from lane 1 into the donut. */
 const FLY_PATH = "M360 248Q620 300 800 400";
@@ -133,7 +133,7 @@ export function FeaturesSlide({ active }: { active: boolean }) {
             key={k}
             className="fx-fly"
             r="4"
-            fill="#8ef0ff"
+            fill="#0d7687"
             style={
               {
                 offsetPath: `path("${FLY_PATH}")`,

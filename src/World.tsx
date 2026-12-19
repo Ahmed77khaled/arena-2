@@ -60,7 +60,7 @@ function Packet({
       />
       <ellipse cx="-6" rx="8" ry="1.4" fill="url(#packet-trail)" />
       <circle r="5.8" fill="url(#packet-halo)" />
-      <circle r="1.65" fill="#c6ffff" />
+      <circle r="1.65" fill="#0d8787" />
     </g>
   );
 }
@@ -113,7 +113,7 @@ function Convergence() {
             id={`feed-${i}`}
             d={path}
             fill="none"
-            stroke="#57c8ff"
+            stroke="#1681b6"
             strokeWidth=".8"
             opacity="0"
           >
@@ -126,7 +126,7 @@ function Convergence() {
             />
           </path>
           <Packet route={`feed-${i}`} begin={begin} duration={duration} />
-          <circle cx={x} cy={y} r="2" fill="none" stroke="#99f4ff" opacity="0">
+          <circle cx={x} cy={y} r="2" fill="none" stroke="#0d7a87" opacity="0">
             <animate
               attributeName="r"
               begin={`${arrival - 0.12}s`}
@@ -155,7 +155,7 @@ function Shield() {
         <path
           d={outline}
           fill="none"
-          stroke="#1ba9ff"
+          stroke="#167ab6"
           strokeWidth="11"
           filter="url(#shine)"
         />
@@ -164,29 +164,29 @@ function Shield() {
             key={x}
             d={outline}
             transform={`translate(${x} ${x * 0.28})`}
-            fill="#093451"
-            stroke={i % 2 ? "#0a507e" : "#3896c4"}
+            fill="#f6f8f9"
+            stroke={i % 2 ? "#f6f8f9" : "#2d799f"}
             strokeWidth="2"
           />
         ))}
         <path
           d={outline}
           fill="url(#metal)"
-          stroke="#a9faff"
+          stroke="#0d8087"
           strokeWidth="1.4"
         />
         <path
           d={outline}
           transform="scale(.954)"
-          fill="#073456"
-          stroke="#043154"
+          fill="#f6f8f9"
+          stroke="#f6f8f9"
           strokeWidth="2"
         />
         <path
           d={outline}
           transform="scale(.921)"
           fill="url(#glass)"
-          stroke="#68d5ff"
+          stroke="#1689b6"
           strokeWidth="1.9"
         />
       </g>
@@ -196,7 +196,7 @@ function Shield() {
         strokeDasharray="1"
         strokeDashoffset="1"
         fill="none"
-        stroke="#99f4ff"
+        stroke="#0d7a87"
         strokeWidth="1.8"
       >
         <animate
@@ -215,9 +215,9 @@ function Shield() {
             .map((j) => facPts[j].map((v) => v * 0.91).join(","))
             .join(" ")}
           opacity="0"
-          fill={i % 4 === 0 ? "#47baff" : "#022746"}
+          fill={i % 4 === 0 ? "#167ab6" : "#f6f7f9"}
           fillOpacity={i % 4 === 0 ? 0.17 : 0.23}
-          stroke="#57c8ff"
+          stroke="#1681b6"
           strokeOpacity=".34"
           strokeWidth=".7"
         >
@@ -243,7 +243,7 @@ function Shield() {
           cy={y * 0.91}
           r={i < 12 ? 1 : 2}
           opacity="0"
-          fill="#7be9ff"
+          fill="#169bb6"
         >
           <Fade at={5.8 + i * 0.05} />
         </circle>
@@ -286,7 +286,7 @@ export const PersistentNetworkBackground = memo(function PersistentNetworkBackgr
         <rect width="1440" height="810" fill="url(#grid)" />
         <g><animateTransform attributeName="transform" type="translate" begin="10s" dur="29s" values="0 0;-4 3;0 0" repeatCount="indefinite"/>
         {stars.map(([x, y, r, o], i) => (
-          <circle key={i} cx={x} cy={y} r={r} opacity={o} fill="#87d3ff" />
+          <circle key={i} cx={x} cy={y} r={r} opacity={o} fill="#0d5a87" />
         ))}</g>
       </g>
       <g className="network-mesh">
@@ -301,7 +301,7 @@ export const PersistentNetworkBackground = memo(function PersistentNetworkBackgr
               id={`link-${i}`}
               d={path}
               fill="none"
-              stroke="#34a9f6"
+              stroke="#1676b6"
               strokeWidth={d < 90 ? 1.2 : 0.75}
               opacity={0.13 + a.k * 0.4}
               strokeDasharray="1"
@@ -342,7 +342,7 @@ export const PersistentNetworkBackground = memo(function PersistentNetworkBackgr
             cx={x}
             cy={y}
             r={k * 5 + 2}
-            fill="#24abff"
+            fill="#1679b6"
             opacity=".6"
             filter="url(#blur)"
           />
@@ -350,7 +350,7 @@ export const PersistentNetworkBackground = memo(function PersistentNetworkBackgr
             cx={x}
             cy={y}
             r={k * 2.1 + 0.8}
-            fill={k > 0.6 ? "#c6ffff" : "#3cb4f7"}
+            fill={k > 0.6 ? "#0d8787" : "#167db6"}
           />
         </g>
       ))}
@@ -362,7 +362,7 @@ export const PersistentNetworkBackground = memo(function PersistentNetworkBackgr
 
 function TeamClusters() {
   return <g className="cluster-layer">
-    <g className="team-links" fill="none" stroke="#5fd3ea">
+    <g className="team-links" fill="none" stroke="#189ab4">
       {clusterLinks.map(({x1,y1,x2,y2},i)=>
         <path key={i} pathLength="1" d={`M${x1} ${y1}L${x2} ${y2}`} strokeOpacity=".5" strokeWidth="1" strokeDasharray="1" strokeDashoffset="1" style={{transitionDelay:`${560+i*90}ms`}}/>
       )}
@@ -374,9 +374,9 @@ function TeamClusters() {
     const points=nearest.map(n=>[(n.x-origin.x)*50/radius,(n.y-origin.y)*50/radius]);
     const target=clusterCenters[i];
     return <g key={index} className="shared-cluster" style={{'--from':`translate(${origin.x}px,${origin.y}px) scale(.26)`, '--to':`translate(${target.x}px,${target.y}px) scale(.88)`, transitionDelay:`${i*40}ms`} as CSSProperties}>
-      <circle className="cluster-orbit" r="61" fill="none" stroke="#4592ad" strokeOpacity=".38" strokeDasharray="2 7"/>
-      {points.map(([x,y],j)=><g key={j}><path d={`M0 0L${x} ${y}L${points[(j+1)%5].join(' ')}`} stroke="#69d9ed" strokeOpacity=".62" fill="none"/><circle cx={x} cy={y} r={j%2?2.3:3.2} fill="#9ce9f5"/></g>)}
-      <circle r="8" fill="url(#packet-halo)"/><circle r="3.2" fill="#c6ffff"/>
+      <circle className="cluster-orbit" r="61" fill="none" stroke="#4694af" strokeOpacity=".38" strokeDasharray="2 7"/>
+      {points.map(([x,y],j)=><g key={j}><path d={`M0 0L${x} ${y}L${points[(j+1)%5].join(' ')}`} stroke="#169db6" strokeOpacity=".62" fill="none"/><circle cx={x} cy={y} r={j%2?2.3:3.2} fill="#0e7686"/></g>)}
+      <circle r="8" fill="url(#packet-halo)"/><circle r="3.2" fill="#0d8787"/>
     </g>;
   })}</g>;
 }
@@ -388,7 +388,7 @@ export const OpeningShieldSequence = memo(function OpeningShieldSequence({svgRef
         <ellipse
           rx="172"
           ry="24"
-          fill="#177ffc"
+          fill="#165fb6"
           filter="url(#shine)"
           opacity=".48"
         />
@@ -398,7 +398,7 @@ export const OpeningShieldSequence = memo(function OpeningShieldSequence({svgRef
             rx={195 * s}
             ry={28 * s}
             fill="none"
-            stroke="#4dc7ff"
+            stroke="#1683b6"
             opacity={0.16 + i * 0.06}
             strokeDasharray={i === 1 ? "2 6" : undefined}
           />

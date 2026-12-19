@@ -26,9 +26,9 @@ type ModelDef = {
 /* Cards sit below the deck-title band (top >= ~220) so the Decision Tree
    card never collides with the "Machine Learning Approach" heading. */
 const MODELS: ModelDef[] = [
-  { kind: "dt", title: "DECISION TREE", sub: "class_weight = 'balanced'", color: "#4bdcf5", y: 220 },
-  { kind: "rf", title: "RANDOM FOREST", sub: "ensemble of trees", color: "#6b8af0", y: 332 },
-  { kind: "xgb", title: "XGBOOST", sub: "boosted sequence", color: "#b48cff", y: 444 },
+  { kind: "dt", title: "DECISION TREE", sub: "class_weight = 'balanced'", color: "#169eb6", y: 220 },
+  { kind: "rf", title: "RANDOM FOREST", sub: "ensemble of trees", color: "#163cb6", y: 332 },
+  { kind: "xgb", title: "XGBOOST", sub: "boosted sequence", color: "#370d87", y: 444 },
 ];
 
 const CARD_X = 680;

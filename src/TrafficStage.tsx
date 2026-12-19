@@ -19,18 +19,18 @@ export const TrafficStage = memo(function TrafficStage() {
     <svg className="world traffic-stage" viewBox="0 0 1440 810" aria-hidden="true">
       <defs>
         <linearGradient id="ml-beam" x1="0" x2="1">
-          <stop offset="0" stopColor="#3fd2ff" stopOpacity="0" />
-          <stop offset=".85" stopColor="#3fd2ff" stopOpacity=".16" />
-          <stop offset="1" stopColor="#bff4ff" stopOpacity=".55" />
+          <stop offset="0" stopColor="#1690b6" stopOpacity="0" />
+          <stop offset=".85" stopColor="#1690b6" stopOpacity=".16" />
+          <stop offset="1" stopColor="#0d7287" stopOpacity=".55" />
         </linearGradient>
       </defs>
 
       <g className="ml-layer">
-        <path d={corners(600, 150, 1345, 632)} fill="none" stroke="#4fb8d6" strokeOpacity=".7" strokeWidth="1.4" />
-        <rect x="600" y="150" width="745" height="482" fill="none" stroke="#2a5c72" strokeOpacity=".35" strokeDasharray="2 8" />
+        <path d={corners(600, 150, 1345, 632)} fill="none" stroke="#2789a5" strokeOpacity=".7" strokeWidth="1.4" />
+        <rect x="600" y="150" width="745" height="482" fill="none" stroke="#4290b3" strokeOpacity=".35" strokeDasharray="2 8" />
         <g className="ml-scan">
           <rect x="-80" y="151" width="80" height="480" fill="url(#ml-beam)" />
-          <line x1="0" y1="151" x2="0" y2="631" stroke="#bff4ff" strokeOpacity=".5" />
+          <line x1="0" y1="151" x2="0" y2="631" stroke="#0d7287" strokeOpacity=".5" />
         </g>
         {hosts.map(({ id, kind, intro: [x, y] }) => (
           <circle
@@ -45,15 +45,15 @@ export const TrafficStage = memo(function TrafficStage() {
       </g>
 
       <g className="problem-core">
-        <line x1="720" y1="196" x2="720" y2="288" stroke="#3d6b80" strokeOpacity=".5" strokeDasharray="2 6" />
-        <line x1="720" y1="356" x2="720" y2="636" stroke="#3d6b80" strokeOpacity=".5" strokeDasharray="2 6" />
+        <line x1="720" y1="196" x2="720" y2="288" stroke="#d5dee2" strokeOpacity=".5" strokeDasharray="2 6" />
+        <line x1="720" y1="356" x2="720" y2="636" stroke="#d5dee2" strokeOpacity=".5" strokeDasharray="2 6" />
         <g transform={`translate(${classifier[0]} ${classifier[1]})`}>
-          <circle r="44" fill="#0a2131" opacity=".5" />
-          <circle className="clf-ring" r="32" fill="none" stroke="#7fdff0" strokeOpacity=".55" strokeDasharray="3 7" />
-          <path d="M-32 0A32 32 0 0 1 32 0" fill="none" stroke="#5fd8ef" strokeOpacity=".0" />
-          <path d="M0 -19L19 0L0 19L-19 0Z" fill="#081a28" stroke="#cdf6ff" strokeWidth="1.4" />
-          <path d="M0 -19L0 19" stroke="#ff8a5c" strokeOpacity=".75" />
-          <circle r="3.6" fill="#e9fdff" />
+          <circle r="44" fill="#f6f8f9" opacity=".5" />
+          <circle className="clf-ring" r="32" fill="none" stroke="#169eb6" strokeOpacity=".55" strokeDasharray="3 7" />
+          <path d="M-32 0A32 32 0 0 1 32 0" fill="none" stroke="#169cb6" strokeOpacity=".0" />
+          <path d="M0 -19L19 0L0 19L-19 0Z" fill="#f6f8f9" stroke="#0d7187" strokeWidth="1.4" />
+          <path d="M0 -19L0 19" stroke="#b64316" strokeOpacity=".75" />
+          <circle r="3.6" fill="#0d7c87" />
         </g>
       </g>
 

@@ -27,7 +27,7 @@ const NODE_F = { x: 897, y: 573 }; // Slide 09: on the donut ring (C=980,430)
 /* Slide 11 convergence: class-bar particles fly from the Slide 10 log rows
    into the unified dataset at (255, 395), then fade. Colours cycle the three
    class tiers (benign / attack / rare). */
-const PARTICLE_COLORS = ["#4bdcf5", "#6b8af0", "#b48cff"];
+const PARTICLE_COLORS = ["#169eb6", "#163cb6", "#370d87"];
 const CONVERGE = { x: 255, y: 395 };
 
 export function FeatureFlow() {

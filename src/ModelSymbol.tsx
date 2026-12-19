@@ -8,9 +8,9 @@
 export type ModelKind = "dt" | "rf" | "xgb";
 
 const COLORS: Record<ModelKind, string> = {
-  dt: "#4bdcf5",
-  rf: "#6b8af0",
-  xgb: "#b48cff",
+  dt: "#169eb6",
+  rf: "#163cb6",
+  xgb: "#370d87",
 };
 
 /** Small node ring — stroke-only so the whole glyph draws in one pass. */

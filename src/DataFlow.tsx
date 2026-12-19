@@ -27,9 +27,9 @@ export const DataFlow = memo(function DataFlow() {
     <svg className="world data-viz" viewBox="0 0 1440 810" aria-hidden="true">
       <defs>
         <linearGradient id="ds-grad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#8ceeff" />
-          <stop offset="0.55" stopColor="#3ec8e8" />
-          <stop offset="1" stopColor="#175e93" />
+          <stop offset="0" stopColor="#0d7587" />
+          <stop offset="0.55" stopColor="#1698b6" />
+          <stop offset="1" stopColor="#2287d3" />
         </linearGradient>
       </defs>
 

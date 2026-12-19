@@ -97,7 +97,7 @@ export function MLTrainingFlow() {
         <circle
           key={`pk-t-${k}`}
           r={4}
-          fill="#8ef0ff"
+          fill="#0d7687"
           className="ml-packet ml-packet-train"
           style={{ "--fd": `${3.6 + k * 0.5}s`, offsetPath: `path("${TRAIN_PATH}")` } as CSSProperties}
         />
@@ -106,7 +106,7 @@ export function MLTrainingFlow() {
         <circle
           key={`pk-e-${k}`}
           r={3.5}
-          fill="#b48cff"
+          fill="#370d87"
           className="ml-packet ml-packet-test"
           style={{ "--fd": `${3.8 + k * 0.7}s`, offsetPath: `path("${TEST_PATH}")` } as CSSProperties}
         />
@@ -115,7 +115,7 @@ export function MLTrainingFlow() {
         <circle
           key={`pk-o-${i}`}
           r={4}
-          fill={["#4bdcf5", "#6b8af0", "#b48cff"][i]}
+          fill={["#169eb6", "#163cb6", "#370d87"][i]}
           className="ml-packet ml-packet-out"
           style={{ "--fd": `${4.2 + i * 0.2}s`, offsetPath: `path("${OUT_PATH(yc)}")` } as CSSProperties}
         />

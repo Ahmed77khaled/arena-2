@@ -95,7 +95,7 @@ export const PipelineJourney = memo(function PipelineJourney() {
           <g
             key={`o${j}`}
             className="jseg obj"
-            style={css({ "--i": j, "--m": m, "--zc": "#6cb8ff" })}
+            style={css({ "--i": j, "--m": m, "--zc": "#1669b6" })}
           >
             <line
               className="jline obj"
@@ -124,7 +124,7 @@ export const PipelineJourney = memo(function PipelineJourney() {
       {/* New architecture connections (idx 4–7) — drawn on slide 06. */}
       {[4, 5, 6, 7].map((j) => {
         const [p, q] = archSeg(j);
-        const zone = j >= 5 ? "#b48cff" : "#6cb8ff";
+        const zone = j >= 5 ? "#370d87" : "#1669b6";
         return (
           <g key={`a${j}`} className="jseg arch" style={css({ "--i": j, "--zc": zone })}>
             <line
